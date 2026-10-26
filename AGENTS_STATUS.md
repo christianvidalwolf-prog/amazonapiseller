@@ -20,6 +20,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama | Tarea | Fecha |
 |---|---|---|---|
+| OpenCode (GLM) | main (directo) | Escalado ES a tope 42 €/día: BINGO 27,5 €/día + pujas +20% en ganadores; recortes ACoS>25%; SP-40973 en pausa (`scale-es-winners.ts`) | 2026-10-26 |
 | OpenCode (GLM) | main (directo) | Campañas Ads Bingo B0FX2ZVG3F creadas y activadas (PF \| ES \| BINGO: EXACTA 8€, AUTO 4€, ASIN 2€ — SKU FBM 40973MD) | 2026-10-26 |
 | Claude (amazonapiseller) | wt/manual-prices | Precios cambiados en el panel → permanentes | 2026-10-12 |
 | Claude (amazonapiseller) | wt/price-overrides | Precios fijos y ofertas → Supabase → feed diario de stock | 2026-10-12 |
