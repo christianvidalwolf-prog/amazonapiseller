@@ -15,6 +15,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 |---|---|---|---|---|
 | Claude (amazonapiseller) | main (directo) | Auditoría fichas Cdiscount con contenido en español → corrección al francés | API Cdiscount (GET /products read-only) + script nuevo `audit_cdiscount_spanish.py` | 2026-10-26 |
 | Claude (amazonapiseller) | main (directo) | Auditoría fichas Cdiscount en español → corrección FR | cdiscount API read-only + push_all_product_sheets.py | 2026-10-26 |
+| OpenCode (GLM) | wt/fix-variantes-duplicados | Fix duplicados color_name+size_name (8801) familias variantes DCI ES (~104 SKUs invisibles: Navideña 90 + Bandeja 14), después réplica IT/DE | Listings API ES/IT/DE — PATCH hijos PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA y PARENT-DECORACIÓN-DECORACIÓN_BANDEJA | 2026-10-26 |
 
 ## Terminado
 
