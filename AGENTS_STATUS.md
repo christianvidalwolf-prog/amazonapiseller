@@ -13,11 +13,14 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama · worktree | Tarea | Archivos o zona | Desde |
 |---|---|---|---|---|
+| Claude (amazonapiseller) | main (directo) | Auditoría fichas Cdiscount con contenido en español → corrección al francés | API Cdiscount (GET /products read-only) + script nuevo `audit_cdiscount_spanish.py` | 2026-10-26 |
+| Claude (amazonapiseller) | main (directo) | Auditoría fichas Cdiscount en español → corrección FR | cdiscount API read-only + push_all_product_sheets.py | 2026-10-26 |
 
 ## Terminado
 
 | Agente / sesión | Rama | Tarea | Fecha |
 |---|---|---|---|
+| OpenCode (GLM) | main (directo) | Campañas Ads Bingo B0FX2ZVG3F creadas y activadas (PF \| ES \| BINGO: EXACTA 8€, AUTO 4€, ASIN 2€ — SKU FBM 40973MD) | 2026-10-26 |
 | Claude (amazonapiseller) | wt/manual-prices | Precios cambiados en el panel → permanentes | 2026-10-12 |
 | Claude (amazonapiseller) | wt/price-overrides | Precios fijos y ofertas → Supabase → feed diario de stock | 2026-10-12 |
 | Claude (amazonapiseller) | wt/sale-price | Script `set_sale_price.py` (ofertas con `discounted_price`) | 2026-10-12 |
