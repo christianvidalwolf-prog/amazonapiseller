@@ -123,3 +123,16 @@ Se adoptan las reglas de la skill que el sistema no tenía; donde chocan, preval
 4. **Propuestas:** solo de campañas `PF |` (negativas, cosechas EXACTA/ASIN, bajadas de puja por ACoS alto), excluidas las que están en maduración. Código estable `<PAÍS>-<6 hex>` = sha1 del id de la propuesta.
 5. **Decidir:** (a) añadir `ES-3f9a2c SI` / `ES-3f9a2c NO` (también `aprobar`/`rechazar`, mayúsculas indiferentes) en `informes-ads/decisiones.txt`; se procesa en la siguiente ejecución diaria y cada línea pasa a comentario fechado con el resultado; o (b) `cd backend && npm run ads:decide -- ES-3f9a2c si` aplica al momento y lo anota en el mismo fichero. Lo no decidido sigue apareciendo mientras sea válido; un código cuya propuesta ya no existe se informa como caducado. Líneas ilegibles aparecen en el informe.
 6. **Aplicar una aprobación:** negativa exacta/ASIN en el grupo de origen; cosecha = grupo nuevo en `PF | <país> | MANUAL | EXACTA` o `ASIN` con los SKUs que vendieron (máx. 5) + negativa en origen; bajada de puja = PUT de la keyword. Todo queda en el Change Log con revisión a +14 días. Rechazar = no volver a proponer.
+
+## 13. Optimizador diario de presupuesto (`npm run ads:optimizer`)
+
+1. **Qué hace:** después del regulador de pujas (§11), redistribuye el presupuesto ENTRE las campañas `PF |` activas del país hacia las de mejor ACoS. El regulador mueve pujas; el optimizador mueve dinero de campaña. `run_ads_daily.sh` lo ejecuta con `ADS_APPLY=1` tras `ads:daily`; por defecto es simulacro.
+2. **Reglas por campaña** (ventana del informe de campañas, 30 días; gasto diario real = gasto de la ventana ÷ días desde `startDate`, máx. 30):
+   - **Ganadora** (ACoS ≤ 20 % con ≥ 10 clics) y **limitada por presupuesto** (gasta ≥ 80 % de su presupuesto): hasta **+25 % al día**, financiado por el dinero liberado, repartido entre ganadoras proporcionalmente a sus ventas.
+   - **Perdedora** (ACoS > 30 % con ≥ 30 clics, o ≥ 2 € gastados sin ventas): **−25 %** (mínimo 1 €).
+   - **Ociosa** (no ganadora y gasta < 50 % de su presupuesto): **−25 %**; dinero que de todos modos no se gasta.
+   - **Intacta:** ganadora sin límite de presupuesto (crecer es trabajo de pujas, §11) o estable.
+3. **Protecciones:** campañas con menos de 7 días de vida (aprendizaje) y campañas cuyo presupuesto ajustó el propio optimizador hace < 7 días no se tocan («no cambiar dos veces la misma variable», §9.4). El total activo nunca sube salvo tope explícito `ADS_OPTIMIZER_BUDGET_<CC>` (ES = 42 €/día desde el 2026-10-26); con el tope por debajo del total actual, solo recorta y no redistribuye.
+4. **Trazabilidad:** cada cambio de presupuesto es una entrada `CAMPAIGN_BUDGET` en el Change Log (entidad `budget:<campaignId>`, revisión a +14 días, motivo algorítmico con ACoS/utilización). Simulacro imprime cada movimiento sin enviar nada.
+5. **Límites:** `ADS_OPTIMIZER_COUNTRIES` (por defecto ES,DE,FR,IT), `ADS_OPTIMIZER_BUDGET_<CC>` (tope de presupuesto activo del país), `ADS_APPLY=1` para aplicar. Constantes en `budgetOptimizer.ts` (`WINNER_ACOS` 20 %, `LOSER_ACOS` 30 %, `MAX_STEP` 25 %, `PROTECT_DAYS` 7).
+
