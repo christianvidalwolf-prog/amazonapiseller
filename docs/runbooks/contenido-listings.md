@@ -1,0 +1,164 @@
+# Runbook: contenido de listings (viñetas y descripción)
+
+Auditoría de **todos** los listings activos de **todos** los marketplaces para saber qué fichas no tienen
+`bullet_point` y/o `product_description`, y después rellenarlas con el contenido de ES traducido.
+
+Solo lectura en la fase de auditoría (no escribe nada en Amazon). La escritura va aparte, con simulación previa.
+
+## 1. Auditoría
+
+```bash
+cd backend
+# 1 país
+COUNTRIES=ES SKUS_FILE=/tmp/universe/ES.txt ONLY_ACTIVE_UNIVERSE=0 npm run listing:audit-content
+# varios países en paralelo (máximo 4 procesos, ver §2)
+COUNTRIES=ES,DE,FR,IT SKUS_FILE=... npm run listing:audit-content
+```
+
+Salida en `backend/data/listing-content-audit/<fecha>/`:
+
+| Fichero | Contenido |
+|---|---|
+| `<CC>.json` | Todas las filas del país: sku, asin, estado, título, nº de viñetas, longitud de descripción, `falta_bullets`/`falta_descripcion` |
+| `<CC>.csv` | Lo mismo en CSV para abrirlo en hoja de cálculo |
+| `<CC>-gaps.txt` | Un SKU por línea: solo los que tienen algún hueco |
+| `summary-<CC>.json` | Totales (universo, encontrados, activos, con huecos) |
+| `<CC>.partial.json` | Checkpoint; se reescribe en cada lote (permite reanudar) |
+
+Variables:
+
+| Variable | Por defecto | Para qué |
+|---|---|---|
+| `COUNTRIES` | `ES` | Lista separada por comas. Un proceso recorre los países en serie |
+| `SKUS_FILE` | catálogo ES (`catalogo_completo.csv`) | Universo de SKU, uno por línea. **Obligatorio** para el barrido completo |
+| `ONLY_ACTIVE_UNIVERSE` | `1` | `0` = no filtrar el universo por el estado en ES |
+| `MODE` | `ids` | `ids` = lotes de 20 SKU (cobertura completa); `search` = `searchListingsItems` paginado (solo 1000 resultados, sirve para descubrir SKU) |
+| `START_CHUNK` | — | Lote por el que reanudar tras un corte. Los SKU se deduplican, así que se puede repetir de más |
+| `MAX_SKUS` | — | Tope de SKU, para pruebas |
+
+### Por qué lotes de 20 y no búsqueda paginada
+
+`GET /listings/2021-08-01/items/{sellerId}` **sin filtros devuelve como máximo 1000 items y no da `nextToken`**.
+Con 31 000 SKU por país eso son un 3 % del catálogo. La única vía con cobertura completa es
+`identifiers` + `identifiersType=SKU`, y ahí Amazon acepta **20 identificadores como máximo**
+(21 → `400 InvalidInput: Too many 'identifiers' provided`).
+
+Consecuencia útil: los SKU que no existen en ese marketplace **no vienen en la respuesta**. Comparando
+`encontrados` con el tamaño del universo se mide la cobertura real (ver §3).
+
+## 2. Límite de peticiones (importante)
+
+La cuota de `searchListingsItems` es **de cuenta, no de proceso: 5 req/s**. Lanzar 8 procesos en paralelo
+(≈ 8 req/s) hace saltar `SpApiError: QuotaExceeded` / `statusCode: 429` y mata los barridos.
+
+- **Máximo 4 procesos a la vez** (≈ 3 req/s reales). El resto, en tandas.
+- El script reintenta 429/`QuotaExceeded` hasta 8 veces con espera creciente (5 s → 120 s); aun así, con
+  8 procesos no da abasto y el proceso muere.
+- Si un barrido muere: relanzarlo con `START_CHUNK=<último lote del log>` y el mismo `SKUS_FILE`.
+  El log de `nohup` va con buffer, así que el lote que muestra puede ir por detrás del checkpoint real;
+  por eso el script deduplica por SKU al reanudar y al escribir el resultado final.
+
+## 3. Interpretación
+
+- **ES/DE/FR/IT** tienen ficha propia: casi todos los SKU del universo aparecen y el estado es `BUYABLE`/`DISCOVERABLE`.
+- **UK/NL/PL/BE** son mercados prácticamente *offer-only*: de 20 SKU por lote aparecen 0–3, y casi todos
+  son ofertas sin ficha (sin `item_name`, sin atributos). Ahí "faltan viñetas y descripción" **no es un hueco
+  de contenido, es que no hay ficha**. Se arregla creando la ficha (`LISTING`), no parcheando atributos.
+- `amzn.gr.*` son listings de devoluciones de Amazon (Grade and Resell): que no existan en un país es normal.
+- `language_tag` de los atributos: `es_ES`, `de_DE`, `fr_FR`, `it_IT`, `nl_NL`, `fr_BE`. UK/PL suelen venir sin atributos.
+
+## 4. Informe consolidado
+
+```bash
+npm run listing:audit-report          # AUDIT_DIR=... para otra fecha
+```
+
+Genera `report.json` + `report.md` con los países cruzados y cuatro cestas por país:
+
+| Cesta | Significado |
+|---|---|
+| `sin_nada` | Sin viñetas y sin descripción |
+| `solo_faltan_bullets` | Tiene descripción, no viñetas |
+| `solo_falta_descripcion` | Tiene viñetas, no descripción |
+| `completo` | Tiene las dos cosas |
+
+Y la columna que decide el trabajo: **si ES tiene contenido equivalente que traducir**. Si ES tampoco tiene
+viñetas o descripción, el SKU no es traducible: requiere redacción nueva (no se inventa contenido).
+
+## 5. Rellenar los huecos
+
+```bash
+cd backend
+# simulación (por defecto): no escribe en Amazon
+COUNTRIES=DE npm run listing:fix-content
+# aplicar
+COUNTRIES=DE APPLY=1 npm run listing:fix-content
+```
+
+| Variable | Por defecto | Para qué |
+|---|---|---|
+| `COUNTRIES` | `DE` | Países a rellenar |
+| `APPLY` | `0` | `0` = `VALIDATION_PREVIEW`; `1` = escribe |
+| `SOURCE_COUNTRY` | `ES` | País del que se traduce |
+| `FIELDS` | `bullet_point,product_description` | Qué atributos se rellenan |
+| `MAX_SKUS` / `SKUS_FILE` | — | Lote de trabajo |
+| `AUDIT_DIR` | fecha de hoy | Carpeta de la auditoría de la que se lee |
+
+Reglas:
+
+- **Solo se añade lo que falta.** Si el listing ya tiene viñetas, no se tocan.
+- **Nunca se escribe texto en español en otro marketplace**: se traduce (Google GTX, y si falla MyMemory) y se
+  cachea en `data/listing-content-audit/_cache/`.
+- **Si ES no tiene el contenido, el SKU se salta** y queda en el informe como "requiere redacción nueva".
+- **`VALIDATION_PREVIEW` primero, siempre.** Y `ACCEPTED` no significa aplicado: comprobar con
+  `npm run listing:status -- <SKU>` o `lastUpdatedDate`.
+- Sin promesas de salud ni texto de generador ("Aquí tienes una descripción optimizada…"): Amazon suprime por eso.
+
+Salidas: `fix-<CC>.jsonl` (una línea por SKU) y `fix-<CC>.json` (resumen con estados
+`aplicado` / `simulado` / `saltado` y el motivo).
+
+## 6. Resultados de la auditoría del 2026-10-29
+
+Barrido completo de los 8 marketplaces autorizados (SE sigue sin autorizar: 403). Solo listings activos.
+
+| País | Activos | Sin viñetas | Sin descripción | Sin nada | Huecos | Traducibles desde ES | Redacción nueva |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ES | 28 515 | 5 216 | 14 015 | 5 162 | 49,3 % | — | 14 069 |
+| DE | 26 928 | 15 437 | 20 401 | 15 415 | 75,8 % | 7 501 | 12 922 |
+| FR | 26 192 | 18 531 | 22 131 | 18 491 | 84,6 % | 10 273 | 11 898 |
+| IT | 25 213 | 19 180 | 22 433 | 19 153 | 89,1 % | 10 717 | 11 743 |
+| UK | 96 | 96 | 96 | 96 | 100 % | 0 | 96 |
+| NL | 754 | 753 | 753 | 752 | 100 % | 93 | 661 |
+| PL | 2 590 | 2 589 | 2 585 | 2 585 | 100 % | 1 080 | 1 509 |
+| BE | 7 651 | 7 626 | 7 614 | 7 613 | 99,7 % | 4 387 | 3 240 |
+
+Cobertura: ES 99,5 % del universo, DE/FR/IT 97,6–98,1 % (el resto son SKU que no existen en ese país),
+UK 15 %, NL 3,5 %, PL 14 %, BE 33 %. Cero duplicados; todos los lotes procesados.
+
+Listas de trabajo generadas por `listing:audit-report` en la carpeta de la auditoría:
+
+- `<CC>-traducibles.txt` — huecos con contenido equivalente en ES → `COUNTRIES=<CC> SKUS_FILE=… npm run listing:fix-content`
+- `<CC>-redaccion-nueva.txt` — ES tampoco tiene ese contenido → hay que redactarlo (no se traduce nada)
+
+### Lo que dicen los números
+
+- **ES es el origen y también el mayor agujero**: 8 853 fichas activas tienen viñetas pero **no descripción** y
+  5 162 no tienen ninguna de las dos. Comprobado con los atributos crudos: no existe ningún atributo de
+  descripción alternativo (`description`, A+, …); simplemente nunca se rellenó.
+- **DE/FR/IT arrastran el mismo hueco** más el de las fichas creadas sin contenido: 15–19 k sin viñetas.
+- **UK/NL/PL/BE no son un hueco de contenido**: nuestras fichas allí son *offer-only* (título del catálogo,
+  sin `bullet_point` ni `product_description` propios). La página la genera el catálogo del ASIN, así que
+  añadir atributos ahí no arregla nada visible; lo que faltaría, en su caso, es crear la ficha (`LISTING`).
+- El trabajo real, por orden de impacto: rellenar **ES** (14 069 fichas, de las que ~9 k solo necesitan
+  descripción), luego traducir a **IT** (10 717), **FR** (10 273) y **DE** (7 501).
+
+## 7. Autoaprendizaje — registro de casos
+
+| Fecha | Caso | Causa | Arreglo |
+|---|---|---|---|
+| 2026-10-29 | `searchListingsItems` se quedaba en 1000 items | La API no pagina sin filtros ni da `nextToken` | Lotes de `identifiers` (máx. 20 SKU) |
+| 2026-10-29 | 8 barridos en paralelo → 429 y procesos muertos | Cuota de cuenta de 5 req/s | Máximo 4 procesos; reintento con espera creciente |
+| 2026-10-29 | UK/NL/PL/BE con 0–3 SKU encontrados por lote | Son mercados *offer-only*: no hay ficha que auditar | Crear ficha (`LISTING`), no parchear atributos |
+| 2026-10-29 | Barrido reanudado terminaba en el lote 631 | Sin `SKUS_FILE` el universo son solo los 12 613 SKU activos de ES | Pasar siempre `SKUS_FILE` + `ONLY_ACTIVE_UNIVERSE=0` |
+| 2026-10-29 | `GET /listings/…/items/{sellerId}/{sku}` → `Unauthorized` (la búsqueda y el PATCH sí funcionan) | La app no tiene permiso para leer una ficha suelta | Leer siempre con `searchListingsItems?identifiers=` (incluye `attributes`) |
+| 2026-10-29 | 8 853 fichas ES con viñetas y sin descripción (¿A+?) | No hay A+ ni atributo alternativo: la descripción nunca se rellenó | Tratarlas como hueco normal (`product_description`) |

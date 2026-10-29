@@ -20,10 +20,12 @@ export interface ListingsItemPayload {
   attributes: Record<string, unknown>;
 }
 
-interface ListingsItemParams {
+export interface ListingsItemParams {
   sellerId: string;
   sku: string;
   marketplaceIds: string[];
+  /** VALIDATION_PREVIEW valida contra el esquema del product type sin publicar. */
+  mode?: "VALIDATION_PREVIEW";
 }
 
 /**
@@ -85,7 +87,7 @@ export async function patchListingsItem(
   return client.request<ListingsItemSubmissionResponse>({
     method: "PATCH",
     path: `/listings/2021-08-01/items/${params.sellerId}/${encodeURIComponent(params.sku)}`,
-    query: { marketplaceIds: params.marketplaceIds.join(",") },
+    query: { marketplaceIds: params.marketplaceIds.join(","), mode: params.mode },
     body: payload,
     rateLimitKey: "listingsItems.patchListingsItem",
   });
@@ -125,27 +127,70 @@ export async function deleteListingsItem(
   });
 }
 
+export interface ListingsSearchSummary {
+  marketplaceId?: string;
+  asin?: string;
+  productType?: string;
+  itemName?: string;
+  status?: string[];
+  mainImage?: { link?: string };
+  createdDate?: string;
+  lastUpdatedDate?: string;
+}
+
+/** One attribute entry of a listing (e.g. bullet_point) as returned by includedData=attributes. */
+export interface ListingsSearchAttributeValue {
+  marketplace_id?: string;
+  language_tag?: string;
+  value?: unknown;
+  [key: string]: unknown;
+}
+
+export interface ListingsSearchItem {
+  sku: string;
+  summaries?: ListingsSearchSummary[];
+  attributes?: Record<string, ListingsSearchAttributeValue[] | unknown>;
+  issues?: Array<ListingsItemIssue & { categories?: string[] }>;
+  offers?: unknown[];
+  fulfillmentAvailability?: unknown[];
+}
+
 export interface ListingsSearchPage {
-  items?: Array<{ sku: string; issues?: Array<ListingsItemIssue & { categories?: string[] }> }>;
+  items?: ListingsSearchItem[];
   pagination?: { nextToken?: string };
 }
 
 /**
  * GET .../listings/2021-08-01/items/{sellerId}
  * One page of the seller's listings in a marketplace; withIssueSeverity filters to listings with issues.
+ * pageSize is capped at 20 by Amazon's Listings Items API.
  */
 export async function searchListingsItems(
   client: SpApiClient,
-  params: { sellerId: string; marketplaceId: string; includedData?: string[]; withIssueSeverity?: string; pageToken?: string }
+  params: {
+    sellerId: string;
+    marketplaceId: string;
+    includedData?: string[];
+    withIssueSeverity?: string;
+    pageToken?: string;
+    pageSize?: number;
+    /** Filtra por una lista de SKUs/ASINs/EANs. Amazon acepta como máximo 20 identificadores. */
+    identifiers?: string[];
+    identifiersType?: "SKU" | "ASIN" | "UPC" | "EAN";
+  }
 ): Promise<ListingsSearchPage> {
+  const pageSize = Math.min(Math.max(params.pageSize ?? 20, 1), 20);
   return client.request<ListingsSearchPage>({
     method: "GET",
     path: `/listings/2021-08-01/items/${params.sellerId}`,
     query: {
       marketplaceIds: params.marketplaceId,
       includedData: (params.includedData ?? ["summaries"]).join(","),
-      pageSize: "20",
+      pageSize: String(pageSize),
       ...(params.withIssueSeverity ? { withIssueSeverity: params.withIssueSeverity } : {}),
+      ...(params.identifiers?.length
+        ? { identifiers: params.identifiers.join(","), identifiersType: params.identifiersType ?? "SKU" }
+        : {}),
       ...(params.pageToken ? { pageToken: params.pageToken } : {}),
     },
     rateLimitKey: "listingsItems.searchListingsItems",
