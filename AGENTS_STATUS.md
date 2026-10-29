@@ -13,7 +13,6 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama · worktree | Tarea | Archivos o zona | Desde |
 |---|---|---|---|---|
-| opencode | main (sin worktree) | Relleno de descripciones ES con `DERIVE=1` (título + viñetas propias) sobre las 8.853 fichas con viñetas y sin descripción · **escribe en Amazon (product_description ES)** | `fix-listing-content.ts`, `data/listing-content-audit/` | 2026-10-29 |
 | Claude (amazonapiseller) | wt/precio-3041402dci | 3041402DCI a 18,95 € en DE/FR/IT → `fixed_prices.csv` (precio ya aplicado en Amazon con `sync_prices_stock.py`) | `fixed_prices.csv` | 2026-10-29 |
 | opencode | main (sin worktree) | Campaña -20% (25/10 → 31/12/2026) sobre 54 SKUs de stock FBA parado en ES/DE/FR/IT + informe programado del 31/12 | **Precios en Amazon** (`discounted_price` en 209 ofertas, preservando B2B) + Supabase `rules:sales`; `plan_oferta_20_2026.csv` (gitignored), `reporte_oferta_20.py`, LaunchAgent `com.christianvidalwolf.oferta20-reporte` | 2026-10-25 |
 | Claude (amazonapiseller) | wt/fba-watch | Vigilante FBA + runbook de listings inactivos (autoaprendizaje) | `watch-inactive-fba`, workflow nuevo | 2026-10-21 |
@@ -23,7 +22,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama | Tarea | Fecha |
 |---|---|---|---|
-| opencode | main (sin worktree) | Auditoría de contenido por país (8 marketplaces, 117 939 listings activos): informe + listas de trabajo y scripts de relleno (`listing:audit-content`, `listing:audit-report`, `listing:fix-content`, `docs/runbooks/contenido-listings.md`) | 2026-10-29 |
+| opencode | main (sin worktree) | Auditoría de contenido por país (8 marketplaces, 117 939 listings activos) + relleno de las 8 853 fichas ES a las que solo faltaba descripción (`DERIVE=1`, verificado 0 huecos). Informe, listas de trabajo y scripts (`listing:audit-content`, `listing:audit-report`, `listing:fix-content`, `docs/runbooks/contenido-listings.md`). Pendiente: traducir a EU (59 098 fichas) y redactar las 5 216 ES sin viñetas | 2026-10-29 |
 | Claude (amazonapiseller) | wt/bloqueo-skus | SKU bloqueados (`blocked_skus.txt`): 24350SG, 24348SG, 24342SG, 3360VC borrados y a stock 0 para siempre | 2026-10-26 |
 | Claude (amazonapiseller) | wt/variantes-maquinas | Familia de variantes: figuras decorativas vintage (195 modelos, ES/DE/FR/IT) | 2026-10-25 |
 | Claude (amazonapiseller) | wt/title-fixes | Limpieza de títulos: SKU en título, >200 bytes, cortados, ALL-CAPS, duplicados (Listings API PATCH) | 2026-10-23 |

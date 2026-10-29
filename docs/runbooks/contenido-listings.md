@@ -157,22 +157,42 @@ Barrido completo de los 8 marketplaces autorizados (SE sigue sin autorizar: 403)
 Cobertura: ES 99,5 % del universo, DE/FR/IT 97,6–98,1 % (el resto son SKU que no existen en ese país),
 UK 15 %, NL 3,5 %, PL 14 %, BE 33 %. Cero duplicados; todos los lotes procesados.
 
+### 6b. Estado tras rellenar ES (mismo día)
+
+Las 8 853 fichas ES con viñetas y sin descripción se completaron con `DERIVE=1` (título + sus propias
+viñetas) y se re-auditaron: **8 844 activas, 0 huecos**. Eso desbloquea la traducción de la UE, que se
+recalcula así:
+
+| País | Huecos | Traducibles desde ES | Redacción nueva |
+|---|---:|---:|---:|
+| DE | 20 423 | **15 747** | 4 676 |
+| FR | 22 171 | **18 122** | 4 049 |
+| IT | 22 460 | **18 049** | 4 411 |
+| BE | 7 627 | **5 881** | 1 746 |
+| PL | 2 589 | **1 183** | 1 406 |
+| NL | 754 | **116** | 638 |
+| UK | 96 | 0 | 96 |
+
+→ El bloque traducible pasa de **34 051 a 59 098** fichas y la redacción nueva de la UE baja de
+42 069 a 17 022. Lo que queda en ES (5 216 fichas sin viñetas) sí es redacción desde cero.
+
 Listas de trabajo generadas por `listing:audit-report` en la carpeta de la auditoría:
 
 - `<CC>-traducibles.txt` — huecos con contenido equivalente en ES → `COUNTRIES=<CC> SKUS_FILE=… npm run listing:fix-content`
 - `<CC>-redaccion-nueva.txt` — ES tampoco tiene ese contenido → hay que redactarlo (no se traduce nada)
+- `ES-redaccion-nueva.txt` — las 5 216 fichas ES que siguen sin viñetas (pendientes de redacción)
 
 ### Lo que dicen los números
 
-- **ES es el origen y también el mayor agujero**: 8 853 fichas activas tienen viñetas pero **no descripción** y
-  5 162 no tienen ninguna de las dos. Comprobado con los atributos crudos: no existe ningún atributo de
-  descripción alternativo (`description`, A+, …); simplemente nunca se rellenó.
+- **ES es el origen y también el mayor agujero**: 8 853 fichas activas tienen viñetas pero **no descripción**
+  (ya resueltas, ver 6b) y 5 162 no tienen ninguna de las dos. Comprobado con los atributos crudos: no existe
+  ningún atributo de descripción alternativo (`description`, A+, …); simplemente nunca se rellenó.
 - **DE/FR/IT arrastran el mismo hueco** más el de las fichas creadas sin contenido: 15–19 k sin viñetas.
 - **UK/NL/PL/BE no son un hueco de contenido**: nuestras fichas allí son *offer-only* (título del catálogo,
   sin `bullet_point` ni `product_description` propios). La página la genera el catálogo del ASIN, así que
   añadir atributos ahí no arregla nada visible; lo que faltaría, en su caso, es crear la ficha (`LISTING`).
-- El trabajo real, por orden de impacto: rellenar **ES** (14 069 fichas, de las que ~9 k solo necesitan
-  descripción), luego traducir a **IT** (10 717), **FR** (10 273) y **DE** (7 501).
+- El trabajo real, por orden de impacto: rellenar **ES** (hecho el bloque seguro), luego traducir a
+  **IT** (18 049), **FR** (18 122), **DE** (15 747) y **BE** (5 881).
 
 ## 7. Autoaprendizaje — registro de casos
 
@@ -183,4 +203,8 @@ Listas de trabajo generadas por `listing:audit-report` en la carpeta de la audit
 | 2026-10-29 | UK/NL/PL/BE con 0–3 SKU encontrados por lote | Son mercados *offer-only*: no hay ficha que auditar | Crear ficha (`LISTING`), no parchear atributos |
 | 2026-10-29 | Barrido reanudado terminaba en el lote 631 | Sin `SKUS_FILE` el universo son solo los 12 613 SKU activos de ES | Pasar siempre `SKUS_FILE` + `ONLY_ACTIVE_UNIVERSE=0` |
 | 2026-10-29 | `GET /listings/…/items/{sellerId}/{sku}` → `Unauthorized` (la búsqueda y el PATCH sí funcionan) | La app no tiene permiso para leer una ficha suelta | Leer siempre con `searchListingsItems?identifiers=` (incluye `attributes`) |
-| 2026-10-29 | 8 853 fichas ES con viñetas y sin descripción (¿A+?) | No hay A+ ni atributo alternativo: la descripción nunca se rellenó | Tratarlas como hueco normal (`product_description`) |
+| 2026-10-29 | 8 853 fichas ES con viñetas y sin descripción (¿A+?) | No hay A+ ni atributo alternativo: la descripción nunca se rellenó | Tratarlas como hueco normal (`product_description`) → resueltas con `DERIVE=1`, 8 844 activas y 0 huecos |
+| 2026-10-29 | En `DERIVE` la descripción salía sin título | Faltaba `summaries` en `includedData` (solo se pedía `attributes`) | Pedir `summaries,attributes` para tener `itemName` |
+| 2026-10-29 | Descripciones derivadas con `**` y "Añadir a la Cesta" | Las viñetas de origen traen markdown y CTAs | Limpiar el fragmento y respetar 2.000 caracteres entrando viñetas completas |
+| 2026-10-29 | `ACCEPTED` en el PATCH no prueba nada | Amazon acepta y procesa después | Re-auditar con `OUT_DIR=data/listing-content-audit/verify-<algo>`, que no pisa el informe del día |
+| 2026-10-29 | `VALIDATION_PREVIEW` daba `INVALID` en 3 de 20 SKU | Problemas previos del anuncio, no de la descripción: `merchant_suggested_asin` incoherente, "Regalos de Navidad" en `item_name`, conflicto con el catálogo | El PATCH real se acepta igual; esos anuncios hay que arreglarlos aparte (título/ASIN) |
