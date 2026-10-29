@@ -22,7 +22,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama | Tarea | Fecha |
 |---|---|---|---|
-| opencode | main (sin worktree) | Auditoría de contenido por país (8 marketplaces, 158 k listings): informe + listas de trabajo y script de relleno traducido (`listing:audit-content`, `listing:audit-report`, `listing:fix-content`, `docs/runbooks/contenido-listings.md`). Pendiente de aprobación: aplicar contenido (ES 14 069 fichas; IT/FR/DE ~10 k traducibles) | 2026-10-29 |
+| opencode | main (sin worktree) | Auditoría de contenido por país (8 marketplaces, 117 939 listings activos): informe + listas de trabajo y script de relleno traducido (`listing:audit-content`, `listing:audit-report`, `listing:fix-content`, `docs/runbooks/contenido-listings.md`). Pendiente de aprobación: aplicar contenido (ES 14 069 fichas; IT/FR/DE ~10 k traducibles) | 2026-10-29 |
 | Claude (amazonapiseller) | wt/bloqueo-skus | SKU bloqueados (`blocked_skus.txt`): 24350SG, 24348SG, 24342SG, 3360VC borrados y a stock 0 para siempre | 2026-10-26 |
 | Claude (amazonapiseller) | wt/variantes-maquinas | Familia de variantes: figuras decorativas vintage (195 modelos, ES/DE/FR/IT) | 2026-10-25 |
 | Claude (amazonapiseller) | wt/title-fixes | Limpieza de títulos: SKU en título, >200 bytes, cortados, ALL-CAPS, duplicados (Listings API PATCH) | 2026-10-23 |

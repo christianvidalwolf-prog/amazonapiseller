@@ -159,14 +159,15 @@ async function main() {
     const isTranslatable = (r: AuditRow) =>
       (!r.missingBullets || esHasBullets(r.sku)) && (!r.missingDescription || esHasDescription(r.sku));
 
-    // Listas de trabajo para `listing:fix-content` (SKUS_FILE=…).
+    // Listas de trabajo para `listing:fix-content` (SKUS_FILE=…). Un SKU por línea.
+    const skuList = (skus: string[]) => (skus.length ? skus.join("\n") + "\n" : "");
     await writeFile(
       path.join(auditDir, `${country}-traducibles.txt`),
-      gaps.filter(isTranslatable).map((r) => r.sku).join("\n") + "\n"
+      skuList(gaps.filter(isTranslatable).map((r) => r.sku))
     );
     await writeFile(
       path.join(auditDir, `${country}-redaccion-nueva.txt`),
-      gaps.filter((r) => !isTranslatable(r)).map((r) => r.sku).join("\n") + "\n"
+      skuList(gaps.filter((r) => !isTranslatable(r)).map((r) => r.sku))
     );
 
     remediation[country] = {
@@ -186,7 +187,10 @@ async function main() {
 
   // ES: cuántos listings propios no tienen contenido.
   const esGaps = esRows.filter((r) => r.missingBullets || r.missingDescription);
-  await writeFile(path.join(auditDir, "ES-redaccion-nueva.txt"), esGaps.map((r) => r.sku).join("\n") + "\n");
+  await writeFile(
+    path.join(auditDir, "ES-redaccion-nueva.txt"),
+    esGaps.length ? esGaps.map((r) => r.sku).join("\n") + "\n" : ""
+  );
   lines.push("");
   lines.push("## España (origen)");
   lines.push("");
