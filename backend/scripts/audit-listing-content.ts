@@ -53,8 +53,7 @@ const skusFile = process.env.SKUS_FILE ?? "../catalogo_completo.csv";
 const onlyActiveUniverse = (process.env.ONLY_ACTIVE_UNIVERSE ?? "1") !== "0";
 const outDir = path.resolve(
   process.cwd(),
-  "data/listing-content-audit",
-  new Date().toISOString().slice(0, 10)
+  process.env.OUT_DIR ?? path.join("data/listing-content-audit", new Date().toISOString().slice(0, 10))
 );
 
 const client = new SpApiClient({ credentials: env.spApi });

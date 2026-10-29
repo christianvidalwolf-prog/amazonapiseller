@@ -100,6 +100,7 @@ COUNTRIES=DE APPLY=1 npm run listing:fix-content
 | `COUNTRIES` | `DE` | Países a rellenar |
 | `APPLY` | `0` | `0` = `VALIDATION_PREVIEW`; `1` = escribe |
 | `SOURCE_COUNTRY` | `ES` | País del que se traduce |
+| `DERIVE` | `0` | `1` = país de origen (ES): compone la descripción con su propio título + sus viñetas |
 | `FIELDS` | `bullet_point,product_description` | Qué atributos se rellenan |
 | `MAX_SKUS` / `SKUS_FILE` | — | Lote de trabajo |
 | `AUDIT_DIR` | fecha de hoy | Carpeta de la auditoría de la que se lee |
@@ -113,6 +114,27 @@ Reglas:
 - **`VALIDATION_PREVIEW` primero, siempre.** Y `ACCEPTED` no significa aplicado: comprobar con
   `npm run listing:status -- <SKU>` o `lastUpdatedDate`.
 - Sin promesas de salud ni texto de generador ("Aquí tienes una descripción optimizada…"): Amazon suprime por eso.
+
+### 5b. España (país de origen): `DERIVE=1`
+
+En ES no hay de dónde traducir, así que la descripción se compone **solo con material que el propio
+anuncio ya tiene publicado**: el título como entradilla y sus viñetas como lista. No añade ninguna
+característica, medida ni promesa nueva. Se limpian los `**` (markdown que Amazon no interpreta) y
+los CTAs tipo "Añadir a la Cesta", y se respeta el tope de 2.000 caracteres entrando viñetas
+completas (nunca se corta a mitad de palabra).
+
+```bash
+cd backend
+COUNTRIES=ES DERIVE=1 FIELDS=description npm run listing:fix-content              # simulación
+COUNTRIES=ES DERIVE=1 FIELDS=description APPLY=1 npm run listing:fix-content      # aplicar
+SKUS_FILE=/tmp/es-solo-descripcion.txt COUNTRIES=ES DERIVE=1 FIELDS=description APPLY=1 …
+```
+
+- Los SKUs **sin viñetas** se marcan `requiere_redaccion_nueva` y no se tocan: esos sí necesitan redacción.
+- Las viñetas propias se leen en lotes de 20 con `searchListingsItems?identifiers=` (`GET /items/{sku}`
+  no es fiable con esta app) y se cachean en `_cache/own-ES.json`.
+- `ES-solo-descripcion.txt` (8.853 SKUs) es el bloque seguro: tienen viñetas y solo les falta la descripción.
+
 
 Salidas: `fix-<CC>.jsonl` (una línea por SKU) y `fix-<CC>.json` (resumen con estados
 `aplicado` / `simulado` / `saltado` y el motivo).

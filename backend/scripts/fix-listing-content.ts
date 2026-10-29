@@ -13,6 +13,9 @@
  *   COUNTRIES=DE MAX_SKUS=5 npm run listing:fix-content   # prueba con 5 SKUs
  *   COUNTRIES=DE APPLY=1 npm run listing:fix-content      # publicar de verdad
  *   SKUS_FILE=/tmp/universe/DE.txt COUNTRIES=DE ...       # lista explícita
+ *   COUNTRIES=ES DERIVE=1 npm run listing:fix-content     # ES: completa solo la
+ *     descripción (título + sus propias viñetas); los SKUs sin viñetas quedan
+ *     como `requiere_redaccion_nueva`
  *
  * Salidas en la carpeta de auditoría:
  *   fix-<CC>.jsonl   una línea por SKU con el resultado
@@ -27,6 +30,7 @@ import { SpApiClient } from "../src/spapi/client";
 import {
   getListingsItem,
   patchListingsItem,
+  searchListingsItems,
   type ListingsItemPatch,
 } from "../src/spapi/endpoints/listingsItems";
 
@@ -77,6 +81,13 @@ const onlyFields = (process.env.FIELDS ?? "bullets,description")
   .filter(Boolean);
 const skusFile = process.env.SKUS_FILE;
 const sourceCountry = (process.env.SOURCE_COUNTRY ?? "ES").toUpperCase();
+/**
+ * DERIVE=1: en el país de origen (ES) no hay de dónde traducir, así que la
+ * descripción se compone con material que ya es del propio listing (título +
+ * sus viñetas). No inventa características: solo reordena lo ya publicado.
+ * Los SKUs sin viñetas se marcan `requiere_redaccion_nueva` y no se tocan.
+ */
+const derive = (process.env.DERIVE ?? "0") === "1";
 
 const auditDir = path.resolve(
   process.cwd(),
@@ -85,11 +96,14 @@ const auditDir = path.resolve(
 const cacheDir = path.resolve(process.cwd(), "data/listing-content-audit/_cache");
 const sourceCacheFile = path.join(cacheDir, `source-${sourceCountry}.json`);
 const translationCacheFile = path.join(cacheDir, "translations.json");
+/** Viñetas/título propios del listing de origen, leídos por lotes de 20 SKU. */
+const ownCacheFile = path.join(cacheDir, `own-${sourceCountry}.json`);
 
 const client = new SpApiClient({ credentials: env.spApi });
 
 type TranslationCache = Record<string, string>;
 type SourceCache = Record<string, { bullets: string[]; description: string }>;
+type OwnCache = Record<string, { itemName: string; bullets: string[] }>;
 
 function log(msg: string) {
   console.log(`[${new Date().toISOString().slice(11, 19)}] ${msg}`);
@@ -217,6 +231,90 @@ async function getSourceContent(sku: string, cache: SourceCache): Promise<{ bull
   return result;
 }
 
+/** Reintenta un lote cuando Amazon devuelve 429 (QuotaExceeded). */
+async function withThrottleRetry<T>(fn: () => Promise<T>): Promise<T> {
+  const maxAttempts = 8;
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await fn();
+    } catch (error) {
+      const status = (error as { statusCode?: number }).statusCode;
+      const code = (error as { errors?: Array<{ code?: string }> }).errors?.[0]?.code;
+      if (!(status === 429 || code === "QuotaExceeded") || attempt >= maxAttempts) throw error;
+      const delayMs = Math.min(5000 * 2 ** (attempt - 1), 120_000);
+      log(`429 en lote de 20 SKU (intento ${attempt}/${maxAttempts}), espero ${Math.round(delayMs / 1000)}s`);
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+    }
+  }
+}
+
+/**
+ * Lee título y viñetas del propio listing en el país de origen.
+ * `GET /items/{sku}` no es fiable con esta app, así que se usa el mismo
+ * `searchListingsItems?identifiers=` de la auditoría (máx. 20 por petición).
+ */
+async function fetchOwnContent(country: string, skus: string[], cache: OwnCache): Promise<void> {
+  const marketplaceId = EU_MARKETPLACES[country].id;
+  const pending = skus.filter((sku) => !cache[sku]);
+  for (let i = 0; i < pending.length; i += 20) {
+    const chunk = pending.slice(i, i + 20);
+    const page = await withThrottleRetry(() =>
+      searchListingsItems(client, {
+        sellerId: env.sellerId,
+        marketplaceId,
+        includedData: ["summaries", "attributes"],
+        identifiers: chunk,
+        identifiersType: "SKU",
+      })
+    );
+    for (const item of page.items ?? []) {
+      cache[item.sku] = {
+        itemName: item.summaries?.[0]?.itemName?.trim() ?? "",
+        bullets: valuesFor(item.attributes as Record<string, unknown> | undefined, "bullet_point", marketplaceId),
+      };
+    }
+    // Los que Amazon no devuelve se memorizan vacíos para no repetir la llamada.
+    for (const sku of chunk) cache[sku] ??= { itemName: "", bullets: [] };
+    if (i + 20 < pending.length) {
+      log(`${country}: leídos ${Math.min(i + 20, pending.length)}/${pending.length} SKU propios`);
+    }
+  }
+}
+
+/** Limpia restos de marcado y CTAs que no pintan nada dentro de una descripción. */
+function cleanFragment(text: string): string {
+  return text
+    .replace(/\*\*/g, "")
+    .replace(/a[ñn]adir (a la cesta|al carrito)\.?/gi, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Descripción compuesta solo con material ya publicado del propio listing:
+ * el título como entradilla y sus viñetas como lista. No añade ninguna
+ * característica, medida ni promesa que no estuviera ya en el anuncio.
+ * Respeta el límite de 2.000 caracteres de `product_description`: van
+ * entrando viñetas completas y se corta en la última que quepa.
+ */
+function deriveDescription(itemName: string, bullets: string[], maxChars = 1900): string {
+  let lead = cleanFragment(itemName);
+  if (lead.length > maxChars) lead = lead.slice(0, maxChars - 1).trimEnd() + "…";
+  if (!lead) lead = cleanFragment(bullets[0] ?? "");
+
+  const parts: string[] = [];
+  let used = lead.length;
+  for (const bullet of bullets) {
+    const clean = cleanFragment(bullet);
+    if (!clean) continue;
+    // +8 por el salto de línea y el punto de lista.
+    if (used + clean.length + 8 > maxChars) break;
+    parts.push(`• ${clean}`);
+    used += clean.length + 8;
+  }
+  return parts.length ? `${lead}<br><br>${parts.join("<br>")}` : lead;
+}
+
 async function loadSkus(country: string): Promise<AuditRow[]> {
   const rows = await readJson<AuditRow[]>(path.join(auditDir, `${country}.json`), []);
   const gaps = rows.filter(
@@ -241,7 +339,8 @@ async function fixSku(
   row: AuditRow,
   country: string,
   sourceCache: SourceCache,
-  translationCache: TranslationCache
+  translationCache: TranslationCache,
+  ownCache: OwnCache
 ): Promise<Record<string, unknown>> {
   const locale = LOCALES[country];
   const marketplaceId = EU_MARKETPLACES[country].id;
@@ -251,7 +350,23 @@ async function fixSku(
   const needBullets = row.missingBullets && onlyFields.includes("bullets");
   const needDescription = row.missingDescription && onlyFields.includes("description");
 
-  if (needBullets || needDescription) {
+  if (derive) {
+    // País de origen: no hay de dónde traducir. La descripción se compone con
+    // el título y las viñetas que el propio anuncio ya tiene publicados.
+    const own = ownCache[row.sku] ?? { itemName: row.itemName ?? "", bullets: [] };
+    if (!needDescription) {
+      skipped.push("sin_hueco_de_descripcion");
+    } else if (!own.bullets.length) {
+      skipped.push("requiere_redaccion_nueva");
+    } else {
+      const value = deriveDescription(own.itemName || (row.itemName ?? row.sku), own.bullets);
+      patches.push({
+        op: "add",
+        path: "/attributes/product_description",
+        value: [{ value, language_tag: locale.tag, marketplace_id: marketplaceId }],
+      });
+    }
+  } else if (needBullets || needDescription) {
     const source = await getSourceContent(row.sku, sourceCache);
 
     if (needBullets) {
@@ -342,14 +457,15 @@ async function main() {
 
   const sourceCache = await readJson<SourceCache>(sourceCacheFile, {});
   const translationCache = await readJson<TranslationCache>(translationCacheFile, {});
+  const ownCache = await readJson<OwnCache>(ownCacheFile, {});
 
   log(
-    `Modo: ${apply ? "APPLY (publica)" : "VALIDATION_PREVIEW (no publica)"} · países ${countries.join(", ")} · campos ${onlyFields.join(", ")}`
+    `Modo: ${apply ? "APPLY (publica)" : "VALIDATION_PREVIEW (no publica)"}${derive ? " · DERIVE (título + viñetas propias)" : ""} · países ${countries.join(", ")} · campos ${onlyFields.join(", ")}`
   );
 
   for (const country of countries) {
-    if (country === sourceCountry) {
-      log(`${country}: es el país de origen, se salta`);
+    if (country === sourceCountry && !derive) {
+      log(`${country}: es el país de origen, se salta (usa DERIVE=1 para completar solo con su propio contenido)`);
       continue;
     }
 
@@ -359,13 +475,15 @@ async function main() {
       continue;
     }
 
+    if (derive) await fetchOwnContent(country, gaps.map((r) => r.sku), ownCache);
+
     log(`${country}: ${gaps.length} listings con huecos`);
     const resultsFile = path.join(auditDir, `fix-${country}.jsonl`);
     await writeFile(resultsFile, "");
 
     const counts: Record<string, number> = {};
     for (let i = 0; i < gaps.length; i++) {
-      const result = await fixSku(gaps[i], country, sourceCache, translationCache);
+      const result = await fixSku(gaps[i], country, sourceCache, translationCache, ownCache);
       const status = String(result.status);
       counts[status] = (counts[status] ?? 0) + 1;
       await appendFile(resultsFile, JSON.stringify(result) + "\n");
@@ -374,6 +492,7 @@ async function main() {
         log(`${country}: ${i + 1}/${gaps.length} · ${JSON.stringify(counts)}`);
         await writeFile(sourceCacheFile, JSON.stringify(sourceCache));
         await writeFile(translationCacheFile, JSON.stringify(translationCache));
+        await writeFile(ownCacheFile, JSON.stringify(ownCache));
       }
     }
 
@@ -385,6 +504,7 @@ async function main() {
 
   await writeFile(sourceCacheFile, JSON.stringify(sourceCache));
   await writeFile(translationCacheFile, JSON.stringify(translationCache));
+  await writeFile(ownCacheFile, JSON.stringify(ownCache));
   log("Hecho");
 }
 
