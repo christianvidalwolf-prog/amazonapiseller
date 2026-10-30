@@ -21,7 +21,7 @@
  *   fix-<CC>.jsonl   una línea por SKU con el resultado
  *   fix-<CC>.json    resumen por país
  */
-import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { env } from "../src/config/env";
@@ -88,10 +88,12 @@ const sourceCountry = (process.env.SOURCE_COUNTRY ?? "ES").toUpperCase();
  * Los SKUs sin viñetas se marcan `requiere_redaccion_nueva` y no se tocan.
  */
 const derive = (process.env.DERIVE ?? "0") === "1";
+/** RESUME=1: no repite los SKU ya enviados en el `fix-<CC>.jsonl` de esta carpeta. */
+const resume = (process.env.RESUME ?? "0") === "1";
 
 const auditDir = path.resolve(
   process.cwd(),
-  process.env.AUDIT_DIR ?? path.join("data/listing-content-audit", new Date().toISOString().slice(0, 10))
+  process.env.AUDIT_DIR ?? (await latestAuditDir())
 );
 const cacheDir = path.resolve(process.cwd(), "data/listing-content-audit/_cache");
 const sourceCacheFile = path.join(cacheDir, `source-${sourceCountry}.json`);
@@ -109,12 +111,53 @@ function log(msg: string) {
   console.log(`[${new Date().toISOString().slice(11, 19)}] ${msg}`);
 }
 
+/**
+ * Carpeta de auditoría a usar cuando no se pasa AUDIT_DIR: la de hoy si existe
+ * y tiene datos, y si no la más reciente con datos. Evita el fallo silencioso
+ * de "sin huecos que rellenar" al cruzar la medianoche o tras un `mkdir` vacío.
+ */
+async function latestAuditDir(): Promise<string> {
+  const base = path.resolve(process.cwd(), "data/listing-content-audit");
+  const today = new Date().toISOString().slice(0, 10);
+  try {
+    const dirs = (await readdir(base, { withFileTypes: true }))
+      .filter((entry) => entry.isDirectory() && /^\d{4}-\d{2}-\d{2}$/.test(entry.name))
+      .map((entry) => entry.name)
+      .sort()
+      .reverse();
+    for (const dir of dirs) {
+      const files = await readdir(path.join(base, dir)).catch(() => [] as string[]);
+      if (!files.some((file) => /^[A-Z]{2}\.json$/.test(file))) continue;
+      if (dir !== today) log(`AVISO: no hay auditoría con datos de hoy; uso la más reciente (${dir})`);
+      return path.join(base, dir);
+    }
+  } catch {
+    // sin carpeta base: se usa la de hoy y el script dirá que no hay huecos
+  }
+  return path.join(base, today);
+}
+
 async function readJson<T>(file: string, fallback: T): Promise<T> {
   try {
     return JSON.parse(await readFile(file, "utf8")) as T;
   } catch {
     return fallback;
   }
+}
+
+/** Lee un `.jsonl` de resultados tolerando líneas a medias (proceso cortado). */
+async function readJsonl(file: string): Promise<Array<Record<string, unknown>>> {
+  const raw = await readFile(file, "utf8").catch(() => "");
+  const out: Array<Record<string, unknown>> = [];
+  for (const line of raw.split("\n")) {
+    if (!line.trim()) continue;
+    try {
+      out.push(JSON.parse(line) as Record<string, unknown>);
+    } catch {
+      // línea truncada por un corte: se ignora y se rehará ese SKU
+    }
+  }
+  return out;
 }
 
 /** Extrae el texto de un valor de atributo de Listings Items. */
@@ -183,19 +226,36 @@ async function translate(text: string, cache: TranslationCache, target: string):
   }
 
   try {
-    const url =
-      "https://api.mymemory.translated.net/get?langpair=es|" +
-      encodeURIComponent(target) +
-      "&q=" +
-      encodeURIComponent(clean.slice(0, 450));
-    const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(8000) });
-    if (res.ok) {
+    // MyMemory no acepta más de ~450 caracteres: se parte en trozos por frase
+    // para no publicar descripciones truncadas.
+    const pieces: string[] = [];
+    let rest = clean;
+    while (rest.length > 450) {
+      const cut = Math.max(rest.lastIndexOf(". ", 450), rest.lastIndexOf(" ", 450));
+      const at = cut > 200 ? cut : 450;
+      pieces.push(rest.slice(0, at + 1).trim());
+      rest = rest.slice(at + 1).trim();
+    }
+    if (rest) pieces.push(rest);
+
+    const translated: string[] = [];
+    for (const piece of pieces) {
+      const url =
+        "https://api.mymemory.translated.net/get?langpair=es|" +
+        encodeURIComponent(target) +
+        "&q=" +
+        encodeURIComponent(piece);
+      const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(10_000) });
+      if (!res.ok) return null;
       const data = (await res.json()) as { responseData?: { translatedText?: string } };
       const out = data.responseData?.translatedText?.trim();
-      if (out && !out.startsWith("MYMEMORY WARNING")) {
-        cache[key] = out;
-        return out;
-      }
+      if (!out || out.startsWith("MYMEMORY WARNING")) return null;
+      translated.push(out);
+    }
+    const joined = translated.join(" ").trim();
+    if (joined) {
+      cache[key] = joined;
+      return joined;
     }
   } catch {
     // sin traducción
@@ -205,7 +265,84 @@ async function translate(text: string, cache: TranslationCache, target: string):
   return null;
 }
 
-/** Contenido de origen (ES) por SKU, con caché en disco. */
+/**
+ * Traduce varios fragmentos en una sola llamada usando un separador raro
+ * (`@@@`). Si el motor lo estropea, se cae a traducirlos uno a uno.
+ */
+async function translateMany(
+  texts: string[],
+  cache: TranslationCache,
+  target: string
+): Promise<Array<string | null>> {
+  const out: Array<string | null> = texts.map(() => null);
+  const pending: number[] = [];
+  texts.forEach((text, index) => {
+    const clean = text.trim();
+    if (!clean) out[index] = "";
+    else if (cache[`${target}::${clean}`]) out[index] = cache[`${target}::${clean}`];
+    else pending.push(index);
+  });
+  if (!pending.length) return out;
+
+  const SEP = "\n\n@@@\n\n";
+  const joined = pending.map((i) => texts[i].trim()).join(SEP);
+  if (pending.length > 1 && joined.length <= 4500) {
+    const translated = await translate(joined, cache, target);
+    if (translated !== null) {
+      const parts = translated.split(/\s*@@@\s*/);
+      if (parts.length === pending.length) {
+        pending.forEach((index, position) => {
+          const value = parts[position].trim();
+          out[index] = value;
+          if (value) cache[`${target}::${texts[index].trim()}`] = value;
+        });
+        return out;
+      }
+    }
+  }
+
+  // Respaldo: uno a uno (más lento, pero nunca deja texto sin traducir).
+  for (const index of pending) {
+    out[index] = await translate(texts[index], cache, target);
+  }
+  return out;
+}
+
+
+/**
+ * Precarga el contenido de origen (ES) en lotes de 20 SKU. Antes se hacía una
+ * petición por SKU (`GET /items/{sku}`), que además no es fiable con esta app:
+ * era el mayor coste del proceso.
+ */
+async function fetchSourceContent(skus: string[], cache: SourceCache): Promise<void> {
+  const marketplaceId = EU_MARKETPLACES[sourceCountry].id;
+  const pending = skus.filter((sku) => !cache[sku]);
+  for (let i = 0; i < pending.length; i += 20) {
+    const chunk = pending.slice(i, i + 20);
+    const page = await withThrottleRetry(() =>
+      searchListingsItems(client, {
+        sellerId: env.sellerId,
+        marketplaceId,
+        includedData: ["summaries", "attributes"],
+        identifiers: chunk,
+        identifiersType: "SKU",
+      })
+    );
+    for (const item of page.items ?? []) {
+      const attributes = item.attributes as Record<string, unknown> | undefined;
+      cache[item.sku] = {
+        bullets: valuesFor(attributes, "bullet_point", marketplaceId),
+        description: valuesFor(attributes, "product_description", marketplaceId).join("\n"),
+      };
+    }
+    // Los que el origen no devuelve se memorizan vacíos para no repetir la llamada.
+    for (const sku of chunk) cache[sku] ??= { bullets: [], description: "" };
+    if (i + 20 < pending.length && (i / 20) % 25 === 0) {
+      log(`${sourceCountry}: origen leído ${Math.min(i + 20, pending.length)}/${pending.length}`);
+    }
+  }
+}
+
 async function getSourceContent(sku: string, cache: SourceCache): Promise<{ bullets: string[]; description: string }> {
   const cached = cache[sku];
   if (cached) return cached;
@@ -373,20 +510,14 @@ async function fixSku(
       if (!source.bullets.length) {
         skipped.push("sin_viñetas_en_origen");
       } else {
-        const translated: string[] = [];
-        for (const bullet of source.bullets) {
-          const out = await translate(bullet, translationCache, locale.google);
-          if (out === null) {
-            skipped.push("fallo_traduccion");
-            break;
-          }
-          translated.push(out);
-        }
-        if (translated.length === source.bullets.length && translated.length) {
+        const translated = await translateMany(source.bullets, translationCache, locale.google);
+        if (translated.some((value) => value === null)) {
+          skipped.push("fallo_traduccion");
+        } else if (translated.length) {
           patches.push({
             op: "add",
             path: "/attributes/bullet_point",
-            value: translated.map((value) => ({
+            value: (translated as string[]).map((value) => ({
               value,
               language_tag: locale.tag,
               marketplace_id: marketplaceId,
@@ -476,20 +607,32 @@ async function main() {
     }
 
     if (derive) await fetchOwnContent(country, gaps.map((r) => r.sku), ownCache);
+    else await fetchSourceContent(gaps.map((r) => r.sku), sourceCache);
 
     log(`${country}: ${gaps.length} listings con huecos`);
     const resultsFile = path.join(auditDir, `fix-${country}.jsonl`);
-    await writeFile(resultsFile, "");
+    let pending = gaps;
+    if (resume) {
+      const done = await readJsonl(resultsFile);
+      const doneStatus = apply ? "enviado" : "preview_ok";
+      const finished = new Set(
+        done.filter((r) => r.status === doneStatus).map((r) => String(r.sku))
+      );
+      pending = gaps.filter((row) => !finished.has(row.sku));
+      log(`${country}: reanudando, ${finished.size} ya hechos, quedan ${pending.length}`);
+    } else {
+      await writeFile(resultsFile, "");
+    }
 
     const counts: Record<string, number> = {};
-    for (let i = 0; i < gaps.length; i++) {
-      const result = await fixSku(gaps[i], country, sourceCache, translationCache, ownCache);
+    for (let i = 0; i < pending.length; i++) {
+      const result = await fixSku(pending[i], country, sourceCache, translationCache, ownCache);
       const status = String(result.status);
       counts[status] = (counts[status] ?? 0) + 1;
       await appendFile(resultsFile, JSON.stringify(result) + "\n");
 
-      if ((i + 1) % 25 === 0 || i === gaps.length - 1) {
-        log(`${country}: ${i + 1}/${gaps.length} · ${JSON.stringify(counts)}`);
+      if ((i + 1) % 25 === 0 || i === pending.length - 1) {
+        log(`${country}: ${i + 1}/${pending.length} · ${JSON.stringify(counts)}`);
         await writeFile(sourceCacheFile, JSON.stringify(sourceCache));
         await writeFile(translationCacheFile, JSON.stringify(translationCache));
         await writeFile(ownCacheFile, JSON.stringify(ownCache));

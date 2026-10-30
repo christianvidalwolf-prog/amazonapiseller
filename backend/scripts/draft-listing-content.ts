@@ -16,13 +16,13 @@
  *   drafts-<CC>.csv    lo que se revisa a mano (una fila por SKU)
  *   drafts-<CC>.jsonl  mismo contenido, para el paso de aplicación
  */
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { env } from "../src/config/env";
 import { EU_MARKETPLACES } from "../src/modules/account-health/account-health.service";
 import { SpApiClient } from "../src/spapi/client";
-import { searchListingsItems } from "../src/spapi/endpoints/listingsItems";
+import { patchListingsItem, searchListingsItems, type ListingsItemPatch } from "../src/spapi/endpoints/listingsItems";
 import { loadCache, saveCache, translateAll, type TranslationCache } from "./lib/translate";
 
 interface AuditRow {
@@ -40,6 +40,10 @@ const countries = (process.env.COUNTRIES ?? "ES")
   .map((c) => c.trim().toUpperCase())
   .filter((c) => EU_MARKETPLACES[c]);
 const maxSkus = Number(process.env.MAX_SKUS ?? "0") || Infinity;
+/** APPLY=1 publica en Amazon; por defecto solo valida (VALIDATION_PREVIEW). */
+const apply = (process.env.APPLY ?? "0") === "1";
+/** RESUME=1: no repite los SKU ya enviados en `apply-<CC>.jsonl`. */
+const resume = (process.env.RESUME ?? "0") === "1";
 const skusFile = process.env.SKUS_FILE;
 
 const auditDir = path.resolve(
@@ -137,6 +141,11 @@ const NEW_DESC =
 /** Idioma de traducción por marketplace. */
 const LANG: Record<string, string> = {
   ES: "es", DE: "de", FR: "fr", IT: "it", UK: "en", NL: "nl", PL: "pl", BE: "fr",
+};
+
+/** language_tag con el que Amazon espera el texto en cada marketplace. */
+const TAGS: Record<string, string> = {
+  ES: "es_ES", DE: "de_DE", FR: "fr_FR", IT: "it_IT", UK: "en_GB", NL: "nl_NL", PL: "pl_PL", BE: "fr_BE",
 };
 
 /**
@@ -543,6 +552,80 @@ async function main() {
       path.join(auditDir, `drafts-${country}.jsonl`),
       drafts.map((draft) => JSON.stringify(draft)).join("\n") + "\n"
     );
+
+    if (apply) {
+      const resultsFile = path.join(auditDir, `apply-${country}.jsonl`);
+      let pending = drafts;
+      if (resume) {
+        const raw = await readFile(resultsFile, "utf8").catch(() => "");
+        const done = new Set(
+          raw
+            .split("\n")
+            .filter(Boolean)
+            .map((line) => {
+              try {
+                const parsed = JSON.parse(line) as { sku?: string; status?: string };
+                return parsed.status === "enviado" ? parsed.sku : undefined;
+              } catch {
+                return undefined;
+              }
+            })
+            .filter(Boolean) as string[]
+        );
+        pending = drafts.filter((draft) => !done.has(draft.sku));
+        log(`${country}: reanudando, ${done.size} ya enviados, quedan ${pending.length}`);
+      } else {
+        await writeFile(resultsFile, "");
+      }
+
+      const counts: Record<string, number> = {};
+      for (const [index, draft] of pending.entries()) {
+        // Sin título real no hay texto que publicar: el bullet sería el SKU.
+        if (draft.flags.includes("sin_titulo")) {
+          counts.saltado = (counts.saltado ?? 0) + 1;
+          await appendFile(resultsFile, JSON.stringify({ sku: draft.sku, status: "saltado", reason: "sin_titulo" }) + "\n");
+          continue;
+        }
+        const patches: ListingsItemPatch["patches"] = [
+          {
+            op: "add",
+            path: "/attributes/bullet_point",
+            value: draft.bullets.map((value) => ({ value, language_tag: TAGS[country], marketplace_id: marketplaceId })),
+          },
+          {
+            op: "add",
+            path: "/attributes/product_description",
+            value: [{ value: draft.description, language_tag: TAGS[country], marketplace_id: marketplaceId }],
+          },
+        ];
+        let result: Record<string, unknown>;
+        try {
+          const response = await withRetry(() =>
+            patchListingsItem(
+              client,
+              { sellerId: env.sellerId, sku: draft.sku, marketplaceIds: [marketplaceId] },
+              { productType: draft.productType, patches }
+            )
+          );
+          const ok = response.status === "ACCEPTED" || response.status === "VALID";
+          result = {
+            sku: draft.sku,
+            status: ok ? "enviado" : "rechazado",
+            amazonStatus: response.status,
+            submissionId: response.submissionId,
+            issues: response.issues?.slice(0, 3),
+          };
+        } catch (error) {
+          result = { sku: draft.sku, status: "error", error: error instanceof Error ? error.message : String(error) };
+        }
+        const status = String(result.status);
+        counts[status] = (counts[status] ?? 0) + 1;
+        await appendFile(resultsFile, JSON.stringify(result) + "\n");
+        if ((index + 1) % 25 === 0 || index === pending.length - 1) {
+          log(`${country}: ${index + 1}/${pending.length} · ${JSON.stringify(counts)}`);
+        }
+      }
+    }
 
     const withMeasures = drafts.filter((d) => !d.flags.includes("sin_medidas")).length;
     const withOrigin = drafts.filter((d) => !d.flags.includes("sin_origen")).length;
