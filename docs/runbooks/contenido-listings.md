@@ -139,9 +139,37 @@ SKUS_FILE=/tmp/es-solo-descripcion.txt COUNTRIES=ES DERIVE=1 FIELDS=description 
 Salidas: `fix-<CC>.jsonl` (una línea por SKU) y `fix-<CC>.json` (resumen con estados
 `aplicado` / `simulado` / `saltado` y el motivo).
 
-## 6. Resultados de la auditoría del 2026-10-29
+### 5c. Fichas sin viñetas ni descripción: borradores por plantilla
 
-Barrido completo de los 8 marketplaces autorizados (SE sigue sin autorizar: 403). Solo listings activos.
+Las que no se pueden traducir (ES tampoco las tiene) sí necesitan texto nuevo. `listing:draft-content`
+genera **borradores para revisar**, nunca publica:
+
+```bash
+cd backend
+COUNTRIES=ES npm run listing:draft-content            # 5.162 fichas de ES
+COUNTRIES=DE,FR,IT,BE,PL,NL,UK npm run listing:draft-content
+MAX_SKUS=20 COUNTRIES=ES npm run listing:draft-content   # muestra
+```
+
+Salidas en la carpeta de auditoría: `drafts-<CC>.csv` (para revisar a mano) y `drafts-<CC>.jsonl`.
+
+Cómo se construyen, y sus límites:
+
+- Solo se usan datos que el anuncio **ya tiene**: título, tipo de producto, `color`/`material`, medidas
+  del paquete, peso, `country_of_origin` y `brand`. Nada de propiedades ni certificaciones inventadas.
+- «Pieza única de mineral natural» solo si el título es realmente un mineral: una figura de resina no lo es.
+- Si faltan las medidas del atributo, se usa la que declara el título y se marca `medida_de_titulo`.
+- Las etiquetas y el diccionario de uso/origen se traducen **una vez por idioma** y se cachean en
+  `_cache/locale-<lang>.json`. Así 17 k borradores cuestan ~350 traducciones, no 120 k.
+- Por defecto solo procesa los SKU de `<CC>-redaccion-nueva.txt`: el resto se resuelve traduciendo.
+- No rellena huecos en los que solo falta un campo: para eso está `listing:fix-content`.
+
+Calidad esperada (2026-10-29): las plantillas son honestas pero **pobres en datos**. Muchas fichas no
+tienen medidas ni origen declarados, así que quedan con 4 viñetas genéricas y sirven de punto de partida,
+no de texto final. Mejor rellenar antes los atributos que faltan (`country_of_origin`, medidas) y volver a
+generar.
+
+## 6. Resultados de la auditoría del 2026-10-29 de los 8 marketplaces autorizados (SE sigue sin autorizar: 403). Solo listings activos.
 
 | País | Activos | Sin viñetas | Sin descripción | Sin nada | Huecos | Traducibles desde ES | Redacción nueva |
 |---|---:|---:|---:|---:|---:|---:|---:|

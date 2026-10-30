@@ -23,6 +23,7 @@ import { env } from "../src/config/env";
 import { EU_MARKETPLACES } from "../src/modules/account-health/account-health.service";
 import { SpApiClient } from "../src/spapi/client";
 import { searchListingsItems } from "../src/spapi/endpoints/listingsItems";
+import { loadCache, saveCache, translateAll, type TranslationCache } from "./lib/translate";
 
 interface AuditRow {
   country: string;
@@ -125,6 +126,62 @@ const HOUSE_NOTE =
   "variaciones de color y forma respecto a la fotografía, y el color real puede diferir algo según " +
   "la pantalla. Todos nuestros minerales son originales, no vendemos imitaciones, y proceden de un " +
   "importador homologado que puede expedir certificados de autenticidad si se solicitan.";
+
+const UNIQUE_SENTENCE =
+  "Pieza única: al ser un mineral natural, el color y la forma pueden variar ligeramente respecto a la fotografía.";
+const NEW_SENTENCE = "Producto nuevo, revisado antes del envío.";
+const SHIP_SENTENCE = "Se envía protegido para que llegue en perfectas condiciones.";
+const NEW_DESC =
+  "Producto nuevo, revisado antes del envío y protegido para que llegue en perfectas condiciones.";
+
+/** Idioma de traducción por marketplace. */
+const LANG: Record<string, string> = {
+  ES: "es", DE: "de", FR: "fr", IT: "it", UK: "en", NL: "nl", PL: "pl", BE: "fr",
+};
+
+/**
+ * Juego de textos ya resueltos en el idioma del marketplace.
+ * Las etiquetas y los diccionarios se traducen UNA vez por idioma y se cachean:
+ * así 17.000 borradores cuestan ~350 traducciones, no 120.000.
+ */
+interface LocalePack {
+  lang: string;
+  label: { material: string; use: string; measures: string; weight: string; origin: string; brand: string };
+  sentence: { unique: string; new: string; ship: string; houseNote: string; newDesc: string };
+  uses: Record<string, string>;
+  origins: Record<string, string>;
+}
+
+/** Correcciones de etiquetas que el traductor automático resuelve mal. */
+const LABEL_OVERRIDES: Record<string, Partial<LocalePack["label"]>> = {
+  de: { material: "Material", use: "Empfohlene Verwendung", measures: "Ungefähre Maße", weight: "Gewicht", origin: "Herkunft", brand: "Marke" },
+  fr: { material: "Matière", use: "Utilisation recommandée", measures: "Dimensions approximatives", weight: "Poids", origin: "Origine", brand: "Marque" },
+  it: { material: "Materiale", use: "Uso consigliato", measures: "Dimensioni approssimative", weight: "Peso", origin: "Origine", brand: "Marca" },
+  en: { material: "Material", use: "Recommended use", measures: "Approximate dimensions", weight: "Weight", origin: "Origin", brand: "Brand" },
+  nl: { material: "Materiaal", use: "Aanbevolen gebruik", measures: "Ongeveer afmetingen", weight: "Gewicht", origin: "Herkomst", brand: "Merk" },
+  pl: { material: "Materiał", use: "Zalecane użycie", measures: "Przybliżone wymiary", weight: "Waga", origin: "Pochodzenie", brand: "Marka" },
+};
+
+const ES_PACK: LocalePack = {
+  lang: "es",
+  label: {
+    material: "Material",
+    use: "Uso recomendado",
+    measures: "Medidas aproximadas",
+    weight: "Peso",
+    origin: "Origen",
+    brand: "Marca",
+  },
+  sentence: {
+    unique: UNIQUE_SENTENCE,
+    new: NEW_SENTENCE,
+    ship: SHIP_SENTENCE,
+    houseNote: HOUSE_NOTE,
+    newDesc: NEW_DESC,
+  },
+  uses: { ...USES },
+  origins: { ...ORIGINS },
+};
 
 function textOf(value: unknown): string {
   if (value === null || value === undefined) return "";
@@ -240,10 +297,73 @@ function shorten(text: string, max = 95): string {
   return (space > 40 ? cut.slice(0, space) : cut).replace(/[,;:.\-–\s]+$/, "") + "…";
 }
 
+/** Juego de textos del marketplace: en ES es directo, en el resto se traduce una vez. */
+async function localePack(country: string, cache: TranslationCache): Promise<LocalePack> {
+  const lang = LANG[country] ?? "es";
+  if (lang === "es") return ES_PACK;
+
+  const packFile = path.join(auditDir, "..", "_cache", `locale-${lang}.json`);
+  const cached = (await readFile(packFile, "utf8").then((raw) => JSON.parse(raw)).catch(() => null)) as
+    | LocalePack
+    | null;
+  if (cached) return cached;
+
+  log(`${country}: preparando textos en ${lang} (una sola vez)`);
+  const labels = await translateAll(
+    [ES_PACK.label.material, ES_PACK.label.use, ES_PACK.label.measures, ES_PACK.label.weight, ES_PACK.label.origin, ES_PACK.label.brand],
+    cache,
+    lang
+  );
+  const sentences = await translateAll(
+    [UNIQUE_SENTENCE, NEW_SENTENCE, SHIP_SENTENCE, HOUSE_NOTE, NEW_DESC],
+    cache,
+    lang
+  );
+  const uses = await translateAll(Object.values(USES), cache, lang);
+  const origins = await translateAll(Object.values(ORIGINS), cache, lang);
+
+  // Si algo se quedó sin traducir no se guarda el pack: la próxima vez se reintenta.
+  const missing = [
+    ...Object.values(ES_PACK.label).filter((text) => !labels[text]),
+    ...[UNIQUE_SENTENCE, NEW_SENTENCE, SHIP_SENTENCE, HOUSE_NOTE, NEW_DESC].filter((text) => !sentences[text]),
+    ...Object.values(USES).filter((text) => !uses[text]),
+    ...Object.values(ORIGINS).filter((text) => !origins[text]),
+  ];
+  if (missing.length) log(`${country}: aviso, ${missing.length} textos sin traducir (se reintentará)`);
+
+  const overrides = LABEL_OVERRIDES[lang] ?? {};
+  const pack: LocalePack = {
+    lang,
+    label: {
+      material: overrides.material ?? labels[ES_PACK.label.material] ?? ES_PACK.label.material,
+      use: overrides.use ?? labels[ES_PACK.label.use] ?? ES_PACK.label.use,
+      measures: overrides.measures ?? labels[ES_PACK.label.measures] ?? ES_PACK.label.measures,
+      weight: overrides.weight ?? labels[ES_PACK.label.weight] ?? ES_PACK.label.weight,
+      origin: overrides.origin ?? labels[ES_PACK.label.origin] ?? ES_PACK.label.origin,
+      brand: overrides.brand ?? labels[ES_PACK.label.brand] ?? ES_PACK.label.brand,
+    },
+    sentence: {
+      unique: sentences[UNIQUE_SENTENCE] ?? UNIQUE_SENTENCE,
+      new: sentences[NEW_SENTENCE] ?? NEW_SENTENCE,
+      ship: sentences[SHIP_SENTENCE] ?? SHIP_SENTENCE,
+      houseNote: sentences[HOUSE_NOTE] ?? HOUSE_NOTE,
+      newDesc: sentences[NEW_DESC] ?? NEW_DESC,
+    },
+    uses,
+    origins,
+  };
+  if (!missing.length) {
+    await mkdir(path.dirname(packFile), { recursive: true });
+    await writeFile(packFile, JSON.stringify(pack, null, 1));
+  }
+  return pack;
+}
+
 function buildDraft(
   row: AuditRow,
   attributes: Record<string, unknown>,
-  marketplaceId: string
+  marketplaceId: string,
+  pack: LocalePack
 ): Draft {
   const itemName = (row.itemName ?? firstValue(attributes, "item_name", marketplaceId)).trim();
   const productType = (row.productType ?? "PRODUCT").toUpperCase();
@@ -255,27 +375,30 @@ function buildDraft(
   const dimensions = dimensionsFromAttr || dimensionsFromTitle;
   const weight = weightOf(attributes);
   const originCode = firstValue(attributes, "country_of_origin", marketplaceId).toUpperCase();
-  const origin = ORIGINS[originCode] ?? "";
+  const originEs = ORIGINS[originCode] ?? "";
+  const origin = originEs ? pack.origins[originEs] ?? originEs : "";
   const brand = firstValue(attributes, "brand", marketplaceId);
-  const use = USES[productType] ?? USES.PRODUCT;
+  const useEs = USES[productType] ?? USES.PRODUCT;
+  const use = pack.uses[useEs] ?? useEs;
   // "Pieza única" solo si el anuncio es un mineral de verdad (no una figura de resina).
   const unique = UNIQUE_TYPES.has(productType) && looksMineral(itemName);
 
   const flags: string[] = [];
   const bullets: string[] = [];
+  if (!itemName) flags.push("sin_titulo");
   // El nombre ya puede venir recortado con "…": no le añadimos otro punto detrás.
   const nameText = name.endsWith("…") ? name : `${name}.`;
 
   // 1. Qué es (título limpio) y material declarado. Sin adjetivos que concordar.
-  bullets.push(material ? `${nameText} Material: ${material}.` : nameText);
+  bullets.push(material ? `${nameText} ${pack.label.material}: ${material}.` : nameText);
 
   // 2. Para qué sirve, según el tipo de producto.
-  bullets.push(`Uso recomendado: ${use}.`);
+  bullets.push(`${pack.label.use}: ${use}.`);
 
   // 3. Medidas y peso reales del paquete, solo si están en los atributos.
   const measures = [
-    dimensions ? `Medidas aproximadas: ${dimensions}` : "",
-    weight ? `Peso: ${weight}` : "",
+    dimensions ? `${pack.label.measures}: ${dimensions}` : "",
+    weight ? `${pack.label.weight}: ${weight}` : "",
   ]
     .filter(Boolean)
     .join(". ");
@@ -284,25 +407,17 @@ function buildDraft(
   if (dimensionsFromTitle) flags.push("medida_de_titulo");
 
   // 4. Origen declarado y unicidad (minerales) o estado (resto).
-  const originPart = origin ? `Origen: ${origin}. ` : "";
-  bullets.push(
-    unique
-      ? `${originPart}Pieza única: al ser un mineral natural, el color y la forma pueden variar ligeramente respecto a la fotografía.`
-      : `${originPart}Producto nuevo, revisado antes del envío.`
-  );
+  const originPart = origin ? `${pack.label.origin}: ${origin}. ` : "";
+  bullets.push(`${originPart}${unique ? pack.sentence.unique : pack.sentence.new}`);
   if (!origin) flags.push("sin_origen");
 
   // 5. Marca y presentación.
-  bullets.push(
-    brand
-      ? `Marca: ${brand}. Se envía protegido para que llegue en perfectas condiciones.`
-      : "Se envía protegido para que llegue en perfectas condiciones."
-  );
+  bullets.push(brand ? `${pack.label.brand}: ${brand}. ${pack.sentence.ship}` : pack.sentence.ship);
 
   const description = [
     nameText,
-    material ? `Material: ${material}.` : "",
-    unique ? HOUSE_NOTE : "Producto nuevo, revisado antes del envío y protegido para que llegue en perfectas condiciones.",
+    material ? `${pack.label.material}: ${material}.` : "",
+    unique ? pack.sentence.houseNote : pack.sentence.newDesc,
   ]
     .filter(Boolean)
     .join(" ");
@@ -384,6 +499,18 @@ async function loadGaps(country: string): Promise<AuditRow[]> {
     await readFile(path.join(auditDir, `${country}.json`), "utf8").catch(() => "[]")
   ) as AuditRow[];
   let gaps = rows.filter((r) => r.active && r.missingBullets && r.missingDescription);
+
+  // Por defecto solo se redactan las que ES tampoco puede aportar: el resto se
+  // resuelve traduciendo, y aquí acabarían con texto duplicado e innecesario.
+  if (!skusFile) {
+    const redaccionFile = path.join(auditDir, `${country}-redaccion-nueva.txt`);
+    const listed = await readFile(redaccionFile, "utf8").catch(() => "");
+    if (listed.trim()) {
+      const wanted = new Set(listed.split("\n").map((line) => line.trim()).filter(Boolean));
+      gaps = gaps.filter((r) => wanted.has(r.sku));
+    }
+  }
+
   if (skusFile) {
     const wanted = new Set(
       (await readFile(skusFile, "utf8")).split("\n").map((l) => l.trim()).filter(Boolean)
@@ -395,6 +522,7 @@ async function loadGaps(country: string): Promise<AuditRow[]> {
 
 async function main() {
   await mkdir(auditDir, { recursive: true });
+  const translationCache = await loadCache();
   log(`Borradores (no escribe en Amazon) · países ${countries.join(", ")}`);
 
   for (const country of countries) {
@@ -407,7 +535,8 @@ async function main() {
 
     const attributes = await fetchAttributes(country, gaps.map((r) => r.sku));
     const marketplaceId = EU_MARKETPLACES[country].id;
-    const drafts = gaps.map((row) => buildDraft(row, attributes.get(row.sku) ?? {}, marketplaceId));
+    const pack = await localePack(country, translationCache);
+    const drafts = gaps.map((row) => buildDraft(row, attributes.get(row.sku) ?? {}, marketplaceId, pack));
 
     await writeFile(path.join(auditDir, `drafts-${country}.csv`), toCsv(drafts), "utf8");
     await writeFile(
@@ -422,6 +551,7 @@ async function main() {
         `sin medidas ${drafts.length - withMeasures} · sin origen ${drafts.length - withOrigin}`
     );
   }
+  await saveCache(translationCache);
   log("Hecho");
 }
 
