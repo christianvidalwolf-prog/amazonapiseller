@@ -169,7 +169,9 @@ tienen medidas ni origen declarados, así que quedan con 4 viñetas genéricas y
 no de texto final. Mejor rellenar antes los atributos que faltan (`country_of_origin`, medidas) y volver a
 generar.
 
-## 6. Resultados de la auditoría del 2026-10-29 de los 8 marketplaces autorizados (SE sigue sin autorizar: 403). Solo listings activos.
+## 6. Resultados de la auditoría del 2026-10-29
+
+Barrido completo de los 8 marketplaces autorizados (SE sigue sin autorizar: 403). Solo listings activos.
 
 | País | Activos | Sin viñetas | Sin descripción | Sin nada | Huecos | Traducibles desde ES | Redacción nueva |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -210,17 +212,45 @@ Listas de trabajo generadas por `listing:audit-report` en la carpeta de la audit
 - `<CC>-redaccion-nueva.txt` — ES tampoco tiene ese contenido → hay que redactarlo (no se traduce nada)
 - `ES-redaccion-nueva.txt` — las 5 216 fichas ES que siguen sin viñetas (pendientes de redacción)
 
+### 6c. Estado final tras aplicar los borradores (2026-10-30)
+
+Se aplicaron **21.736 fichas** con plantilla (preview previo, verificación posterior completa por país).
+Re-auditadas todas: **0 huecos**. El mapa queda así:
+
+| País | Activos | Con huecos | % con huecos | Antes |
+|---|---:|---:|---:|---:|
+| ES | 28 486 | 99 | 0,3 % | 49,3 % |
+| DE | 26 810 | 15 858 | 59,1 % | 75,8 % |
+| FR | 26 017 | 18 237 | 70,1 % | 84,6 % |
+| IT | 25 073 | 18 191 | 72,6 % | 89,1 % |
+| UK | 96 | 9 | 9,4 % | 100 % |
+| NL | 749 | 120 | 16,0 % | 100 % |
+| PL | 2 557 | 1 193 | 46,7 % | 100 % |
+| BE | 7 620 | 5 893 | 77,3 % | 99,7 % |
+
+Lo que queda ya **no necesita redacción**: 51 508 de 51 632 huecos son traducibles desde ES (99,7 %). El bloque de
+"redacción nueva" pasó de 17 022 a 126 fichas.
+
+Las 328 fichas saltadas al aplicar son *offer-only* sin título propio (`sin_titulo`): publicar ahí un bullet
+sería publicar el SKU. Necesitan crear la ficha, no rellenar atributos.
+
+**El único bloqueo que queda es el traductor**: Google GTX devuelve `429` a partir de ~2 000 fichas y
+MyMemory falla en el 95 % de los intentos, así que DE/FR/IT/BE/PL/NL siguen sin traducir salvo 156 fichas.
+Para las 51 k restantes hace falta clave de API (Google Cloud Translation / DeepL) o ir por tandas muy
+pequeñas de las que más venden.
+
 ### Lo que dicen los números
 
 - **ES es el origen y también el mayor agujero**: 8 853 fichas activas tienen viñetas pero **no descripción**
   (ya resueltas, ver 6b) y 5 162 no tienen ninguna de las dos. Comprobado con los atributos crudos: no existe
   ningún atributo de descripción alternativo (`description`, A+, …); simplemente nunca se rellenó.
 - **DE/FR/IT arrastran el mismo hueco** más el de las fichas creadas sin contenido: 15–19 k sin viñetas.
-- **UK/NL/PL/BE no son un hueco de contenido**: nuestras fichas allí son *offer-only* (título del catálogo,
-  sin `bullet_point` ni `product_description` propios). La página la genera el catálogo del ASIN, así que
-  añadir atributos ahí no arregla nada visible; lo que faltaría, en su caso, es crear la ficha (`LISTING`).
-- El trabajo real, por orden de impacto: rellenar **ES** (hecho el bloque seguro), luego traducir a
-  **IT** (18 049), **FR** (18 122), **DE** (15 747) y **BE** (5 881).
+- **UK/NL/PL/BE son mercados *offer-only***: sus fichas no traían `bullet_point` ni `product_description`
+  propios (la página la genera el catálogo del ASIN). **Corrección del 2026-10-30**: sí admiten atributos
+  propios — 3.852 fichas de esos cuatro mercados los aceptaron y ahora tienen contenido propio. Lo que
+  sigue sin poder arreglarse así son las 328 sin título (`sin_titulo`), que necesitan crear la ficha.
+- El trabajo que queda es **una sola cosa: traducir**. 51.508 de los 51.632 huecos (99,7 %) son contenido
+  de ES que solo hay que pasar a IT (18.158), FR (18.205), DE (15.824), BE (5.887), PL (1.184) y NL (117).
 
 ## 7. Autoaprendizaje — registro de casos
 
@@ -237,4 +267,7 @@ Listas de trabajo generadas por `listing:audit-report` en la carpeta de la audit
 | 2026-10-29 | `ACCEPTED` en el PATCH no prueba nada | Amazon acepta y procesa después | Re-auditar con `OUT_DIR=data/listing-content-audit/verify-<algo>`, que no pisa el informe del día |
 | 2026-10-30 | Traducción de IT a 7 s/ficha y luego casi parada | Google GTX (sin clave) empieza a devolver **429** al pasar de ~2.000 fichas; todo cae a MyMemory, que es lento y también limita | La vía gratuita no sirve para 59 k fichas: hace falta clave de API (Google Cloud Translation / DeepL) o reducir el alcance |
 | 2026-10-30 | El texto repetido no baja tanto el coste | 89 067 viñetas de IT → 73 102 únicas (18 % de reutilización); descripciones 18 049 → 15 614 | Traducir ~88 k segmentos por país; componer la descripción desde las viñetas ya traducidas ahorra ~15 k llamadas |
+| 2026-10-30 | Borradores aplicados a mercados *offer-only* (BE/PL/NL/UK) | Se creía que no admitían atributos propios; era que nunca se habían enviado | Amazon los acepta: 3.852 fichas con viñetas y descripción propias, verificadas |
+| 2026-10-30 | 328 fichas saltadas al aplicar borradores | No tienen título propio (`item_name`): el bullet habría sido el SKU | Marcadas `sin_titulo`; necesitan crear ficha (`LISTING`), no rellenar atributos |
+| 2026-10-30 | `listing:audit-report` fallaba al cruzar la medianoche | Buscaba la carpeta de "hoy", que no existe | Pasar `AUDIT_DIR` explícito (pendiente: aplicar el mismo fallback que en `fix-content`) |
 | 2026-10-29 | `VALIDATION_PREVIEW` daba `INVALID` en 3 de 20 SKU | Problemas previos del anuncio, no de la descripción: `merchant_suggested_asin` incoherente, "Regalos de Navidad" en `item_name`, conflicto con el catálogo | El PATCH real se acepta igual; esos anuncios hay que arreglarlos aparte (título/ASIN) |

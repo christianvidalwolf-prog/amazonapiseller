@@ -33,10 +33,29 @@ interface AuditRow {
   missingDescription: boolean;
 }
 
-const auditDir = path.resolve(
-  process.cwd(),
-  process.env.AUDIT_DIR ?? path.join("data/listing-content-audit", new Date().toISOString().slice(0, 10))
-);
+/**
+ * Carpeta de auditoría: la de hoy si tiene datos y, si no, la más reciente con
+ * datos (evita el fallo de "no hay auditorías" al cruzar la medianoche).
+ */
+async function resolveAuditDir(): Promise<string> {
+  const base = path.resolve(process.cwd(), "data/listing-content-audit");
+  const today = new Date().toISOString().slice(0, 10);
+  const dirs = (await readdir(base, { withFileTypes: true }).catch(() => []))
+    .filter((entry) => entry.isDirectory() && /^\d{4}-\d{2}-\d{2}$/.test(entry.name))
+    .map((entry) => entry.name)
+    .sort()
+    .reverse();
+  for (const dir of dirs) {
+    const files = await readdir(path.join(base, dir)).catch(() => [] as string[]);
+    if (files.some((file) => /^[A-Z]{2}\.json$/.test(file))) {
+      if (dir !== today) console.log(`Aviso: no hay auditoría con datos de hoy; uso ${dir}`);
+      return path.join(base, dir);
+    }
+  }
+  return path.join(base, today);
+}
+
+const auditDir = path.resolve(process.cwd(), process.env.AUDIT_DIR ?? (await resolveAuditDir()));
 
 const COUNTRIES = ["ES", "DE", "FR", "IT", "UK", "NL", "PL", "SE", "BE"];
 
