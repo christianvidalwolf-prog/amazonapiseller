@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+    <meta charset='UTF-8'>
+    <title>Dashboard de Monitoreo</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f5f5f5; margin: 0; padding: 20px; }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .header { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 20px; text-align: center; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 20px; }
+        .stat-card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .stat-card h3 { color: #666; margin: 0 0 10px 0; font-size: 0.9em; }
+        .stat-card .value { font-size: 2em; font-weight: bold; color: #28a745; }
+        .section { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .section h2 { color: #333; margin: 0 0 15px 0; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f8f9fa; }
+    </style>
+</head>
+<body>
+    <div class='container'>
+        <div class='header'>
+            <h1>Dashboard de Monitoreo</h1>
+            <p>Estrategia de Marketing Amazon - Octubre/Noviembre 2026</p>
+            <p>Generado: 12 October 2026 13:19:31</p>
+        </div>
+
+        <div class='section'>
+            <h2>Resumen Ejecutivo</h2>
+            <div class='stats-grid'>
+                <div class='stat-card'>
+                    <h3>Productos Totales</h3>
+                    <div class='value'>31,604</div>
+                </div>
+                <div class='stat-card'>
+                    <h3>Inversion Total</h3>
+                    <div class='value'>euro82,600</div>
+                </div>
+                <div class='stat-card'>
+                    <h3>ROI Esperado</h3>
+                    <div class='value'>599%</div>
+                </div>
+                <div class='stat-card'>
+                    <h3>Duracion</h3>
+                    <div class='value'>17 dias</div>
+                </div>
+            </div>
+        </div>
+
+        <div class='section'>
+            <h2>Segmentacion de Productos</h2>
+            <p><strong>Grupo A:</strong> 1,707 productos - 20% OFF - Alto Potencial</p>
+            <p><strong>Grupo B:</strong> 4,416 productos - 20% OFF - Precio Medio</p>
+            <p><strong>Grupo C:</strong> 6,076 productos - 20% OFF - Precio Bajo</p>
+            <p><strong>Grupo D:</strong> 249 productos - 5% OFF - Vendidos</p>
+        </div>
+
+        <div class='section'>
+            <h2>Calendario de Monitoreo</h2>
+            <table>
+                <tr><th>Fecha</th><th>Accion</th><th>Responsable</th></tr>
+                <tr><td>15 Oct</td><td>Lanzamiento</td><td>Amazon</td></tr>
+                <tr><td>21 Oct</td><td>Reporte Semanal #1</td><td>Direccion</td></tr>
+                <tr><td>28 Oct</td><td>Reporte Semanal #2</td><td>Direccion</td></tr>
+                <tr><td>1 Nov</td><td>Finalizacion</td><td>Amazon</td></tr>
+            </table>
+        </div>
+
+        <div class='section'>
+            <h2>Sistema de Alertas</h2>
+            <p><strong>Criticas:</strong> Stock agotado, Caida de ranking > 10 posiciones</p>
+            <p><strong>Altas:</strong> Stock < 5 unidades, Conversion < 1%</p>
+            <p><strong>Medias:</strong> Stock < 10 unidades, CTR alto pero conversion baja</p>
+            <p><strong>Oportunidades:</strong> ROI > 200%, Conversion > 2.5%</p>
+        </div>
+
+        <div style='text-align: center; color: #666; padding: 20px;'>
+            Dashboard generado automaticamente - 12 October 2026 13:19:31
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "cdiscount_optimized": {
+    "batch_size": 50,
+    "products_per_hour": 50,
+    "rate_limiting": {
+      "requests_per_second": 5,
+      "max_burst": 10,
+      "request_timeout": 60,
+      "max_retries": 3,
+      "retry_backoff_base": 2.0,
+      "retry_max_delay": 30.0
+    },
+    "parallel_processing": {
+      "enabled": false,
+      "max_workers": 2
+    },
+    "validation": {
+      "skip_validation": false,
+      "auto_fix": true
+    },
+    "error_handling": {
+      "continue_on_error": true,
+      "log_errors": true,
+      "max_errors_before_stop": 50
+    },
+    "monitoring": {
+      "log_level": "INFO",
+      "enable_metrics": true,
+      "alert_threshold": 10
+    }
+  }
+}

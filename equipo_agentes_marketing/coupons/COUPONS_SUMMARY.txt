@@ -1,0 +1,18 @@
+RESUMEN: ESTRATEGIA DE COUPONS - MARKETING AMAZON
+
+Fecha: 12 October 2026
+Duracion: 15 Octubre - 1 Noviembre 2026 (17 dias)
+
+DATOS GENERALES:
+- Productos totales: 31,604
+- Productos vendidos en 2026: 377
+- Productos SIN ventas: 31,230
+
+ARCHIVOS GENERADOS:
+1. coupons_template_group_A.csv - 20% OFF - Grupo A
+2. coupons_template_group_B.csv - 20% OFF - Grupo B
+3. coupons_template_group_C.csv - 20% OFF - Grupo C
+4. coupons_template_group_D.csv - 5% OFF - Grupo D
+5. GUIA_COUPONS_COMPLETA.md - Guia completa
+6. validate_coupons.py - Script de validacion
+7. COUPONS_SUMMARY.txt - Este resumen

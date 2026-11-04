@@ -1,0 +1,432 @@
+{
+  "metadata": {
+    "generated_at": "2026-10-12T12:49:38.170803",
+    "total_products": 31604,
+    "sold_products": 377,
+    "not_sold_products": 31230,
+    "period": {
+      "start": "2026-10-12",
+      "end": "2026-11-01"
+    }
+  },
+  "segmentation": {
+    "A": {
+      "name": "Alto Potencial - No Vendidos - Precio Alto",
+      "product_count": 1707,
+      "discount_pct": 20,
+      "percentage_of_catalog": 5.4
+    },
+    "B": {
+      "name": "Alto Potencial - No Vendidos - Precio Medio",
+      "product_count": 4416,
+      "discount_pct": 20,
+      "percentage_of_catalog": 13.97
+    },
+    "C": {
+      "name": "Alto Potencial - No Vendidos - Precio Bajo",
+      "product_count": 6076,
+      "discount_pct": 20,
+      "percentage_of_catalog": 19.23
+    },
+    "D": {
+      "name": "Productos Vendidos - Protección Margen",
+      "product_count": 249,
+      "discount_pct": 5,
+      "percentage_of_catalog": 0.79
+    },
+    "E": {
+      "name": "Otros / Bajo Stock",
+      "product_count": 19156,
+      "discount_pct": 0,
+      "percentage_of_catalog": 60.61
+    }
+  },
+  "financial_analysis": {
+    "A": {
+      "group_name": "Alto Potencial - No Vendidos - Precio Alto",
+      "product_count": 1707,
+      "avg_price": 115.42,
+      "discount_pct": 20,
+      "investment": 39403.52,
+      "expected_sales": 512.0,
+      "expected_revenue": 47284.23,
+      "roi_pct": 20.0,
+      "discount_type": "20% OFF"
+    },
+    "B": {
+      "group_name": "Alto Potencial - No Vendidos - Precio Medio",
+      "product_count": 4416,
+      "avg_price": 30.17,
+      "discount_pct": 20,
+      "investment": 26643.38,
+      "expected_sales": 1325.0,
+      "expected_revenue": 31972.06,
+      "roi_pct": 20.0,
+      "discount_type": "20% OFF"
+    },
+    "C": {
+      "group_name": "Alto Potencial - No Vendidos - Precio Bajo",
+      "product_count": 6076,
+      "avg_price": 13.32,
+      "discount_pct": 20,
+      "investment": 16183.8,
+      "expected_sales": 1823.0,
+      "expected_revenue": 19420.56,
+      "roi_pct": 20.0,
+      "discount_type": "20% OFF"
+    },
+    "D": {
+      "group_name": "Productos Vendidos - Protección Margen",
+      "product_count": 249,
+      "avg_price": 29.65,
+      "discount_pct": 5,
+      "investment": 369.18,
+      "expected_sales": 75.0,
+      "expected_revenue": 2104.32,
+      "roi_pct": 470.0,
+      "discount_type": "5% OFF"
+    },
+    "E": {
+      "group_name": "Otros / Bajo Stock",
+      "product_count": 19156,
+      "avg_price": 82.94,
+      "discount_pct": 0,
+      "investment": 0.0,
+      "expected_sales": 5747.0,
+      "expected_revenue": 476623.22,
+      "roi_pct": 0,
+      "discount_type": "0% OFF"
+    },
+    "TOTAL": {
+      "product_count": 31604,
+      "investment": 82599.88,
+      "expected_revenue": 577404.38,
+      "roi_pct": 599.0
+    }
+  },
+  "timeline": {
+    "start_date": "2026-10-12",
+    "end_date": "2026-11-01",
+    "phases": [
+      {
+        "phase": "Fase 1: Preparación y Análisis",
+        "start": "2026-10-12",
+        "end": "2026-10-14",
+        "duration_days": 3,
+        "tasks": [
+          "Validar datos de catálogo y ventas",
+          "Segmentar productos en grupos A-D",
+          "Calcular márgenes y ROI",
+          "Seleccionar productos para cada tipo de oferta",
+          "Preparar listados para Seller Central"
+        ]
+      },
+      {
+        "phase": "Fase 2: Configuración de Ofertas",
+        "start": "2026-10-15",
+        "end": "2026-10-19",
+        "duration_days": 5,
+        "tasks": [
+          "Configurar Lightning Deals para productos Grupo A",
+          "Crear Coupons (20%, 15%, 10%, 5%)",
+          "Programar fechas de inicio/fin",
+          "Verificar stock suficiente para todas las ofertas",
+          "Configurar Buy Box y FBA para productos en oferta"
+        ]
+      },
+      {
+        "phase": "Fase 3: Optimización de Listings",
+        "start": "2026-10-20",
+        "end": "2026-10-24",
+        "duration_days": 5,
+        "tasks": [
+          "Optimizar títulos y bullets con keywords de alto tráfico",
+          "Mejorar imágenes (lifestyle, infographics)",
+          "Añadir A+ Content a productos premium",
+          "Revisar backend keywords",
+          "Asegurar cumplimiento de políticas de Amazon"
+        ]
+      },
+      {
+        "phase": "Fase 4: Campañas de Tráfico",
+        "start": "2026-10-25",
+        "end": "2026-10-29",
+        "duration_days": 5,
+        "tasks": [
+          "Crear campañas Sponsored Products para productos en oferta",
+          "Configurar Sponsored Brands con productos destacados",
+          "Ajustar bids para keywords relevantes",
+          "Configurar negative keywords",
+          "Lanzar campañas Sponsored Display para retargeting"
+        ]
+      },
+      {
+        "phase": "Fase 5: Pre-Black Friday",
+        "start": "2026-10-30",
+        "end": "2026-11-01",
+        "duration_days": 14,
+        "tasks": [
+          "Monitorear rendimiento de ofertas",
+          "Ajustar bids de PPC según conversiones",
+          "Reabastecer stock de productos populares",
+          "Lanzar promociones adicionales si es necesario",
+          "Preparar para Black Friday (28 Nov)"
+        ]
+      }
+    ]
+  },
+  "checklist": {
+    "pre_implementation": [
+      {
+        "id": 1,
+        "task": "Obtener credenciales de Amazon Seller Central API",
+        "priority": "HIGH",
+        "status": "PENDING",
+        "responsible": "Christian",
+        "deadline": "2026-10-13",
+        "notes": "Necesario para automatización de ofertas"
+      },
+      {
+        "id": 2,
+        "task": "Verificar stock actual de todos los productos",
+        "priority": "HIGH",
+        "status": "PENDING",
+        "responsible": "Inventario",
+        "deadline": "2026-10-14",
+        "notes": "Asegurar stock >10 para 1707 productos Grupo A"
+      },
+      {
+        "id": 3,
+        "task": "Calcular márgenes reales por SKU",
+        "priority": "HIGH",
+        "status": "PENDING",
+        "responsible": "Finanzas",
+        "deadline": "2026-10-14",
+        "notes": "Asegurar que descuentos del 20% no sacrifican margen"
+      }
+    ],
+    "implementation": [
+      {
+        "id": 4,
+        "task": "Configurar Lightning Deals para 1707 productos Grupo A",
+        "priority": "HIGH",
+        "status": "PENDING",
+        "responsible": "Marketing",
+        "deadline": "2026-10-17",
+        "notes": "Descuento 20% - Alta prioridad"
+      },
+      {
+        "id": 5,
+        "task": "Configurar Coupons para Grupos B, C, D (10741 productos)",
+        "priority": "HIGH",
+        "status": "PENDING",
+        "responsible": "Marketing",
+        "deadline": "2026-10-19",
+        "notes": "Descuentos: 20% (B,C), 5% (D)"
+      },
+      {
+        "id": 6,
+        "task": "Optimizar listings de productos en oferta",
+        "priority": "MEDIUM",
+        "status": "PENDING",
+        "responsible": "Contenido",
+        "deadline": "2026-10-24",
+        "notes": "SEO, imágenes, A+ Content"
+      },
+      {
+        "id": 7,
+        "task": "Crear campañas PPC para productos en oferta",
+        "priority": "HIGH",
+        "status": "PENDING",
+        "responsible": "Marketing Digital",
+        "deadline": "2026-10-29",
+        "notes": "Sponsored Products, Brands, Display"
+      }
+    ],
+    "monitoring": [
+      {
+        "id": 8,
+        "task": "Monitorear ventas diarias de productos en oferta",
+        "priority": "HIGH",
+        "status": "PENDING",
+        "responsible": "Analítica",
+        "deadline": "2026-10-30",
+        "notes": "Dashboard en tiempo real"
+      },
+      {
+        "id": 9,
+        "task": "Ajustar bids de PPC según conversiones",
+        "priority": "MEDIUM",
+        "status": "PENDING",
+        "responsible": "Marketing Digital",
+        "deadline": "ONGOING",
+        "notes": "Optimización diaria"
+      },
+      {
+        "id": 10,
+        "task": "Reportes semanales de ROI y rendimiento",
+        "priority": "MEDIUM",
+        "status": "PENDING",
+        "responsible": "Dirección",
+        "deadline": "EVERY FRIDAY",
+        "notes": "Revisión de KPIs"
+      }
+    ]
+  },
+  "ppc_strategy": {
+    "budget": {
+      "daily": 500,
+      "total_campaign": 15000,
+      "allocation": {
+        "sponsored_products": 0.6,
+        "sponsored_brands": 0.25,
+        "sponsored_display": 0.15
+      }
+    },
+    "sponsored_products": {
+      "campaign_name": "Ofertas Amazon - Octubre 2026",
+      "targeting": "Manual + Auto",
+      "bidding_strategy": "Dynamic bids - down only",
+      "product_groups": [
+        {
+          "name": "Grupo A - Alto Potencial",
+          "skus": 1707,
+          "bid_adjustment": "+30%",
+          "daily_budget": 200,
+          "notes": "Maximizar visibilidad"
+        },
+        {
+          "name": "Grupo B - Precio Medio",
+          "skus": 4416,
+          "bid_adjustment": "+15%",
+          "daily_budget": 150,
+          "notes": "Balance entre visibilidad y ROI"
+        },
+        {
+          "name": "Grupo C - Precio Bajo",
+          "skus": 6076,
+          "bid_adjustment": "+10%",
+          "daily_budget": 100,
+          "notes": "Enfoque en conversión"
+        },
+        {
+          "name": "Grupo D - Vendidos",
+          "skus": 249,
+          "bid_adjustment": "+5%",
+          "daily_budget": 50,
+          "notes": "Mantener posición"
+        }
+      ],
+      "negative_keywords": [
+        "barato",
+        "cheap",
+        "falso",
+        "replica",
+        "fake"
+      ]
+    },
+    "sponsored_brands": {
+      "campaign_name": "Ofertas Destacadas - Octubre 2026",
+      "creatives": [
+        {
+          "name": "Banner Principal",
+          "headline": "Ofertas Especiales - Hasta 20% OFF",
+          "products": "Top 3 best sellers",
+          "landing_page": "Storefront"
+        },
+        {
+          "name": "Banner Secundario",
+          "headline": "Productos Naturales con Descuento",
+          "products": "Grupo A productos",
+          "landing_page": "Custom page"
+        }
+      ],
+      "targeting": "Product targeting + Keyword targeting",
+      "daily_budget": 375
+    },
+    "sponsored_display": {
+      "campaign_name": "Retargeting - Ofertas",
+      "targeting": "Product targeting (views)",
+      "strategy": "Audiencias que vieron productos pero no compraron",
+      "daily_budget": 225,
+      "notes": "Recuperar carritos abandonados"
+    },
+    "expected_metrics": {
+      "acos_target": "<25%",
+      "ctr_target": ">0.30%",
+      "conversion_rate": ">10%"
+    }
+  },
+  "promotion_recommendations": {
+    "lightning_deals": {
+      "description": "Ofertas relámpago de tiempo limitado",
+      "criteria": "Productos con alto potencial y buena rotación",
+      "recommended_skus": [],
+      "duration": "7 days",
+      "discount": "20%",
+      "quantity_limit": "100 units per customer",
+      "notes": "Requiere aprobación de Amazon. Mejor para productos con 4+ estrellas"
+    },
+    "coupons": {
+      "20_percent": {
+        "description": "Cupón de 20% para productos sin ventas",
+        "target_group": "A, B, C",
+        "estimated_skus": 12199,
+        "duration": "10 Oct - 1 Nov",
+        "max_uses": "1000 per coupon",
+        "notes": "Fácil de configurar, buena para productos nuevos"
+      },
+      "10_percent": {
+        "description": "Cupón de 10% para productos con ventas moderadas",
+        "target_group": "D",
+        "estimated_skus": 249,
+        "duration": "10 Oct - 1 Nov",
+        "max_uses": "500 per coupon",
+        "notes": "Protege margen mientras aumenta ventas"
+      },
+      "5_percent": {
+        "description": "Cupón de 5% para productos que ya venden",
+        "target_group": "D",
+        "estimated_skus": 249,
+        "duration": "10 Oct - 1 Nov",
+        "max_uses": "Unlimited",
+        "notes": "Mantiene momentum de ventas"
+      }
+    },
+    "bundles": {
+      "description": "Paquetes de productos complementarios",
+      "recommended_groups": [
+        {
+          "name": "Cuarzo Rosa Bundle",
+          "skus": [
+            "10000VCT",
+            "3658VCI",
+            "7936VC"
+          ]
+        },
+        {
+          "name": "Wellness Kit",
+          "skus": []
+        }
+      ],
+      "discount": "15% en bundles",
+      "notes": "Aumenta ticket promedio"
+    },
+    "free_shipping": {
+      "description": "Envío gratis en pedidos superiores a €35",
+      "applicable_to": "All products in offer",
+      "notes": "Reduce fricción en la compra"
+    }
+  },
+  "summary": {
+    "total_investment": 82599.88,
+    "total_expected_revenue": 577404.38,
+    "total_roi": 599.0,
+    "net_profit": 494804.5,
+    "key_metrics": {
+      "products_to_promote": 31230,
+      "promotion_budget": 82599.88,
+      "expected_impact": "599.0% ROI"
+    }
+  }
+}

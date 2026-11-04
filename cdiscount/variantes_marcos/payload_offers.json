@@ -1,0 +1,338 @@
+[
+  {
+    "sellerExternalReference": "309413CLM",
+    "product": {
+      "gtin": "8435767720991"
+    },
+    "condition": "New",
+    "price": {
+      "price": 18.85,
+      "currencyCode": "EUR",
+      "taxes": [
+        {
+          "code": "vat",
+          "type": "Rate",
+          "value": 0.2
+        },
+        {
+          "code": "ecoTax",
+          "type": "Amount",
+          "value": 0.0
+        },
+        {
+          "code": "deaTax",
+          "type": "Amount",
+          "value": 0.0
+        }
+      ]
+    },
+    "quantity": 99,
+    "preparationTime": 2,
+    "deliveryModes": [
+      {
+        "code": "THD",
+        "cost": 4.99,
+        "additionalCost": 0.0
+      },
+      {
+        "code": "NTHD",
+        "cost": 4.99,
+        "additionalCost": 0.0
+      }
+    ]
+  },
+  {
+    "sellerExternalReference": "309414CLM",
+    "product": {
+      "gtin": "8435767721189"
+    },
+    "condition": "New",
+    "price": {
+      "price": 19.65,
+      "currencyCode": "EUR",
+      "taxes": [
+        {
+          "code": "vat",
+          "type": "Rate",
+          "value": 0.2
+        },
+        {
+          "code": "ecoTax",
+          "type": "Amount",
+          "value": 0.0
+        },
+        {
+          "code": "deaTax",
+          "type": "Amount",
+          "value": 0.0
+        }
+      ]
+    },
+    "quantity": 99,
+    "preparationTime": 2,
+    "deliveryModes": [
+      {
+        "code": "THD",
+        "cost": 4.99,
+        "additionalCost": 0.0
+      },
+      {
+        "code": "NTHD",
+        "cost": 4.99,
+        "additionalCost": 0.0
+      }
+    ]
+  },
+  {
+    "sellerExternalReference": "309415CLM",
+    "product": {
+      "gtin": "8435767721400"
+    },
+    "condition": "New",
+    "price": {
+      "price": 21.45,
+      "currencyCode": "EUR",
+      "taxes": [
+        {
+          "code": "vat",
+          "type": "Rate",
+          "value": 0.2
+        },
+        {
+          "code": "ecoTax",
+          "type": "Amount",
+          "value": 0.0
+        },
+        {
+          "code": "deaTax",
+          "type": "Amount",
+          "value": 0.0
+        }
+      ]
+    },
+    "quantity": 99,
+    "preparationTime": 2,
+    "deliveryModes": [
+      {
+        "code": "THD",
+        "cost": 4.99,
+        "additionalCost": 0.0
+      },
+      {
+        "code": "NTHD",
+        "cost": 4.99,
+        "additionalCost": 0.0
+      }
+    ]
+  },
+  {
+    "sellerExternalReference": "309416CLM",
+    "product": {
+      "gtin": "8435767721592"
+    },
+    "condition": "New",
+    "price": {
+      "price": 23.25,
+      "currencyCode": "EUR",
+      "taxes": [
+        {
+          "code": "vat",
+          "type": "Rate",
+          "value": 0.2
+        },
+        {
+          "code": "ecoTax",
+          "type": "Amount",
+          "value": 0.0
+        },
+        {
+          "code": "deaTax",
+          "type": "Amount",
+          "value": 0.0
+        }
+      ]
+    },
+    "quantity": 99,
+    "preparationTime": 2,
+    "deliveryModes": [
+      {
+        "code": "THD",
+        "cost": 4.99,
+        "additionalCost": 0.0
+      },
+      {
+        "code": "NTHD",
+        "cost": 4.99,
+        "additionalCost": 0.0
+      }
+    ]
+  },
+  {
+    "sellerExternalReference": "309417CLM",
+    "product": {
+      "gtin": "8435767721004"
+    },
+    "condition": "New",
+    "price": {
+      "price": 18.85,
+      "currencyCode": "EUR",
+      "taxes": [
+        {
+          "code": "vat",
+          "type": "Rate",
+          "value": 0.2
+        },
+        {
+          "code": "ecoTax",
+          "type": "Amount",
+          "value": 0.0
+        },
+        {
+          "code": "deaTax",
+          "type": "Amount",
+          "value": 0.0
+        }
+      ]
+    },
+    "quantity": 99,
+    "preparationTime": 2,
+    "deliveryModes": [
+      {
+        "code": "THD",
+        "cost": 4.99,
+        "additionalCost": 0.0
+      },
+      {
+        "code": "NTHD",
+        "cost": 4.99,
+        "additionalCost": 0.0
+      }
+    ]
+  },
+  {
+    "sellerExternalReference": "309418CLM",
+    "product": {
+      "gtin": "8435767721196"
+    },
+    "condition": "New",
+    "price": {
+      "price": 19.65,
+      "currencyCode": "EUR",
+      "taxes": [
+        {
+          "code": "vat",
+          "type": "Rate",
+          "value": 0.2
+        },
+        {
+          "code": "ecoTax",
+          "type": "Amount",
+          "value": 0.0
+        },
+        {
+          "code": "deaTax",
+          "type": "Amount",
+          "value": 0.0
+        }
+      ]
+    },
+    "quantity": 99,
+    "preparationTime": 2,
+    "deliveryModes": [
+      {
+        "code": "THD",
+        "cost": 4.99,
+        "additionalCost": 0.0
+      },
+      {
+        "code": "NTHD",
+        "cost": 4.99,
+        "additionalCost": 0.0
+      }
+    ]
+  },
+  {
+    "sellerExternalReference": "309419CLM",
+    "product": {
+      "gtin": "8435767721417"
+    },
+    "condition": "New",
+    "price": {
+      "price": 21.45,
+      "currencyCode": "EUR",
+      "taxes": [
+        {
+          "code": "vat",
+          "type": "Rate",
+          "value": 0.2
+        },
+        {
+          "code": "ecoTax",
+          "type": "Amount",
+          "value": 0.0
+        },
+        {
+          "code": "deaTax",
+          "type": "Amount",
+          "value": 0.0
+        }
+      ]
+    },
+    "quantity": 99,
+    "preparationTime": 2,
+    "deliveryModes": [
+      {
+        "code": "THD",
+        "cost": 4.99,
+        "additionalCost": 0.0
+      },
+      {
+        "code": "NTHD",
+        "cost": 4.99,
+        "additionalCost": 0.0
+      }
+    ]
+  },
+  {
+    "sellerExternalReference": "309420CLM",
+    "product": {
+      "gtin": "8435767721608"
+    },
+    "condition": "New",
+    "price": {
+      "price": 23.25,
+      "currencyCode": "EUR",
+      "taxes": [
+        {
+          "code": "vat",
+          "type": "Rate",
+          "value": 0.2
+        },
+        {
+          "code": "ecoTax",
+          "type": "Amount",
+          "value": 0.0
+        },
+        {
+          "code": "deaTax",
+          "type": "Amount",
+          "value": 0.0
+        }
+      ]
+    },
+    "quantity": 99,
+    "preparationTime": 2,
+    "deliveryModes": [
+      {
+        "code": "THD",
+        "cost": 4.99,
+        "additionalCost": 0.0
+      },
+      {
+        "code": "NTHD",
+        "cost": 4.99,
+        "additionalCost": 0.0
+      }
+    ]
+  }
+]

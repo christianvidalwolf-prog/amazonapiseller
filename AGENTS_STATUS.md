@@ -22,6 +22,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama | Tarea | Fecha |
 |---|---|---|---|
+| opencode | main (sin worktree) | Auditoría read-only `audit:fba-no-ads` + plan de Ads para los ASIN con stock FBA sin campaña activa (ES: 45 SKU en 2 AUTO de aprendizaje, 6 €/día; 128/137/150/145 huérfanos por país). Scripts `audit-fba-no-ads.ts` y `ads-plan-fba-no-ads.ts`, plan en `docs/planes/ads-plan-fba-sin-ads-ES-2026-11-01.md` | 2026-11-01 |
 | opencode | main (sin worktree) | Contenido de listings en 8 mercados: auditoría (117 939 activos) + 8 853 descripciones ES + 21 736 fichas con plantilla, todo verificado (0 huecos). ES del 49,3 % al 0,3 % de huecos. **Pendiente y bloqueado:** traducir 51 508 fichas a DE/FR/IT/BE/PL/NL (el traductor gratuito se agota a las ~2 000 fichas; hace falta clave de API) | 2026-10-30 |
 | Claude (amazonapiseller) | wt/bloqueo-skus | SKU bloqueados (`blocked_skus.txt`): 24350SG, 24348SG, 24342SG, 3360VC borrados y a stock 0 para siempre | 2026-10-26 |
 | Claude (amazonapiseller) | wt/variantes-maquinas | Familia de variantes: figuras decorativas vintage (195 modelos, ES/DE/FR/IT) | 2026-10-25 |

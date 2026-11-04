@@ -26,8 +26,8 @@ class CdiscountAPIConfig:
     @property
     def base_url(self) -> str:
         if self.IS_SANDBOX:
-            return "https://api-sandbox.cdiscount.com"
-        return "https://api.cdiscount.com"
+            return "https://mp-sandbox.cdiscount.com"
+        return "https://mp.cdiscount.com"
     
     @property
     def auth_url(self) -> str:

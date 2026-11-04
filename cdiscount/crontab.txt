@@ -1,0 +1,12 @@
+# Crontab for Cdiscount product creation
+# Runs every hour to create 50 products
+# Format: minute hour day month day_of_week command
+
+# Create 50 products every hour (on the hour)
+0 * * * * cd /Users/christianvidalwolf/orca/amazonapiseller/cdiscount && /usr/bin/python3 -m cdiscount.main cron --source csv --path /Users/christianvidalwolf/orca/amazonapiseller/cdiscount/productos_pendientes_cdiscount.csv --batch-size 50
+
+# Statistics every 6 hours
+0 */6 * * * cd /Users/christianvidalwolf/orca/amazonapiseller/cdiscount && /usr/bin/python3 -m cdiscount.main stats --hours 24
+
+# Cleanup logs daily at midnight
+0 0 * * * cd /Users/christianvidalwolf/orca/amazonapiseller/cdiscount && /usr/bin/python3 -m cdiscount.main cleanup --days 30

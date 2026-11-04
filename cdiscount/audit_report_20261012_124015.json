@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-10-12T12:40:15.071817",
+  "audits": {
+    "configuration": {
+      "status": "error",
+      "missing_credentials": [
+        "CDISCOUNT_API_KEY"
+      ],
+      "found_credentials": [
+        "CDISCOUNT_CLIENT_ID",
+        "CDISCOUNT_CLIENT_SECRET",
+        "CDISCOUNT_SELLER_ID",
+        "CDISCOUNT_SALES_CHANNEL_ID"
+      ],
+      "is_sandbox": false
+    },
+    "product_source": {
+      "status": "error",
+      "issue": "No product files found",
+      "files": []
+    },
+    "cron": {
+      "cron_files": []
+    },
+    "api_endpoints": {
+      "status": "ok",
+      "resolvable_hosts": [
+        "www.cdiscount.com"
+      ]
+    },
+    "performance": {
+      "log_files": [
+        "cdiscount_creation.log",
+        "cdiscount_errors.log"
+      ],
+      "metrics_files": []
+    }
+  },
+  "summary": {
+    "successes": [
+      "API: Endpoints resolubles"
+    ],
+    "warnings": [],
+    "critical_issues": [
+      "Configuración: None",
+      "Fuente de productos: No product files found"
+    ]
+  }
+}

@@ -69,7 +69,7 @@ class CdiscountAPIClient:
             # Para simplificar, asumimos API key en headers
             
             # Probar conexión
-            test_url = f"{self.base_url}/OpenApi/authentication"
+            test_url = f"{self.base_url}/OpenApi/products?page=1&pageSize=1"
             response = requests.get(
                 test_url,
                 auth=auth,
