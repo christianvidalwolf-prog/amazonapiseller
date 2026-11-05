@@ -35,6 +35,9 @@ import { env } from "../src/config/env";
 import { EU_MARKETPLACES } from "../src/modules/account-health/account-health.service";
 import { SpApiClient } from "../src/spapi/client";
 import { getCompetitivePricing, getItemOffersBatch } from "../src/spapi/endpoints/productPricing";
+import { getCatalogItem } from "../src/spapi/endpoints/catalogItems";
+import { searchListingsItems } from "../src/spapi/endpoints/listingsItems";
+import { sleep } from "../src/spapi/rateLimiter";
 
 // ---------------------------------------------------------------------------
 // Argumentos
@@ -54,6 +57,8 @@ const ONLY_ASINS = arg("asins")
   .map((a) => a.trim().toUpperCase())
   .filter(Boolean);
 const FROM = arg("from", "catalogo_completo.csv");
+/** Si se indica, solo se devuelven los ASIN cuya marca declarada coincida (p. ej. "ROCKING GIFTS"). */
+const BRAND = arg("brand", "").trim();
 const WORKERS = Math.max(1, Number(arg("workers", "2")) || 2);
 const RATE_A = Number(arg("rate-a", "0")) || undefined;
 const RATE_B = Number(arg("rate-b", "0")) || undefined;
@@ -209,6 +214,8 @@ interface HijackRow {
   asin: string;
   sku: string;
   name: string;
+  brand: string;
+  brandDeclared: string;
   listingStatus: string;
   stock: number;
   channel: string;
@@ -313,6 +320,89 @@ async function inspectChunk(asins: string[]): Promise<Map<string, ParsedOffer[]>
     result.set(asin, parseOffers(payload));
   });
   return result;
+}
+
+// ---------------------------------------------------------------------------
+// Marca declarada en la ficha (Listings Items, atributo `brand`)
+// ---------------------------------------------------------------------------
+
+const normalize = (value: string) =>
+  value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toUpperCase()
+    .replace(/[^A-Z0-9]+/g, " ")
+    .trim();
+
+function brandMatches(declared: string, wanted: string): boolean {
+  if (!wanted) return true;
+  const haystack = normalize(declared);
+  const needle = normalize(wanted);
+  return Boolean(needle) && haystack.includes(needle);
+}
+
+/** Lee marca, SKU y título de cada listing propio (20 ASIN por llamada, 5 req/s). */
+interface ListingMeta {
+  brand: string;
+  sku: string;
+  name: string;
+}
+
+async function resolveListingMeta(asins: string[]): Promise<Map<string, ListingMeta>> {
+  const meta = new Map<string, ListingMeta>();
+  for (const batch of chunks(asins, 20)) {
+    try {
+      const page = await searchListingsItems(client, {
+        sellerId: env.sellerId,
+        marketplaceId: marketplace.id,
+        includedData: ["summaries", "attributes"],
+        identifiers: batch,
+        identifiersType: "ASIN",
+        pageSize: 20,
+      });
+      for (const item of page.items ?? []) {
+        const summary = item.summaries?.[0];
+        const asin = String(summary?.asin ?? "").toUpperCase();
+        if (!asin) continue;
+        const entries = (item.attributes?.brand as Array<{ value?: unknown; marketplace_id?: string }> | undefined) ?? [];
+        const chosen =
+          entries.find((entry) => entry.marketplace_id === marketplace.id)?.value ??
+          entries[0]?.value ??
+          "";
+        meta.set(asin, {
+          brand: String(chosen ?? "").trim(),
+          sku: item.sku ?? "",
+          name: summary?.itemName ?? "",
+        });
+      }
+    } catch (error) {
+      console.warn(`  aviso: no se pudo leer la ficha de ${batch.length} ASIN (${String(error).slice(0, 120)})`);
+    }
+    await sleep(220);
+  }
+  return meta;
+}
+
+// ---------------------------------------------------------------------------
+// Marca visible en la ficha (Catalog Items): es la que ve el comprador
+// ---------------------------------------------------------------------------
+
+async function resolveCatalogBrands(asins: string[]): Promise<Map<string, string>> {
+  const brands = new Map<string, string>();
+  await runPool(chunks(asins, 5), async (batch) => {
+    for (const asin of batch) {
+      try {
+        const item = await getCatalogItem(client, { asin, marketplaceIds: [marketplace.id], includedData: ["summaries"] });
+        const summary = item.summaries?.find((s) => s.marketplaceId === marketplace.id) ?? item.summaries?.[0];
+        const brand = summary?.brand?.trim();
+        if (brand) brands.set(asin, brand);
+      } catch (error) {
+        console.warn(`  aviso: el catálogo no devolvió marca para ${asin} (${String(error).slice(0, 100)})`);
+      }
+    }
+    return true;
+  });
+  return brands;
 }
 
 // ---------------------------------------------------------------------------
@@ -452,6 +542,8 @@ async function main() {
         asin,
         sku: item?.sku ?? "",
         name: item?.name ?? "",
+        brand: "",
+        brandDeclared: "",
         listingStatus: item?.status ?? "",
         stock: item?.stock ?? 0,
         channel: item?.channel ?? "",
@@ -478,8 +570,31 @@ async function main() {
     return score(b) - score(a) || b.stock - a.stock;
   });
 
-  const result = writeReports(rows, asins.length, candidates.length, failedAsins);
-  printSummary(rows, result);
+  // Marca declarada en la ficha: es lo que permite responder "solo mi marca registrada"
+  // sin depender del nombre del producto ni del SKU.
+  if (rows.length) {
+    const meta = await resolveListingMeta(rows.map((row) => row.asin));
+    const catalogBrands = await resolveCatalogBrands(rows.map((row) => row.asin));
+    for (const row of rows) {
+      const entry = meta.get(row.asin);
+      if (entry) {
+        row.brandDeclared = entry.brand;
+        // En modo --asins no hay catálogo del que sacar SKU ni nombre: los pone la ficha.
+        if (entry.sku) row.sku = entry.sku;
+        if (entry.name) row.name = entry.name;
+      }
+      // La marca del catálogo manda: es la que se ve en la ficha. Si el atributo del
+      // listing está vacío o es basura ("0"), se usa esa; y al revés si falta la primera.
+      row.brand = catalogBrands.get(row.asin) || row.brandDeclared;
+    }
+  }
+  const affected = BRAND ? rows.filter((row) => brandMatches(row.brand, BRAND)) : rows;
+  if (BRAND) {
+    console.log(`Filtro de marca "${BRAND}": ${affected.length} de ${rows.length} ASIN afectados.\n`);
+  }
+
+  const result = writeReports(affected, asins.length, candidates.length, failedAsins);
+  printSummary(affected, result);
 }
 
 // ---------------------------------------------------------------------------
@@ -493,12 +608,15 @@ function csvCell(value: unknown): string {
 
 function writeReports(rows: HijackRow[], scanned: number, candidates: number, failedAsins: string[] = []) {
   const date = new Date().toISOString().slice(0, 10);
-  const base = path.join(OUT_DIR, `otros_vendedores_${MARKETPLACE}_${date}`);
+  const brandSlug = BRAND ? `_${normalize(BRAND).toLowerCase().replace(/\s+/g, "-")}` : "";
+  const base = path.join(OUT_DIR, `otros_vendedores_${MARKETPLACE}_${date}${brandSlug}`);
 
   const headers = [
     "ASIN",
     "SKU",
     "Nombre",
+    "Marca",
+    "Marca declarada en el listing",
     "Estado listing",
     "Stock",
     "Canal",
@@ -521,6 +639,8 @@ function writeReports(rows: HijackRow[], scanned: number, candidates: number, fa
         row.asin,
         row.sku,
         row.name,
+        row.brand,
+        row.brandDeclared,
         row.listingStatus,
         row.stock,
         row.channel,
@@ -549,6 +669,7 @@ function writeReports(rows: HijackRow[], scanned: number, candidates: number, fa
     marketplaceId: marketplace.id,
     sellerId: env.sellerId,
     scope: SCOPE,
+    brandFilter: BRAND || null,
     scannedAsins: scanned,
     candidateAsins: candidates,
     failedAsins,
@@ -557,6 +678,8 @@ function writeReports(rows: HijackRow[], scanned: number, candidates: number, fa
       asin: row.asin,
       sku: row.sku,
       name: row.name,
+      brand: row.brand,
+      brandDeclared: row.brandDeclared,
       listingStatus: row.listingStatus,
       stock: row.stock,
       channel: row.channel,
@@ -619,10 +742,10 @@ function printSummary(rows: HijackRow[], report: ReturnType<typeof writeReports>
   }
 
   if (withOtherSeller.length) {
-    console.log("\nASIN afectados (ASIN · SKU · terceros · Buy Box · mi precio / más bajo tercero):");
+    console.log("\nASIN afectados (ASIN · SKU · marca · terceros · Buy Box · mi precio / más bajo tercero):");
     for (const row of withOtherSeller) {
       console.log(
-        `  ${row.asin} · ${row.sku || "—"} · ${row.othersHuman} tercero(s)${row.amazonOnListing ? " + Amazon" : ""} · BuyBox ${row.buyBox}` +
+        `  ${row.asin} · ${row.sku || "—"} · ${row.brand || "marca sin declarar"} · ${row.othersHuman} tercero(s)${row.amazonOnListing ? " + Amazon" : ""} · BuyBox ${row.buyBox}` +
           ` · ${row.myPrice ?? "—"} € / ${row.cheapestOtherPrice ?? "—"} €`
       );
     }

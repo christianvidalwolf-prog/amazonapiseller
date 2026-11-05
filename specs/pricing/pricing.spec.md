@@ -31,6 +31,8 @@ Monitorización de ofertas competitivas y Buy Box en tiempo real a través de SP
 - Dos pasadas por cuota: `getCompetitivePricing` (20 ASIN por llamada, 0,5 req/s) deja como candidatos los ASIN con más de una oferta nueva o cuyo Buy Box no es mío; `getItemOffersBatch` (20 ASIN por llamada, 0,1 req/s) se ejecuta solo sobre esos candidatos y devuelve el `SellerId` de cada oferta, que es lo único que identifica al tercero.
 - Un ASIN con ofertas de terceros se marca `TERCERO` si el tercero tiene el Buy Box y `SIN_MI_OFERTA` si mi oferta no aparece en la ficha. Las ofertas de Amazon Retail (IDs por marketplace) se cuentan aparte: son competencia, no un tercero.
 - Salidas: `otros_vendedores_<MP>_<fecha>.csv` y `.json` en la raíz del repo. No escribe en Amazon ni en Supabase.
+- `--brand="ROCKING GIFTS"` filtra por la marca **visible en la ficha** (`getCatalogItem` → `summaries[].brand`), que es la que ve el comprador; si el catálogo no la devuelve, usa el atributo `brand` del listing. No se filtra por prefijo del título ni por SKU: la cuenta vende varias marcas (Vidal Regals, Dcasa, Signes Grimalt, Vives Cortada, Art Deco Home…) y el título engaña.
+- Cuando el atributo `brand` del listing y la marca del catálogo no coinciden, el CSV guarda las dos columnas (`Marca` = ficha, `Marca declarada en el listing`) para detectar fichas con marca mal declarada.
 
 ## 5. Criterio de ventas compatible con Sellerboard
 - La fuente operativa sigue siendo el informe de pedidos de Amazon SP-API.
