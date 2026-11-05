@@ -16,6 +16,8 @@ backend/src/db/prisma/generated/
 !fixed_prices.csv
 !actualizar_precios_stock_ejemplo.csv
 backend/*_snapshot.json
+otros_vendedores_*.json
+otros_vendedores_*_pendientes.txt
 backend/data/
 backend/seller_feedback.json
 .env.*

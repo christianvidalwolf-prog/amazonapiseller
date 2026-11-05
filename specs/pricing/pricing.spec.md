@@ -25,6 +25,13 @@ Monitorización de ofertas competitivas y Buy Box en tiempo real a través de SP
 
 ## 4. Endpoints y Operaciones
 
+### Escaneo de terceros en listings propios (`scan:other-sellers`)
+- Objetivo: listar los ASIN del catálogo propio en los que hay ofertas de otro vendedor (posible secuestro de ficha), distinguiendo “yo tengo dos SKU en el mismo ASIN” de “un tercero está vendiendo mi producto”.
+- Solo lectura. `npm run scan:other-sellers -- [--marketplace=ES] [--scope=active|all] [--limit=N] [--asins=…] [--out=…]`.
+- Dos pasadas por cuota: `getCompetitivePricing` (20 ASIN por llamada, 0,5 req/s) deja como candidatos los ASIN con más de una oferta nueva o cuyo Buy Box no es mío; `getItemOffersBatch` (20 ASIN por llamada, 0,1 req/s) se ejecuta solo sobre esos candidatos y devuelve el `SellerId` de cada oferta, que es lo único que identifica al tercero.
+- Un ASIN con ofertas de terceros se marca `TERCERO` si el tercero tiene el Buy Box y `SIN_MI_OFERTA` si mi oferta no aparece en la ficha. Las ofertas de Amazon Retail (IDs por marketplace) se cuentan aparte: son competencia, no un tercero.
+- Salidas: `otros_vendedores_<MP>_<fecha>.csv` y `.json` en la raíz del repo. No escribe en Amazon ni en Supabase.
+
 ## 5. Criterio de ventas compatible con Sellerboard
 - La fuente operativa sigue siendo el informe de pedidos de Amazon SP-API.
 - `Sales`/facturación bruta equivale a `item-price` por línea; no incluye `shipping-price`, promociones, impuestos ni gift wrap.
