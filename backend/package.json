@@ -33,6 +33,8 @@
     "enforce:price-bounds": "tsx scripts/enforce-price-bounds.ts",
     "watch:inactive-fba": "tsx scripts/watch-inactive-fba.ts",
     "listing:status": "tsx scripts/listing-status.ts",
+    "listing:variations": "tsx scripts/inspect-variations.ts",
+    "listing:attach": "tsx scripts/attach-variations.ts",
     "scan:other-sellers": "tsx scripts/scan-other-sellers.ts",
     "listing:audit-content": "tsx scripts/audit-listing-content.ts",
     "listing:audit-report": "tsx scripts/report-listing-content.ts",

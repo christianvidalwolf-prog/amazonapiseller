@@ -1,0 +1,231 @@
+{
+  "parent": "paragueros",
+  "theme": "COLOR",
+  "attribute": "color",
+  "children": [
+    {
+      "sku": "299542DCI",
+      "value": "Rojo Calado",
+      "values": {
+        "ES": "Rojo Calado",
+        "DE": "Rot Ausgestanzt",
+        "FR": "Rouge Découpé",
+        "IT": "Rosso Traforato"
+      },
+      "note": "B0HKKL1C5N · Paragüero Metálico Rojo Calado 49 cm · DE: título de 76 caracteres rompía 100476; se acorta a 70",
+      "extra": {
+        "power_plug_type": "no_plug",
+        "item_name": {
+          "text": {
+            "ES": "ROCKING GIFTS Paragüero Metálico Rojo Calado 49 cm para Cabina y Entrada",
+            "DE": "Durchbrochener roter Metall-Schirmständer 49 cm für Kabine und Eingang",
+            "FR": "Porte-parapluies métallique rouge ajouré 49 cm pour entrée et cabine",
+            "IT": "Portaombrelli metallico rosso traforato 49 cm per ingresso e cabina"
+          }
+        }
+      }
+    },
+    {
+      "sku": "299505DCI",
+      "value": "Negro Calado",
+      "values": {
+        "ES": "Negro Calado",
+        "DE": "Schwarz Ausgestanzt",
+        "FR": "Noir Découpé",
+        "IT": "Nero Traforato"
+      },
+      "note": "B0HKKKR9L1 · Paragüero de Pie Metal Negro Calado 49 cm"
+    },
+    {
+      "sku": "2676364DCI",
+      "value": "Inox Plateado",
+      "values": {
+        "ES": "Inox Plateado",
+        "DE": "Edelstahl Silber",
+        "FR": "Inox Argenté",
+        "IT": "Inox Argentato"
+      },
+      "note": "B0HKJNLWJB · Paragüero Acero Inoxidable 50 cm",
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "2676506DCI",
+      "value": "Blanco Paraguas",
+      "values": {
+        "ES": "Blanco Paraguas",
+        "DE": "Weiß Regenschirm",
+        "FR": "Blanc Parapluie",
+        "IT": "Bianco Ombrello"
+      },
+      "note": "B0HKJS766P · Metal Blanco con diseño paraguas"
+    },
+    {
+      "sku": "2676507DCI",
+      "value": "Blanco Gato",
+      "values": {
+        "ES": "Blanco Gato",
+        "DE": "Weiß Katze",
+        "FR": "Blanc Chat",
+        "IT": "Bianco Gatto"
+      },
+      "note": "B0HKJRW4PQ · Metal Gato Blanco 50 cm",
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "2676508DCI",
+      "value": "Negro Pareja",
+      "values": {
+        "ES": "Negro Pareja",
+        "DE": "Schwarz Paar",
+        "FR": "Noir Couple",
+        "IT": "Nero Coppia"
+      },
+      "note": "B0HKJP648X · Metal Pareja x2 50 cm",
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "299501CLM",
+      "value": "Blanco Redondo",
+      "values": {
+        "ES": "Blanco Redondo",
+        "DE": "Weiß Rund",
+        "FR": "Blanc Rond",
+        "IT": "Bianco Rotondo"
+      },
+      "note": "B0F1TX44QM · Metálico Blanco Redondo"
+    },
+    {
+      "sku": "299510CLM",
+      "value": "Blanco Rectangular",
+      "values": {
+        "ES": "Blanco Rectangular",
+        "DE": "Weiß Rechteckig",
+        "FR": "Blanc Rectangulaire",
+        "IT": "Bianco Rettangolare"
+      },
+      "note": "B0F1TXGH58 · Metálico Blanco Rectangular"
+    },
+    {
+      "sku": "299502CLM",
+      "value": "Gris Nubes",
+      "values": {
+        "ES": "Gris Nubes",
+        "DE": "Grau Wolken",
+        "FR": "Gris Nuages",
+        "IT": "Grigio Nuvole"
+      },
+      "note": "B07XSGXZL3 · Metal diseño nubes gris"
+    },
+    {
+      "sku": "299506CLM",
+      "value": "Blanco Clásico",
+      "values": {
+        "ES": "Blanco Clásico",
+        "DE": "Weiß Klassisch",
+        "FR": "Blanc Classique",
+        "IT": "Bianco Classico"
+      },
+      "note": "B07XSFNXRC · Metal blanco 49 cm"
+    },
+    {
+      "sku": "299508CLM",
+      "value": "Negro Clásico",
+      "values": {
+        "ES": "Negro Clásico",
+        "DE": "Schwarz Klassisch",
+        "FR": "Noir Classique",
+        "IT": "Nero Classico"
+      },
+      "note": "B07XSKC58F · Metal negro 49 cm"
+    },
+    {
+      "sku": "299516CLM",
+      "value": "Marrón Madera",
+      "values": {
+        "ES": "Marrón Madera",
+        "DE": "Braun Holz",
+        "FR": "Marron Bois",
+        "IT": "Marrone Legno"
+      },
+      "note": "B08WRJFR9H · Metálico marrón paraguas. IT: product type FURNITURE no soportado (4000003)",
+      "countries": [
+        "ES",
+        "DE",
+        "FR"
+      ]
+    },
+    {
+      "sku": "282885CLMFBA",
+      "value": "Cial Lama",
+      "values": {
+        "ES": "Cial Lama",
+        "DE": "Cial Lama",
+        "FR": "Cial Lama",
+        "IT": "Cial Lama"
+      },
+      "note": "B09KWZXTZZ · CIAL LAMA 59x24x24"
+    },
+    {
+      "sku": "299553CLM",
+      "value": "Blanco Perro",
+      "values": {
+        "ES": "Blanco Perro",
+        "DE": "Weiß Hund",
+        "FR": "Blanc Chien",
+        "IT": "Bianco Cane"
+      },
+      "note": "B0GFDPBTP2 · Metálico perro blanco",
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "299554CLM",
+      "value": "Negro Gato Calado",
+      "values": {
+        "ES": "Negro Gato Calado",
+        "DE": "Schwarz Katze Ausgestanzt",
+        "FR": "Noir Chat Découpé",
+        "IT": "Nero Gatto Traforato"
+      },
+      "note": "B0GFDYNYXN · Metal negro diseño gato",
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "299555CLM",
+      "value": "Gris Panot",
+      "values": {
+        "ES": "Gris Panot",
+        "DE": "Grau Panot",
+        "FR": "Gris Panot",
+        "IT": "Grigio Panot"
+      },
+      "note": "B0GFDLJP6N · Metal Panot gris cuadrado",
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "299557CLM",
+      "value": "Negro Gato Plano",
+      "values": {
+        "ES": "Negro Gato Plano",
+        "DE": "Schwarz Katze Flach",
+        "FR": "Noir Chat Plat",
+        "IT": "Nero Gatto Piatto"
+      },
+      "note": "B0GFDX9CPK · Metal negro diseño gato",
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    }
+  ]
+}
