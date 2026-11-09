@@ -42,14 +42,21 @@ Herramientas (`backend/scripts/`, solo lectura por defecto):
 | `100720` | "Datos lingüísticos no válidos" | `language_tag` que no es el del marketplace (enviar `es_ES` a DE) | idioma por país: `es_ES`/`de_DE`/`fr_FR`/`it_IT` |
 | `100476` | "nombre de artículo de 75 caracteres como máximo…" | título del hijo por encima de 75 caracteres con bullet points; el listing ya viene roto y bloquea cualquier PATCH | acortar `item_name` en ese país dentro del mismo PATCH |
 | `4000003` | "tipo de producto no válido o no soportado" | el `productType` del hijo no existe en ese marketplace (p. ej. `FURNITURE` en IT) | excluir el país en el spec (`countries`) o cambiar productType (PUT completo, aparte) |
+| `8541` / `8572` / `8566` | "los datos del listing no coinciden con el catálogo" / "el ID de producto no coincide" | intento de cambiar `brand` de un ASIN cuyo catálogo declara otra marca | imposible por API: requiere caso en Seller Central (marca) o recrear el listing con GTIN propio (ASIN nuevo). El script no lo intenta |
+
+**Cambio de marca:** verificado el 2026-11-09 con 5 SKU de paragüeros; Amazon rechaza el PATCH en los cuatro países. No insistir: dejar la marca como está o abrir caso.
 
 ## 4. Familias
 ### Paragüeros (2026-11-09)
 - Padre `paragueros` (existe desde antes): ES `B0DV3WSL21`, DE `B0DXQD8BCN`, FR `B0DXVQCJXG`,
   IT `B0DY884Z6T`, theme `COLOR`.
-- 8 hijos originales (`299543CLM`…`299552CLM`, etiquetas "Modelo 1-8") + 17 añadidos el
-  2026-11-09 (`299542DCI` = `B0HKKL1C5N` entre ellos) con etiquetas descriptivas localizadas.
+- 8 hijos originales (`299543CLM`…`299552CLM`) renombrados el 2026-11-09 de "Modelo 1-8" a
+  etiquetas descriptivas localizadas (Bienvenidos Blanco/Natural, Letras Blanco/Negro,
+  Mariposas Natural, Huellas Blanco, Lluvia Blanco, Panot Barcelona Gris) + 17 añadidos el
+  2026-11-09 (`299542DCI` = `B0HKKL1C5N` entre ellos).
 - Total: 25 hijos en ES/DE/FR y 24 en IT (`299516CLM` excluido: `FURNITURE` no soportado).
+- Marca: 5 hijos (`282885CLMFBA`, `299502CLM`, `299506CLM`, `299508CLM`, `299516CLM`) siguen
+  con marca ajena o vacía porque Amazon bloquea el cambio (8541/8572/8566).
 - Spec versionado en `backend/scripts/variantes/specs/paragueros.json`.
 
 ## 5. Revertir un alta

@@ -4,39 +4,6 @@
   "attribute": "color",
   "children": [
     {
-      "sku": "299542DCI",
-      "value": "Rojo Calado",
-      "values": {
-        "ES": "Rojo Calado",
-        "DE": "Rot Ausgestanzt",
-        "FR": "Rouge Découpé",
-        "IT": "Rosso Traforato"
-      },
-      "note": "B0HKKL1C5N · Paragüero Metálico Rojo Calado 49 cm · DE: título de 76 caracteres rompía 100476; se acorta a 70",
-      "extra": {
-        "power_plug_type": "no_plug",
-        "item_name": {
-          "text": {
-            "ES": "ROCKING GIFTS Paragüero Metálico Rojo Calado 49 cm para Cabina y Entrada",
-            "DE": "Durchbrochener roter Metall-Schirmständer 49 cm für Kabine und Eingang",
-            "FR": "Porte-parapluies métallique rouge ajouré 49 cm pour entrée et cabine",
-            "IT": "Portaombrelli metallico rosso traforato 49 cm per ingresso e cabina"
-          }
-        }
-      }
-    },
-    {
-      "sku": "299505DCI",
-      "value": "Negro Calado",
-      "values": {
-        "ES": "Negro Calado",
-        "DE": "Schwarz Ausgestanzt",
-        "FR": "Noir Découpé",
-        "IT": "Nero Traforato"
-      },
-      "note": "B0HKKKR9L1 · Paragüero de Pie Metal Negro Calado 49 cm"
-    },
-    {
       "sku": "2676364DCI",
       "value": "Inox Plateado",
       "values": {
@@ -90,6 +57,17 @@
       }
     },
     {
+      "sku": "282885CLMFBA",
+      "value": "Cial Lama",
+      "values": {
+        "ES": "Cial Lama",
+        "DE": "Cial Lama",
+        "FR": "Cial Lama",
+        "IT": "Cial Lama"
+      },
+      "note": "B09KWZXTZZ · CIAL LAMA 59x24x24 · marca NO corregible por API (8541/8572): requiere caso de Brand Registry"
+    },
+    {
       "sku": "299501CLM",
       "value": "Blanco Redondo",
       "values": {
@@ -99,6 +77,50 @@
         "IT": "Bianco Rotondo"
       },
       "note": "B0F1TX44QM · Metálico Blanco Redondo"
+    },
+    {
+      "sku": "299502CLM",
+      "value": "Gris Nubes",
+      "values": {
+        "ES": "Gris Nubes",
+        "DE": "Grau Wolken",
+        "FR": "Gris Nuages",
+        "IT": "Grigio Nuvole"
+      },
+      "note": "B07XSGXZL3 · Metal diseño nubes gris · marca NO corregible por API (8541/8572): requiere caso de Brand Registry"
+    },
+    {
+      "sku": "299505DCI",
+      "value": "Negro Calado",
+      "values": {
+        "ES": "Negro Calado",
+        "DE": "Schwarz Ausgestanzt",
+        "FR": "Noir Découpé",
+        "IT": "Nero Traforato"
+      },
+      "note": "B0HKKKR9L1 · Paragüero de Pie Metal Negro Calado 49 cm"
+    },
+    {
+      "sku": "299506CLM",
+      "value": "Blanco Clásico",
+      "values": {
+        "ES": "Blanco Clásico",
+        "DE": "Weiß Klassisch",
+        "FR": "Blanc Classique",
+        "IT": "Bianco Classico"
+      },
+      "note": "B07XSFNXRC · Metal blanco 49 cm · marca NO corregible por API (8541/8572): requiere caso de Brand Registry"
+    },
+    {
+      "sku": "299508CLM",
+      "value": "Negro Clásico",
+      "values": {
+        "ES": "Negro Clásico",
+        "DE": "Schwarz Klassisch",
+        "FR": "Noir Classique",
+        "IT": "Nero Classico"
+      },
+      "note": "B07XSKC58F · Metal negro 49 cm · marca NO corregible por API (8541/8572): requiere caso de Brand Registry"
     },
     {
       "sku": "299510CLM",
@@ -112,39 +134,6 @@
       "note": "B0F1TXGH58 · Metálico Blanco Rectangular"
     },
     {
-      "sku": "299502CLM",
-      "value": "Gris Nubes",
-      "values": {
-        "ES": "Gris Nubes",
-        "DE": "Grau Wolken",
-        "FR": "Gris Nuages",
-        "IT": "Grigio Nuvole"
-      },
-      "note": "B07XSGXZL3 · Metal diseño nubes gris"
-    },
-    {
-      "sku": "299506CLM",
-      "value": "Blanco Clásico",
-      "values": {
-        "ES": "Blanco Clásico",
-        "DE": "Weiß Klassisch",
-        "FR": "Blanc Classique",
-        "IT": "Bianco Classico"
-      },
-      "note": "B07XSFNXRC · Metal blanco 49 cm"
-    },
-    {
-      "sku": "299508CLM",
-      "value": "Negro Clásico",
-      "values": {
-        "ES": "Negro Clásico",
-        "DE": "Schwarz Klassisch",
-        "FR": "Noir Classique",
-        "IT": "Nero Classico"
-      },
-      "note": "B07XSKC58F · Metal negro 49 cm"
-    },
-    {
       "sku": "299516CLM",
       "value": "Marrón Madera",
       "values": {
@@ -153,7 +142,7 @@
         "FR": "Marron Bois",
         "IT": "Marrone Legno"
       },
-      "note": "B08WRJFR9H · Metálico marrón paraguas. IT: product type FURNITURE no soportado (4000003)",
+      "note": "B08WRJFR9H · Metálico marrón paraguas. IT: product type FURNITURE no soportado (4000003) · marca NO corregible por API (8541/8572): requiere caso de Brand Registry",
       "countries": [
         "ES",
         "DE",
@@ -161,15 +150,123 @@
       ]
     },
     {
-      "sku": "282885CLMFBA",
-      "value": "Cial Lama",
+      "sku": "299542DCI",
+      "value": "Rojo Calado",
       "values": {
-        "ES": "Cial Lama",
-        "DE": "Cial Lama",
-        "FR": "Cial Lama",
-        "IT": "Cial Lama"
+        "ES": "Rojo Calado",
+        "DE": "Rot Ausgestanzt",
+        "FR": "Rouge Découpé",
+        "IT": "Rosso Traforato"
       },
-      "note": "B09KWZXTZZ · CIAL LAMA 59x24x24"
+      "note": "B0HKKL1C5N · Paragüero Metálico Rojo Calado 49 cm · DE: título de 76 caracteres rompía 100476; se acorta a 70",
+      "extra": {
+        "power_plug_type": "no_plug",
+        "item_name": {
+          "text": {
+            "ES": "ROCKING GIFTS Paragüero Metálico Rojo Calado 49 cm para Cabina y Entrada",
+            "DE": "Durchbrochener roter Metall-Schirmständer 49 cm für Kabine und Eingang",
+            "FR": "Porte-parapluies métallique rouge ajouré 49 cm pour entrée et cabine",
+            "IT": "Portaombrelli metallico rosso traforato 49 cm per ingresso e cabina"
+          }
+        }
+      }
+    },
+    {
+      "sku": "299543CLM",
+      "value": "Bienvenidos Natural",
+      "values": {
+        "ES": "Bienvenidos Natural",
+        "DE": "Willkommen Natur",
+        "FR": "Bienvenue Nature",
+        "IT": "Benvenuti Naturale"
+      },
+      "note": "Modelo 2 · Bienvenidos Natural · renombrado desde Modelo N",
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "299544CLM",
+      "value": "Bienvenidos Blanco",
+      "values": {
+        "ES": "Bienvenidos Blanco",
+        "DE": "Willkommen Weiß",
+        "FR": "Bienvenue Blanc",
+        "IT": "Benvenuti Bianco"
+      },
+      "note": "Modelo 1 · Bienvenidos Blanco · renombrado desde Modelo N"
+    },
+    {
+      "sku": "299545CLM",
+      "value": "Letras Blanco",
+      "values": {
+        "ES": "Letras Blanco",
+        "DE": "Schrift Weiß",
+        "FR": "Lettres Blanc",
+        "IT": "Lettere Bianco"
+      },
+      "note": "Modelo 3 · Letras Blanco · renombrado desde Modelo N",
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "299546CLM",
+      "value": "Panot Barcelona Gris",
+      "values": {
+        "ES": "Panot Barcelona Gris",
+        "DE": "Panot Barcelona Grau",
+        "FR": "Panot Barcelone Gris",
+        "IT": "Panot Barcellona Grigio"
+      },
+      "note": "Modelo 5 · Panot Barcelona Gris (inactivo) · renombrado desde Modelo N"
+    },
+    {
+      "sku": "299547CLM",
+      "value": "Letras Negro",
+      "values": {
+        "ES": "Letras Negro",
+        "DE": "Schrift Schwarz",
+        "FR": "Lettres Noir",
+        "IT": "Lettere Nero"
+      },
+      "note": "Modelo 4 · Letras Negro · renombrado desde Modelo N",
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "299549CLM",
+      "value": "Mariposas Natural",
+      "values": {
+        "ES": "Mariposas Natural",
+        "DE": "Schmetterlinge Natur",
+        "FR": "Papillons Nature",
+        "IT": "Farfalle Naturale"
+      },
+      "note": "Modelo 6 · Mariposas Natural · renombrado desde Modelo N"
+    },
+    {
+      "sku": "299551CLM",
+      "value": "Huellas Blanco",
+      "values": {
+        "ES": "Huellas Blanco",
+        "DE": "Fußspuren Weiß",
+        "FR": "Empreintes Blanches",
+        "IT": "Impronte Bianche"
+      },
+      "note": "Modelo 7 · Huellas Pisadas Blanco · renombrado desde Modelo N"
+    },
+    {
+      "sku": "299552CLM",
+      "value": "Lluvia Blanco",
+      "values": {
+        "ES": "Lluvia Blanco",
+        "DE": "Regen Weiß",
+        "FR": "Pluie Blanc",
+        "IT": "Pioggia Bianco"
+      },
+      "note": "Modelo 8 · Lluvia Blanco · renombrado desde Modelo N"
     },
     {
       "sku": "299553CLM",
