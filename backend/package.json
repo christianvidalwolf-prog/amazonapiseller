@@ -38,6 +38,7 @@
     "listing:audit": "tsx scripts/audit-active.ts",
     "listing:images": "tsx scripts/fix-listing-images.ts",
     "listing:gpsr": "tsx scripts/fix-gpsr.ts",
+    "listing:content": "tsx scripts/update-listing-content.ts",
     "scan:other-sellers": "tsx scripts/scan-other-sellers.ts",
     "listing:audit-content": "tsx scripts/audit-listing-content.ts",
     "listing:audit-report": "tsx scripts/report-listing-content.ts",

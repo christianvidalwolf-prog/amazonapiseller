@@ -38,3 +38,11 @@ tocan el atributo necesario; nunca reenvían precio, stock ni contenido.
 | `990003` | La imagen principal muestra otro producto | Foto correcta |
 | `8541` | Datos del listing distintos a los del catálogo | Brand Registry / caso |
 | `100473` / `100470` | Frases prohibidas o palabra repetida en el título | Se puede automatizar (pendiente) |
+| `100476` | Título de más de 75 caracteres con viñetas | Acortar el título. Aplica en **ES y DE** (no solo DE) |
+
+## 4. Contenido (título, viñetas, descripción)
+`npm run listing:content -- --spec=<json> [--countries=ES,DE] [--apply]` reescribe
+`item_name`, `bullet_point` y `product_description` de un SKU en varios países desde un spec
+localizado (`backend/scripts/contenido/<SKU>.json`). Valida longitudes por país antes de enviar y
+no toca precio, stock, imágenes ni variantes. En FR/IT el listing puede no tener contenido
+propio (heredaba el del catálogo): tras el PATCH pasa a tener el suyo, localizado.
