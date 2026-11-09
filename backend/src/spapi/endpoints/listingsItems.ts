@@ -59,7 +59,7 @@ export async function putListingsItem(
   return client.request<ListingsItemSubmissionResponse>({
     method: "PUT",
     path: `/listings/2021-08-01/items/${params.sellerId}/${encodeURIComponent(params.sku)}`,
-    query: { marketplaceIds: params.marketplaceIds.join(",") },
+    query: { marketplaceIds: params.marketplaceIds.join(","), mode: params.mode },
     body: payload,
     rateLimitKey: "listingsItems.putListingsItem",
   });
