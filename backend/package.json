@@ -41,6 +41,7 @@
     "listing:content": "tsx scripts/update-listing-content.ts",
     "listing:fba": "tsx scripts/create-fba-sku.ts",
     "price:set": "tsx scripts/set-price.ts",
+    "price:feed": "tsx scripts/set-offer-feed.ts",
     "scan:other-sellers": "tsx scripts/scan-other-sellers.ts",
     "listing:audit-content": "tsx scripts/audit-listing-content.ts",
     "listing:audit-report": "tsx scripts/report-listing-content.ts",
