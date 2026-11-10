@@ -13,6 +13,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama · worktree | Tarea | Archivos o zona | Desde |
 |---|---|---|---|---|
+| opencode | main (sin worktree) | 14388VCI a 19,90 en IT/FR/DE (ES queda a 10,00): `price:set` + `price:feed` + `fixed_prices.csv` publicado en Supabase | **Precios en Amazon** (DE/FR/IT), `fixed_prices.csv`, scripts `set-price.ts` / `set-offer-feed.ts` | 2026-11-10 |
 | opencode | main (sin worktree) | Auditoría en vivo de listings ES (`listing:audit`): 11.512/12.508 comprables, 811 sin stock, 185 con error | `backend/scripts/audit-active.ts`, `specs/listings/audit.spec.md` | 2026-11-09 |
 | opencode | main (sin worktree) | Variantes paragüeros: 17 hijos añadidos al padre `paragueros` en ES/DE/FR/IT (17/17/17/16) + herramientas `listing:variations` / `listing:attach` | **Listings en Amazon** (parent/child), `backend/scripts/attach-variations.ts`, `inspect-variations.ts`, `specs/listings` | 2026-11-09 |
 | opencode | main (sin worktree) | Escáner de terceros en listings propios (`scan:other-sellers`, solo lectura): CSV/JSON de ASIN ES con otros vendedores | `backend/scripts/scan-other-sellers.ts`, `productPricing.ts` (+`getItemOffersBatch`), `rateLimiter.ts`, `specs/pricing` | 2026-11-05 |
