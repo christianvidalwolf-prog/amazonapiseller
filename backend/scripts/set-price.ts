@@ -66,7 +66,29 @@ async function main() {
         console.log(`${country}: sin oferta existente (no se crea nada)`);
         continue;
       }
-      const updated = offerWithNewPrice(current, marketplaceId, price);
+      // El sync diario deja un `discounted_price` "centinela" (mismo importe que el precio, fechas
+      // caducadas). Amazon lo sigue aplicando como precio de venta, así que hay que reenviarlo con
+      // el importe nuevo: omitirlo NO lo borra y el PATCH lo conserva con el valor viejo.
+      const rawOffers = ((attributes.purchasable_offer as Array<Record<string, unknown>>) ?? []).filter(
+        (offer) => ((offer.marketplace_id as string) ?? marketplaceId) === marketplaceId,
+      );
+      const rawAll = rawOffers.find((offer) => ((offer.audience as string) ?? "ALL") === "ALL");
+      const previousPrice = Number(
+        (rawAll?.our_price as Array<{ schedule?: Array<{ value_with_tax?: number }> }> | undefined)?.[0]?.schedule?.[0]?.value_with_tax,
+      );
+      const rawSale = (rawAll?.discounted_price as Array<{ schedule?: Array<{ value_with_tax?: number; start_at?: string; end_at?: string }> }> | undefined)?.[0]?.schedule?.[0];
+      const saleIsSentinel = Boolean(
+        rawSale &&
+          (Number(rawSale.value_with_tax) === previousPrice ||
+            (rawSale.end_at && Date.parse(rawSale.end_at) <= Date.now())),
+      );
+      const updated = offerWithNewPrice(current, marketplaceId, price).map((offer) => {
+        if (((offer.audience as string) ?? "ALL") !== "ALL" || !saleIsSentinel) return offer;
+        const schedule = rawSale?.start_at || rawSale?.end_at
+          ? { start_at: rawSale.start_at ?? "2026-01-01", end_at: rawSale.end_at ?? "2026-01-02" }
+          : { start_at: "2026-01-01", end_at: "2026-01-02" };
+        return { ...offer, discounted_price: [{ schedule: [{ ...schedule, value_with_tax: price }] }] };
+      });
 
       const response = (await patchListingsItem(
         client,
