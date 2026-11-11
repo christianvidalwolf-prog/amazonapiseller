@@ -1,0 +1,362 @@
+{
+ "sku": "39142SGI",
+ "summaries": [
+  {
+   "marketplaceId": "A1RKKUPIHCS9HS",
+   "asin": "B0HKGCHMPL",
+   "productType": "SCULPTURE",
+   "conditionType": "new_new",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "itemName": "ROCKING GIFTS Tetera Hierro Colado 0,3L Amarilla 9x11x13 cm",
+   "createdDate": "2026-09-20T13:10:10.387Z",
+   "lastUpdatedDate": "2026-09-20T18:47:14.856Z",
+   "mainImage": {
+    "link": "https://m.media-amazon.com/images/I/31sdDpKaziL.jpg",
+    "height": 500,
+    "width": 500
+   }
+  }
+ ],
+ "relationships": [],
+ "attributes": {
+  "title_differentiation": [
+   {
+    "value": "Tetera de hierro colado, capacidad 0,3 litros, color amarillo mostaza, asa ergonómica, apta para infusión",
+    "language_tag": "es_ES",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "color": [
+   {
+    "value": "Amarillo",
+    "language_tag": "es_ES",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "fulfillment_availability": [
+   {
+    "fulfillment_channel_code": "DEFAULT",
+    "quantity": 86,
+    "lead_time_to_ship_max_days": 2
+   }
+  ],
+  "power_plug_type": [
+   {
+    "value": "no_plug",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "manufacturer": [
+   {
+    "value": "ROCKING GIFTS",
+    "language_tag": "es_ES",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "item_weight": [
+   {
+    "unit": "grams",
+    "value": 750.0,
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "externally_assigned_product_identifier": [
+   {
+    "value": "8447777035583",
+    "type": "ean",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "recommended_browse_nodes": [
+   {
+    "value": "2165191031",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "bullet_point": [
+   {
+    "value": "Diseño compacto de 0,3 litros ideal para preparar una o dos tazas de té o infusión de forma rápida y sencilla.",
+    "language_tag": "es_ES",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   },
+   {
+    "value": "Fabricada en hierro colado, un material que ayuda a mantener la temperatura de la bebida durante más tiempo.",
+    "language_tag": "es_ES",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   },
+   {
+    "value": "Incluye asa superior fija que facilita un agarre cómodo y seguro al servir, evitando quemaduras accidentales.",
+    "language_tag": "es_ES",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   },
+   {
+    "value": "Acabado en color amarillo mostaza que aporta un toque de color y estilo a cualquier cocina o mesa de desayuno.",
+    "language_tag": "es_ES",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   },
+   {
+    "value": "Medidas de 9x11x13 cm que la hacen fácil de almacenar en armarios pequeños o encimeras sin ocupar demasiado espacio.",
+    "language_tag": "es_ES",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "model_number": [
+   {
+    "value": "39142SGI",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "product_description": [
+   {
+    "value": "Esta tetera de hierro colado con capacidad de 0,3 litros es el utensilio perfecto para los amantes del té y las infusiones. Su cuerpo fabricado en hierro colado permite una excelente retención del calor, manteniendo tu bebida caliente durante más tiempo. Presenta un atractivo color amarillo mostaza con un asa superior fija de color oscuro que facilita un manejo seguro y cómodo. Con unas dimensiones compactas de 9x11x13 cm, es ideal para usar en cualquier cocina, ya sea en fogones o para servir directamente en la mesa. Su diseño combina funcionalidad y estilo, siendo una pieza práctica para el día a día y un bonito detalle decorativo para el hogar.",
+    "language_tag": "es_ES",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "brand": [
+   {
+    "value": "ROCKING GIFTS",
+    "language_tag": "es_ES",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "supplier_declared_dg_hz_regulation": [
+   {
+    "value": "not_applicable",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "generic_keyword": [
+   {
+    "value": "tetera esmaltada hierro fundido amarilla mostaza infusionador te hierbas cocina japonesa oriental hogar taza desayuno merienda regalo decoracion rustico vintage resistente al calor induccion fogon campana pico vertedor tapa pomo asa fija hervidor",
+    "language_tag": "es_ES",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "gpsr_safety_attestation": [
+   {
+    "value": true,
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "country_of_origin": [
+   {
+    "value": "ES",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "gpsr_manufacturer_reference": [
+   {
+    "gpsr_manufacturer_email_address": "vidalregals@gmail.com",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "item_name": [
+   {
+    "value": "Tetera Hierro Colado 0,3L Amarilla 9x11x13 cm",
+    "language_tag": "es_ES",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "merchant_shipping_group": [
+   {
+    "value": "legacy-template-id",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "list_price": [
+   {
+    "value_with_tax": 32.5,
+    "currency": "EUR",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "package_level": [
+   {
+    "value": "unit",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "batteries_required": [
+   {
+    "value": false,
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "item_depth_width_height": [
+   {
+    "depth": {
+     "unit": "centimeters",
+     "value": 13.0
+    },
+    "height": {
+     "unit": "centimeters",
+     "value": 9.0
+    },
+    "width": {
+     "unit": "centimeters",
+     "value": 11.0
+    },
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "number_of_items": [
+   {
+    "value": 1,
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "condition_type": [
+   {
+    "value": "new_new",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "material": [
+   {
+    "value": "Hierro",
+    "language_tag": "es_ES",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "size": [
+   {
+    "value": "9x11x13 cm",
+    "language_tag": "es_ES",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "part_number": [
+   {
+    "value": "39142",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "main_product_image_locator": [
+   {
+    "media_location": "https://m.media-amazon.com/images/I/512qlFKIhUL.jpg",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "swatch_product_image_locator": [
+   {
+    "media_location": "https://m.media-amazon.com/images/I/512qlFKIhUL.jpg",
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ],
+  "purchasable_offer": [
+   {
+    "currency": "EUR",
+    "audience": "ALL",
+    "discounted_price": [
+     {
+      "schedule": [
+       {
+        "value_with_tax": 29.5,
+        "end_at": "2026-01-02",
+        "start_at": "2026-01-01"
+       }
+      ]
+     }
+    ],
+    "our_price": [
+     {
+      "schedule": [
+       {
+        "value_with_tax": 29.5
+       }
+      ]
+     }
+    ],
+    "maximum_seller_allowed_price": [
+     {
+      "schedule": [
+       {
+        "value_with_tax": 59.0
+       }
+      ]
+     }
+    ],
+    "minimum_seller_allowed_price": [
+     {
+      "schedule": [
+       {
+        "value_with_tax": 14.75
+       }
+      ]
+     }
+    ],
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   },
+   {
+    "currency": "EUR",
+    "audience": "B2B",
+    "discounted_price": [
+     {
+      "schedule": [
+       {
+        "value_with_tax": 29.5,
+        "end_at": "2026-01-02",
+        "start_at": "2026-01-01"
+       }
+      ]
+     }
+    ],
+    "our_price": [
+     {
+      "schedule": [
+       {
+        "value_with_tax": 29.5
+       }
+      ]
+     }
+    ],
+    "maximum_seller_allowed_price": [
+     {
+      "schedule": [
+       {
+        "value_with_tax": 59.0
+       }
+      ]
+     }
+    ],
+    "minimum_seller_allowed_price": [
+     {
+      "schedule": [
+       {
+        "value_with_tax": 14.75
+       }
+      ]
+     }
+    ],
+    "marketplace_id": "A1RKKUPIHCS9HS"
+   }
+  ]
+ },
+ "issues": [
+  {
+   "code": "100530",
+   "message": "Para vender este producto en las tiendas de Amazon, debes obtener la información de una RER para cumplir la normativa de responsabilidad ampliada del productor (RAP). Si no se facilitas esta información antes del 2026-08-12T00:00:00.000Z, podría retirarse esta oferta de las tiendas de Amazon.",
+   "severity": "WARNING",
+   "categories": [
+    "LISTING"
+   ]
+  },
+  {
+   "code": "18448",
+   "message": "A tu envío le faltan algunos atributos clave: theme, style. La falta de estos atributos no impide que tu producto aparezca en Amazon. Sin embargo, afecta a la calidad general de tu listing.",
+   "severity": "WARNING",
+   "attributeNames": [
+    "style",
+    "theme"
+   ],
+   "categories": [
+    "MISSING_ATTRIBUTE",
+    "PRODUCT"
+   ]
+  }
+ ]
+}

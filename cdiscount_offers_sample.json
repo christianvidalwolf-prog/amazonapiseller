@@ -1,0 +1,4965 @@
+{
+  "itemsPerPage": 50,
+  "items": [
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "291410DC",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AAACK27881_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AAACK27881",
+        "gtin": "8433933143698"
+      },
+      "integrationPrice": {
+        "price": 29.0,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 29.0,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 5,
+          "supplyMode": "Seller",
+          "quantity": 0,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Registered",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 12,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2025-01-02T15:43:52.347Z",
+      "updatedAt": "2026-09-27T09:18:26.893Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "2684176CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AAALE95974-0004_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AAALE95974-0004",
+        "gtin": "8430399943602"
+      },
+      "integrationPrice": {
+        "price": 31.7,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 31.7,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 5,
+          "supplyMode": "Seller",
+          "quantity": 0,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Registered",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 12,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2025-01-02T15:43:52.347Z",
+      "updatedAt": "2026-05-07T13:30:27.453Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "34387SG",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AAAON56261_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AAAON56261",
+        "gtin": "8433933343876"
+      },
+      "integrationPrice": {
+        "price": 7.4,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 7.4,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 5,
+          "supplyMode": "Seller",
+          "quantity": 0,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Registered",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 12,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2025-04-29T20:59:56.151Z",
+      "updatedAt": "2026-07-09T14:56:32.825Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "36257SG",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AAAOY05204_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AAAOY05204",
+        "gtin": "8433933362570"
+      },
+      "integrationPrice": {
+        "price": 7.4,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 7.4,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 5,
+          "supplyMode": "Seller",
+          "quantity": 0,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Registered",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 12,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2025-04-29T20:59:54.241Z",
+      "updatedAt": "2026-05-07T13:30:34.315Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "36137SG",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AAAPW97794_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AAAPW97794",
+        "gtin": "8433933361375"
+      },
+      "integrationPrice": {
+        "price": 7.4,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 7.4,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 5,
+          "supplyMode": "Seller",
+          "quantity": 0,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Registered",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 12,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2025-04-29T20:59:51.533Z",
+      "updatedAt": "2026-09-28T20:12:51.236Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "36576SG",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AAARV04665_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AAARV04665",
+        "gtin": "8433933365762"
+      },
+      "integrationPrice": {
+        "price": 27.7,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 27.7,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 5,
+          "supplyMode": "Seller",
+          "quantity": 104,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Registered",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 12,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2025-07-11T07:05:01.61Z",
+      "updatedAt": "2026-09-25T17:13:38.191Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "36756SG",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AABAR77601_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AABAR77601",
+        "gtin": "8433933367568"
+      },
+      "integrationPrice": {
+        "price": 84.8,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 84.8,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 5,
+          "supplyMode": "Seller",
+          "quantity": 37,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Registered",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 12,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-02-10T13:53:29.532Z",
+      "updatedAt": "2026-09-22T14:12:48.122Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "36027SG",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AABOI63600_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AABOI63600",
+        "gtin": "8433933360279"
+      },
+      "integrationPrice": {
+        "price": 13.0,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 13.0,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 5,
+          "supplyMode": "Seller",
+          "quantity": 0,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Registered",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 12,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-02-10T13:53:46.311Z",
+      "updatedAt": "2026-07-16T06:49:03.577Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "36877SG",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AABXG15829_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AABXG15829",
+        "gtin": "8433933368770"
+      },
+      "integrationPrice": {
+        "price": 66.2,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 66.2,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 5,
+          "supplyMode": "Seller",
+          "quantity": 29,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Registered",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 12,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-02-10T13:53:19.728Z",
+      "updatedAt": "2026-09-30T07:06:07.802Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "15110SG",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AABYG89671_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AABYG89671",
+        "gtin": "8433933131411"
+      },
+      "integrationPrice": {
+        "price": 85.6,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 85.6,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 5,
+          "supplyMode": "Seller",
+          "quantity": 0,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Registered",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 12,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-02-10T13:53:27.867Z",
+      "updatedAt": "2026-09-27T09:18:17.928Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "34437SG",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AABYG89761_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AABYG89761",
+        "gtin": "8433933344378"
+      },
+      "integrationPrice": {
+        "price": 13.3,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 13.3,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 5,
+          "supplyMode": "Seller",
+          "quantity": 192,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Registered",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 12,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-02-10T13:53:22.293Z",
+      "updatedAt": "2026-10-03T12:45:44.716Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "2776378DC",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AABYG89848_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AABYG89848",
+        "gtin": "8433933142189"
+      },
+      "integrationPrice": {
+        "price": 20.4,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 20.4,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 5,
+          "supplyMode": "Seller",
+          "quantity": 0,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Registered",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 12,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-02-10T13:53:25.582Z",
+      "updatedAt": "2026-07-09T14:56:31.225Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "36586SG",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AABYG89857_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AABYG89857",
+        "gtin": "8433933365861"
+      },
+      "integrationPrice": {
+        "price": 38.9,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 38.9,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 5,
+          "supplyMode": "Seller",
+          "quantity": 88,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 0.0,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Registered",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 12,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-02-10T13:53:20.786Z",
+      "updatedAt": "2026-09-13T02:17:12.566Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "36546SG",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AABYG89859_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AABYG89859",
+        "gtin": "8433933365465"
+      },
+      "integrationPrice": {
+        "price": 10.4,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 10.4,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 5,
+          "supplyMode": "Seller",
+          "quantity": 200,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 0.0,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Registered",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 12,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-02-10T13:53:28.658Z",
+      "updatedAt": "2026-09-16T22:14:23.544Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "34246SG",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AABYH51915_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AABYH51915",
+        "gtin": "8433933342466"
+      },
+      "integrationPrice": {
+        "price": 294.3,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 294.3,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 5,
+          "supplyMode": "Seller",
+          "quantity": 88,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Registered",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 12,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-02-10T13:53:22.37Z",
+      "updatedAt": "2026-09-25T21:17:22.301Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "1263SG",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AABZB47310_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AABZB47310",
+        "gtin": "8433933140123"
+      },
+      "integrationPrice": {
+        "price": 49.1,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 49.1,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 5,
+          "supplyMode": "Seller",
+          "quantity": 0,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Registered",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 12,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-02-10T13:53:27.96Z",
+      "updatedAt": "2026-05-07T13:30:36.301Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "32926SG",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AABZB47410_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AABZB47410",
+        "gtin": "8433933329269"
+      },
+      "integrationPrice": {
+        "price": 11.5,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 11.5,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 5,
+          "supplyMode": "Seller",
+          "quantity": 28,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Registered",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 12,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-02-10T13:53:30.236Z",
+      "updatedAt": "2026-09-13T06:16:13.191Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "22211716DC",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AABZP75795_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AABZP75795",
+        "gtin": "8435309119139"
+      },
+      "integrationPrice": {
+        "price": 41.7,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 41.7,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 5,
+          "supplyMode": "Seller",
+          "quantity": 0,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Registered",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 12,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-02-10T13:53:17.522Z",
+      "updatedAt": "2026-05-07T13:30:36.006Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "2102SG",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AACFR50553_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AACFR50553",
+        "gtin": "8433933050743"
+      },
+      "integrationPrice": {
+        "price": 47.1,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 47.1,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 5,
+          "supplyMode": "Seller",
+          "quantity": 0,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Registered",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 12,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-02-10T13:53:29.664Z",
+      "updatedAt": "2026-07-08T08:13:19.179Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "36977SG",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AACIS48523_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AACIS48523",
+        "gtin": "8433933369777"
+      },
+      "integrationPrice": {
+        "price": 6.4,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 6.4,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 5,
+          "supplyMode": "Seller",
+          "quantity": 0,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 10,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Registered",
+              "minDeliveryTime": 7,
+              "maxDeliveryTime": 12,
+              "cost": 4.95,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-02-10T13:53:31.192Z",
+      "updatedAt": "2026-05-07T13:40:29.046Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "10641VC",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTF64772_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTF64772",
+        "gtin": "8435703449832"
+      },
+      "integrationPrice": {
+        "price": 10.95,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 10.95,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 115,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-09-30T21:59:31.34Z",
+      "updatedAt": "2026-09-30T22:05:16.265Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "21821074CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49379_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49379",
+        "gtin": "8435767752527"
+      },
+      "integrationPrice": {
+        "price": 21.15,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 21.15,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:38.003Z",
+      "updatedAt": "2026-10-01T15:25:25.015Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "21053MD",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49380_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49380",
+        "gtin": "8435767769129"
+      },
+      "integrationPrice": {
+        "price": 126.9,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 126.9,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 4,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:38.187Z",
+      "updatedAt": "2026-10-01T15:25:29.836Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "21821113CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49381_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49381",
+        "gtin": "8435703484963"
+      },
+      "integrationPrice": {
+        "price": 19.25,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 19.25,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:38.464Z",
+      "updatedAt": "2026-10-01T15:25:27.187Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "21052MD",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49382_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49382",
+        "gtin": "8435767769112"
+      },
+      "integrationPrice": {
+        "price": 126.9,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 126.9,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 12,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:38.884Z",
+      "updatedAt": "2026-10-01T15:25:25.318Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "21821112CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49383_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49383",
+        "gtin": "8435703482419"
+      },
+      "integrationPrice": {
+        "price": 16.25,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 16.25,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:38.157Z",
+      "updatedAt": "2026-10-01T15:25:29.814Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "21821052CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49384_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49384",
+        "gtin": "8435767752497"
+      },
+      "integrationPrice": {
+        "price": 19.35,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 19.35,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:37.695Z",
+      "updatedAt": "2026-10-01T15:25:27.186Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "21821133CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49385_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49385",
+        "gtin": "8435767717809"
+      },
+      "integrationPrice": {
+        "price": 11.55,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 11.55,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:38.809Z",
+      "updatedAt": "2026-10-01T15:25:29.22Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "212573CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49386_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49386",
+        "gtin": "8435767783767"
+      },
+      "integrationPrice": {
+        "price": 44.55,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 44.55,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:37.83Z",
+      "updatedAt": "2026-10-01T15:25:27.963Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "2139515CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49387_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49387",
+        "gtin": "8435767755085"
+      },
+      "integrationPrice": {
+        "price": 21.95,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 21.95,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:37.899Z",
+      "updatedAt": "2026-10-01T15:25:27.244Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "212572CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49388_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49388",
+        "gtin": "8435767783781"
+      },
+      "integrationPrice": {
+        "price": 52.15,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 52.15,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:38.808Z",
+      "updatedAt": "2026-10-01T15:25:27.343Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "21821061CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49390_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49390",
+        "gtin": "8435767747790"
+      },
+      "integrationPrice": {
+        "price": 21.15,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 21.15,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:38.157Z",
+      "updatedAt": "2026-10-01T15:25:24.131Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "21821058CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49391_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49391",
+        "gtin": "8435767759755"
+      },
+      "integrationPrice": {
+        "price": 12.65,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 12.65,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:38.003Z",
+      "updatedAt": "2026-10-01T15:25:27.097Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "212571CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49392_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49392",
+        "gtin": "8435767753890"
+      },
+      "integrationPrice": {
+        "price": 10.95,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 10.95,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:37.696Z",
+      "updatedAt": "2026-10-01T15:25:32.717Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "2107105CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49393_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49393",
+        "gtin": "8435551198821"
+      },
+      "integrationPrice": {
+        "price": 142.95,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 142.95,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:38.003Z",
+      "updatedAt": "2026-10-01T15:25:29.814Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "21821114CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49394_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49394",
+        "gtin": "8435703485311"
+      },
+      "integrationPrice": {
+        "price": 19.35,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 19.35,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:38.809Z",
+      "updatedAt": "2026-10-01T15:25:26.914Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "20918SGI",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49395_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49395",
+        "gtin": "8447777010924"
+      },
+      "integrationPrice": {
+        "price": 24.3,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 24.3,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 57,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:38.809Z",
+      "updatedAt": "2026-10-01T15:25:23.598Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "21821051CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49396_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49396",
+        "gtin": "8435767747813"
+      },
+      "integrationPrice": {
+        "price": 28.25,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 28.25,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:38.003Z",
+      "updatedAt": "2026-10-01T15:25:32.717Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "2139504CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49399_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49399",
+        "gtin": "8435703432285"
+      },
+      "integrationPrice": {
+        "price": 8.45,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 8.45,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:38.808Z",
+      "updatedAt": "2026-10-01T15:25:29.869Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "21821110CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49400_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49400",
+        "gtin": "8435703484482"
+      },
+      "integrationPrice": {
+        "price": 12.45,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 12.45,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:37.83Z",
+      "updatedAt": "2026-10-01T15:25:23.615Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "2139520CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49401_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49401",
+        "gtin": "8435767752305"
+      },
+      "integrationPrice": {
+        "price": 25.85,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 25.85,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:38.499Z",
+      "updatedAt": "2026-10-01T15:25:24.507Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "21821050CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49402_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49402",
+        "gtin": "8435767754040"
+      },
+      "integrationPrice": {
+        "price": 21.15,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 21.15,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:38.187Z",
+      "updatedAt": "2026-10-01T15:25:24.135Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "21821085CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49403_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49403",
+        "gtin": "8435767752244"
+      },
+      "integrationPrice": {
+        "price": 16.85,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 16.85,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:37.83Z",
+      "updatedAt": "2026-10-01T15:25:24.135Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "21821049CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49404_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49404",
+        "gtin": "8435767759731"
+      },
+      "integrationPrice": {
+        "price": 9.65,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 9.65,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:37.899Z",
+      "updatedAt": "2026-10-01T15:25:29.948Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "212560CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49406_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49406",
+        "gtin": "8435703435132"
+      },
+      "integrationPrice": {
+        "price": 33.05,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 33.05,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:38.464Z",
+      "updatedAt": "2026-10-01T15:25:25.229Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "21821004CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49407_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49407",
+        "gtin": "8435703426727"
+      },
+      "integrationPrice": {
+        "price": 15.15,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 15.15,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:37.722Z",
+      "updatedAt": "2026-10-01T15:25:28.939Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "21821017CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49408_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49408",
+        "gtin": "8435703417473"
+      },
+      "integrationPrice": {
+        "price": 31.75,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 31.75,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:38.615Z",
+      "updatedAt": "2026-10-01T15:25:25.318Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "21821091CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49409_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49409",
+        "gtin": "8435767758673"
+      },
+      "integrationPrice": {
+        "price": 14.85,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 14.85,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:37.789Z",
+      "updatedAt": "2026-10-01T15:25:29.167Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "2139524CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49410_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49410",
+        "gtin": "8435767752275"
+      },
+      "integrationPrice": {
+        "price": 13.15,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 13.15,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:37.83Z",
+      "updatedAt": "2026-10-01T15:25:31.434Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    },
+    {
+      "sellerId": 9891,
+      "sellerExternalReference": "2139514CLM",
+      "condition": "New",
+      "salesChannelId": "CDISFR",
+      "offerId": "9891_AADTH49411_6_CDISFR",
+      "offerState": "Active",
+      "product": {
+        "reference": "AADTH49411",
+        "gtin": "8435767755092"
+      },
+      "integrationPrice": {
+        "price": 10.65,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "facialPrice": {
+        "price": 10.65,
+        "currencyCode": "EUR",
+        "taxes": [
+          {
+            "value": 0.0,
+            "code": "deaTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.0,
+            "code": "ecoTax",
+            "type": "Amount"
+          },
+          {
+            "value": 0.2,
+            "code": "vat",
+            "type": "Rate"
+          },
+          {
+            "value": 0.0,
+            "code": "privateCopy",
+            "type": "Amount"
+          }
+        ]
+      },
+      "deliveryOffers": [
+        {
+          "preparationTime": 2,
+          "supplyMode": "Seller",
+          "quantity": 99,
+          "isBestDelivery": true,
+          "deliveryModes": [
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Standard",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            },
+            {
+              "code": "None",
+              "legacyDeliveryModeId": "Tracked",
+              "minDeliveryTime": 4,
+              "maxDeliveryTime": 7,
+              "cost": 4.99,
+              "additionalCost": 0.0
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-10-01T15:15:38.187Z",
+      "updatedAt": "2026-10-01T15:25:23.615Z",
+      "offerCompetition": {
+        "isActivated": false,
+        "minimumPrice": 0.0
+      }
+    }
+  ]
+}

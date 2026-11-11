@@ -1,0 +1,226 @@
+{
+  "peluche_reyes_magos": {
+    "groups": [],
+    "title": "ROCKING GIFTS Peluche Reyes Magos - Set de 3 Figuras Navideñas - Varios Tamaños",
+    "override": {
+      "308971DCI": [
+        "10 cm",
+        "N/A"
+      ],
+      "308967DCI": [
+        "16 cm",
+        "N/A"
+      ],
+      "308968DCI": [
+        "20 cm",
+        "N/A"
+      ],
+      "308969DCI": [
+        "30 cm",
+        "N/A"
+      ],
+      "308970DCI": [
+        "50 cm",
+        "N/A"
+      ],
+      "308972DCI": [
+        "9 cm",
+        "N/A"
+      ],
+      "308973DCI": [
+        "23 cm",
+        "N/A"
+      ],
+      "308974DCI": [
+        "40 cm",
+        "N/A"
+      ],
+      "314327DCI": [
+        "21 cm",
+        "Azul"
+      ],
+      "314328DCI": [
+        "15,5 cm",
+        "N/A"
+      ]
+    },
+    "only_override": true,
+    "excluded": []
+  },
+  "decoracion_reyes_magos": {
+    "groups": [],
+    "title": "ROCKING GIFTS Decoración Reyes Magos - Colección Navideña",
+    "override": {
+      "21821243DCI": [
+        "23 cm",
+        "N/A"
+      ],
+      "21821245DCI": [
+        "8,5 cm",
+        "N/A"
+      ],
+      "21821248DCI": [
+        "19,5 cm",
+        "N/A"
+      ],
+      "21821249DCI": [
+        "10 cm",
+        "N/A"
+      ],
+      "21821250DCI": [
+        "6,5 cm",
+        "N/A"
+      ],
+      "21821254DCI": [
+        "45 cm",
+        "N/A"
+      ],
+      "2297133DCI": [
+        "28.7 cm",
+        "N/A"
+      ],
+      "2297134DCI": [
+        "28.7 cm",
+        "N/A"
+      ],
+      "2466431DCI": [
+        "31 cm",
+        "N/A"
+      ],
+      "2466432DCI": [
+        "14 cm",
+        "N/A"
+      ],
+      "2714586DCI": [
+        "12 cm",
+        "N/A"
+      ],
+      "2889320DCI": [
+        "4,45 cm",
+        "N/A"
+      ],
+      "308967DCI": [
+        "16 cm",
+        "N/A"
+      ],
+      "308968DCI": [
+        "20 cm",
+        "N/A"
+      ],
+      "308969DCI": [
+        "30 cm",
+        "N/A"
+      ],
+      "308970DCI": [
+        "50 cm",
+        "N/A"
+      ]
+    },
+    "only_override": true,
+    "excluded": []
+  },
+  "calcetin_reyes_magos": {
+    "groups": [],
+    "title": "ROCKING GIFTS Calcetines Reyes Magos - Diseño Navideño - Varias Tallas",
+    "override": {
+      "27761200DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "27761201DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "27761202DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "27761197DCI": [
+        "19 cm",
+        "N/A"
+      ],
+      "311653DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "3067406DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "3067407DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "3067408DCI": [
+        "N/A",
+        "Multicolor"
+      ],
+      "3067412DCI": [
+        "N/A",
+        "N/A"
+      ]
+    },
+    "only_override": true,
+    "excluded": []
+  },
+  "peluche_sant_jordi": {
+    "groups": [],
+    "title": "ROCKING GIFTS Peluche Sant Jordi - Personajes Tradicionales - Varios Tamaños",
+    "override": {
+      "212585DCI": [
+        "15 cm",
+        "N/A"
+      ],
+      "212586DCI": [
+        "30 cm",
+        "N/A"
+      ],
+      "308963DCI": [
+        "18 cm",
+        "Rosa"
+      ]
+    },
+    "only_override": true,
+    "excluded": []
+  },
+  "calcetin_navideno": {
+    "groups": [],
+    "title": "ROCKING GIFTS Calcetines Navideños - Diseños Festivos - Varias Tallas",
+    "override": {
+      "27761204DCI": [
+        "19 cm",
+        "N/A"
+      ],
+      "3067399DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "3067400DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "3067401DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "3067402DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "311634DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "311641DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "311645DCI": [
+        "N/A",
+        "N/A"
+      ]
+    },
+    "only_override": true,
+    "excluded": []
+  }
+}

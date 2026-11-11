@@ -1,0 +1,22 @@
+{
+ "elefante": {
+  "groups": [
+   "VAR-005",
+   "VAR-141",
+   "VAR-323"
+  ],
+  "parent_sku": "PARENT-ELEFANTE",
+  "title": "ROCKING GIFTS Figura Decorativa de Elefante Resina - Varios Tamaños y Colores"
+ },
+ "tortuga": {
+  "groups": [
+   "VAR-007",
+   "VAR-142"
+  ],
+  "parent_sku": "PARENT-TORTUGA",
+  "title": "ROCKING GIFTS Figura Decorativa Tortuga Marina Resina - Varios Tamaños y Colores",
+  "excluded": [
+   "37882SGI"
+  ]
+ }
+}

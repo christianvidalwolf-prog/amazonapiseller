@@ -285,7 +285,7 @@ def process_csv(csv_path: str, country: Optional[str] = None, dry_run: bool = Fa
             from price_overrides import load_manual_prices
             manual = load_manual_prices()
         except Exception as e:
-            log(f"⚠️ No se pudieron cargar los precios del panel; se aplican todos los del CSV: {e}")
+            raise RuntimeError("No se pudieron cargar los precios manuales; se cancela el paso de precios fijos para no sobrescribirlos") from e
 
     campaign = load_active_price_campaign()
     if campaign:

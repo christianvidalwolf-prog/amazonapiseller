@@ -1,0 +1,254 @@
+{
+ "v012": {
+  "groups": [
+   "VAR-012"
+  ],
+  "title": "ROCKING GIFTS Bandeja Decorativa Cerámica Forma de Pez - Varios Tamaños y Colores"
+ },
+ "v011": {
+  "groups": [
+   "VAR-011",
+   "VAR-056",
+   "VAR-140",
+   "VAR-255"
+  ],
+  "title": "ROCKING GIFTS Figura Decorativa Búho de Resina - Varios Tamaños y Colores",
+  "excluded": []
+ },
+ "v018": {
+  "groups": [
+   "VAR-018"
+  ],
+  "title": "ROCKING GIFTS Figura Decorativa Gato de Resina - Varios Tamaños y Colores",
+  "excluded": [
+   "37599SGI",
+   "37875SGI"
+  ]
+ },
+ "v020": {
+  "groups": [
+   "VAR-020"
+  ],
+  "title": "ROCKING GIFTS Jarrón Decorativo Limones de Dolomita - Varios Tamaños y Colores"
+ },
+ "v016": {
+  "groups": [
+   "VAR-016",
+   "VAR-392"
+  ],
+  "title": "ROCKING GIFTS Figura Decorativa Gallo de Resina - Varios Tamaños y Colores",
+  "excluded": []
+ },
+ "v024": {
+  "groups": [
+   "VAR-024"
+  ],
+  "title": "ROCKING GIFTS Bandeja Decorativa Madera de Mango - Varios Tamaños y Diseños"
+ },
+ "v029": {
+  "groups": [
+   "VAR-029"
+  ],
+  "title": "ROCKING GIFTS Plato Decorativo Mariposas de Vidrio - Varios Tamaños"
+ },
+ "v025": {
+  "groups": [
+   "VAR-025"
+  ],
+  "title": "ROCKING GIFTS Pisapapel Tortuga de Vidrio - Varios Tamaños y Colores"
+ },
+ "v026": {
+  "groups": [
+   "VAR-026"
+  ],
+  "title": "ROCKING GIFTS Pisapapel Pulpo de Vidrio - Varios Tamaños y Colores"
+ },
+ "v027": {
+  "groups": [
+   "VAR-027"
+  ],
+  "title": "ROCKING GIFTS Figura Decorativa Gatos de Resina - Varios Tamaños y Diseños"
+ },
+ "v035": {
+  "groups": [
+   "VAR-035"
+  ],
+  "title": "ROCKING GIFTS Figura Decorativa Bruja de Resina - Varios Tamaños y Diseños"
+ },
+ "v036": {
+  "groups": [
+   "VAR-036",
+   "VAR-233"
+  ],
+  "title": "ROCKING GIFTS Lagartija Decorativa de Pared en Resina - Varios Tamaños y Colores"
+ },
+ "v037": {
+  "groups": [
+   "VAR-037"
+  ],
+  "title": "ROCKING GIFTS Colgante Decorativo de Conchas de Capiz - Varios Tamaños y Colores",
+  "excluded": [
+   "38956SGI",
+   "38960SGI"
+  ]
+ },
+ "v040": {
+  "groups": [
+   "VAR-040"
+  ],
+  "title": "ROCKING GIFTS Plato Decorativo Flores de Gres - Varios Tamaños y Diseños"
+ },
+ "v033": {
+  "groups": [
+   "VAR-033"
+  ],
+  "title": "ROCKING GIFTS Coral Decorativo de Resina - Varios Tamaños y Colores"
+ },
+ "bulldog": {
+  "groups": [
+   "VAR-004",
+   "VAR-034",
+   "VAR-226",
+   "VAR-227",
+   "VAR-313",
+   "VAR-333"
+  ],
+  "parent_sku": "PARENT-BULLDOG",
+  "title": "ROCKING GIFTS Figura Bulldog Francés Resina - Varios Tamaños y Colores",
+  "excluded": [
+   "33183SGI",
+   "37956SGI"
+  ]
+ },
+ "v038": {
+  "groups": [
+   "VAR-038"
+  ],
+  "title": "ROCKING GIFTS Móvil Colgante de Conchas de Capiz - Varios Tamaños y Colores",
+  "child_extra": {
+   "eu_toys_safety_directive_age_warning": [
+    {
+     "value": "no_warning_applicable"
+    }
+   ],
+   "eu_toys_safety_directive_warning": [
+    {
+     "value": "no_warning_applicable"
+    }
+   ]
+  }
+ },
+ "v032": {
+  "groups": [
+   "VAR-032"
+  ],
+  "title": "ROCKING GIFTS Figura San Miguel Arcángel de Resina - Varios Tamaños y Acabados"
+ },
+ "v043": {
+  "groups": [
+   "VAR-043",
+   "VAR-055"
+  ],
+  "title": "ROCKING GIFTS Figura Decorativa Ganesha de Resina - Varios Tamaños y Colores"
+ },
+ "v047": {
+  "groups": [
+   "VAR-047"
+  ],
+  "title": "ROCKING GIFTS Furgoneta Decorativa Vintage de Metal - Varios Tamaños"
+ },
+ "v048": {
+  "groups": [
+   "VAR-048"
+  ],
+  "title": "ROCKING GIFTS Figura Decorativa Gallina de Resina - Varios Tamaños y Colores"
+ },
+ "v051": {
+  "groups": [
+   "VAR-051"
+  ],
+  "title": "ROCKING GIFTS Colgante de Pared Peces de Madera - Varios Tamaños y Colores"
+ },
+ "v045": {
+  "groups": [
+   "VAR-045"
+  ],
+  "title": "ROCKING GIFTS Figura Decorativa Tortuga de Resina - Varios Tamaños y Diseños"
+ },
+ "v049": {
+  "groups": [
+   "VAR-049"
+  ],
+  "title": "ROCKING GIFTS Figura Decorativa Don Quijote de Resina - Varios Tamaños y Acabados"
+ },
+ "v050": {
+  "groups": [
+   "VAR-050"
+  ],
+  "title": "ROCKING GIFTS Figura Don Quijote a Caballo de Resina - Varios Tamaños y Acabados"
+ },
+ "v054": {
+  "groups": [
+   "VAR-054"
+  ],
+  "title": "ROCKING GIFTS Colgante Decorativo Gatos de Metal - Varios Modelos",
+  "excluded": [
+   "36124SGI",
+   "36126SGI"
+  ]
+ },
+ "v063": {
+  "groups": [
+   "VAR-063"
+  ],
+  "title": "ROCKING GIFTS Figura Decorativa Perro Cachorro de Resina - Varios Tamaños y Razas"
+ },
+ "v066": {
+  "groups": [
+   "VAR-066"
+  ],
+  "title": "ROCKING GIFTS Jarrón Decorativo de Metal - Varios Tamaños y Colores"
+ },
+ "v067": {
+  "groups": [
+   "VAR-067"
+  ],
+  "title": "ROCKING GIFTS Figura Decorativa Moto Scooter Vintage de Metal - Varios Tamaños y Colores"
+ },
+ "v068": {
+  "groups": [
+   "VAR-068"
+  ],
+  "title": "ROCKING GIFTS Bandeja Madera de Mango Om Mandala - Varios Tamaños"
+ },
+ "v073": {
+  "groups": [
+   "VAR-073"
+  ],
+  "title": "ROCKING GIFTS Bandeja Madera de Mango Sol y Luna - Varios Tamaños"
+ },
+ "v074": {
+  "groups": [
+   "VAR-074",
+   "VAR-133"
+  ],
+  "title": "ROCKING GIFTS Botella de Perfume Decorativa de Vidrio - Varios Tamaños y Colores",
+  "excluded": []
+ },
+ "v076": {
+  "groups": [
+   "VAR-076"
+  ],
+  "title": "ROCKING GIFTS Jarrón Decorativo Metal Limones y Aceitunas - Varios Tamaños"
+ },
+ "v077": {
+  "groups": [
+   "VAR-077",
+   "VAR-334"
+  ],
+  "title": "ROCKING GIFTS Figura Decorativa Toro Mosaico de Resina - Varios Tamaños",
+  "excluded": [
+   "37945SGI"
+  ]
+ }
+}

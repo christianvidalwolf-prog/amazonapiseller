@@ -1,0 +1,13 @@
+{
+  "lastAgent": "agent-local-805ca32f-8569-42cd-aaa9-c6a0c874be7d",
+  "sessionsByServer": {
+    "local:/Users/christianvidalwolf/.letta/lc-local-backend": {
+      "agentId": "agent-local-805ca32f-8569-42cd-aaa9-c6a0c874be7d",
+      "conversationId": "local-conv-2"
+    }
+  },
+  "lastSession": {
+    "agentId": "agent-local-805ca32f-8569-42cd-aaa9-c6a0c874be7d",
+    "conversationId": "local-conv-2"
+  }
+}

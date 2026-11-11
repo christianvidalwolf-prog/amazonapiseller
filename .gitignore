@@ -40,3 +40,6 @@ logs_replicate/
 
 # Informes diarios de Amazon Ads (datos de negocio, generados cada día)
 informes-ads/
+
+backend/coverage/
+.backup-*/

@@ -1,0 +1,383 @@
+{
+  "created": "2026-10-14T15:22:09.681407+00:00",
+  "markets": {
+    "ES": {
+      "marketplace": "A1RKKUPIHCS9HS",
+      "currency": "EUR",
+      "reportId": "1124248020740",
+      "reportStatus": "DONE",
+      "plan": "/Users/christianvidalwolf/AMAZON AWS SP-API/business_price_plan_ES.json",
+      "count": 28486,
+      "skipped": 1356,
+      "columns": [
+        "item-name",
+        "item-description",
+        "listing-id",
+        "seller-sku",
+        "price",
+        "quantity",
+        "open-date",
+        "image-url",
+        "item-is-marketplace",
+        "product-id-type",
+        "zshop-shipping-fee",
+        "item-note",
+        "item-condition",
+        "zshop-category1",
+        "zshop-browse-path",
+        "zshop-storefront-feature",
+        "asin1",
+        "asin2",
+        "asin3",
+        "will-ship-internationally",
+        "expedited-shipping",
+        "zshop-boldface",
+        "product-id",
+        "bid-for-featured-placement",
+        "add-delete",
+        "pending-quantity",
+        "fulfillment-channel",
+        "merchant-shipping-group",
+        "status",
+        "Minimum order quantity",
+        "Sell remainder"
+      ],
+      "feeds": {
+        "0": {
+          "feedId": "1124253020740",
+          "count": 10000,
+          "status": "DONE",
+          "result": "/Users/christianvidalwolf/AMAZON AWS SP-API/business_price_result_ES_0.json",
+          "summary": {
+            "errors": 0,
+            "warnings": 0,
+            "messagesProcessed": 10000,
+            "messagesAccepted": 10000,
+            "messagesInvalid": 0
+          }
+        },
+        "10000": {
+          "feedId": "1124254020740",
+          "count": 10000,
+          "status": "DONE",
+          "result": "/Users/christianvidalwolf/AMAZON AWS SP-API/business_price_result_ES_10000.json",
+          "summary": {
+            "errors": 0,
+            "warnings": 0,
+            "messagesProcessed": 10000,
+            "messagesAccepted": 10000,
+            "messagesInvalid": 0
+          }
+        },
+        "20000": {
+          "feedId": "1124255020740",
+          "count": 8486,
+          "status": "DONE",
+          "result": "/Users/christianvidalwolf/AMAZON AWS SP-API/business_price_result_ES_20000.json",
+          "summary": {
+            "errors": 0,
+            "warnings": 0,
+            "messagesProcessed": 8486,
+            "messagesAccepted": 8486,
+            "messagesInvalid": 0
+          }
+        }
+      }
+    },
+    "DE": {
+      "marketplace": "A1PA6795UKMFR9",
+      "currency": "EUR",
+      "reportId": "1124249020740",
+      "reportStatus": "DONE",
+      "plan": "/Users/christianvidalwolf/AMAZON AWS SP-API/business_price_plan_DE.json",
+      "count": 31110,
+      "skipped": 813,
+      "columns": [
+        "item-name",
+        "item-description",
+        "listing-id",
+        "seller-sku",
+        "price",
+        "quantity",
+        "open-date",
+        "image-url",
+        "item-is-marketplace",
+        "product-id-type",
+        "zshop-shipping-fee",
+        "item-note",
+        "item-condition",
+        "zshop-category1",
+        "zshop-browse-path",
+        "zshop-storefront-feature",
+        "asin1",
+        "asin2",
+        "asin3",
+        "will-ship-internationally",
+        "expedited-shipping",
+        "zshop-boldface",
+        "product-id",
+        "bid-for-featured-placement",
+        "add-delete",
+        "pending-quantity",
+        "fulfillment-channel",
+        "merchant-shipping-group",
+        "status",
+        "Minimum order quantity",
+        "Sell remainder"
+      ],
+      "feeds": {
+        "0": {
+          "feedId": "1124256020740",
+          "count": 10000,
+          "status": "DONE",
+          "result": "/Users/christianvidalwolf/AMAZON AWS SP-API/business_price_result_DE_0.json",
+          "summary": {
+            "errors": 0,
+            "warnings": 0,
+            "messagesProcessed": 10000,
+            "messagesAccepted": 10000,
+            "messagesInvalid": 0
+          }
+        },
+        "10000": {
+          "feedId": "1124257020740",
+          "count": 10000,
+          "status": "DONE",
+          "result": "/Users/christianvidalwolf/AMAZON AWS SP-API/business_price_result_DE_10000.json",
+          "summary": {
+            "errors": 0,
+            "warnings": 0,
+            "messagesProcessed": 10000,
+            "messagesAccepted": 10000,
+            "messagesInvalid": 0
+          }
+        },
+        "20000": {
+          "feedId": "1124258020740",
+          "count": 10000,
+          "status": "DONE",
+          "result": "/Users/christianvidalwolf/AMAZON AWS SP-API/business_price_result_DE_20000.json",
+          "summary": {
+            "errors": 0,
+            "warnings": 0,
+            "messagesProcessed": 10000,
+            "messagesAccepted": 10000,
+            "messagesInvalid": 0
+          }
+        },
+        "30000": {
+          "feedId": "1124259020740",
+          "count": 1110,
+          "status": "DONE",
+          "result": "/Users/christianvidalwolf/AMAZON AWS SP-API/business_price_result_DE_30000.json",
+          "summary": {
+            "errors": 0,
+            "warnings": 0,
+            "messagesProcessed": 1110,
+            "messagesAccepted": 1110,
+            "messagesInvalid": 0
+          }
+        }
+      }
+    },
+    "FR": {
+      "marketplace": "A13V1IB3VIYZZH",
+      "currency": "EUR",
+      "reportId": "1124250020740",
+      "reportStatus": "DONE",
+      "plan": "/Users/christianvidalwolf/AMAZON AWS SP-API/business_price_plan_FR.json",
+      "count": 30567,
+      "skipped": 1199,
+      "columns": [
+        "item-name",
+        "listing-id",
+        "seller-sku",
+        "price",
+        "quantity",
+        "open-date",
+        "product-id-type",
+        "item-note",
+        "item-condition",
+        "will-ship-internationally",
+        "expedited-shipping",
+        "product-id",
+        "pending-quantity",
+        "fulfillment-channel",
+        "merchant-shipping-group",
+        "status",
+        "Minimum order quantity",
+        "Sell remainder"
+      ],
+      "feeds": {
+        "0": {
+          "feedId": "1124260020740",
+          "count": 10000,
+          "status": "DONE",
+          "result": "/Users/christianvidalwolf/AMAZON AWS SP-API/business_price_result_FR_0.json",
+          "summary": {
+            "errors": 0,
+            "warnings": 0,
+            "messagesProcessed": 10000,
+            "messagesAccepted": 10000,
+            "messagesInvalid": 0
+          }
+        },
+        "10000": {
+          "feedId": "1124269020740",
+          "count": 10000,
+          "status": "DONE",
+          "result": "/Users/christianvidalwolf/AMAZON AWS SP-API/business_price_result_FR_10000.json",
+          "summary": {
+            "errors": 0,
+            "warnings": 0,
+            "messagesProcessed": 10000,
+            "messagesAccepted": 10000,
+            "messagesInvalid": 0
+          }
+        },
+        "20000": {
+          "feedId": "1124272020740",
+          "count": 10000,
+          "status": "DONE",
+          "result": "/Users/christianvidalwolf/AMAZON AWS SP-API/business_price_result_FR_20000.json",
+          "summary": {
+            "errors": 0,
+            "warnings": 0,
+            "messagesProcessed": 10000,
+            "messagesAccepted": 10000,
+            "messagesInvalid": 0
+          }
+        },
+        "30000": {
+          "feedId": "1124273020740",
+          "count": 567,
+          "status": "DONE",
+          "result": "/Users/christianvidalwolf/AMAZON AWS SP-API/business_price_result_FR_30000.json",
+          "summary": {
+            "errors": 0,
+            "warnings": 0,
+            "messagesProcessed": 567,
+            "messagesAccepted": 567,
+            "messagesInvalid": 0
+          }
+        }
+      }
+    },
+    "IT": {
+      "marketplace": "APJ6JRA9NG5V4",
+      "currency": "EUR",
+      "reportId": "1124251020740",
+      "reportStatus": "DONE",
+      "plan": "/Users/christianvidalwolf/AMAZON AWS SP-API/business_price_plan_IT.json",
+      "count": 25735,
+      "skipped": 1193,
+      "columns": [
+        "item-name",
+        "item-description",
+        "listing-id",
+        "seller-sku",
+        "price",
+        "quantity",
+        "open-date",
+        "image-url",
+        "item-is-marketplace",
+        "product-id-type",
+        "zshop-shipping-fee",
+        "item-note",
+        "item-condition",
+        "zshop-category1",
+        "zshop-browse-path",
+        "zshop-storefront-feature",
+        "asin1",
+        "asin2",
+        "asin3",
+        "will-ship-internationally",
+        "expedited-shipping",
+        "zshop-boldface",
+        "product-id",
+        "bid-for-featured-placement",
+        "add-delete",
+        "pending-quantity",
+        "fulfillment-channel",
+        "merchant-shipping-group",
+        "status",
+        "Minimum order quantity",
+        "Sell remainder"
+      ],
+      "feeds": {
+        "0": {
+          "feedId": "1124275020740",
+          "count": 10000,
+          "status": "DONE",
+          "result": "/Users/christianvidalwolf/AMAZON AWS SP-API/business_price_result_IT_0.json",
+          "summary": {
+            "errors": 0,
+            "warnings": 0,
+            "messagesProcessed": 10000,
+            "messagesAccepted": 10000,
+            "messagesInvalid": 0
+          }
+        },
+        "10000": {
+          "feedId": "1124278020740",
+          "count": 10000,
+          "status": "IN_PROGRESS"
+        },
+        "20000": {
+          "feedId": "1124281020740",
+          "count": 5735,
+          "status": "IN_QUEUE"
+        }
+      }
+    },
+    "GB": {
+      "marketplace": "A1F83G8C2ARO7P",
+      "currency": "GBP",
+      "reportId": "1124252020740",
+      "reportStatus": "DONE",
+      "plan": "/Users/christianvidalwolf/AMAZON AWS SP-API/business_price_plan_GB.json",
+      "count": 90,
+      "skipped": 13,
+      "columns": [
+        "item-name",
+        "item-description",
+        "listing-id",
+        "seller-sku",
+        "price",
+        "quantity",
+        "open-date",
+        "image-url",
+        "item-is-marketplace",
+        "product-id-type",
+        "zshop-shipping-fee",
+        "item-note",
+        "item-condition",
+        "zshop-category1",
+        "zshop-browse-path",
+        "zshop-storefront-feature",
+        "asin1",
+        "asin2",
+        "asin3",
+        "will-ship-internationally",
+        "expedited-shipping",
+        "zshop-boldface",
+        "product-id",
+        "bid-for-featured-placement",
+        "add-delete",
+        "pending-quantity",
+        "fulfillment-channel",
+        "merchant-shipping-group",
+        "status",
+        "Minimum order quantity",
+        "Sell remainder"
+      ],
+      "feeds": {
+        "0": {
+          "feedId": "1124282020740",
+          "count": 90,
+          "status": "IN_QUEUE"
+        }
+      }
+    }
+  }
+}

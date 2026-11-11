@@ -1,0 +1,30 @@
+{
+  "peluche_gato": {
+    "groups": [],
+    "title": "ROCKING GIFTS Peluche Gato - Suave y Decorativo - Varios Modelos",
+    "override": {
+      "26631282DCI": [
+        "5.5 cm",
+        "N/A"
+      ],
+      "26631283DCI": [
+        "12 cm",
+        "N/A"
+      ],
+      "26631284DCI": [
+        "0,90 cm",
+        "N/A"
+      ],
+      "2714356DCI": [
+        "25 cm",
+        "N/A"
+      ],
+      "308966DCI": [
+        "13 cm",
+        "Gris"
+      ]
+    },
+    "only_override": true,
+    "excluded": []
+  }
+}

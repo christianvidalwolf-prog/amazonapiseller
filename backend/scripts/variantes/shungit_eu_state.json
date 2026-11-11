@@ -1,0 +1,8695 @@
+{
+ "fam": [
+  "10228RGVC",
+  "1884VCFBA",
+  "1885VCFBA",
+  "2064VCFBA",
+  "2184RGVC",
+  "3010RGVC",
+  "4725RGVC",
+  "4728RGVC",
+  "4729RGVC",
+  "7097RGVC",
+  "7098RGVC",
+  "7099RGVC",
+  "7277VCFBA",
+  "7279RGVC",
+  "7490RGVC",
+  "7495RGVC",
+  "10226RGVC",
+  "10227RGVC",
+  "10229RGVC",
+  "11207RGVC",
+  "11212RGVC",
+  "11214RGVC",
+  "11217RGVC",
+  "11218RGVC",
+  "1883VCFBA",
+  "2180VCFBA",
+  "4099RGVC",
+  "4689RGVC",
+  "4693RGVC",
+  "4726RGVC",
+  "5098RGVC",
+  "7278RGVC",
+  "17385VCI",
+  "17259VCI",
+  "17262VCI",
+  "17276VCI",
+  "17277VCI",
+  "17279VCI",
+  "17660VCI",
+  "17661VCI",
+  "17662VCI",
+  "17663VCI",
+  "17669VCI",
+  "17704VCI",
+  "10224VCI",
+  "4727VCI",
+  "5121VCI",
+  "7917VC",
+  "8426VC",
+  "10223VC",
+  "10225VC",
+  "1886VC"
+ ],
+ "state": {
+  "DE|colganteshungit": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0BW18SDZJ",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Shungit Anhänger Shungit, Shungit Original Mineralien und Kristall",
+   "style": null,
+   "color": null,
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "parent"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "childSkus": [
+        "2179VCFBA",
+        "2064VCFBA",
+        "1885VCFBA",
+        "1883VCFBA",
+        "4099VCFBA"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 12,
+   "issues": [
+    [
+     "18429",
+     "WARNING"
+    ],
+    [
+     "8016",
+     "WARNING"
+    ]
+   ]
+  },
+  "DE|10228RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZX35VX",
+   "status": [
+    "DISCOVERABLE",
+    "BUYABLE"
+   ],
+   "title": "ROCKING GIFTS Shungit Hand Hopi Anhänger",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Hopi-Hand",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "DE|1884VCFBA": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B00K59TYSU",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Shungption Circle -Anhänger, Shungit, Shungita, Schutz, Natürliche",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": [
+    {
+     "name": "STYLE"
+    }
+   ],
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 12,
+   "issues": []
+  },
+  "DE|1885VCFBA": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B00K59YIJU",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Shungite Shungit Dreieck Anhänger, Shungita, Rechteck, Schutz, Nat",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Dreieck",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungit"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungit",
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 28,
+   "issues": []
+  },
+  "DE|2064VCFBA": {
+   "http": 200,
+   "pt": "NECKLACE",
+   "asin": "B00KAIYA7Q",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Shungit -Pendelanhänger, Shungita, authentisch, Mineralien und Kri",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Pendel",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungit"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungit",
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 23,
+   "issues": [
+    [
+     "18448",
+     "WARNING"
+    ]
+   ]
+  },
+  "DE|2184RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZY6YXM",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Shungit Shungit Shungit, Original Mineralien und Kristalle, energe",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Donut",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "DE|3010RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZXXZJV",
+   "status": [
+    "DISCOVERABLE",
+    "BUYABLE"
+   ],
+   "title": "ROCKING GIFTS Shungit Shungit Shungit, Original Mineralien und Kristalle, energe",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Shungit kristallisiert",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 18,
+   "issues": []
+  },
+  "DE|4725RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZYYKNQ",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Schungit Schungit Anhänger, Schungit Original Mineralien und Krist",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Halbkreis",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "DE|4728RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZXJG9P",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "Shungit Anhänger Kleiner Kreis - Schutz vor negativer Energie Balance Wohlbefind",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Kleiner Kreis",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 20,
+   "issues": [
+    [
+     "8541",
+     "ERROR"
+    ],
+    [
+     "100581",
+     "ERROR"
+    ],
+    [
+     "100526",
+     "WARNING"
+    ],
+    [
+     "100581",
+     "ERROR"
+    ]
+   ]
+  },
+  "DE|4729RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZYQLCQ",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Shungit Shungit Shungit, Original Mineralien und Kristalle, energe",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Weibliches Dreieck",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 18,
+   "issues": []
+  },
+  "DE|7097RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZWQFL5",
+   "status": [
+    "DISCOVERABLE",
+    "BUYABLE"
+   ],
+   "title": "ROCKING GIFTS Shungit Blume des großen Lebens Anhänger",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Blume des Lebens",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "DE|7098RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZXHNP3",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Shungit Baum des großen Lebens Anhänger",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Baum des Lebens",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 18,
+   "issues": []
+  },
+  "DE|7099RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZX5FV6",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Großer Anhänger von Shungit",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Großer Donut",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 21,
+   "issues": [
+    [
+     "100622",
+     "WARNING"
+    ]
+   ]
+  },
+  "DE|7277VCFBA": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B09XBVBBN1",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "Rocking Gifts Anhänger Donut Shungit klein, Shungite, Schutz, Natur, Mineralien ",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": [
+    {
+     "name": "STYLE_NAME"
+    }
+   ],
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 14,
+   "issues": []
+  },
+  "DE|7279RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZX7C2P",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Kleine Blume des Lebens Shungit Anhänger",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Blume des Lebens I",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": [
+    [
+     "100526",
+     "WARNING"
+    ],
+    [
+     "100622",
+     "WARNING"
+    ]
+   ]
+  },
+  "DE|7490RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZY2RMY",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Shungit Shungit Shungit, Original Mineralien und Kristalle, energe",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Olive",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 20,
+   "issues": []
+  },
+  "DE|7495RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZW8KMQ",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Shungit Shungit Shungit, Original Mineralien und Kristalle, energe",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Halbmond",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 23,
+   "issues": [
+    [
+     "100622",
+     "WARNING"
+    ]
+   ]
+  },
+  "DE|10226RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZXM4BL",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Schungit Schungit Anhänger, Schungit Original Mineralien und Krist",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Om",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "DE|10227RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZX6H7W",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Schungit Schungit Anhänger, Schungit Original Mineralien und Krist",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Triskel",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "DE|10229RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZZSZWL",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Schungit Schungit Anhänger, Schungit Original Mineralien und Krist",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Lotusblume",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": [
+    [
+     "100526",
+     "WARNING"
+    ]
+   ]
+  },
+  "DE|11207RGVC": {
+   "http": 200,
+   "pt": null,
+   "asin": null,
+   "status": null,
+   "title": "",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": [
+    {
+     "name": "STYLE"
+    }
+   ],
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 7,
+   "issues": [
+    [
+     "13013",
+     "ERROR"
+    ]
+   ]
+  },
+  "DE|11212RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZW8FKM",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Schungit Anhänger Geometrische Form",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Geometrische Form I",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "DE|11214RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZW2CJF",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Schungit Anhänger Geometrische Form",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Geometrische Form II",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "DE|11217RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZY5P59",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Schungit Anhänger Geometrische Form",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Geometrische Form III",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "DE|11218RGVC": {
+   "http": 200,
+   "pt": null,
+   "asin": null,
+   "status": null,
+   "title": "",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": [
+    {
+     "name": "STYLE"
+    }
+   ],
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 7,
+   "issues": [
+    [
+     "13013",
+     "ERROR"
+    ]
+   ]
+  },
+  "DE|1883VCFBA": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B00K59TXUY",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "Vives Cortada Anhänger Kreis gelocht Shungit",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Durchbohrter Kreis",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungit"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungit",
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 28,
+   "issues": [
+    [
+     "100528",
+     "WARNING"
+    ],
+    [
+     "100893",
+     "ERROR"
+    ],
+    [
+     "8541",
+     "ERROR"
+    ],
+    [
+     "100527",
+     "WARNING"
+    ]
+   ]
+  },
+  "DE|2180VCFBA": {
+   "http": 404
+  },
+  "DE|4099RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZY1T7F",
+   "status": [],
+   "title": "ROCKING GIFTS Shungit Shungit Shungit, Original Mineralien und Kristalle, energe",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Shungit Bitermined",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": [
+    [
+     "18027",
+     "ERROR"
+    ],
+    [
+     "100581",
+     "ERROR"
+    ]
+   ]
+  },
+  "DE|4689RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZXYNM5",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Shungit Shungit Shungit, Original Mineralien und Kristalle, energe",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Mond",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "DE|4693RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZZS335",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Kleiner Pendel Shungit Anhänger",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Kleines Pendel",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 21,
+   "issues": []
+  },
+  "DE|4726RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZYZFDH",
+   "status": [],
+   "title": "ROCKING GIFTS Shungit Shungit Shungit, Original Mineralien und Kristalle, energe",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Blatt",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": [
+    [
+     "18027",
+     "ERROR"
+    ],
+    [
+     "100526",
+     "WARNING"
+    ],
+    [
+     "100581",
+     "ERROR"
+    ],
+    [
+     "100622",
+     "WARNING"
+    ]
+   ]
+  },
+  "DE|5098RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZXF77L",
+   "status": [],
+   "title": "ROCKING GIFTS Shungit Herzanhänger, schützt und balanciert Energien, natürliches",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Herz",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 20,
+   "issues": [
+    [
+     "100581",
+     "ERROR"
+    ],
+    [
+     "18027",
+     "ERROR"
+    ],
+    [
+     "100581",
+     "ERROR"
+    ]
+   ]
+  },
+  "DE|7278RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZXPSVR",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Kleiner Baum des Lebens Shungit Anhänger",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Lebensbaum I",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 22,
+   "issues": []
+  },
+  "DE|17385VCI": {
+   "http": 200,
+   "pt": "HOME",
+   "asin": "B0GM1733D3",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Schungit-Spitzenanhänger, Naturstein, Energieschutz, 3,5 cm, Verwe",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "rel": [],
+   "nattr": 20,
+   "issues": []
+  },
+  "DE|17259VCI": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0GLZNQC6Y",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Schungit-Spitzenanhänger Schutz, Energieausgleich, Reinigung, Natu",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "rel": [],
+   "nattr": 20,
+   "issues": []
+  },
+  "DE|17262VCI": {
+   "http": 200,
+   "pt": "HOME",
+   "asin": "B0GLZW86C2",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Schungit-Anhänger „Auge des Horus“ 2 x 3,5 cm, Naturstein des Schu",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "rel": [],
+   "nattr": 20,
+   "issues": []
+  },
+  "DE|17276VCI": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0GLZRDVLJ",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Schungit-Unendlichkeitsknoten-Anhänger aus Messing für Energieausg",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "rel": [],
+   "nattr": 20,
+   "issues": []
+  },
+  "DE|17277VCI": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0GM11JYZQ",
+   "status": [
+    "DISCOVERABLE",
+    "BUYABLE"
+   ],
+   "title": "ROCKING GIFTS Schungit-Lebensbaum-Anhänger, Messing, Energie- und EMF-Schutz für",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "rel": [],
+   "nattr": 20,
+   "issues": []
+  },
+  "DE|17279VCI": {
+   "http": 200,
+   "pt": "HOME",
+   "asin": "B0GM1F2S7K",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Shungit-Triquetra-Anhänger, 2 x 3,5 cm, Messing, Badezimmer, Schut",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "rel": [],
+   "nattr": 20,
+   "issues": []
+  },
+  "DE|17660VCI": {
+   "http": 200,
+   "pt": "HOME",
+   "asin": "B0GLZSTMYJ",
+   "status": [
+    "DISCOVERABLE",
+    "BUYABLE"
+   ],
+   "title": "ROCKING GIFTS Schungit-Tropfenanhänger, 5 cm, Naturstein, Therapie, Meditation, ",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "rel": [],
+   "nattr": 20,
+   "issues": []
+  },
+  "DE|17661VCI": {
+   "http": 200,
+   "pt": "HOME",
+   "asin": "B0GM12C3KP",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Schungit-Rhombus-Anhänger, 2 x 5 cm, Naturstein aus Karelien, für ",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "rel": [],
+   "nattr": 20,
+   "issues": []
+  },
+  "DE|17662VCI": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0GLZY98N9",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Anhänger aus Schungit und karelischer Perle, 2 cm, Naturstein, The",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "rel": [],
+   "nattr": 20,
+   "issues": []
+  },
+  "DE|17663VCI": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0GM11JYZD",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Echter 3 cm großer Schungit-Linsenanhänger aus Karelien, Russland,",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "rel": [],
+   "nattr": 20,
+   "issues": []
+  },
+  "DE|17669VCI": {
+   "http": 200,
+   "pt": "HOME",
+   "asin": "B0GLZWNX1W",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS 3 cm Metatron-Schungit-Anhänger, natürlicher karelischer Stein für",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "rel": [],
+   "nattr": 20,
+   "issues": []
+  },
+  "DE|17704VCI": {
+   "http": 200,
+   "pt": "HOME",
+   "asin": "B0GLZSBTM2",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Zufälliger Schungit-Anhänger, Naturstein, Energiereinigung und Sch",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "rel": [],
+   "nattr": 20,
+   "issues": []
+  },
+  "DE|10224VCI": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0GLZSRWFL",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Anhänger „Blume des Lebens“ aus Schungit, Naturstein, 2–3,5 cm, Me",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "rel": [],
+   "nattr": 20,
+   "issues": []
+  },
+  "DE|4727VCI": {
+   "http": 200,
+   "pt": "HOME",
+   "asin": "B0DFZXSGQW",
+   "status": [],
+   "title": "ROCKING GIFTS Großer ovaler Shungit-Anhänger, Schutzenergie, Heilung, Gleichgewi",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 5,
+   "issues": [
+    [
+     "18320",
+     "ERROR"
+    ]
+   ]
+  },
+  "DE|5121VCI": {
+   "http": 200,
+   "pt": "HOME",
+   "asin": "B0DFZZ91HN",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Kleiner ovaler Shungit-Anhänger, EMF-Schutz, energetisierender Nat",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 12,
+   "issues": []
+  },
+  "DE|7917VC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B09X21X9JR",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Shungit Kreis Anhänger in 925 Sterling Silber",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 9,
+   "issues": []
+  },
+  "DE|8426VC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B09X22BKM5",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Horizontaler versilberter Shungit-Anhänger mit Bitmine",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 9,
+   "issues": []
+  },
+  "DE|10223VC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0BRYLBZ7G",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Cho Ku Rei Versilberter Shungit-Anhänger",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Cho Ku Rei",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungit2"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungit2"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 18,
+   "issues": []
+  },
+  "DE|10225VC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0BRYKSBQH",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Shungit Anhänger Samen des Lebens im Silberbad",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Saat des Lebens",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungit2"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungit2"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 19,
+   "issues": []
+  },
+  "DE|1886VC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B07796PYPC",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "Mineral Import Kettenanhänger Shungit-Trommelstein, mit Bohrung",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 14,
+   "issues": []
+  },
+  "DE|10208RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZY7N5R",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Shungit Shungit Shungit, Original Mineralien und Kristalle, energe",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Spitze",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "DE|10233RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZZQLFR",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Anhänger aus Harz mit Shungit Baum des Lebens",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Baum des Lebens II",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "DE|10253RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZY4M2L",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Schungit Schungit Anhänger, Schungit Original Mineralien und Krist",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Lebensbaum III",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "DE|10617RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZZ5NV3",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Shungit Anhänger, Original Mineralien und Kristalle, energetische ",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Spirale",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 20,
+   "issues": []
+  },
+  "DE|1886RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZXJ2FP",
+   "status": [
+    "DISCOVERABLE",
+    "BUYABLE"
+   ],
+   "title": "ROCKING GIFTS Shungit Shungit Shungit, Original Mineralien und Kristalle, energe",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "de_DE",
+     "value": "Gerollt",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A1PA6795UKMFR9",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "de_DE",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A1PA6795UKMFR9"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A1PA6795UKMFR9",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 22,
+   "issues": []
+  },
+  "FR|colganteshungit": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0BVW8SHWQ",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS SHUNGIT SHUNGIT Pendant, MINÉRAL Original ET SHUNGITE DE Cristal, ",
+   "style": null,
+   "color": null,
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "parent"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "childSkus": [
+        "2180VCFBA",
+        "2179VCFBA",
+        "2064VCFBA",
+        "1885VCFBA",
+        "1884VCFBA",
+        "1883VCFBA",
+        "1020CFS",
+        "1013CFSFBA",
+        "4099VCFBA",
+        "7277VCFBA",
+        "1886VCFBS"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 9,
+   "issues": [
+    [
+     "8803",
+     "WARNING"
+    ],
+    [
+     "18429",
+     "WARNING"
+    ]
+   ]
+  },
+  "FR|10228RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZX35VX",
+   "status": [
+    "DISCOVERABLE",
+    "BUYABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif en shungite main Hopi",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Main Hopi",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "FR|1884VCFBA": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B00K59TYSU",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS SHUNGption Circle Pendant, Shungite, Shungita, Protection, Natural",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Grand cercle",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungit"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "STYLE"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungit",
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 26,
+   "issues": []
+  },
+  "FR|1885VCFBA": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B00K59YIJU",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "Pendentif triangulaire en shungit",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Triangle",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungit"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungit",
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 26,
+   "issues": [
+    [
+     "90225",
+     "ERROR"
+    ],
+    [
+     "100527",
+     "WARNING"
+    ],
+    [
+     "100528",
+     "WARNING"
+    ]
+   ]
+  },
+  "FR|2064VCFBA": {
+   "http": 200,
+   "pt": "NECKLACE",
+   "asin": "B00KAIYA7Q",
+   "status": [
+    "DISCOVERABLE",
+    "BUYABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif Pendentif Shungite, Shungite, Authentique, Minéraux et C",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Pendule",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungit"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungit",
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 25,
+   "issues": [
+    [
+     "18448",
+     "WARNING"
+    ]
+   ]
+  },
+  "FR|2184RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZY6YXM",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif en shungite Shungita, Minéraux et Cristaux Originaux, Be",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Donut",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "FR|3010RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZXXZJV",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "Pendentif en Shungit Cristallisé - Énergie et Protection Naturelle, Minéral Orga",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Shungite cristallisée",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 18,
+   "issues": []
+  },
+  "FR|4725RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZYYKNQ",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif en shungite Shungita, Minéraux et Cristaux Originaux, Be",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Demi-cercle",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "FR|4728RGVC": {
+   "http": 200,
+   "pt": null,
+   "asin": null,
+   "status": null,
+   "title": "",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Petit cercle",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 20,
+   "issues": [
+    [
+     "90220",
+     "ERROR"
+    ],
+    [
+     "8541",
+     "ERROR"
+    ],
+    [
+     "13013",
+     "ERROR"
+    ]
+   ]
+  },
+  "FR|4729RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZYQLCQ",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif en shungite Shungita, Minéraux et Cristaux Originaux, Be",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Triangle féminin",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 18,
+   "issues": []
+  },
+  "FR|7097RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZWQFL5",
+   "status": [
+    "DISCOVERABLE",
+    "BUYABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif en Shungit Fleur de Vie Grande",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Fleur de vie",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "FR|7098RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZXHNP3",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif Shungite Arbre de Vie Grande",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Arbre de vie",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 18,
+   "issues": []
+  },
+  "FR|7099RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZX5FV6",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif donut grand en shungite",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Grand beignet",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 21,
+   "issues": []
+  },
+  "FR|7277VCFBA": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B09XBVBBN1",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Collier Donut Petit en Shungite - Taille 2,5 cm, Poids 7,5 g, Fil ",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Petit beignet",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungit"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "STYLE_NAME"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungit",
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 20,
+   "issues": []
+  },
+  "FR|7279RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZX7C2P",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif Shungit Petite Fleur de Vie",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Fleur de vie I",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": [
+    [
+     "100526",
+     "WARNING"
+    ],
+    [
+     "100622",
+     "WARNING"
+    ]
+   ]
+  },
+  "FR|7490RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZY2RMY",
+   "status": [
+    "DISCOVERABLE",
+    "BUYABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif Shungite Olive",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Olive",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 20,
+   "issues": []
+  },
+  "FR|7495RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZW8KMQ",
+   "status": [
+    "DISCOVERABLE",
+    "BUYABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif en shungite Shungita, Minéraux et Cristaux Originaux, Be",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Demi-lune",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 23,
+   "issues": []
+  },
+  "FR|10226RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZXM4BL",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif en shungite Shungita, Minéraux et Cristaux Originaux, Be",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Om",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "FR|10227RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZX6H7W",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif Shungite Shungite, Shungite original minéraux et cristau",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Triskel",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "FR|10229RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZZSZWL",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif en shungite Shungita, Minéraux et Cristaux Originaux, Be",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Fleur de lotus",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": [
+    [
+     "100526",
+     "WARNING"
+    ]
+   ]
+  },
+  "FR|11207RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZXMHPF",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif Shungit Forme Géométrique",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Forme géométrique",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "STYLE"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "FR|11212RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZW8FKM",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif Shungit Forme Géométrique",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Forme géométrique I",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "FR|11214RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZW2CJF",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif Shungit Forme Géométrique",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Forme géométrique II",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "FR|11217RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZY5P59",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif Shungit Forme Géométrique",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Forme géométrique III",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "FR|11218RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZW94P8",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif Shungit Forme Géométrique",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Forme géométrique IV",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "STYLE"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "FR|1883VCFBA": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B00K59TXUY",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Shungit Shungite, Shungita, Protection, Naturel, minéraux et pleur",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Cercle percé",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungit"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungit",
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 26,
+   "issues": [
+    [
+     "8541",
+     "ERROR"
+    ],
+    [
+     "100527",
+     "WARNING"
+    ]
+   ]
+  },
+  "FR|2180VCFBA": {
+   "http": 200,
+   "pt": "NECKLACE",
+   "asin": "B00K59X95O",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendant ovale Shungit Shungite, Shungita, Protection, Natural, Min",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Ovale",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungit"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "STYLE"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungit",
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 23,
+   "issues": [
+    [
+     "18448",
+     "WARNING"
+    ]
+   ]
+  },
+  "FR|4099RGVC": {
+   "http": 200,
+   "pt": null,
+   "asin": null,
+   "status": null,
+   "title": "",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Shungit biterminée",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": [
+    [
+     "13013",
+     "ERROR"
+    ],
+    [
+     "90220",
+     "ERROR"
+    ]
+   ]
+  },
+  "FR|4689RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZXYNM5",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif Shungite Shungite, Shungite Original Minéraux et Cristau",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Lune",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "FR|4693RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZZS335",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif Shungit Petit Pendule",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Petit pendule",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 21,
+   "issues": []
+  },
+  "FR|4726RGVC": {
+   "http": 200,
+   "pt": null,
+   "asin": null,
+   "status": null,
+   "title": "",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Feuille",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": [
+    [
+     "13013",
+     "ERROR"
+    ],
+    [
+     "90220",
+     "ERROR"
+    ]
+   ]
+  },
+  "FR|5098RGVC": {
+   "http": 200,
+   "pt": null,
+   "asin": null,
+   "status": null,
+   "title": "",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Cœur",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 20,
+   "issues": [
+    [
+     "13013",
+     "ERROR"
+    ],
+    [
+     "90220",
+     "ERROR"
+    ]
+   ]
+  },
+  "FR|7278RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZXPSVR",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif en shungit petit Arbre de vie",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Arbre de vie I",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 22,
+   "issues": []
+  },
+  "FR|17385VCI": {
+   "http": 200,
+   "pt": "HOME",
+   "asin": "B0GM1733D3",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif en Pointe de shungite, Pierre Naturelle, Protection éner",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "FR|17259VCI": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0GLZNQC6Y",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif en Pointe de shungite pour la Protection, l'équilibre et",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "FR|17262VCI": {
+   "http": 200,
+   "pt": "HOME",
+   "asin": "B0GLZW86C2",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif Œil d'Horus en shungite 2 x 3,5 cm, Pierre Naturelle de ",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "FR|17276VCI": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0GLZRDVLJ",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif nœud Infini en shungite et Laiton pour l'harmonisation é",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "FR|17277VCI": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0GM11JYZQ",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif Arbre de Vie en shungite, Laiton, Protection énergétique",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "FR|17279VCI": {
+   "http": 200,
+   "pt": "HOME",
+   "asin": "B0GM1F2S7K",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif Triquetra en Shungite 2 x 3,5 cm en Laiton, Protection p",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "FR|17660VCI": {
+   "http": 200,
+   "pt": "HOME",
+   "asin": "B0GLZSTMYJ",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif Goutte en shungite de 5 cm, Pierre Naturelle de Carélie ",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "FR|17661VCI": {
+   "http": 200,
+   "pt": "HOME",
+   "asin": "B0GM12C3KP",
+   "status": [
+    "DISCOVERABLE",
+    "BUYABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif Losange en shungite 2x5cm, Pierre Naturelle de Carélie, ",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "rel": [],
+   "nattr": 18,
+   "issues": []
+  },
+  "FR|17662VCI": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0GLZY98N9",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif en shungite Perle de Carélie 2 cm Pierre Naturelle Théra",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "FR|17663VCI": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0GM11JYZD",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Véritable Pendentif en lentille de shungite de 3 cm provenant de C",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "FR|17669VCI": {
+   "http": 200,
+   "pt": "HOME",
+   "asin": "B0GLZWNX1W",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif en shungite Metatron de 3 cm, Pierre Naturelle de Caréli",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "FR|17704VCI": {
+   "http": 200,
+   "pt": "HOME",
+   "asin": "B0GLZSBTM2",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif en shungite aléatoire, Pierre Naturelle, Purification én",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "FR|10224VCI": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0GLZSRWFL",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif Fleur de Vie en shungite, Pierre Naturelle, 2-3,5 cm, La",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "FR|4727VCI": {
+   "http": 200,
+   "pt": null,
+   "asin": null,
+   "status": null,
+   "title": "",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 5,
+   "issues": [
+    [
+     "13013",
+     "ERROR"
+    ],
+    [
+     "8058",
+     "ERROR"
+    ]
+   ]
+  },
+  "FR|5121VCI": {
+   "http": 200,
+   "pt": null,
+   "asin": null,
+   "status": null,
+   "title": "",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 12,
+   "issues": [
+    [
+     "8058",
+     "ERROR"
+    ],
+    [
+     "13013",
+     "ERROR"
+    ]
+   ]
+  },
+  "FR|7917VC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B09X21X9JR",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif Cercle de shungite en Argent Sterling 925",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 9,
+   "issues": []
+  },
+  "FR|8426VC": {
+   "http": 200,
+   "pt": null,
+   "asin": null,
+   "status": null,
+   "title": "",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 5,
+   "issues": [
+    [
+     "13013",
+     "ERROR"
+    ]
+   ]
+  },
+  "FR|10223VC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0BRYLBZ7G",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS SHUNGIT CHO KU REI Pendant en Salle de Bain en Argent",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Cho Ku Rei",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungit2"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungit2"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 22,
+   "issues": []
+  },
+  "FR|10225VC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0BRYKSBQH",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif Shungit Graine de Vie en Bain Argent",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Graine de vie",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungit2"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungit2"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 16,
+   "issues": []
+  },
+  "FR|1886VC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B07796PYPC",
+   "status": [
+    "BUYABLE"
+   ],
+   "title": "ROCKING GIFTS SHUNGIT ROLÉ PENDANT, MINÉRAUX SHANGITE NATURELS ET CRISTAUX POUR ",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [],
+   "nattr": 22,
+   "issues": [
+    [
+     "100588",
+     "ERROR"
+    ],
+    [
+     "18644",
+     "ERROR"
+    ]
+   ]
+  },
+  "FR|10208RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZY7N5R",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif Shungite Shungite, Shungite Original Minéraux et Cristau",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Pointe",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "FR|10233RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZZQLFR",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif en résine avec shungite arbre de vie",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Arbre de vie II",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "FR|10253RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZY4M2L",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif Shungite Shungite, Shungite original minéraux et cristau",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Arbre de vie III",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "FR|10617RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZZ5NV3",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif Shungite Shungite, Shungite original minéraux et cristau",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Spirale",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 20,
+   "issues": []
+  },
+  "FR|1886RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZXJ2FP",
+   "status": [
+    "DISCOVERABLE",
+    "BUYABLE"
+   ],
+   "title": "ROCKING GIFTS Pendentif en shungite Shungita, Minéraux et Cristaux Originaux, Be",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "fr_FR",
+     "value": "Roulé",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "A13V1IB3VIYZZH",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "fr_FR",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "A13V1IB3VIYZZH"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "A13V1IB3VIYZZH",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 22,
+   "issues": []
+  },
+  "IT|colganteshungit": {
+   "http": 404
+  },
+  "IT|10228RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZX35VX",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Mano Hopi",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Mano Hopi",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "IT|1884VCFBA": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B00K59TYSU",
+   "status": [
+    "DISCOVERABLE",
+    "BUYABLE"
+   ],
+   "title": "Shungit - Ciondolo circolare",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": [
+    {
+     "name": "STYLE"
+    }
+   ],
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 12,
+   "issues": []
+  },
+  "IT|1885VCFBA": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B00K59YIJU",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "Shungite Shungit Triangle Pendant, shungita, rettangolare, protezione, naturale,",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Triangolo",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 25,
+   "issues": []
+  },
+  "IT|2064VCFBA": {
+   "http": 200,
+   "pt": "NECKLACE",
+   "asin": "B00KAIYA7Q",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Shungit Pendulum Ciondolo, shungita, autentico, minerali e cristal",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Pendolo",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 27,
+   "issues": []
+  },
+  "IT|2184RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZY6YXM",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Shungita, Shungite Originale Minerali e Cristalli",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 10,
+   "issues": []
+  },
+  "IT|3010RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZXXZJV",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "Ciondolo Shungit Cristallizzato - Energia e Protezione Naturale, Minerale Biolog",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Shungite cristallizzata",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 18,
+   "issues": []
+  },
+  "IT|4725RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZYYKNQ",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Shungita, Shungite Originale Minerali e Cristalli",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Semicerchio",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "IT|4728RGVC": {
+   "http": 200,
+   "pt": null,
+   "asin": null,
+   "status": null,
+   "title": "",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Piccolo cerchio",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 20,
+   "issues": [
+    [
+     "13013",
+     "ERROR"
+    ],
+    [
+     "8541",
+     "ERROR"
+    ],
+    [
+     "90220",
+     "ERROR"
+    ]
+   ]
+  },
+  "IT|4729RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZYQLCQ",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Shungita, Shungite Originale Minerali e Cristalli",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Triangolo femminile",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 18,
+   "issues": []
+  },
+  "IT|7097RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZWQFL5",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Fiore della Vita Grande",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 10,
+   "issues": []
+  },
+  "IT|7098RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZXHNP3",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Albero della Vita Grande",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Albero della vita",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 18,
+   "issues": []
+  },
+  "IT|7099RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZX5FV6",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Ciambella Grande Shungit",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Ciambella grande",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 21,
+   "issues": [
+    [
+     "100622",
+     "WARNING"
+    ]
+   ]
+  },
+  "IT|7277VCFBA": {
+   "http": 404
+  },
+  "IT|7279RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZX7C2P",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Fiore della Vita Piccolo",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Fiore della vita I",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": [
+    [
+     "100526",
+     "WARNING"
+    ],
+    [
+     "100622",
+     "WARNING"
+    ]
+   ]
+  },
+  "IT|7490RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZY2RMY",
+   "status": [
+    "DISCOVERABLE",
+    "BUYABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Shungita, Shungite Originale Minerali e Cristalli",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Ulivo",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 20,
+   "issues": []
+  },
+  "IT|7495RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZW8KMQ",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Mezzaluna",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 16,
+   "issues": [
+    [
+     "100622",
+     "WARNING"
+    ]
+   ]
+  },
+  "IT|10226RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZXM4BL",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Shungita, Shungite Originale Minerali e Cristalli",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 10,
+   "issues": []
+  },
+  "IT|10227RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZX6H7W",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Shungita, Shungite Originale Minerali e Cristalli",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Triskel",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "IT|10229RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZZSZWL",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Shungita, Shungite Originale Minerali e Cristalli",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 10,
+   "issues": [
+    [
+     "100526",
+     "WARNING"
+    ]
+   ]
+  },
+  "IT|11207RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZXMHPF",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Forma Geometrica",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": [
+    {
+     "name": "STYLE"
+    }
+   ],
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 10,
+   "issues": []
+  },
+  "IT|11212RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZW8FKM",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Forma Geometrica",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Forma geometrica I",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "IT|11214RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZW2CJF",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Forma Geometrica",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 10,
+   "issues": []
+  },
+  "IT|11217RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZY5P59",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Forma Geometrica",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 10,
+   "issues": []
+  },
+  "IT|11218RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZW94P8",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Forma Geometrica",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": [
+    {
+     "name": "STYLE"
+    }
+   ],
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 10,
+   "issues": []
+  },
+  "IT|1883VCFBA": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B00K59TXUY",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Shungit shungite, shungita, Protezione, Naturale, minerali e piant",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Cerchio traforato",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 25,
+   "issues": [
+    [
+     "8541",
+     "ERROR"
+    ],
+    [
+     "100527",
+     "WARNING"
+    ],
+    [
+     "100528",
+     "WARNING"
+    ]
+   ]
+  },
+  "IT|2180VCFBA": {
+   "http": 404
+  },
+  "IT|4099RGVC": {
+   "http": 200,
+   "pt": null,
+   "asin": null,
+   "status": null,
+   "title": "",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Shungit Biterminato",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": [
+    [
+     "13013",
+     "ERROR"
+    ],
+    [
+     "90220",
+     "ERROR"
+    ]
+   ]
+  },
+  "IT|4689RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZXYNM5",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Shungita, Shungite Originale Minerali e Cristalli",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Luna",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "IT|4693RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZZS335",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Piccolo Pendolo",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Pendolo piccolo",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 21,
+   "issues": []
+  },
+  "IT|4726RGVC": {
+   "http": 200,
+   "pt": null,
+   "asin": null,
+   "status": null,
+   "title": "",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Foglia",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": [
+    [
+     "13013",
+     "ERROR"
+    ],
+    [
+     "90220",
+     "ERROR"
+    ]
+   ]
+  },
+  "IT|5098RGVC": {
+   "http": 200,
+   "pt": null,
+   "asin": null,
+   "status": null,
+   "title": "",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Cuore",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 20,
+   "issues": [
+    [
+     "13013",
+     "ERROR"
+    ],
+    [
+     "90220",
+     "ERROR"
+    ]
+   ]
+  },
+  "IT|7278RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZXPSVR",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Albero della Vita Piccolo",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Albero della vita I",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 22,
+   "issues": []
+  },
+  "IT|17385VCI": {
+   "http": 200,
+   "pt": "HOME",
+   "asin": "B0GM1733D3",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo a Punta di shungite, Pietra Naturale, Protezione energeti",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "IT|17259VCI": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0GLZNQC6Y",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo a Punta in shungite per Protezione, Equilibrio energetico",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "IT|17262VCI": {
+   "http": 200,
+   "pt": "HOME",
+   "asin": "B0GLZW86C2",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Occhio di Horus in shungite 2x3,5 cm, Pietra Naturale di ",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "IT|17276VCI": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0GLZRDVLJ",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo a Nodo Infinito in shungite in Ottone per riequilibrio en",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "IT|17277VCI": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0GM11JYZQ",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Albero della Vita in shungite, in Ottone, per la Protezio",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "IT|17279VCI": {
+   "http": 200,
+   "pt": "HOME",
+   "asin": "B0GM1F2S7K",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungite Triquetra 2 x 3,5 cm in Ottone, Protezione per I",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "IT|17660VCI": {
+   "http": 200,
+   "pt": "HOME",
+   "asin": "B0GLZSTMYJ",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo a Goccia in shungite da 5 cm, Pietra Naturale per Terapia",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "IT|17661VCI": {
+   "http": 200,
+   "pt": "HOME",
+   "asin": "B0GM12C3KP",
+   "status": [
+    "DISCOVERABLE",
+    "BUYABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo a rombo di shungite 2x5cm, Pietra Naturale proveniente da",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "IT|17662VCI": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0GLZY98N9",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo in shungite e Perla della Carelia, 2 cm, Pietra Naturale ",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "IT|17663VCI": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0GM11JYZD",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Autentico Ciondolo a Lente in shungite da 3 cm proveniente dalla C",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "IT|17669VCI": {
+   "http": 200,
+   "pt": "HOME",
+   "asin": "B0GLZWNX1W",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo in shungite Metatron da 3 cm, Pietra Naturale della Carel",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "IT|17704VCI": {
+   "http": 200,
+   "pt": "HOME",
+   "asin": "B0GLZSBTM2",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Casuale in shungite, Pietra Naturale, purificazione energ",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "IT|10224VCI": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0GLZSRWFL",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Fiore della Vita in shungite, Pietra Naturale, 2-3,5 cm, ",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": [
+    {
+     "value": "no_plug",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "rel": [],
+   "nattr": 19,
+   "issues": []
+  },
+  "IT|4727VCI": {
+   "http": 200,
+   "pt": null,
+   "asin": null,
+   "status": null,
+   "title": "",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 5,
+   "issues": [
+    [
+     "13013",
+     "ERROR"
+    ],
+    [
+     "8058",
+     "ERROR"
+    ]
+   ]
+  },
+  "IT|5121VCI": {
+   "http": 200,
+   "pt": null,
+   "asin": null,
+   "status": null,
+   "title": "",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 12,
+   "issues": [
+    [
+     "13013",
+     "ERROR"
+    ],
+    [
+     "8058",
+     "ERROR"
+    ]
+   ]
+  },
+  "IT|7917VC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B09X21X9JR",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo a forma di cerchio di shungite in argento 925",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 9,
+   "issues": []
+  },
+  "IT|8426VC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B09X22BKM5",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo di shungite biterminato orizzontale placcato in argento",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 9,
+   "issues": []
+  },
+  "IT|10223VC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0BRYLBZ7G",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit, Shungit",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 10,
+   "issues": []
+  },
+  "IT|10225VC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0BRYKSBQH",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Seme della Vita in Bagno Argento",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 11,
+   "issues": []
+  },
+  "IT|1886VC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B07796PYPC",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "Ciondolo rodado Shungit†ñ†1886†VC",
+   "style": null,
+   "color": null,
+   "par": null,
+   "pl": null,
+   "vt": null,
+   "brand": null,
+   "plug": null,
+   "rel": [],
+   "nattr": 14,
+   "issues": []
+  },
+  "IT|10208RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZY7N5R",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Shungita, Shungite Originale Minerali e Cristalli",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Punta",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "IT|10233RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZZQLFR",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo in resina con albero della vita Shungit",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Albero della Vita II",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "IT|10253RGVC": {
+   "http": 200,
+   "pt": "HOME_FURNITURE_AND_DECOR",
+   "asin": "B0CLZY4M2L",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Shungita, Shungite Originale Minerali e Cristalli",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Albero della Vita III",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 17,
+   "issues": []
+  },
+  "IT|10617RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZZ5NV3",
+   "status": [
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit con resina e spirale",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Spirale",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 20,
+   "issues": []
+  },
+  "IT|1886RGVC": {
+   "http": 200,
+   "pt": "CHARM",
+   "asin": "B0CLZXJ2FP",
+   "status": [
+    "BUYABLE",
+    "DISCOVERABLE"
+   ],
+   "title": "ROCKING GIFTS Ciondolo Shungit Rullo",
+   "style": null,
+   "color": [
+    {
+     "language_tag": "it_IT",
+     "value": "Arrotolato",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "par": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "child_relationship_type": "variation",
+     "parent_sku": "colganteshungitvarios"
+    }
+   ],
+   "pl": [
+    {
+     "marketplace_id": "APJ6JRA9NG5V4",
+     "value": "child"
+    }
+   ],
+   "vt": [
+    {
+     "name": "COLOR"
+    }
+   ],
+   "brand": [
+    {
+     "language_tag": "it_IT",
+     "value": "ROCKING GIFTS",
+     "marketplace_id": "APJ6JRA9NG5V4"
+    }
+   ],
+   "plug": null,
+   "rel": [
+    {
+     "marketplaceId": "APJ6JRA9NG5V4",
+     "relationships": [
+      {
+       "parentSkus": [
+        "colganteshungitvarios"
+       ],
+       "type": "VARIATION",
+       "variationTheme": {
+        "attributes": [
+         "color"
+        ],
+        "theme": "COLOR_NAME"
+       }
+      }
+     ]
+    }
+   ],
+   "nattr": 22,
+   "issues": []
+  }
+ }
+}

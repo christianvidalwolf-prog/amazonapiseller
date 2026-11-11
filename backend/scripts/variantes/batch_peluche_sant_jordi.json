@@ -1,0 +1,22 @@
+{
+  "peluche_sant_jordi": {
+    "groups": [],
+    "title": "ROCKING GIFTS Peluche Sant Jordi - Personajes Tradicionales - Varios Tamaños",
+    "override": {
+      "212585DCI": [
+        "15 cm",
+        "N/A"
+      ],
+      "212586DCI": [
+        "30 cm",
+        "N/A"
+      ],
+      "308963DCI": [
+        "18 cm",
+        "Rosa"
+      ]
+    },
+    "only_override": true,
+    "excluded": []
+  }
+}

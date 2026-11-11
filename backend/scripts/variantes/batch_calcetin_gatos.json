@@ -1,0 +1,30 @@
+{
+  "calcetin_gatos": {
+    "groups": [],
+    "title": "ROCKING GIFTS Calcetines de Gatos - Diseño Divertido - Varias Tallas",
+    "override": {
+      "27761139DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "3067195DCI": [
+        "N/A",
+        "Blanco"
+      ],
+      "3067197DCI": [
+        "N/A",
+        "Beige"
+      ],
+      "3067362DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "3067379DCI": [
+        "34 cm",
+        "N/A"
+      ]
+    },
+    "only_override": true,
+    "excluded": []
+  }
+}

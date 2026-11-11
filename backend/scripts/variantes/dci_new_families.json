@@ -1,0 +1,1588 @@
+{
+  "otros_alfombra_de_baño_antideslizant": {
+    "parent_sku": "PARENT-OTROS-ALFOMBRA-DE-BAÑO-ANT",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Alfombra de Baño Antideslizante",
+    "children": {
+      "22213089DCI": [
+        "40",
+        "Verde"
+      ],
+      "22213091DCI": [
+        "40",
+        "Beige"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "Alfombra de Baño Antideslizante"
+  },
+  "otros_rocking_gifts_alfombra_de_baño": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-ALFOMB",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Alfombra de Baño Rayas y",
+    "children": {
+      "310773DCI": [
+        "40",
+        "Azul"
+      ],
+      "310776DCI": [
+        "60",
+        "Blanco"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Alfombra de Baño Rayas y"
+  },
+  "otros_rocking_gifts_alfombra_cocina_": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-ALFOMB",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Alfombra Cocina Hidráulico",
+    "children": {
+      "22213108DCI": [
+        "75",
+        "Multicolor"
+      ],
+      "22213109DCI": [
+        "50",
+        "N/A"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Alfombra Cocina Hidráulico"
+  },
+  "otros_rocking_gifts_papelera_de_peda": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-PAPELE",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Papelera de Pedal Rayas",
+    "children": {
+      "2293885DCI": [
+        "25",
+        "Beige"
+      ],
+      "2293889DCI": [
+        "25",
+        "Rayas"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Papelera de Pedal Rayas"
+  },
+  "otros_rocking_gifts_libreta_con_goma": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-LIBRET",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Libreta con Goma Mariposas x2 Modelos",
+    "children": {
+      "26631341DCI": [
+        "14.5",
+        "N/A"
+      ],
+      "26631342DCI": [
+        "19",
+        "N/A"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Libreta con Goma Mariposas x2 Modelos"
+  },
+  "otros_tijeras_cocina_multiusos_x2_ac": {
+    "parent_sku": "PARENT-OTROS-TIJERAS-COCINA-MULTI",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Tijeras Cocina Multiusos x2 Acero Inoxidable",
+    "children": {
+      "2676182DCI": [
+        "21",
+        "N/A"
+      ],
+      "2676337DCI": [
+        "21",
+        "N/A"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "Tijeras Cocina Multiusos x2 Acero Inoxidable"
+  },
+  "otros_rocking_gifts_cesta_de_malla_m": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-CESTA-",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Cesta de Malla Metálica con Asas de Madera",
+    "children": {
+      "2676344DCI": [
+        "11",
+        "N/A"
+      ],
+      "2676345DCI": [
+        "13",
+        "N/A"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Cesta de Malla Metálica con Asas de Madera"
+  },
+  "otros_dispensador_jabón_con_estropaj": {
+    "parent_sku": "PARENT-OTROS-DISPENSADOR-JABÓN-CO",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Dispensador Jabón con Estropajo x3",
+    "children": {
+      "310924DCI": [
+        "14.5",
+        "Colores"
+      ],
+      "310925DCI": [
+        "14.5",
+        "Colores"
+      ],
+      "310926DCI": [
+        "16",
+        "Colores"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "Dispensador Jabón con Estropajo x3"
+  },
+  "otros_toallero_de_pie_2_brazos": {
+    "parent_sku": "PARENT-OTROS-TOALLERO-DE-PIE-2-BR",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Toallero de Pie 2 Brazos",
+    "children": {
+      "2676414DCI": [
+        "79",
+        "Blanco"
+      ],
+      "2676415DCI": [
+        "79",
+        "Blanco"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "Toallero de Pie 2 Brazos"
+  },
+  "otros_rocking_gifts_botella_acero_in": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-BOTELL",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Botella Acero Inoxidable Doble Capa 500ml Tropical",
+    "children": {
+      "2676437DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "2676438DCI": [
+        "N/A",
+        "N/A"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Botella Acero Inoxidable Doble Capa 500ml Tropical"
+  },
+  "otros_funda_guarda_ropa_rayas": {
+    "parent_sku": "PARENT-OTROS-FUNDA-GUARDA-ROPA-RA",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Funda Guarda Ropa Rayas",
+    "children": {
+      "2705142DCI": [
+        "18",
+        "Gris"
+      ],
+      "2705143DCI": [
+        "18",
+        "Gris"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "Funda Guarda Ropa Rayas"
+  },
+  "otros_rocking_gifts_cinta_decorativa": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-CINTA-",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Cinta Decorativa Navideña Papá Noel x2 Rollos",
+    "children": {
+      "2714580DCI": [
+        "270",
+        "N/A"
+      ],
+      "2714581DCI": [
+        "400",
+        "N/A"
+      ],
+      "2714582DCI": [
+        "270",
+        "N/A"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Cinta Decorativa Navideña Papá Noel x2 Rollos"
+  },
+  "otros_rocking_gifts_cestas_rectangul": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-CESTAS",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Cestas Rectangulares x3 Organizadoras",
+    "children": {
+      "2726437DCI": [
+        "13",
+        "Gris"
+      ],
+      "2726438DCI": [
+        "13.5",
+        "Gris"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Cestas Rectangulares x3 Organizadoras"
+  },
+  "otros_barra_de_cortina_extensible_12": {
+    "parent_sku": "PARENT-OTROS-BARRA-DE-CORTINA-EXT",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Barra de Cortina Extensible 120- Níquel",
+    "children": {
+      "272736DCI": [
+        "210",
+        "N/A"
+      ],
+      "272740DCI": [
+        "210",
+        "N/A"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "Barra de Cortina Extensible 120- Níquel"
+  },
+  "otros_rocking_gifts_marco_fotos_mult": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-MARCO-",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Marco Fotos Multifoto Madera 6 Fotos",
+    "children": {
+      "2758653DCI": [
+        "35",
+        "Blanco"
+      ],
+      "2758655DCI": [
+        "29",
+        "N/A"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Marco Fotos Multifoto Madera 6 Fotos"
+  },
+  "otros_monedero_x3_modelos_estampados": {
+    "parent_sku": "PARENT-OTROS-MONEDERO-X3-MODELOS-",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Monedero x3 Modelos Estampados",
+    "children": {
+      "2827619DCI": [
+        "8.5",
+        "N/A"
+      ],
+      "2890585DCI": [
+        "10.5",
+        "N/A"
+      ],
+      "2890586DCI": [
+        "8.5",
+        "N/A"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "Monedero x3 Modelos Estampados"
+  },
+  "otros_rocking_gifts_respaldo_playa_p": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-RESPAL",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Respaldo Playa Plegable con Asas Rayas",
+    "children": {
+      "283265DCI": [
+        "7",
+        "Amarillo"
+      ],
+      "283266DCI": [
+        "7",
+        "Verde"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Respaldo Playa Plegable con Asas Rayas"
+  },
+  "otros_rocking_gifts_felpudo_antidesl": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-FELPUD",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Felpudo Antideslizante Fibra de Coco",
+    "children": {
+      "2857155DCI": [
+        "25",
+        "N/A"
+      ],
+      "2857167DCI": [
+        "40",
+        "Marrón"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Felpudo Antideslizante Fibra de Coco"
+  },
+  "otros_rocking_gifts_lámpara_de_mesa_": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-LÁMPAR",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Lámpara de Mesa Cerámica Rayas Negras",
+    "children": {
+      "291949DCI": [
+        "41",
+        "Rayas"
+      ],
+      "291950DCI": [
+        "45",
+        "Rayas"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Lámpara de Mesa Cerámica Rayas Negras"
+  },
+  "otros_papel_de_regalo_flores_x2_roll": {
+    "parent_sku": "PARENT-OTROS-PAPEL-DE-REGALO-FLOR",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Papel de Regalo Flores x2 Rollos Estampado Floral",
+    "children": {
+      "3041405DCI": [
+        "100",
+        "Flores"
+      ],
+      "3041407DCI": [
+        "100",
+        "Flores"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "Papel de Regalo Flores x2 Rollos Estampado Floral"
+  },
+  "otros_papel_de_regalo_metalizado_x3": {
+    "parent_sku": "PARENT-OTROS-PAPEL-DE-REGALO-META",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Papel de Regalo Metalizado x3",
+    "children": {
+      "3041418DCI": [
+        "70",
+        "Colores"
+      ],
+      "3041419DCI": [
+        "100",
+        "Colores"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "Papel de Regalo Metalizado x3"
+  },
+  "otros_papel_de_regalo_rayas_bicolor_": {
+    "parent_sku": "PARENT-OTROS-PAPEL-DE-REGALO-RAYA",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Papel de Regalo Rayas Bicolor x3",
+    "children": {
+      "3041446DCI": [
+        "70",
+        "Rayas"
+      ],
+      "3041447DCI": [
+        "100",
+        "Rayas"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "Papel de Regalo Rayas Bicolor x3"
+  },
+  "otros_rocking_gifts_mantel_vichy_cua": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-MANTEL",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Mantel Vichy Cuadros",
+    "children": {
+      "306844DCI": [
+        "145",
+        "Azul"
+      ],
+      "306845DCI": [
+        "200",
+        "Azul"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Mantel Vichy Cuadros"
+  },
+  "otros_rocking_gifts_mantel_cuadros_v": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-MANTEL",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Mantel Cuadros Vichy",
+    "children": {
+      "306846DCI": [
+        "240",
+        "Azul"
+      ],
+      "306850DCI": [
+        "200",
+        "Turquesa"
+      ],
+      "306851DCI": [
+        "240",
+        "Verde"
+      ],
+      "306856DCI": [
+        "145",
+        "Rojo"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Mantel Cuadros Vichy"
+  },
+  "otros_servilletas_de_tela_x6": {
+    "parent_sku": "PARENT-OTROS-SERVILLETAS-DE-TELA-",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Servilletas de Tela x6",
+    "children": {
+      "306847DCI": [
+        "40",
+        "Azul"
+      ],
+      "306852DCI": [
+        "40",
+        "Turquesa"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "Servilletas de Tela x6"
+  },
+  "otros_set_individual_con_servilleta_": {
+    "parent_sku": "PARENT-OTROS-SET-INDIVIDUAL-CON-S",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Set Individual con Servilleta Cuadros Vichy",
+    "children": {
+      "306860DCI": [
+        "33",
+        "Beige"
+      ],
+      "306861DCI": [
+        "33",
+        "Gris"
+      ],
+      "306864DCI": [
+        "33",
+        "Azul"
+      ],
+      "306865DCI": [
+        "33",
+        "Turquesa"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "Set Individual con Servilleta Cuadros Vichy"
+  },
+  "otros_rocking_gifts_hucha_gato_de_la": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-HUCHA-",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Hucha Gato de la Suerte",
+    "children": {
+      "308547DCI": [
+        "27",
+        "Dorado"
+      ],
+      "308553DCI": [
+        "16",
+        "Negro"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Hucha Gato de la Suerte"
+  },
+  "otros_hucha_gato_de_la_suerte": {
+    "parent_sku": "PARENT-OTROS-HUCHA-GATO-DE-LA-SUE",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Hucha Gato de la Suerte",
+    "children": {
+      "308548DCI": [
+        "27",
+        "Negro"
+      ],
+      "308555DCI": [
+        "16",
+        "Azul"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "Hucha Gato de la Suerte"
+  },
+  "otros_rocking_gifts_portafotos_pp_x4": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-PORTAF",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Portafotos PP x4 Marco Pared",
+    "children": {
+      "309435DCI": [
+        "20",
+        "Blanco"
+      ],
+      "309441DCI": [
+        "25",
+        "Negro"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Portafotos PP x4 Marco Pared"
+  },
+  "otros_rocking_gifts_portafotos_pp_si": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-PORTAF",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Portafotos PP Simil Madera x2",
+    "children": {
+      "309443DCI": [
+        "15",
+        "N/A"
+      ],
+      "309444DCI": [
+        "18",
+        "N/A"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Portafotos PP Simil Madera x2"
+  },
+  "otros_rocking_gifts_portafotos_pp_ma": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-PORTAF",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Portafotos PP Marco de Mesa",
+    "children": {
+      "309470DCI": [
+        "20",
+        "Blanco"
+      ],
+      "309471DCI": [
+        "25",
+        "Blanco"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Portafotos PP Marco de Mesa"
+  },
+  "otros_rocking_gifts_portafotos_pp_in": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-PORTAF",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Portafotos PP Infantil x2 Modelos",
+    "children": {
+      "309472DCI": [
+        "15",
+        "Blanco"
+      ],
+      "309475DCI": [
+        "25",
+        "Multicolor"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Portafotos PP Infantil x2 Modelos"
+  },
+  "otros_neceser_algodón_x3_modelos": {
+    "parent_sku": "PARENT-OTROS-NECESER-ALGODÓN-X3-M",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Neceser Algodón x3 Modelos",
+    "children": {
+      "3098198DCI": [
+        "16",
+        "N/A"
+      ],
+      "3098199DCI": [
+        "11",
+        "N/A"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "Neceser Algodón x3 Modelos"
+  },
+  "otros_rocking_gifts_mochila_bicolor_": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-MOCHIL",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Mochila Bicolor (2/4-6)",
+    "children": {
+      "3098304DCI": [
+        "N/A",
+        "Azul"
+      ],
+      "3098306DCI": [
+        "N/A",
+        "Verde"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Mochila Bicolor (2/4-6)"
+  },
+  "otros_rocking_gifts_bolso_de_playa_x": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-BOLSO-",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Bolso de Playa x2 Modelos Rayas",
+    "children": {
+      "310727DCI": [
+        "40",
+        "Rayas"
+      ],
+      "310730DCI": [
+        "40",
+        "Rayas"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Bolso de Playa x2 Modelos Rayas"
+  },
+  "otros_rocking_gifts_bote_algodones_d": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-BOTE-A",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Bote Algodones Desmaquillantes Transparente",
+    "children": {
+      "310828DCI": [
+        "13",
+        "N/A"
+      ],
+      "310834DCI": [
+        "19.7",
+        "N/A"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Bote Algodones Desmaquillantes Transparente"
+  },
+  "otros_rocking_gifts_azucarero_acríli": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-AZUCAR",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Azucarero Acrílico Transparente con Cuchara",
+    "children": {
+      "310846DCI": [
+        "8",
+        "N/A"
+      ],
+      "310849DCI": [
+        "8",
+        "N/A"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Azucarero Acrílico Transparente con Cuchara"
+  },
+  "otros_rocking_gifts_caftán_estampado": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-CAFTÁN",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Caftán Estampado x2 Modelos Talla Única",
+    "children": {
+      "311207DCI": [
+        "90",
+        "N/A"
+      ],
+      "311211DCI": [
+        "90",
+        "N/A"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Caftán Estampado x2 Modelos Talla Única"
+  },
+  "otros_rocking_gifts_mesa_plegable_bl": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-MESA-P",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Mesa Plegable Blanca para Interior y Exterior",
+    "children": {
+      "311938DCI": [
+        "74",
+        "N/A"
+      ],
+      "313103DCI": [
+        "110",
+        "N/A"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Mesa Plegable Blanca para Interior y Exterior"
+  },
+  "otros_individual_salvamanteles_ondas": {
+    "parent_sku": "PARENT-OTROS-INDIVIDUAL-SALVAMANT",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Individual Salvamanteles Ondas Rayas Bicolor",
+    "children": {
+      "312936DCI": [
+        "38",
+        "Rayas"
+      ],
+      "312937DCI": [
+        "38",
+        "Rayas"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "Individual Salvamanteles Ondas Rayas Bicolor"
+  },
+  "otros_individual_redondo_ondas_pespu": {
+    "parent_sku": "PARENT-OTROS-INDIVIDUAL-REDONDO-O",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Individual Redondo Ondas Pespunte",
+    "children": {
+      "312944DCI": [
+        "38",
+        "Azul"
+      ],
+      "312945DCI": [
+        "38",
+        "Azul"
+      ],
+      "312951DCI": [
+        "38",
+        "Verde"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "Individual Redondo Ondas Pespunte"
+  },
+  "otros_rocking_gifts_bolso_de_tela_ra": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-BOLSO-",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Bolso de Tela Rayas",
+    "children": {
+      "313408DCI": [
+        "33",
+        "Azul"
+      ],
+      "313414DCI": [
+        "33",
+        "Multicolor"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Bolso de Tela Rayas"
+  },
+  "otros_nevera_isotérmica_plástico_rec": {
+    "parent_sku": "PARENT-OTROS-NEVERA-ISOTÉRMICA-PL",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Nevera Isotérmica Plástico Reciclado Rayas",
+    "children": {
+      "313411DCI": [
+        "17",
+        "Rayas"
+      ],
+      "313417DCI": [
+        "17",
+        "Rayas"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "Nevera Isotérmica Plástico Reciclado Rayas"
+  },
+  "otros_nevera_isotérmica_de_plástico_": {
+    "parent_sku": "PARENT-OTROS-NEVERA-ISOTÉRMICA-DE",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Nevera Isotérmica de Plástico Reciclado Rayas",
+    "children": {
+      "313418DCI": [
+        "34",
+        "Rayas"
+      ],
+      "313423DCI": [
+        "17",
+        "Rayas"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "Nevera Isotérmica de Plástico Reciclado Rayas"
+  },
+  "otros_rocking_gifts_sombrilla_playa_": {
+    "parent_sku": "PARENT-OTROS-ROCKING-GIFTS-SOMBRI",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Sombrilla Playa x2 UV50 Poliéster",
+    "children": {
+      "313504DCI": [
+        "220",
+        "N/A"
+      ],
+      "313507DCI": [
+        "215",
+        "N/A"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "ROCKING GIFTS Sombrilla Playa x2 UV50 Poliéster"
+  },
+  "otros_candel_arabesco_oro_envejecido": {
+    "parent_sku": "PARENT-OTROS-CANDEL-ARABESCO-ORO-",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Candel Arabesco Oro Envejecido",
+    "children": {
+      "313611DCI": [
+        "22.8",
+        "N/A"
+      ],
+      "313612DCI": [
+        "30",
+        "N/A"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "Candel Arabesco Oro Envejecido"
+  },
+  "otros_jarrón_papel_tejido_corinto_y_": {
+    "parent_sku": "PARENT-OTROS-JARRÓN-PAPEL-TEJIDO-",
+    "productType_target": "OTHER",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Jarrón Papel Tejido Corinto y Natural",
+    "children": {
+      "314603DCI": [
+        "36",
+        "N/A"
+      ],
+      "314608DCI": [
+        "37",
+        "N/A"
+      ]
+    },
+    "typology": "Otros",
+    "base_name": "Jarrón Papel Tejido Corinto y Natural"
+  },
+  "decoración_rocking_gifts_buzón_real_reyes": {
+    "parent_sku": "PARENT-DECORACIÓN-ROCKING-GIFTS-BUZÓN-",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Buzón Real Reyes Magos",
+    "children": {
+      "21821252DCI": [
+        "22",
+        "Rojo"
+      ],
+      "21821253DCI": [
+        "30",
+        "Rojo"
+      ]
+    },
+    "typology": "Decoración",
+    "base_name": "ROCKING GIFTS Buzón Real Reyes Magos"
+  },
+  "decoración_bolsa_papel_safari_x2_asas_cue": {
+    "parent_sku": "PARENT-DECORACIÓN-BOLSA-PAPEL-SAFARI-X",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Bolsa Papel Safari x2 Asas Cuerda",
+    "children": {
+      "21851040DCI": [
+        "26",
+        "N/A"
+      ],
+      "21851041DCI": [
+        "45",
+        "N/A"
+      ]
+    },
+    "typology": "Decoración",
+    "base_name": "Bolsa Papel Safari x2 Asas Cuerda"
+  },
+  "decoración_bolsa_papel_regalo_navidad_x2_": {
+    "parent_sku": "PARENT-DECORACIÓN-BOLSA-PAPEL-REGALO-N",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Bolsa Papel Regalo Navidad x2 Craft",
+    "children": {
+      "2185983DCI": [
+        "23",
+        "N/A"
+      ],
+      "2185985DCI": [
+        "45",
+        "N/A"
+      ]
+    },
+    "typology": "Decoración",
+    "base_name": "Bolsa Papel Regalo Navidad x2 Craft"
+  },
+  "decoración_bolsa_papel_regalo_reyes_magos": {
+    "parent_sku": "PARENT-DECORACIÓN-BOLSA-PAPEL-REGALO-R",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Bolsa Papel Regalo Reyes Magos x3",
+    "children": {
+      "3041520DCI": [
+        "32",
+        "Colores"
+      ],
+      "3041521DCI": [
+        "45",
+        "N/A"
+      ]
+    },
+    "typology": "Decoración",
+    "base_name": "Bolsa Papel Regalo Reyes Magos x3"
+  },
+  "decoración_bolsa_papel_regalo_navidad_x3_": {
+    "parent_sku": "PARENT-DECORACIÓN-BOLSA-PAPEL-REGALO-N",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Bolsa Papel Regalo Navidad x3 Papá Noel",
+    "children": {
+      "2185947DCI": [
+        "32",
+        "N/A"
+      ],
+      "2185948DCI": [
+        "45",
+        "N/A"
+      ],
+      "2185951DCI": [
+        "14",
+        "N/A"
+      ],
+      "2185953DCI": [
+        "32",
+        "N/A"
+      ],
+      "2185995DCI": [
+        "28",
+        "N/A"
+      ]
+    },
+    "typology": "Decoración",
+    "base_name": "Bolsa Papel Regalo Navidad x3 Papá Noel"
+  },
+  "decoración_bolsa_papel_regalo_navidad_pap": {
+    "parent_sku": "PARENT-DECORACIÓN-BOLSA-PAPEL-REGALO-N",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Bolsa Papel Regalo Navidad Papá Noel",
+    "children": {
+      "2185949DCI": [
+        "60",
+        "N/A"
+      ],
+      "2185955DCI": [
+        "60",
+        "N/A"
+      ],
+      "2185996DCI": [
+        "28",
+        "N/A"
+      ]
+    },
+    "typology": "Decoración",
+    "base_name": "Bolsa Papel Regalo Navidad Papá Noel"
+  },
+  "decoración_bolsa_papel_navidad_x2_modelos": {
+    "parent_sku": "PARENT-DECORACIÓN-BOLSA-PAPEL-NAVIDAD-",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Bolsa Papel Navidad x2 Modelos Asas Cuerda",
+    "children": {
+      "2185974DCI": [
+        "32",
+        "N/A"
+      ],
+      "2185977DCI": [
+        "14",
+        "N/A"
+      ],
+      "2185978DCI": [
+        "23",
+        "N/A"
+      ]
+    },
+    "typology": "Decoración",
+    "base_name": "Bolsa Papel Navidad x2 Modelos Asas Cuerda"
+  },
+  "decoración_bolsa_regalo_papel_navidad_x2_": {
+    "parent_sku": "PARENT-DECORACIÓN-BOLSA-REGALO-PAPEL-N",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Bolsa Regalo Papel Navidad x2 Asas Cuerda",
+    "children": {
+      "2185987DCI": [
+        "14",
+        "N/A"
+      ],
+      "2185988DCI": [
+        "23",
+        "N/A"
+      ]
+    },
+    "typology": "Decoración",
+    "base_name": "Bolsa Regalo Papel Navidad x2 Asas Cuerda"
+  },
+  "decoración_rocking_gifts_ensaladera_melam": {
+    "parent_sku": "PARENT-DECORACIÓN-ROCKING-GIFTS-ENSALA",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Ensaladera Melamina Decoración Navidad",
+    "children": {
+      "2297136DCI": [
+        "25",
+        "N/A"
+      ],
+      "2297143DCI": [
+        "25",
+        "N/A"
+      ]
+    },
+    "typology": "Decoración",
+    "base_name": "ROCKING GIFTS Ensaladera Melamina Decoración Navidad"
+  },
+  "decoración_bolsa_de_viaje_x3_modelos": {
+    "parent_sku": "PARENT-DECORACIÓN-BOLSA-DE-VIAJE-X3-MO",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Bolsa de Viaje x3 Modelos",
+    "children": {
+      "2827428DCI": [
+        "22",
+        "N/A"
+      ],
+      "3098110DCI": [
+        "48",
+        "Azul"
+      ],
+      "3098455DCI": [
+        "29",
+        "Azul"
+      ]
+    },
+    "typology": "Decoración",
+    "base_name": "Bolsa de Viaje x3 Modelos"
+  },
+  "decoración_bandeja_de_madera_rectangular_": {
+    "parent_sku": "PARENT-DECORACIÓN-BANDEJA-DE-MADERA-RE",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Bandeja de Madera Rectangular con Asas",
+    "children": {
+      "2841149DCI": [
+        "4.5",
+        "N/A"
+      ],
+      "2841173DCI": [
+        "4.5",
+        "N/A"
+      ]
+    },
+    "typology": "Decoración",
+    "base_name": "Bandeja de Madera Rectangular con Asas"
+  },
+  "decoración_cajas_de_regalo_decorativas_x2": {
+    "parent_sku": "PARENT-DECORACIÓN-CAJAS-DE-REGALO-DECO",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Cajas de Regalo Decorativas x2 Modelos",
+    "children": {
+      "2847794DCI": [
+        "15.5",
+        "N/A"
+      ],
+      "2847802DCI": [
+        "11",
+        "N/A"
+      ]
+    },
+    "typology": "Decoración",
+    "base_name": "Cajas de Regalo Decorativas x2 Modelos"
+  },
+  "decoración_cajas_de_regalo_navideñas_x2_e": {
+    "parent_sku": "PARENT-DECORACIÓN-CAJAS-DE-REGALO-NAVI",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Cajas de Regalo Navideñas x2 Estampadas",
+    "children": {
+      "2847884DCI": [
+        "18",
+        "N/A"
+      ],
+      "2847896DCI": [
+        "11",
+        "N/A"
+      ],
+      "2847897DCI": [
+        "15.5",
+        "N/A"
+      ]
+    },
+    "typology": "Decoración",
+    "base_name": "Cajas de Regalo Navideñas x2 Estampadas"
+  },
+  "decoración_cajas_de_regalo_navideñas_x2_m": {
+    "parent_sku": "PARENT-DECORACIÓN-CAJAS-DE-REGALO-NAVI",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Cajas de Regalo Navideñas x2 Modelos",
+    "children": {
+      "2847886DCI": [
+        "11",
+        "N/A"
+      ],
+      "2847888DCI": [
+        "18",
+        "N/A"
+      ],
+      "2847891DCI": [
+        "15.5",
+        "N/A"
+      ],
+      "2847894DCI": [
+        "15.5",
+        "N/A"
+      ],
+      "2847898DCI": [
+        "18",
+        "N/A"
+      ]
+    },
+    "typology": "Decoración",
+    "base_name": "Cajas de Regalo Navideñas x2 Modelos"
+  },
+  "decoración_cajas_de_regalo_navideñas_x2_r": {
+    "parent_sku": "PARENT-DECORACIÓN-CAJAS-DE-REGALO-NAVI",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Cajas de Regalo Navideñas x2 Rojas y Verdes",
+    "children": {
+      "2847887DCI": [
+        "15.5",
+        "Verde"
+      ],
+      "2847890DCI": [
+        "11",
+        "Verde"
+      ]
+    },
+    "typology": "Decoración",
+    "base_name": "Cajas de Regalo Navideñas x2 Rojas y Verdes"
+  },
+  "decoración_bolsa_regalo_navidad_terciopel": {
+    "parent_sku": "PARENT-DECORACIÓN-BOLSA-REGALO-NAVIDAD",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Bolsa Regalo Navidad Terciopelo",
+    "children": {
+      "309288DCI": [
+        "70",
+        "Rojo"
+      ],
+      "309289DCI": [
+        "40",
+        "Rojo"
+      ],
+      "309290DCI": [
+        "13",
+        "N/A"
+      ]
+    },
+    "typology": "Decoración",
+    "base_name": "Bolsa Regalo Navidad Terciopelo"
+  },
+  "decoración_rocking_gifts_bolsa_isotermica": {
+    "parent_sku": "PARENT-DECORACIÓN-ROCKING-GIFTS-BOLSA-",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS BOLSA ISOTERMICA PORTA ALIMENTOS BICOLOR (2/4-6)",
+    "children": {
+      "3098305DCI": [
+        "N/A",
+        "Azul"
+      ],
+      "3098307DCI": [
+        "N/A",
+        "Verde"
+      ]
+    },
+    "typology": "Decoración",
+    "base_name": "ROCKING GIFTS BOLSA ISOTERMICA PORTA ALIMENTOS BICOLOR (2/4-6)"
+  },
+  "decoración_rocking_gifts_bolsa_tote_con_c": {
+    "parent_sku": "PARENT-DECORACIÓN-ROCKING-GIFTS-BOLSA-",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Bolsa Tote con Cremallera Estampada",
+    "children": {
+      "3098410DCI": [
+        "41",
+        "N/A"
+      ],
+      "3098495DCI": [
+        "30",
+        "N/A"
+      ]
+    },
+    "typology": "Decoración",
+    "base_name": "ROCKING GIFTS Bolsa Tote con Cremallera Estampada"
+  },
+  "decoración_rocking_gifts_jarrón_decorativ": {
+    "parent_sku": "PARENT-DECORACIÓN-ROCKING-GIFTS-JARRÓN",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Jarrón Decorativo Busto Mujer con Gafas",
+    "children": {
+      "314703DCI": [
+        "22.8",
+        "N/A"
+      ],
+      "314709DCI": [
+        "21.5",
+        "N/A"
+      ]
+    },
+    "typology": "Decoración",
+    "base_name": "ROCKING GIFTS Jarrón Decorativo Busto Mujer con Gafas"
+  },
+  "navidad_rocking_gifts_plato_sopero_mel": {
+    "parent_sku": "PARENT-NAVIDAD-ROCKING-GIFTS-PLATO-",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Plato Sopero Melamina Navidad",
+    "children": {
+      "2297138DCI": [
+        "23",
+        "N/A"
+      ],
+      "2297145DCI": [
+        "23",
+        "N/A"
+      ]
+    },
+    "typology": "Navidad",
+    "base_name": "ROCKING GIFTS Plato Sopero Melamina Navidad"
+  },
+  "navidad_papel_de_regalo_navideño_x3_pa": {
+    "parent_sku": "PARENT-NAVIDAD-PAPEL-DE-REGALO-NAVI",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Papel de Regalo Navideño x3 Papá Noel",
+    "children": {
+      "3041478DCI": [
+        "100",
+        "N/A"
+      ],
+      "3041531DCI": [
+        "70",
+        "N/A"
+      ]
+    },
+    "typology": "Navidad",
+    "base_name": "Papel de Regalo Navideño x3 Papá Noel"
+  },
+  "navidad_papel_de_regalo_navideño_x3_ro": {
+    "parent_sku": "PARENT-NAVIDAD-PAPEL-DE-REGALO-NAVI",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Papel de Regalo Navideño x3 Rollos Motivos Navidad",
+    "children": {
+      "3041488DCI": [
+        "70",
+        "N/A"
+      ],
+      "3041489DCI": [
+        "100",
+        "N/A"
+      ]
+    },
+    "typology": "Navidad",
+    "base_name": "Papel de Regalo Navideño x3 Rollos Motivos Navidad"
+  },
+  "navidad_papel_de_regalo_navidad_x2_rol": {
+    "parent_sku": "PARENT-NAVIDAD-PAPEL-DE-REGALO-NAVI",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Papel de Regalo Navidad x2 Rollos Estampado",
+    "children": {
+      "3041493DCI": [
+        "100",
+        "N/A"
+      ],
+      "3041502DCI": [
+        "70",
+        "N/A"
+      ]
+    },
+    "typology": "Navidad",
+    "base_name": "Papel de Regalo Navidad x2 Rollos Estampado"
+  },
+  "navidad_papel_de_regalo_navidad_x2_est": {
+    "parent_sku": "PARENT-NAVIDAD-PAPEL-DE-REGALO-NAVI",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Papel de Regalo Navidad x2 Estampados",
+    "children": {
+      "3041500DCI": [
+        "70",
+        "N/A"
+      ],
+      "3041537DCI": [
+        "70",
+        "N/A"
+      ]
+    },
+    "typology": "Navidad",
+    "base_name": "Papel de Regalo Navidad x2 Estampados"
+  },
+  "navidad_papel_de_regalo_navidad_x2_y": {
+    "parent_sku": "PARENT-NAVIDAD-PAPEL-DE-REGALO-NAVI",
+    "productType_target": "HOME_DECOR",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Papel de Regalo Navidad x2 y",
+    "children": {
+      "3041498DCI": [
+        "70",
+        "Verde"
+      ],
+      "3041499DCI": [
+        "100",
+        "Verde"
+      ]
+    },
+    "typology": "Navidad",
+    "base_name": "Papel de Regalo Navidad x2 y"
+  },
+  "peluche_hucha_oso_de_cerámica": {
+    "parent_sku": "PARENT-PELUCHE-HUCHA-OSO-DE-CERÁMIC",
+    "productType_target": "SCULPTURE",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Hucha Oso de Cerámica",
+    "children": {
+      "308545DCI": [
+        "13",
+        "Azul"
+      ],
+      "308546DCI": [
+        "13",
+        "Rosa"
+      ]
+    },
+    "typology": "Peluche",
+    "base_name": "Hucha Oso de Cerámica"
+  },
+  "peluche_rocking_gifts_peluche_oso_con_": {
+    "parent_sku": "PARENT-PELUCHE-ROCKING-GIFTS-PELUCH",
+    "productType_target": "SCULPTURE",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Peluche Oso con Corazón I Love You",
+    "children": {
+      "308936DCI": [
+        "22",
+        "N/A"
+      ],
+      "308937DCI": [
+        "24",
+        "Beige"
+      ]
+    },
+    "typology": "Peluche",
+    "base_name": "ROCKING GIFTS Peluche Oso con Corazón I Love You"
+  },
+  "peluche_rocking_gifts_peluche_elefante": {
+    "parent_sku": "PARENT-PELUCHE-ROCKING-GIFTS-PELUCH",
+    "productType_target": "SCULPTURE",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Peluche Elefante con Manta Bebé",
+    "children": {
+      "311804DCI": [
+        "75",
+        "Gris"
+      ],
+      "311809DCI": [
+        "75",
+        "Gris"
+      ]
+    },
+    "typology": "Peluche",
+    "base_name": "ROCKING GIFTS Peluche Elefante con Manta Bebé"
+  },
+  "peluche_rocking_gifts_peluche_oso_navi": {
+    "parent_sku": "PARENT-PELUCHE-ROCKING-GIFTS-PELUCH",
+    "productType_target": "SCULPTURE",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Peluche Oso Navidad con Manta",
+    "children": {
+      "311815DCI": [
+        "75",
+        "N/A"
+      ],
+      "311817DCI": [
+        "70",
+        "N/A"
+      ],
+      "311822DCI": [
+        "75",
+        "N/A"
+      ]
+    },
+    "typology": "Peluche",
+    "base_name": "ROCKING GIFTS Peluche Oso Navidad con Manta"
+  },
+  "peluche_rocking_gifts_llavero_peluche_": {
+    "parent_sku": "PARENT-PELUCHE-ROCKING-GIFTS-LLAVER",
+    "productType_target": "SCULPTURE",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Llavero Peluche Animales x2 Modelos",
+    "children": {
+      "312803DCI": [
+        "10",
+        "N/A"
+      ],
+      "312806DCI": [
+        "10",
+        "N/A"
+      ]
+    },
+    "typology": "Peluche",
+    "base_name": "ROCKING GIFTS Llavero Peluche Animales x2 Modelos"
+  },
+  "peluche_monedero_llavero_peluche_anima": {
+    "parent_sku": "PARENT-PELUCHE-MONEDERO-LLAVERO-PEL",
+    "productType_target": "SCULPTURE",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Monedero Llavero Peluche Animales x2 Modelos",
+    "children": {
+      "312807DCI": [
+        "10",
+        "N/A"
+      ],
+      "312808DCI": [
+        "10",
+        "N/A"
+      ]
+    },
+    "typology": "Peluche",
+    "base_name": "Monedero Llavero Peluche Animales x2 Modelos"
+  },
+  "peluche_rocking_gifts_peluche_gato_sup": {
+    "parent_sku": "PARENT-PELUCHE-ROCKING-GIFTS-PELUCH",
+    "productType_target": "SCULPTURE",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Peluche Gato Super Soft",
+    "children": {
+      "313207DCI": [
+        "35",
+        "Beige"
+      ],
+      "313213DCI": [
+        "35",
+        "Blanco"
+      ]
+    },
+    "typology": "Peluche",
+    "base_name": "ROCKING GIFTS Peluche Gato Super Soft"
+  },
+  "calcetín_rocking_gifts_set_regalo_taza_": {
+    "parent_sku": "PARENT-CALCETÍN-ROCKING-GIFTS-SET-RE",
+    "productType_target": "SOCKS",
+    "theme": "SIZE_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Set Regalo Taza 300ml con Calcetines Elfo Navideño",
+    "children": {
+      "27761193DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "27761194DCI": [
+        "N/A",
+        "N/A"
+      ]
+    },
+    "typology": "Calcetín",
+    "base_name": "ROCKING GIFTS Set Regalo Taza 300ml con Calcetines Elfo Navideño"
+  },
+  "calcetín_rocking_gifts_calcetines_nórdi": {
+    "parent_sku": "PARENT-CALCETÍN-ROCKING-GIFTS-CALCET",
+    "productType_target": "SOCKS",
+    "theme": "SIZE_NAME",
+    "title": "ROCKING GIFTS ROCKING GIFTS Calcetines Nórdicos x2 Modelos Talla 35-42",
+    "children": {
+      "3067268DCI": [
+        "N/A",
+        "Multicolor"
+      ],
+      "3067271DCI": [
+        "N/A",
+        "Multicolor"
+      ],
+      "3067272DCI": [
+        "N/A",
+        "Multicolor"
+      ]
+    },
+    "typology": "Calcetín",
+    "base_name": "ROCKING GIFTS Calcetines Nórdicos x2 Modelos Talla 35-42"
+  },
+  "calcetín_calcetines_infantiles_navidad_": {
+    "parent_sku": "PARENT-CALCETÍN-CALCETINES-INFANTILE",
+    "productType_target": "SOCKS",
+    "theme": "SIZE_NAME",
+    "title": "ROCKING GIFTS Calcetines Infantiles Navidad x2 Tallas 27-34 Motivos Navideños",
+    "children": {
+      "3067491DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "3067495DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "3067497DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "3067499DCI": [
+        "N/A",
+        "N/A"
+      ]
+    },
+    "typology": "Calcetín",
+    "base_name": "Calcetines Infantiles Navidad x2 Tallas 27-34 Motivos Navideños"
+  },
+  "sant_jordi_neceser_algodón_x3_modelos_cal": {
+    "parent_sku": "PARENT-SANT-JORDI-NECESER-ALGODÓN-X3-M",
+    "productType_target": "SCULPTURE",
+    "theme": "SIZE_NAME/COLOR_NAME",
+    "title": "ROCKING GIFTS Neceser Algodón x3 Modelos Calma",
+    "children": {
+      "3098479DCI": [
+        "10",
+        "Rosa"
+      ],
+      "3098480DCI": [
+        "17",
+        "Rosa"
+      ]
+    },
+    "typology": "Sant Jordi",
+    "base_name": "Neceser Algodón x3 Modelos Calma"
+  }
+}

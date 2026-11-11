@@ -1,0 +1,46 @@
+{
+  "cojin_almohada": {
+    "groups": [],
+    "title": "ROCKING GIFTS Cojín Decorativo - Suave y Confortable - Varios Diseños",
+    "override": {
+      "313215DCI": [
+        "44 cm",
+        "Verde"
+      ],
+      "313219DCI": [
+        "35 cm",
+        "Marrón"
+      ],
+      "313212DCI": [
+        "35 cm",
+        "Marrón"
+      ],
+      "22213097DCI": [
+        "32 cm",
+        "N/A"
+      ],
+      "283262DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "313218DCI": [
+        "35 cm",
+        "N/A"
+      ],
+      "22213096DCI": [
+        "36 cm",
+        "N/A"
+      ],
+      "3067286DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "313220DCI": [
+        "35 cm",
+        "Azul"
+      ]
+    },
+    "only_override": true,
+    "excluded": []
+  }
+}

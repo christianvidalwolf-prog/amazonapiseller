@@ -1,0 +1,542 @@
+[
+  {
+    "sku": "260208DCA",
+    "normal": "18.7",
+    "business": "17.77",
+    "previous_business": ""
+  },
+  {
+    "sku": "11560MD",
+    "normal": "4.3",
+    "business": "4.09",
+    "previous_business": ""
+  },
+  {
+    "sku": "189224DCAS",
+    "normal": "12.9",
+    "business": "12.26",
+    "previous_business": ""
+  },
+  {
+    "sku": "2139462DC",
+    "normal": "13.4",
+    "business": "12.73",
+    "previous_business": ""
+  },
+  {
+    "sku": "2182170DCA",
+    "normal": "21.2",
+    "business": "20.14",
+    "previous_business": ""
+  },
+  {
+    "sku": "2182229DC",
+    "normal": "14.8",
+    "business": "14.06",
+    "previous_business": ""
+  },
+  {
+    "sku": "2182286DC",
+    "normal": "14.8",
+    "business": "14.06",
+    "previous_business": ""
+  },
+  {
+    "sku": "2182289DC",
+    "normal": "14.8",
+    "business": "14.06",
+    "previous_business": ""
+  },
+  {
+    "sku": "2182715DC",
+    "normal": "35.5",
+    "business": "33.73",
+    "previous_business": ""
+  },
+  {
+    "sku": "2182717DC",
+    "normal": "17.6",
+    "business": "16.72",
+    "previous_business": ""
+  },
+  {
+    "sku": "2182719DC",
+    "normal": "45.3",
+    "business": "43.04",
+    "previous_business": ""
+  },
+  {
+    "sku": "2182724DC",
+    "normal": "44.2",
+    "business": "41.99",
+    "previous_business": ""
+  },
+  {
+    "sku": "2182778CLM",
+    "normal": "26",
+    "business": "24.70",
+    "previous_business": ""
+  },
+  {
+    "sku": "2185148DC",
+    "normal": "33.9",
+    "business": "32.21",
+    "previous_business": ""
+  },
+  {
+    "sku": "22211047DCA",
+    "normal": "13.1",
+    "business": "12.45",
+    "previous_business": ""
+  },
+  {
+    "sku": "22212015DC",
+    "normal": "13.2",
+    "business": "12.54",
+    "previous_business": ""
+  },
+  {
+    "sku": "22212123DC",
+    "normal": "23.8",
+    "business": "22.61",
+    "previous_business": ""
+  },
+  {
+    "sku": "22212209DC",
+    "normal": "29.9",
+    "business": "28.41",
+    "previous_business": ""
+  },
+  {
+    "sku": "22212417DC",
+    "normal": "37.4",
+    "business": "35.53",
+    "previous_business": ""
+  },
+  {
+    "sku": "22212445DC",
+    "normal": "31.8",
+    "business": "30.21",
+    "previous_business": ""
+  },
+  {
+    "sku": "22212446DC",
+    "normal": "26.2",
+    "business": "24.89",
+    "previous_business": ""
+  },
+  {
+    "sku": "22212448DC",
+    "normal": "46.5",
+    "business": "44.18",
+    "previous_business": ""
+  },
+  {
+    "sku": "22212450DC",
+    "normal": "43.7",
+    "business": "41.52",
+    "previous_business": ""
+  },
+  {
+    "sku": "232401DCAS",
+    "normal": "12.7",
+    "business": "12.07",
+    "previous_business": ""
+  },
+  {
+    "sku": "232404DCAS",
+    "normal": "17.2",
+    "business": "16.34",
+    "previous_business": ""
+  },
+  {
+    "sku": "232411DCAS",
+    "normal": "15.7",
+    "business": "14.92",
+    "previous_business": ""
+  },
+  {
+    "sku": "2365491DC",
+    "normal": "115.1",
+    "business": "109.35",
+    "previous_business": ""
+  },
+  {
+    "sku": "2365554DC",
+    "normal": "18.3",
+    "business": "17.39",
+    "previous_business": ""
+  },
+  {
+    "sku": "2365587DC",
+    "normal": "60.3",
+    "business": "57.29",
+    "previous_business": ""
+  },
+  {
+    "sku": "2365591DC",
+    "normal": "60.3",
+    "business": "57.29",
+    "previous_business": ""
+  },
+  {
+    "sku": "2365693DC",
+    "normal": "43.6",
+    "business": "41.42",
+    "previous_business": ""
+  },
+  {
+    "sku": "2365699DC",
+    "normal": "44.9",
+    "business": "42.66",
+    "previous_business": ""
+  },
+  {
+    "sku": "2430162DCA",
+    "normal": "64.1",
+    "business": "60.90",
+    "previous_business": ""
+  },
+  {
+    "sku": "252663DC",
+    "normal": "18.3",
+    "business": "17.39",
+    "previous_business": ""
+  },
+  {
+    "sku": "253211DCAS",
+    "normal": "15.1",
+    "business": "14.35",
+    "previous_business": ""
+  },
+  {
+    "sku": "253252DC",
+    "normal": "14.2",
+    "business": "13.49",
+    "previous_business": ""
+  },
+  {
+    "sku": "254636DC",
+    "normal": "21.9",
+    "business": "20.81",
+    "previous_business": ""
+  },
+  {
+    "sku": "255441DCAS",
+    "normal": "36.7",
+    "business": "34.87",
+    "previous_business": ""
+  },
+  {
+    "sku": "259957DCAS",
+    "normal": "10.2",
+    "business": "9.69",
+    "previous_business": ""
+  },
+  {
+    "sku": "260030DCAS",
+    "normal": "16.7",
+    "business": "15.87",
+    "previous_business": ""
+  },
+  {
+    "sku": "264206DCAS",
+    "normal": "27.3",
+    "business": "25.94",
+    "previous_business": ""
+  },
+  {
+    "sku": "268121DCAS",
+    "normal": "17.9",
+    "business": "17.01",
+    "previous_business": ""
+  },
+  {
+    "sku": "2682146DC",
+    "normal": "27.2",
+    "business": "25.84",
+    "previous_business": ""
+  },
+  {
+    "sku": "2682147DC",
+    "normal": "29.7",
+    "business": "28.22",
+    "previous_business": ""
+  },
+  {
+    "sku": "2682150DC",
+    "normal": "23.8",
+    "business": "22.61",
+    "previous_business": ""
+  },
+  {
+    "sku": "268804DCAS",
+    "normal": "14.6",
+    "business": "13.87",
+    "previous_business": ""
+  },
+  {
+    "sku": "268909DCAS",
+    "normal": "107.6",
+    "business": "102.22",
+    "previous_business": ""
+  },
+  {
+    "sku": "270589DC",
+    "normal": "15.2",
+    "business": "14.44",
+    "previous_business": ""
+  },
+  {
+    "sku": "270594DC",
+    "normal": "15.2",
+    "business": "14.44",
+    "previous_business": ""
+  },
+  {
+    "sku": "270596DC",
+    "normal": "17",
+    "business": "16.15",
+    "previous_business": ""
+  },
+  {
+    "sku": "271464DC",
+    "normal": "25.4",
+    "business": "24.13",
+    "previous_business": ""
+  },
+  {
+    "sku": "2726295DC",
+    "normal": "44.5",
+    "business": "42.28",
+    "previous_business": ""
+  },
+  {
+    "sku": "272659DC",
+    "normal": "52.4",
+    "business": "49.78",
+    "previous_business": ""
+  },
+  {
+    "sku": "272678DC",
+    "normal": "26",
+    "business": "24.70",
+    "previous_business": ""
+  },
+  {
+    "sku": "272724DC",
+    "normal": "27.3",
+    "business": "25.94",
+    "previous_business": ""
+  },
+  {
+    "sku": "272729DC",
+    "normal": "39.4",
+    "business": "37.43",
+    "previous_business": ""
+  },
+  {
+    "sku": "2759126DC",
+    "normal": "45.6",
+    "business": "43.32",
+    "previous_business": ""
+  },
+  {
+    "sku": "276286DC",
+    "normal": "32.3",
+    "business": "30.69",
+    "previous_business": ""
+  },
+  {
+    "sku": "276287DC",
+    "normal": "23.8",
+    "business": "22.61",
+    "previous_business": ""
+  },
+  {
+    "sku": "276290DC",
+    "normal": "33.3",
+    "business": "31.64",
+    "previous_business": ""
+  },
+  {
+    "sku": "276293DC",
+    "normal": "23.8",
+    "business": "22.61",
+    "previous_business": ""
+  },
+  {
+    "sku": "276295DC",
+    "normal": "24.7",
+    "business": "23.47",
+    "previous_business": ""
+  },
+  {
+    "sku": "276296DC",
+    "normal": "33.3",
+    "business": "31.64",
+    "previous_business": ""
+  },
+  {
+    "sku": "278318DC",
+    "normal": "22.9",
+    "business": "21.76",
+    "previous_business": ""
+  },
+  {
+    "sku": "278422DC",
+    "normal": "26.6",
+    "business": "25.27",
+    "previous_business": ""
+  },
+  {
+    "sku": "278436DC",
+    "normal": "26.2",
+    "business": "24.89",
+    "previous_business": ""
+  },
+  {
+    "sku": "278440DC",
+    "normal": "33.2",
+    "business": "31.54",
+    "previous_business": ""
+  },
+  {
+    "sku": "278604DC",
+    "normal": "58",
+    "business": "55.10",
+    "previous_business": ""
+  },
+  {
+    "sku": "278841DC",
+    "normal": "25.4",
+    "business": "24.13",
+    "previous_business": ""
+  },
+  {
+    "sku": "278843DC",
+    "normal": "25.4",
+    "business": "24.13",
+    "previous_business": ""
+  },
+  {
+    "sku": "278859DC",
+    "normal": "25.4",
+    "business": "24.13",
+    "previous_business": ""
+  },
+  {
+    "sku": "2836108DC",
+    "normal": "19.9",
+    "business": "18.91",
+    "previous_business": ""
+  },
+  {
+    "sku": "284539DC",
+    "normal": "14.3",
+    "business": "13.59",
+    "previous_business": ""
+  },
+  {
+    "sku": "287620DC",
+    "normal": "39.4",
+    "business": "37.43",
+    "previous_business": ""
+  },
+  {
+    "sku": "288132CLM",
+    "normal": "93.1",
+    "business": "88.45",
+    "previous_business": ""
+  },
+  {
+    "sku": "289405DC",
+    "normal": "13.7",
+    "business": "13.02",
+    "previous_business": ""
+  },
+  {
+    "sku": "290330DC",
+    "normal": "14.3",
+    "business": "13.59",
+    "previous_business": ""
+  },
+  {
+    "sku": "290710DC",
+    "normal": "14.4",
+    "business": "13.68",
+    "previous_business": ""
+  },
+  {
+    "sku": "291112DC",
+    "normal": "13.4",
+    "business": "12.73",
+    "previous_business": ""
+  },
+  {
+    "sku": "291410DC",
+    "normal": "27.8",
+    "business": "26.41",
+    "previous_business": ""
+  },
+  {
+    "sku": "291420DC",
+    "normal": "21.5",
+    "business": "20.43",
+    "previous_business": ""
+  },
+  {
+    "sku": "291428CLM",
+    "normal": "19.7",
+    "business": "18.72",
+    "previous_business": ""
+  },
+  {
+    "sku": "291507DC",
+    "normal": "27.8",
+    "business": "26.41",
+    "previous_business": ""
+  },
+  {
+    "sku": "291510DC",
+    "normal": "45.3",
+    "business": "43.04",
+    "previous_business": ""
+  },
+  {
+    "sku": "291604DC",
+    "normal": "29.7",
+    "business": "28.22",
+    "previous_business": ""
+  },
+  {
+    "sku": "72946SGR",
+    "normal": "23.6",
+    "business": "22.42",
+    "previous_business": ""
+  },
+  {
+    "sku": "88856SGR",
+    "normal": "22.6",
+    "business": "21.47",
+    "previous_business": ""
+  },
+  {
+    "sku": "90336SGR",
+    "normal": "15.6",
+    "business": "14.82",
+    "previous_business": ""
+  },
+  {
+    "sku": "90366SGR",
+    "normal": "15.6",
+    "business": "14.82",
+    "previous_business": ""
+  },
+  {
+    "sku": "90376SGR",
+    "normal": "19.3",
+    "business": "18.34",
+    "previous_business": ""
+  }
+]

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.christianvidalwolf.cdiscount.hourly</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/christianvidalwolf/AMAZON AWS SP-API/run_hourly_cdiscount_creation.sh</string>
+    </array>
+    <key>StartInterval</key>
+    <integer>3600</integer>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>WorkingDirectory</key>
+    <string>/Users/christianvidalwolf/AMAZON AWS SP-API</string>
+    <key>StandardOutPath</key>
+    <string>/Users/christianvidalwolf/Stock/logs/cdiscount_hourly_launchd.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/christianvidalwolf/Stock/logs/cdiscount_hourly_launchd.log</string>
+</dict>
+</plist>

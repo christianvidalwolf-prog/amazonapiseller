@@ -1,0 +1,42 @@
+{
+  "calcetin_navideno": {
+    "groups": [],
+    "title": "ROCKING GIFTS Calcetines Navideños - Diseños Festivos - Varias Tallas",
+    "override": {
+      "27761204DCI": [
+        "19 cm",
+        "N/A"
+      ],
+      "3067399DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "3067400DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "3067401DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "3067402DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "311634DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "311641DCI": [
+        "N/A",
+        "N/A"
+      ],
+      "311645DCI": [
+        "N/A",
+        "N/A"
+      ]
+    },
+    "only_override": true,
+    "excluded": []
+  }
+}
