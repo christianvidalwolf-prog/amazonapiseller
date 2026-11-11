@@ -1,0 +1,431 @@
+{
+ "apply": true,
+ "profileId": "762549976728574",
+ "at": "2026-11-08T14:48:22.256Z",
+ "log": [
+  {
+   "action": "crear campaigns",
+   "entity": "PF | ES | NAV | AUTO | Reyes",
+   "detail": "ok",
+   "id": "217695099426511"
+  },
+  {
+   "action": "crear campaigns",
+   "entity": "PF | ES | NAV | EXACTA | Reyes",
+   "detail": "ok",
+   "id": "185833178750176"
+  },
+  {
+   "action": "crear campaigns",
+   "entity": "PF | ES | NAV | FRASE | Reyes",
+   "detail": "ok",
+   "id": "134668029310064"
+  },
+  {
+   "action": "crear campaigns",
+   "entity": "PF | ES | NAV | EXACTA | Envoltorio",
+   "detail": "ok",
+   "id": "136691593839535"
+  },
+  {
+   "action": "crear campaigns",
+   "entity": "PF | ES | NAV | AUTO | FBA verificado",
+   "detail": "ok",
+   "id": "67748602813733"
+  },
+  {
+   "action": "crear campaigns",
+   "entity": "PF | ES | NAV | MARCA",
+   "detail": "ok",
+   "id": "131693970257954"
+  },
+  {
+   "action": "crear adGroups",
+   "entity": "PF | ES | NAV | AUTO | Reyes › Reyes",
+   "detail": "ok",
+   "id": "427498139223996"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | AUTO | Reyes › Reyes › 3041311DCIFBA",
+   "detail": "ok",
+   "id": "451015839654919"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | AUTO | Reyes › Reyes › 21821148CLM",
+   "detail": "ok",
+   "id": "296619933417910"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | AUTO | Reyes › Reyes › 2847877DCI",
+   "detail": "ok",
+   "id": "342020013721572"
+  },
+  {
+   "action": "pujas automáticas",
+   "entity": "PF | ES | NAV | AUTO | Reyes › Reyes",
+   "detail": "ok (4 targets)"
+  },
+  {
+   "action": "crear adGroups",
+   "entity": "PF | ES | NAV | EXACTA | Reyes › Buzon",
+   "detail": "ok",
+   "id": "106923836049746"
+  },
+  {
+   "action": "crear adGroups",
+   "entity": "PF | ES | NAV | EXACTA | Reyes › Carta",
+   "detail": "ok",
+   "id": "67125006615901"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | EXACTA | Reyes › Buzon › 21821148CLM",
+   "detail": "ok",
+   "id": "366069747454485"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | EXACTA | Reyes › Buzon › 2847877DCI",
+   "detail": "ok",
+   "id": "485678578271119"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | EXACTA | Reyes › Buzon › \"buzon reyes magos\"",
+   "detail": "ok",
+   "id": "96361495690779"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | EXACTA | Reyes › Buzon › \"buzon reyes\"",
+   "detail": "ok",
+   "id": "60428880072553"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | EXACTA | Reyes › Buzon › \"buzon navidad\"",
+   "detail": "ok",
+   "id": "258304198285647"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | EXACTA | Reyes › Buzon › \"buzon de papa noel\"",
+   "detail": "ok",
+   "id": "31163122247777"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | EXACTA | Reyes › Buzon › \"buzon carta reyes magos\"",
+   "detail": "ok",
+   "id": "162108129293190"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | EXACTA | Reyes › Carta › 3041311DCIFBA",
+   "detail": "ok",
+   "id": "524967934810898"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | EXACTA | Reyes › Carta › \"sobre reyes magos\"",
+   "detail": "ok",
+   "id": "141304914383320"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | EXACTA | Reyes › Carta › \"carta para los reyes magos\"",
+   "detail": "ok",
+   "id": "254579160476854"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | EXACTA | Reyes › Carta › \"cartas reyes magos\"",
+   "detail": "ok",
+   "id": "215301319934606"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | EXACTA | Reyes › Carta › \"carta a los reyes magos\"",
+   "detail": "ok",
+   "id": "117609313304240"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | EXACTA | Reyes › Carta › \"carta reyes magos\"",
+   "detail": "ok",
+   "id": "33567342130861"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | EXACTA | Reyes › Carta › \"carta reyes\"",
+   "detail": "ok",
+   "id": "31587370924646"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | EXACTA | Reyes › Carta › \"sobres para cartas de reyes magos\"",
+   "detail": "ok",
+   "id": "166027241723615"
+  },
+  {
+   "action": "crear adGroups",
+   "entity": "PF | ES | NAV | FRASE | Reyes › Reyes",
+   "detail": "ok",
+   "id": "161854629339446"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | FRASE | Reyes › Reyes › 3041311DCIFBA",
+   "detail": "ok",
+   "id": "295060890144732"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | FRASE | Reyes › Reyes › 21821148CLM",
+   "detail": "ok",
+   "id": "344075288228018"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | FRASE | Reyes › Reyes › 2847877DCI",
+   "detail": "ok",
+   "id": "489195277950009"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | FRASE | Reyes › Reyes › \"buzon reyes\"",
+   "detail": "ok",
+   "id": "161534271964596"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | FRASE | Reyes › Reyes › \"carta reyes y papanoel\"",
+   "detail": "ok",
+   "id": "25302619846995"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | FRASE | Reyes › Reyes › \"carta a los reyes\"",
+   "detail": "ok",
+   "id": "106511478840177"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | FRASE | Reyes › Reyes › \"sobre para carta reyes\"",
+   "detail": "ok",
+   "id": "84763858242547"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | FRASE | Reyes › Reyes › \"buson navideño de carton\"",
+   "detail": "ok",
+   "id": "43503375872637"
+  },
+  {
+   "action": "crear adGroups",
+   "entity": "PF | ES | NAV | EXACTA | Envoltorio › Papel",
+   "detail": "ok",
+   "id": "189988403477228"
+  },
+  {
+   "action": "crear adGroups",
+   "entity": "PF | ES | NAV | EXACTA | Envoltorio › CajasRegalo",
+   "detail": "ok",
+   "id": "112900517102656"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | EXACTA | Envoltorio › Papel › 304118CLM",
+   "detail": "ok",
+   "id": "552384007090668"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | EXACTA | Envoltorio › Papel › 3041469DCI",
+   "detail": "ok",
+   "id": "431769276566373"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | EXACTA | Envoltorio › Papel › 3041338CLM",
+   "detail": "ok",
+   "id": "498758029326758"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | EXACTA | Envoltorio › Papel › \"papel de regalo\"",
+   "detail": "ok",
+   "id": "242213700246528"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | EXACTA | Envoltorio › Papel › \"papel de regalo navidad\"",
+   "detail": "ok",
+   "id": "116827715140507"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | EXACTA | Envoltorio › Papel › \"papel de regalo reyes magos\"",
+   "detail": "ok",
+   "id": "210009662326877"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | EXACTA | Envoltorio › Papel › \"papel de regalo navideño\"",
+   "detail": "ok",
+   "id": "50568805164948"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | EXACTA | Envoltorio › CajasRegalo › 2847877DCI",
+   "detail": "ok",
+   "id": "554670278868798"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | EXACTA | Envoltorio › CajasRegalo › \"cajas de regalo navidad\"",
+   "detail": "ok",
+   "id": "142193083704077"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | EXACTA | Envoltorio › CajasRegalo › \"cajas navideñas\"",
+   "detail": "ok",
+   "id": "47645664738823"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | EXACTA | Envoltorio › CajasRegalo › \"caja regalo reyes magos\"",
+   "detail": "ok",
+   "id": "279946860089560"
+  },
+  {
+   "action": "crear adGroups",
+   "entity": "PF | ES | NAV | AUTO | FBA verificado › FBA verificado",
+   "detail": "ok",
+   "id": "445329557558689"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | AUTO | FBA verificado › FBA verificado › 284533CLMFBA",
+   "detail": "ok",
+   "id": "532064014551954"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | AUTO | FBA verificado › FBA verificado › 284526CLMFBA",
+   "detail": "ok",
+   "id": "292884523627412"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | AUTO | FBA verificado › FBA verificado › 27585SGRGFBA",
+   "detail": "ok",
+   "id": "386791522395076"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | AUTO | FBA verificado › FBA verificado › 284531CLMFBA",
+   "detail": "ok",
+   "id": "382583904255925"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | AUTO | FBA verificado › FBA verificado › 3051320CLMFBA",
+   "detail": "ok",
+   "id": "415503625988262"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | AUTO | FBA verificado › FBA verificado › 29307SGRFBA",
+   "detail": "ok",
+   "id": "503891135155182"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | AUTO | FBA verificado › FBA verificado › 2676186CLMFBA",
+   "detail": "ok",
+   "id": "411092459498793"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | AUTO | FBA verificado › FBA verificado › 291146CLMFBA",
+   "detail": "ok",
+   "id": "525749387516332"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | AUTO | FBA verificado › FBA verificado › 308642CLMFBA",
+   "detail": "ok",
+   "id": "379081574168885"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | AUTO | FBA verificado › FBA verificado › 306968CLMFBA",
+   "detail": "ok",
+   "id": "301694520394821"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | AUTO | FBA verificado › FBA verificado › 40071MDFBA",
+   "detail": "ok",
+   "id": "342242957792777"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | AUTO | FBA verificado › FBA verificado › 41647RGMDFBA",
+   "detail": "ok",
+   "id": "357408380008970"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | AUTO | FBA verificado › FBA verificado › 2182970CLM",
+   "detail": "ok",
+   "id": "283283145691444"
+  },
+  {
+   "action": "pujas automáticas",
+   "entity": "PF | ES | NAV | AUTO | FBA verificado › FBA verificado",
+   "detail": "ok (4 targets)"
+  },
+  {
+   "action": "crear adGroups",
+   "entity": "PF | ES | NAV | MARCA › Marca",
+   "detail": "ok",
+   "id": "131670675599874"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | MARCA › Marca › 3041311DCIFBA",
+   "detail": "ok",
+   "id": "471281871561137"
+  },
+  {
+   "action": "crear productAds",
+   "entity": "PF | ES | NAV | MARCA › Marca › 21821148CLM",
+   "detail": "ok",
+   "id": "349859422612164"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | MARCA › Marca › \"rocking gifts navidad\"",
+   "detail": "ok",
+   "id": "253615195132062"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | MARCA › Marca › \"rocking gifts reyes\"",
+   "detail": "ok",
+   "id": "232435660553413"
+  },
+  {
+   "action": "crear keywords",
+   "entity": "PF | ES | NAV | MARCA › Marca › \"rocking gifts\"",
+   "detail": "ok",
+   "id": "215298206578275"
+  }
+ ]
+}

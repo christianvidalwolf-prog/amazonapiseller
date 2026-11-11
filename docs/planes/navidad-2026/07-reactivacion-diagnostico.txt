@@ -1,0 +1,40 @@
+== 27394SGFBA
+ES  B0BVMTX9V1 ["DISCOVERABLE"] DRINKING_CUP | precio 16 · oferta — · mín 7.3 · máx 29.2 · B2B 15.2
+== 253253CLMFBA
+ES  B07THFWD1Z ["DISCOVERABLE"] DISHWARE_BOWL | precio 15 · oferta — · mín 6.5 · máx 26 · B2B 14.25
+    100898 El ASIN secundario variationB07THFWD1Z no se puede añadir al ASIN principal B0DHT539NY porque el valor de la marca no coincide con toda la f
+== 3041248CLMFBA
+ES  B0D47T5M9B ["DISCOVERABLE"] WRITING_PAPER | precio 10.95 · oferta — · mín — · máx — · B2B 10.4
+    100390 Para vender este producto en el sitio web de Amazon, debes facilitar documentación relativa a la cuestión de ps_toys_dv_es. De no presentar 
+== 40071MDFBA
+ES  B074PCMGRD ["DISCOVERABLE","BUYABLE"] RUG | precio 12.95 · oferta — · mín — · máx — · B2B 12.3
+== 3041311DCFBA
+ES  B0G5LFKWMC ["DISCOVERABLE"] WRITING_PAPER | precio 10.95 · oferta — · mín — · máx — · B2B 10.4
+== 21821167CLMFBA
+ES  B0DLBQXGTT ["DISCOVERABLE"] TRAY | precio 18.35 · oferta — · mín 8.26 · máx 36.7 · B2B 17.43
+== 255013CLMFBA
+ES  B0CPKGC1S4 ["DISCOVERABLE"] GLOBE | precio 28.95 · oferta — · mín 13.03 · máx 57.9 · B2B 27.5
+== 2574106CLMFBA
+ES  B0D47QYF55 ["DISCOVERABLE"] BATHROOM_CONTAINER_SET | precio 19.99 · oferta — · mín 10.5 · máx 42 · B2B 18.99
+== 2182970CLMFBA
+ES  B08WR8PXHQ ["DISCOVERABLE"] DRINK_COASTER | precio 14.95 · oferta — · mín 6.73 · máx 29.9 · B2B 14.2
+== 22212803CLMFBA
+ES  B0BHF7LWJ4 ["DISCOVERABLE"] ITEM_CONTAINER | precio 19.99 · oferta — · mín 10 · máx 40 · B2B 18.99
+== 288448CLMFBA
+ES  B0BHF4ZX5H ["DISCOVERABLE"] TRAY | precio 17.2 · oferta — · mín 8 · máx 31.9 · B2B 16.34
+== 41647RGMDFBA
+ES  B0BW9RWTRF ["DISCOVERABLE","BUYABLE"] GAME_DICE | precio 19.95 · oferta — · mín 10 · máx 39.9 · B2B 18.95
+== 2776759CLMFBA
+ES  B09X8LF1L3 ["DISCOVERABLE"] DRINKING_CUP | precio 11.99 · oferta — · mín 6 · máx 24 · B2B 11.39
+== 21821146CLM
+ES  B0D47TSWS7 ["DISCOVERABLE"] HANGING_ORNAMENT | precio 19.37 · oferta — · mín 7.97 · máx 38.74 · B2B 18.4
+== 2786183CLMFBA
+ES  B09X84SXK2 ["DISCOVERABLE"] SHELF | precio 17.35 · oferta — · mín — · máx — · B2B 16.48
+== 253254CLMFBA
+ES  B07TFBJJ7Z ["DISCOVERABLE"] DISHWARE_BOWL | precio 13 · oferta — · mín 6.5 · máx 26 · B2B 12.35
+== 2546175CLMFBA
+ES  B0BHF44B11 ["DISCOVERABLE"] HOME_FURNITURE_AND_DECOR | precio 14.95 · oferta — · mín 7.5 · máx 29.9 · B2B 14.2
+== 2182105CLMFBA
+ES  B0F1NFV56Z ["DISCOVERABLE"] HOME | precio 31.45 · oferta — · mín — · máx — · B2B 29.88
+== 40205MDFBA
+ES  B00K3XLF76 ["DISCOVERABLE"] TABLETOP_GAME | precio 26 · oferta — · mín — · máx — · B2B 24.7

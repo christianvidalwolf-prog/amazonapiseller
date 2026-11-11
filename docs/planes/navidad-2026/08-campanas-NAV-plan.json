@@ -1,0 +1,316 @@
+{
+ "country": "ES",
+ "dailyBudget": 20.5,
+ "campaigns": [
+  {
+   "name": "PF | ES | NAV | AUTO | Reyes",
+   "targetingType": "AUTO",
+   "dailyBudget": 4.0,
+   "adGroups": [
+    {
+     "name": "Reyes",
+     "defaultBid": 0.24,
+     "skus": [
+      "3041311DCIFBA",
+      "21821148CLM",
+      "2847877DCI"
+     ],
+     "keywords": [],
+     "targets": [],
+     "autoBids": {
+      "close": 0.24,
+      "loose": 0.14,
+      "substitutes": 0.24,
+      "complements": 0
+     }
+    }
+   ],
+   "negativeKeywords": [],
+   "negativeAsins": []
+  },
+  {
+   "name": "PF | ES | NAV | EXACTA | Reyes",
+   "targetingType": "MANUAL",
+   "dailyBudget": 6.0,
+   "adGroups": [
+    {
+     "name": "Buzon",
+     "defaultBid": 0.3,
+     "skus": [
+      "21821148CLM",
+      "2847877DCI"
+     ],
+     "keywords": [
+      {
+       "text": "buzon reyes magos",
+       "matchType": "EXACT",
+       "bid": 0.3
+      },
+      {
+       "text": "buzon reyes",
+       "matchType": "EXACT",
+       "bid": 0.3
+      },
+      {
+       "text": "buzon navidad",
+       "matchType": "EXACT",
+       "bid": 0.3
+      },
+      {
+       "text": "buzon de papa noel",
+       "matchType": "EXACT",
+       "bid": 0.3
+      },
+      {
+       "text": "buzon carta reyes magos",
+       "matchType": "EXACT",
+       "bid": 0.3
+      }
+     ],
+     "targets": [],
+     "autoBids": null
+    },
+    {
+     "name": "Carta",
+     "defaultBid": 0.14,
+     "skus": [
+      "3041311DCIFBA"
+     ],
+     "keywords": [
+      {
+       "text": "sobre reyes magos",
+       "matchType": "EXACT",
+       "bid": 0.14
+      },
+      {
+       "text": "carta para los reyes magos",
+       "matchType": "EXACT",
+       "bid": 0.14
+      },
+      {
+       "text": "cartas reyes magos",
+       "matchType": "EXACT",
+       "bid": 0.14
+      },
+      {
+       "text": "carta a los reyes magos",
+       "matchType": "EXACT",
+       "bid": 0.14
+      },
+      {
+       "text": "carta reyes magos",
+       "matchType": "EXACT",
+       "bid": 0.14
+      },
+      {
+       "text": "carta reyes",
+       "matchType": "EXACT",
+       "bid": 0.14
+      },
+      {
+       "text": "sobres para cartas de reyes magos",
+       "matchType": "EXACT",
+       "bid": 0.1
+      }
+     ],
+     "targets": [],
+     "autoBids": null
+    }
+   ],
+   "negativeKeywords": [],
+   "negativeAsins": []
+  },
+  {
+   "name": "PF | ES | NAV | FRASE | Reyes",
+   "targetingType": "MANUAL",
+   "dailyBudget": 2.5,
+   "adGroups": [
+    {
+     "name": "Reyes",
+     "defaultBid": 0.2,
+     "skus": [
+      "3041311DCIFBA",
+      "21821148CLM",
+      "2847877DCI"
+     ],
+     "keywords": [
+      {
+       "text": "buzon reyes",
+       "matchType": "PHRASE",
+       "bid": 0.2
+      },
+      {
+       "text": "carta reyes y papanoel",
+       "matchType": "PHRASE",
+       "bid": 0.2
+      },
+      {
+       "text": "carta a los reyes",
+       "matchType": "PHRASE",
+       "bid": 0.2
+      },
+      {
+       "text": "sobre para carta reyes",
+       "matchType": "PHRASE",
+       "bid": 0.2
+      },
+      {
+       "text": "buson navideño de carton",
+       "matchType": "PHRASE",
+       "bid": 0.2
+      }
+     ],
+     "targets": [],
+     "autoBids": null
+    }
+   ],
+   "negativeKeywords": [],
+   "negativeAsins": []
+  },
+  {
+   "name": "PF | ES | NAV | EXACTA | Envoltorio",
+   "targetingType": "MANUAL",
+   "dailyBudget": 3.0,
+   "adGroups": [
+    {
+     "name": "Papel",
+     "defaultBid": 0.14,
+     "skus": [
+      "304118CLM",
+      "3041469DCI",
+      "3041338CLM"
+     ],
+     "keywords": [
+      {
+       "text": "papel de regalo",
+       "matchType": "EXACT",
+       "bid": 0.14
+      },
+      {
+       "text": "papel de regalo navidad",
+       "matchType": "EXACT",
+       "bid": 0.14
+      },
+      {
+       "text": "papel de regalo reyes magos",
+       "matchType": "EXACT",
+       "bid": 0.14
+      },
+      {
+       "text": "papel de regalo navideño",
+       "matchType": "EXACT",
+       "bid": 0.14
+      }
+     ],
+     "targets": [],
+     "autoBids": null
+    },
+    {
+     "name": "CajasRegalo",
+     "defaultBid": 0.45,
+     "skus": [
+      "2847877DCI"
+     ],
+     "keywords": [
+      {
+       "text": "cajas de regalo navidad",
+       "matchType": "EXACT",
+       "bid": 0.45
+      },
+      {
+       "text": "cajas navideñas",
+       "matchType": "EXACT",
+       "bid": 0.45
+      },
+      {
+       "text": "caja regalo reyes magos",
+       "matchType": "EXACT",
+       "bid": 0.45
+      }
+     ],
+     "targets": [],
+     "autoBids": null
+    }
+   ],
+   "negativeKeywords": [],
+   "negativeAsins": []
+  },
+  {
+   "name": "PF | ES | NAV | AUTO | FBA verificado",
+   "targetingType": "AUTO",
+   "dailyBudget": 4.0,
+   "adGroups": [
+    {
+     "name": "FBA verificado",
+     "defaultBid": 0.19,
+     "skus": [
+      "284533CLMFBA",
+      "284526CLMFBA",
+      "27585SGRGFBA",
+      "284531CLMFBA",
+      "3051320CLMFBA",
+      "29307SGRFBA",
+      "2676186CLMFBA",
+      "291146CLMFBA",
+      "308642CLMFBA",
+      "306968CLMFBA",
+      "40071MDFBA",
+      "41647RGMDFBA",
+      "2182970CLM"
+     ],
+     "keywords": [],
+     "targets": [],
+     "autoBids": {
+      "close": 0.19,
+      "loose": 0.12,
+      "substitutes": 0.19,
+      "complements": 0
+     }
+    }
+   ],
+   "negativeKeywords": [],
+   "negativeAsins": []
+  },
+  {
+   "name": "PF | ES | NAV | MARCA",
+   "targetingType": "MANUAL",
+   "dailyBudget": 1.0,
+   "adGroups": [
+    {
+     "name": "Marca",
+     "defaultBid": 0.15,
+     "skus": [
+      "3041311DCIFBA",
+      "21821148CLM"
+     ],
+     "keywords": [
+      {
+       "text": "rocking gifts navidad",
+       "matchType": "PHRASE",
+       "bid": 0.15
+      },
+      {
+       "text": "rocking gifts reyes",
+       "matchType": "PHRASE",
+       "bid": 0.15
+      },
+      {
+       "text": "rocking gifts",
+       "matchType": "PHRASE",
+       "bid": 0.15
+      }
+     ],
+     "targets": [],
+     "autoBids": null
+    }
+   ],
+   "negativeKeywords": [],
+   "negativeAsins": []
+  }
+ ],
+ "excluded": [],
+ "pauseOld": [],
+ "assumptions": [
+  "Creado desde docs/planes/navidad-2026; ASIN verificados comprables 2026-11-08; pujas topadas por margen; todo en pausa"
+ ]
+}

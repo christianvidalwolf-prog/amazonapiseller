@@ -1,0 +1,710 @@
+{
+ "generatedAt": "2026-11-09T18:33:30.049Z",
+ "profileId": "762549976728574",
+ "campaigns": [
+  {
+   "campaignId": "61133158983039",
+   "name": "PF | ES | AUTO | Hogar y cocina",
+   "budget": 5,
+   "groups": [
+    {
+     "adGroupId": "447520940853808",
+     "name": "Puja B"
+    },
+    {
+     "adGroupId": "349696781486654",
+     "name": "Puja C"
+    }
+   ],
+   "skus": [
+    "17549SGFBA",
+    "2857147CLMFBA",
+    "29878SGFBA",
+    "299527CLMFBA",
+    "299529CLMFBA",
+    "299534CLMFBA",
+    "299540CLMFBA",
+    "305439CLMFBA",
+    "31442SGFBA",
+    "50477SGFBA",
+    "5745SGFBA",
+    "10078SGFBA",
+    "3141SGFBA",
+    "45926SGFBA",
+    "50507SGFBA",
+    "70506SGFBA",
+    "10632SGFBA",
+    "13065SGFBA",
+    "1542VCFBA",
+    "16725SGRFBA",
+    "22092SGFBA",
+    "22212812CLMFBA",
+    "22212986CLMFBA",
+    "2430205CLMFBA",
+    "247733CLMFBA",
+    "2574107CLMFBA",
+    "2597374CLMFBA",
+    "2684310CLMFBA",
+    "2684338CLMFBA",
+    "2758455CLMFBA",
+    "2758561CLMFBA",
+    "27585SGRGFBA",
+    "2776653CLMFBA",
+    "284533CLMFBA",
+    "284540CLMFBA",
+    "299525CLMFBA",
+    "308642CLMFBA",
+    "41618MDFBA",
+    "5915SGFBA"
+   ]
+  },
+  {
+   "campaignId": "156055652881389",
+   "name": "PF | ES | AUTO | Varios",
+   "budget": 5,
+   "groups": [
+    {
+     "adGroupId": "311508382472840",
+     "name": "Jardín | Puja B"
+    },
+    {
+     "adGroupId": "349850271873253",
+     "name": "Jardín | Puja C"
+    },
+    {
+     "adGroupId": "282744806489897",
+     "name": "Bricolaje y herramientas | Puja B"
+    },
+    {
+     "adGroupId": "391392865094850",
+     "name": "Otros | Puja B"
+    },
+    {
+     "adGroupId": "467308464675166",
+     "name": "Otros | Puja C"
+    },
+    {
+     "adGroupId": "295010297381747",
+     "name": "Piedras y minerales | Puja C"
+    },
+    {
+     "adGroupId": "425269434962763",
+     "name": "Bricolaje y herramientas | Puja C"
+    }
+   ],
+   "skus": [
+    "1275VCFBA",
+    "5501VCFBA",
+    "83577SGFBA",
+    "40294MDFBA",
+    "42745MDFBA",
+    "22212051CLMFBA",
+    "22212891CLMFBA",
+    "43037SGFBA",
+    "30024MDFBA",
+    "10153SGFBA",
+    "1701VCFBA",
+    "2293668CLMFBA",
+    "24815SGFBA",
+    "2684320CLMFBA",
+    "27503SGFBA",
+    "2902VCFBA",
+    "43037SG",
+    "11135SGFBA"
+   ]
+  },
+  {
+   "campaignId": "222738697715101",
+   "name": "PF | ES | AUTO | Moda",
+   "budget": 1,
+   "groups": [
+    {
+     "adGroupId": "412644362443331",
+     "name": "Puja C"
+    }
+   ],
+   "skus": [
+    "13009VCFBA",
+    "2167VCFBA",
+    "40260MDFBA",
+    "7982VCFBA",
+    "814VCFBA"
+   ]
+  },
+  {
+   "campaignId": "271876599465550",
+   "name": "PF | ES | AUTO | Salud y cuidado personal",
+   "budget": 1,
+   "groups": [
+    {
+     "adGroupId": "412568040237713",
+     "name": "Puja C"
+    }
+   ],
+   "skus": [
+    "14807VCFBA",
+    "15838VCIFBA",
+    "15846VCIFBA",
+    "1707VCFBA",
+    "1981VCRGFBA",
+    "2398VC0FBA",
+    "7818VCFBA",
+    "879VCFBA",
+    "889VCFBA"
+   ]
+  },
+  {
+   "campaignId": "216606694142945",
+   "name": "PF | ES | MANUAL | EXACTA",
+   "budget": 1,
+   "groups": [
+    {
+     "adGroupId": "43238029885707",
+     "name": "Exacta | salvamanteles mimbre"
+    },
+    {
+     "adGroupId": "156681919901640",
+     "name": "Exacta | dados poker con cubilete"
+    },
+    {
+     "adGroupId": "72736860832643",
+     "name": "Exacta | mantel individual yute"
+    },
+    {
+     "adGroupId": "128235481082269",
+     "name": "Exacta | bajo plato mimbre redondo"
+    },
+    {
+     "adGroupId": "183802033579035",
+     "name": "Exacta | bandeja mimbre redonda"
+    },
+    {
+     "adGroupId": "153156494018916",
+     "name": "Exacta | bingo 90 bolas"
+    },
+    {
+     "adGroupId": "141666582557450",
+     "name": "Exacta | bingo juego de mesa"
+    },
+    {
+     "adGroupId": "269965110512497",
+     "name": "Exacta | bingo lotto"
+    },
+    {
+     "adGroupId": "170318249502800",
+     "name": "Exacta | bingo tradicional"
+    },
+    {
+     "adGroupId": "173019158135065",
+     "name": "Exacta | bustos decorativos jardín"
+    },
+    {
+     "adGroupId": "124445603156621",
+     "name": "Exacta | cajas madera blanca decoracion"
+    },
+    {
+     "adGroupId": "259651948113940",
+     "name": "Exacta | campana pared"
+    },
+    {
+     "adGroupId": "166628541824226",
+     "name": "Exacta | dados poker profesional"
+    },
+    {
+     "adGroupId": "70923784804708",
+     "name": "Exacta | estatua de leopardo"
+    },
+    {
+     "adGroupId": "9007835802505",
+     "name": "Exacta | felpudo entrada casa euskera"
+    },
+    {
+     "adGroupId": "164819784156556",
+     "name": "Exacta | figura ganesha"
+    },
+    {
+     "adGroupId": "225752933686349",
+     "name": "Exacta | figura ganesha latón bronce"
+    },
+    {
+     "adGroupId": "252407181614436",
+     "name": "Exacta | gandhanra tibetano"
+    },
+    {
+     "adGroupId": "218610180638259",
+     "name": "Exacta | ganesha figura"
+    },
+    {
+     "adGroupId": "110041014800622",
+     "name": "Exacta | globo terráqueo"
+    },
+    {
+     "adGroupId": "248909704833200",
+     "name": "Exacta | home decoration"
+    },
+    {
+     "adGroupId": "127319377751399",
+     "name": "Exacta | juego de bingo familiar"
+    },
+    {
+     "adGroupId": "119740898972428",
+     "name": "Exacta | juego de mesa bingo"
+    },
+    {
+     "adGroupId": "5478498072637",
+     "name": "Exacta | lagarto"
+    },
+    {
+     "adGroupId": "94971298534660",
+     "name": "Exacta | lagarto decoracion pared metal"
+    },
+    {
+     "adGroupId": "28682114280385",
+     "name": "Exacta | manteles individuales redondos yute"
+    },
+    {
+     "adGroupId": "189181516270734",
+     "name": "Exacta | marco fotos 15x20"
+    },
+    {
+     "adGroupId": "104831215383467",
+     "name": "Exacta | mug cafe"
+    },
+    {
+     "adGroupId": "279573437006224",
+     "name": "Exacta | obsidiana negra piedra natural"
+    },
+    {
+     "adGroupId": "245857578243548",
+     "name": "Exacta | pendulo cuarzo blanco"
+    },
+    {
+     "adGroupId": "210105559354946",
+     "name": "Exacta | posavasos panot"
+    },
+    {
+     "adGroupId": "220268295699038",
+     "name": "Exacta | regalo mujer 67 años"
+    },
+    {
+     "adGroupId": "47234456784880",
+     "name": "Exacta | revistero amazon"
+    },
+    {
+     "adGroupId": "167173900825836",
+     "name": "Exacta | revistero suelo"
+    },
+    {
+     "adGroupId": "206255781102201",
+     "name": "Exacta | revistero suelo blanco"
+    },
+    {
+     "adGroupId": "133474519760319",
+     "name": "Exacta | salero de cristal de cocina"
+    },
+    {
+     "adGroupId": "234696905044534",
+     "name": "Exacta | saleros de cocina transparente"
+    },
+    {
+     "adGroupId": "205768461939899",
+     "name": "Exacta | salva mantel ratan redondo"
+    },
+    {
+     "adGroupId": "204062306013518",
+     "name": "Exacta | salvamanteles grandes ollas calientes"
+    },
+    {
+     "adGroupId": "171043318439232",
+     "name": "Exacta | salvamanteles mimbre de 45 cm"
+    },
+    {
+     "adGroupId": "226574003689915",
+     "name": "Exacta | salvamanteles mimbre decoracion 30 cm"
+    },
+    {
+     "adGroupId": "141478494897833",
+     "name": "Exacta | salvamanteles redondo yute 35cm"
+    },
+    {
+     "adGroupId": "250504399775963",
+     "name": "Exacta | shungita autentica"
+    },
+    {
+     "adGroupId": "106537222258681",
+     "name": "Exacta | spanish cup ware"
+    },
+    {
+     "adGroupId": "90489181120901",
+     "name": "Exacta | tabla de cortar de vidrio"
+    },
+    {
+     "adGroupId": "72874490517948",
+     "name": "Exacta | taza de dj"
+    },
+    {
+     "adGroupId": "212557493777432",
+     "name": "Exacta | timbre de llamada tipico de la recepción de hotel"
+    },
+    {
+     "adGroupId": "92797522046209",
+     "name": "Exacta | timbre hotel recepción"
+    },
+    {
+     "adGroupId": "75423343451659",
+     "name": "Exacta | uriel arcangel"
+    }
+   ],
+   "skus": [
+    "42745MDFBA",
+    "284533CLMFBA",
+    "2758455CLMFBA",
+    "2857147CLMFBA",
+    "31442SGFBA"
+   ]
+  },
+  {
+   "campaignId": "111379034905007",
+   "name": "PF | ES | MANUAL | ASIN",
+   "budget": 2.25,
+   "groups": [
+    {
+     "adGroupId": "82014408397675",
+     "name": "ASIN | B004XDGF9K"
+    },
+    {
+     "adGroupId": "21082770152056",
+     "name": "ASIN | B07MK3CTJW"
+    },
+    {
+     "adGroupId": "240517791612882",
+     "name": "ASIN | B0GS4K67V2"
+    },
+    {
+     "adGroupId": "105576338263346",
+     "name": "ASIN | B0GVS7CC5Z"
+    },
+    {
+     "adGroupId": "263876194442367",
+     "name": "ASIN | B003SLDZD2"
+    },
+    {
+     "adGroupId": "257368370196970",
+     "name": "ASIN | B004H5G5K8"
+    },
+    {
+     "adGroupId": "253595838707406",
+     "name": "ASIN | B004LBTSZW"
+    },
+    {
+     "adGroupId": "265382338334056",
+     "name": "ASIN | B00SKFDYIW"
+    },
+    {
+     "adGroupId": "2945484337435",
+     "name": "ASIN | B019L18LZE"
+    },
+    {
+     "adGroupId": "139253245703351",
+     "name": "ASIN | B01MDP3NYL"
+    },
+    {
+     "adGroupId": "278982320355008",
+     "name": "ASIN | B06XWQRYDY"
+    },
+    {
+     "adGroupId": "43144177340660",
+     "name": "ASIN | B076BJS2N2"
+    },
+    {
+     "adGroupId": "9903187982937",
+     "name": "ASIN | B077J7Y9HW"
+    },
+    {
+     "adGroupId": "4932556611034",
+     "name": "ASIN | B08CK7SZQM"
+    },
+    {
+     "adGroupId": "211576188371798",
+     "name": "ASIN | B08CXLP1S9"
+    },
+    {
+     "adGroupId": "82982608623945",
+     "name": "ASIN | B08V4DTSH1"
+    },
+    {
+     "adGroupId": "50744072052968",
+     "name": "ASIN | B08V96VXFZ"
+    },
+    {
+     "adGroupId": "240597440831757",
+     "name": "ASIN | B08WR8PXHQ"
+    },
+    {
+     "adGroupId": "219222105247126",
+     "name": "ASIN | B092MQQCSW"
+    },
+    {
+     "adGroupId": "260488849041344",
+     "name": "ASIN | B096B6MYL5"
+    },
+    {
+     "adGroupId": "236326253074828",
+     "name": "ASIN | B09HNZ6RTB"
+    },
+    {
+     "adGroupId": "56209796621758",
+     "name": "ASIN | B0B3JCZRFX"
+    },
+    {
+     "adGroupId": "187199524957098",
+     "name": "ASIN | B0B7XZNR5Z"
+    },
+    {
+     "adGroupId": "208513404276133",
+     "name": "ASIN | B0BW4HQR8Y"
+    },
+    {
+     "adGroupId": "82139824999420",
+     "name": "ASIN | B0DJDHMFT1"
+    },
+    {
+     "adGroupId": "135360419779865",
+     "name": "ASIN | B0DQGMRXH2"
+    },
+    {
+     "adGroupId": "59412166525119",
+     "name": "ASIN | B0FL7JZ314"
+    },
+    {
+     "adGroupId": "207578645911369",
+     "name": "ASIN | B0GK6PWMGD"
+    },
+    {
+     "adGroupId": "181348218781135",
+     "name": "ASIN | B0GZFPPVH5"
+    }
+   ],
+   "skus": [
+    "31442SGFBA",
+    "42745MDFBA",
+    "284533CLMFBA",
+    "2758455CLMFBA",
+    "2857147CLMFBA"
+   ]
+  },
+  {
+   "campaignId": "106461008733514",
+   "name": "PF | ES | MARCA",
+   "budget": 1,
+   "groups": [
+    {
+     "adGroupId": "85082202922054",
+     "name": "Marca"
+    }
+   ],
+   "skus": [
+    "10632SGFBA",
+    "11135SGFBA",
+    "29878SGFBA",
+    "299525CLMFBA",
+    "13009VCFBA",
+    "299527CLMFBA",
+    "299529CLMFBA",
+    "299534CLMFBA",
+    "13065SGFBA",
+    "14807VCFBA",
+    "299540CLMFBA",
+    "15838VCIFBA",
+    "15846VCIFBA",
+    "1707VCFBA",
+    "305439CLMFBA",
+    "1981VCRGFBA",
+    "308642CLMFBA",
+    "2167VCFBA",
+    "3141SGFBA",
+    "31442SGFBA",
+    "22212051CLMFBA",
+    "22212812CLMFBA",
+    "22212891CLMFBA",
+    "40294MDFBA",
+    "22212986CLMFBA",
+    "41618MDFBA",
+    "2293668CLMFBA",
+    "2398VC0FBA",
+    "247733CLMFBA",
+    "42745MDFBA",
+    "43037SGFBA",
+    "2574107CLMFBA",
+    "50477SGFBA",
+    "5915SGFBA",
+    "7818VCFBA",
+    "2684310CLMFBA",
+    "7982VCFBA",
+    "2684320CLMFBA",
+    "2684338CLMFBA",
+    "879VCFBA",
+    "27503SGFBA",
+    "2758455CLMFBA",
+    "2758561CLMFBA",
+    "27585SGRGFBA",
+    "284533CLMFBA",
+    "2857147CLMFBA",
+    "43037SG"
+   ]
+  },
+  {
+   "campaignId": "101582854982302",
+   "name": "PF | ES | BINGO | MANUAL | EXACTA",
+   "budget": 8.44,
+   "groups": [
+    {
+     "adGroupId": "45458444277217",
+     "name": "Bingo 90 Profesional"
+    }
+   ],
+   "skus": [
+    "40973MD"
+   ]
+  },
+  {
+   "campaignId": "240713489593677",
+   "name": "PF | ES | BINGO | AUTO",
+   "budget": 4.01,
+   "groups": [
+    {
+     "adGroupId": "539689155711323",
+     "name": "Descubrimiento Bingo"
+    }
+   ],
+   "skus": [
+    "40973MD"
+   ]
+  },
+  {
+   "campaignId": "184667516709820",
+   "name": "PF | ES | BINGO | MANUAL | ASIN",
+   "budget": 1.27,
+   "groups": [
+    {
+     "adGroupId": "40687726017736",
+     "name": "ASIN | b08v4dtsh1"
+    }
+   ],
+   "skus": [
+    "40973MD"
+   ]
+  },
+  {
+   "campaignId": "40857502780349",
+   "name": "PF | ES | SP-3041311 | Auto",
+   "budget": 1.5,
+   "groups": [
+    {
+     "adGroupId": "316592988459099",
+     "name": "3041311 Auto"
+    }
+   ],
+   "skus": [
+    "3041311DCIFBA",
+    "3041311DCI"
+   ]
+  },
+  {
+   "campaignId": "99061591620017",
+   "name": "PF | ES | SP-3041311 | Exact",
+   "budget": 1.88,
+   "groups": [
+    {
+     "adGroupId": "271962374750267",
+     "name": "3041311 Exact"
+    }
+   ],
+   "skus": [
+    "3041311DCIFBA",
+    "3041311DCI"
+   ]
+  },
+  {
+   "campaignId": "68386526823128",
+   "name": "PF | ES | SP-3041311 | Phrase",
+   "budget": 1.13,
+   "groups": [
+    {
+     "adGroupId": "67408925236260",
+     "name": "3041311 Phrase"
+    }
+   ],
+   "skus": [
+    "3041311DCIFBA",
+    "3041311DCI"
+   ]
+  },
+  {
+   "campaignId": "256116960973911",
+   "name": "PF | ES | SP-3041311 | Marca",
+   "budget": 1,
+   "groups": [
+    {
+     "adGroupId": "133975988126585",
+     "name": "3041311 Marca"
+    }
+   ],
+   "skus": [
+    "3041311DCIFBA",
+    "3041311DCI"
+   ]
+  },
+  {
+   "campaignId": "79452103325533",
+   "name": "PF | ES | SP-3041311 | ASIN",
+   "budget": 1,
+   "groups": [
+    {
+     "adGroupId": "150745149373748",
+     "name": "3041311 ASIN"
+    }
+   ],
+   "skus": [
+    "3041311DCIFBA",
+    "3041311DCI"
+   ]
+  },
+  {
+   "campaignId": "217695099426511",
+   "name": "PF | ES | NAV | AUTO | Reyes",
+   "budget": 4,
+   "groups": [
+    {
+     "adGroupId": "427498139223996",
+     "name": "Reyes"
+    }
+   ],
+   "skus": [
+    "3041311DCIFBA",
+    "21821148CLM",
+    "2847877DCI"
+   ]
+  },
+  {
+   "campaignId": "185833178750176",
+   "name": "PF | ES | NAV | EXACTA | Reyes",
+   "budget": 6,
+   "groups": [
+    {
+     "adGroupId": "106923836049746",
+     "name": "Buzon"
+    },
+    {
+     "adGroupId": "67125006615901",
+     "name": "Carta"
+    }
+   ],
+   "skus": [
+    "3041311DCIFBA",
+    "21821148CLM",
+    "2847877DCI"
+   ]
+  }
+ ]
+}
