@@ -40,6 +40,11 @@ echo "[$(date)] 📦 Enviando cupo diario de nuevas fichas de producto a Cdiscou
 echo "[$(date)] 🔄 Sincronizando ventas de PrestaShop y Cdiscount..." >> "$LOG_FILE"
 "$PYTHON" "$BASE_DIR/sync_external_sales.py" >> "$LOG_FILE" 2>&1
 
+# Verificar en Amazon que el stock FBM se aplicó y corregir SKU a SKU lo descuadrado
+# (los feeds se aceptan pero Amazon no aplica parte de las cantidades; ver reconcile_amz_stock.py)
+echo "[$(date)] 🔍 Conciliando stock Amazon vs STOCK AMZ (ES, DE, FR, IT)..." >> "$LOG_FILE"
+"$PYTHON" "$BASE_DIR/reconcile_amz_stock.py" --wait-minutes 20 >> "$LOG_FILE" 2>&1
+
 if [ $CDISC_EXIT_CODE -eq 0 ]; then
     echo "[$(date)] ✅ Subida a Cdiscount completada con éxito." >> "$LOG_FILE"
 else

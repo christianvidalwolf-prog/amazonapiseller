@@ -340,8 +340,12 @@ def process_csv(csv_path: str, country: Optional[str] = None, dry_run: bool = Fa
 
         country_code = next((c for c, m in MARKETPLACES.items() if m["id"] == mk_id), None)
         if price is not None and country_code in manual.get(sku, {}):
-            log(f"⏭️ [{i}/{len(rows)}] [{mk_name}] {sku}: precio del panel ({manual[sku][country_code]}) manda sobre el CSV ({price}); no se cambia.")
-            price = None
+            # El panel manda: se envía su precio. Antes se omitía el precio, pero el feed diario
+            # tampoco lo envía para SKU con precio de panel, así que nadie lo aplicaba en Amazon.
+            panel_price = manual[sku][country_code]
+            if round(float(panel_price), 2) != round(float(price), 2):
+                log(f"🎛️ [{i}/{len(rows)}] [{mk_name}] {sku}: precio del panel ({panel_price}) manda sobre el CSV ({price}).")
+            price = float(panel_price)
 
         if price is None and stock is None:
             continue
