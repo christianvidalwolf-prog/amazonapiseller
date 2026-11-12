@@ -101,10 +101,43 @@ def fetch_listing_quantities(api, marketplace_id):
         if (row.get("fulfillment-channel") or "").upper() != "DEFAULT":
             continue
         try:
-            result[row["seller-sku"]] = (int(row.get("quantity") or 0), row.get("status", ""))
-        except (KeyError, ValueError):
+            qty = int(row.get("quantity") or 0)
+        except ValueError:
             continue
+        try:
+            price = float((row.get("price") or "").replace(",", "."))
+        except ValueError:
+            price = None
+        if row.get("seller-sku"):
+            result[row["seller-sku"]] = (qty, row.get("status", ""), price)
     return result
+
+
+def load_expected_prices():
+    """{sku: {CC: precio}}: precios fijos de Supabase con los del panel encima (mismo orden que el feed)."""
+    from price_overrides import load_overrides
+    fixed, sales = load_overrides()
+    return fixed, sales
+
+
+def fix_prices(rows, dry_run, detail):
+    """Aplica precios con sync_prices_stock (ajusta también mínimo/máximo)."""
+    if not rows or dry_run:
+        return 0, 0
+    import tempfile
+    from sync_prices_stock import process_csv
+    with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, encoding="utf-8", newline="") as tmp:
+        w = csv.writer(tmp, delimiter=";")
+        w.writerow(["sku", "pais", "precio"])
+        w.writerows(rows)
+        path = tmp.name
+    for sku, cc, price in rows:
+        detail.write(json.dumps({"tipo": "precio", "mp": cc, "sku": sku, "precio": price}) + "\n")
+    try:
+        process_csv(path, delay_seconds=PATCH_PAUSE)
+    finally:
+        os.unlink(path)
+    return len(rows), 0
 
 
 def patch_quantity(api, sku, marketplace_id, quantity, lead_time):
@@ -146,6 +179,13 @@ def main():
     protected = load_protected_stock_skus()
     log(f"📄 {stock_file}: {len(items):,} SKU")
 
+    try:
+        expected_prices, active_sales = load_expected_prices()
+    except Exception as exc:
+        log(f"⚠️ No se pudieron cargar precios fijos/panel ({exc}); solo se concilia stock.")
+        expected_prices, active_sales = {}, {}
+    log(f"💶 Precios fijos/panel cargados: {sum(len(v) for v in expected_prices.values()):,} SKU/país")
+
     api = Api()
     os.makedirs(LOG_DIR, exist_ok=True)
     detail_path = os.path.join(LOG_DIR, f"reconcile_amz_{datetime.now():%Y%m%d}.jsonl")
@@ -159,8 +199,20 @@ def main():
             except Exception as exc:  # seguir con el resto de mercados
                 log(f"❌ {code}: {exc}")
                 continue
+            # Precios: fijos/panel que Amazon no tiene (p. ej. revertidos por un feed antiguo)
+            price_rows = []
+            for sku, (_, _, amz_price) in amazon.items():
+                want = expected_prices.get(sku, {}).get(code)
+                if want is None or code in active_sales.get(sku, {}):
+                    continue
+                if amz_price is None or abs(amz_price - float(want)) > 0.005:
+                    price_rows.append((sku, code, f"{float(want):.2f}"))
+            log(f"   💶 precios fijos/panel descuadrados: {len(price_rows):,}")
+            if not args.dry_run and price_rows:
+                fix_prices(price_rows, args.dry_run, detail)
+
             mismatches = []
-            for sku, (amz_qty, status) in amazon.items():
+            for sku, (amz_qty, status, _) in amazon.items():
                 item = items.get(sku)
                 if item is None or sku.upper() in protected:
                     continue
