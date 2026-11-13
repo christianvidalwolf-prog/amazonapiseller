@@ -43,3 +43,7 @@ informes-ads/
 
 backend/coverage/
 .backup-*/
+
+# Estado operativo del alta Trediser en Cdiscount (traducciones, progreso, paquetes)
+cdiscount/data_trediser/
+cdiscount/logs/
