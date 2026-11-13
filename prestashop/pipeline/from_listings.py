@@ -32,7 +32,7 @@ SUFFIX_MANUFACTURER = {
     **dict.fromkeys(('SG', 'SGR', 'SGRG', 'SGRI', 'RGSG'), (8, 'Signes Grimalt')),
     **dict.fromkeys(('DC', 'DCI', 'CLM', 'SGI', 'RGCLM'), (5, 'Dcasa')),
     **dict.fromkeys(('VC', 'VCI', 'VCT', 'VCO', 'VCFBS', 'VCRG', 'GVC', 'RGVC'), (12, 'Mineral Import')),
-    **dict.fromkeys(('MD', 'MDRG'), (6, 'Madelcar')),
+    **dict.fromkeys(('MD', 'MDRG', 'MDCAR'), (6, 'Madelcar')),
 }
 
 _lock = threading.Lock()
