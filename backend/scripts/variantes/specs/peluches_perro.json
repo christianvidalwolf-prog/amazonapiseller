@@ -1,0 +1,26 @@
+{
+ "parent": "PARENT-PELUCHE-PELUCHE_PERRO",
+ "theme": "SIZE",
+ "attribute": "size",
+ "children": [
+  {
+   "sku": "22212300DCI",
+   "value": "45x25x40 cm",
+   "note": "Sujetapuertas Perro Bulldog 45x25x40"
+  },
+  {
+   "sku": "308930DCI",
+   "value": "58x45x46 cm",
+   "note": "Perro x2 Redondos 20 cm",
+   "extra": {
+    "contains_liquid_contents": "no",
+    "power_plug_type": "no_plug"
+   }
+  }
+ ],
+ "defaults": {
+  "extra": {
+   "power_plug_type": "no_plug"
+  }
+ }
+}

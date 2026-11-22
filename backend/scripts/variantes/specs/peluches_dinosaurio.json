@@ -1,0 +1,42 @@
+{
+ "parent": "PARENT-PELUCHE-DINOSAURIO-DCI",
+ "theme": "SIZE",
+ "attribute": "size",
+ "children": [
+  {
+   "sku": "307159DCI",
+   "value": "50x40x56 cm",
+   "note": "Dino Sentado x2 30 cm"
+  },
+  {
+   "sku": "307160DCI",
+   "value": "65x45x35 cm",
+   "note": "Dino Sentado x2 40 cm"
+  },
+  {
+   "sku": "308911DCI",
+   "value": "60x50x40 cm",
+   "note": "Dino Verde 60x50x40"
+  },
+  {
+   "sku": "308912DCI",
+   "value": "60x50x45 cm",
+   "note": "Triceratops Azul"
+  },
+  {
+   "sku": "308913DCI",
+   "value": "60x50x50 cm",
+   "note": "Dino Naranja 60 cm"
+  },
+  {
+   "sku": "308941DCI",
+   "value": "58x45x46 cm",
+   "note": "Estegosaurio 40 cm Verde"
+  }
+ ],
+ "defaults": {
+  "extra": {
+   "power_plug_type": "no_plug"
+  }
+ }
+}

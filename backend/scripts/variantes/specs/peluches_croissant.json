@@ -1,0 +1,32 @@
+{
+ "parent": "PARENT-PELUCHE-CROISSANT-DCI",
+ "theme": "SIZE",
+ "attribute": "size",
+ "children": [
+  {
+   "sku": "308995DCI",
+   "value": "63x45x58 cm",
+   "note": "Peluche Croissant 20 cm con piernas"
+  },
+  {
+   "sku": "314331DCI",
+   "value": "50x23x22 cm",
+   "note": "Lápiz de Peluche Croissant"
+  },
+  {
+   "sku": "314333DCI",
+   "value": "70x40x35 cm",
+   "note": "Cojín Croissant con Cara"
+  },
+  {
+   "sku": "314334DCI",
+   "value": "32x23x37 cm",
+   "note": "Libreta Peluche Croissant"
+  }
+ ],
+ "defaults": {
+  "extra": {
+   "power_plug_type": "no_plug"
+  }
+ }
+}

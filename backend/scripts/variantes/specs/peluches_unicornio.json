@@ -1,0 +1,37 @@
+{
+ "parent": "PARENT-PELUCHE-UNICORNIO-DCI",
+ "theme": "SIZE",
+ "attribute": "size",
+ "children": [
+  {
+   "sku": "212574DCI",
+   "value": "57x50x57 cm",
+   "note": "Unicornio Estirado x2"
+  },
+  {
+   "sku": "212576DCI",
+   "value": "42x38x57 cm",
+   "note": "Cojín Unicornio Blanco"
+  },
+  {
+   "sku": "212578DCI",
+   "value": "95x57x63 cm",
+   "note": "Unicornio Sentado 50 cm"
+  },
+  {
+   "sku": "308914DCI",
+   "value": "62x42x54 cm",
+   "note": "Unicornio x2 62 cm"
+  },
+  {
+   "sku": "308916DCI",
+   "value": "60x40x53 cm",
+   "note": "Unicornio x2 60x40x53"
+  }
+ ],
+ "defaults": {
+  "extra": {
+   "power_plug_type": "no_plug"
+  }
+ }
+}

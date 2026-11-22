@@ -1,0 +1,17 @@
+{
+ "parent": "PARENT-PELUCHE-REYES-MAGOS-DCI",
+ "theme": "SIZE",
+ "attribute": "size",
+ "children": [
+  {
+   "sku": "314326DCI",
+   "value": "34x34x24 cm",
+   "note": "Libreta Peluche Reyes Magos 34x34x24"
+  }
+ ],
+ "defaults": {
+  "extra": {
+   "power_plug_type": "no_plug"
+  }
+ }
+}

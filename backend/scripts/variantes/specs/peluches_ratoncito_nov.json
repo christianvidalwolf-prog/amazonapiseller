@@ -1,0 +1,35 @@
+{
+ "parent": "PARENT-PELUCHE-PELUCHE_RATONCITO_PÉREZ",
+ "theme": "SIZE",
+ "attribute": "size",
+ "children": [
+  {
+   "sku": "313222DCI",
+   "value": "70 cm",
+   "note": "Teckel Salchicha 70 cm (cambia de 63x45x57 por colisión con el cojín)"
+  },
+  {
+   "sku": "313226DCI",
+   "value": "63x45x57 cm",
+   "note": "Cojín Teckel 63x45x57 cm"
+  },
+  {
+   "sku": "308994DCI",
+   "value": "26x19x23 cm",
+   "note": "Libreta Peluche Teckel Rosa"
+  },
+  {
+   "sku": "308990DCI",
+   "value": "30 cm",
+   "note": "Teckel 30 cm · reintentar DE (4000003 el 19-nov)",
+   "countries": [
+    "DE"
+   ]
+  }
+ ],
+ "defaults": {
+  "extra": {
+   "power_plug_type": "no_plug"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "parent": "PARENT-C522-PELUCHEOSOCO",
+ "theme": "SIZE",
+ "attribute": "size",
+ "children": [
+  {
+   "sku": "308905DCI",
+   "value": "45x35x55 cm",
+   "note": "Oso Marrón con Corazón Rojo 55 cm"
+  }
+ ],
+ "defaults": {
+  "extra": {
+   "power_plug_type": "no_plug"
+  }
+ }
+}

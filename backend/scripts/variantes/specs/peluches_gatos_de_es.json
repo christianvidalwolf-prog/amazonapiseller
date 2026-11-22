@@ -1,0 +1,22 @@
+{
+ "parent": "PARENT-PELUCHE-PELUCHE_GATO",
+ "theme": "SIZE",
+ "attribute": "size",
+ "children": [
+  {
+   "sku": "313201DCI",
+   "value": "63x45x57 cm",
+   "note": "Gato Súper Suave x4 25 cm"
+  },
+  {
+   "sku": "313202DCI",
+   "value": "35 cm x3",
+   "note": "Cojín Gato x3 35 cm (cambia de 63x45x57 por colisión)"
+  }
+ ],
+ "defaults": {
+  "extra": {
+   "power_plug_type": "no_plug"
+  }
+ }
+}

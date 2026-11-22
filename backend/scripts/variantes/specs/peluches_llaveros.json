@@ -1,0 +1,42 @@
+{
+ "parent": "PARENT-C550-LLAVEROPELUC",
+ "theme": "SIZE",
+ "attribute": "size",
+ "children": [
+  {
+   "sku": "309243DCI",
+   "value": "45x35x45 cm",
+   "note": "Llavero Osito Lazo x4"
+  },
+  {
+   "sku": "308980DCI",
+   "value": "65x37x38 cm",
+   "note": "Llavero Elfo Navideño 9 cm",
+   "extra": {
+    "weave_type": "not_applicable",
+    "item_type_name": {
+     "text": {
+      "ES": "Llavero",
+      "DE": "Schlüsselanhänger",
+      "FR": "Porte-clés",
+      "IT": "Portachiavi"
+     }
+    },
+    "manufacturer": {
+     "text": {
+      "ES": "ROCKING GIFTS",
+      "DE": "ROCKING GIFTS",
+      "FR": "ROCKING GIFTS",
+      "IT": "ROCKING GIFTS"
+     }
+    },
+    "power_plug_type": "no_plug"
+   }
+  }
+ ],
+ "defaults": {
+  "extra": {
+   "power_plug_type": "no_plug"
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "parent": "PARENT-PELUCHE-NAVIDAD-DCI",
+ "theme": "SIZE",
+ "attribute": "size",
+ "children": [
+  {
+   "sku": "308922DCI",
+   "value": "65x44x32 cm",
+   "note": "Papá Noel 20 cm"
+  },
+  {
+   "sku": "308981DCI",
+   "value": "66x49x55 cm",
+   "note": "Colgante Mascota Navideña"
+  }
+ ],
+ "defaults": {
+  "extra": {
+   "power_plug_type": "no_plug"
+  }
+ }
+}
