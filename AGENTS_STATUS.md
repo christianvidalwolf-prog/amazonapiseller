@@ -24,6 +24,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama | Tarea | Fecha |
 |---|---|---|---|
+| opencode | wt/precio-3041466dci → main | `3041466DCI` a 16,95 € en ES y regla FBM en el resto: DE 21,95 · FR 22,95 · IT 23,95; B2B 0,95× y mínimos/máximos recalculados; `discounted_price` centinela reenviado al importe nuevo por feed (el PATCH lo dejaba en el precio viejo); fijo en `fixed_prices.csv` + Supabase y overrides del panel borrados | 2026-12-01 |
 | opencode | wt/precio-7988vc → main | `7988VC` a 21,95 € en DE/FR/IT (ES sin cambios); B2B 20,85 y límites recalculados; fijo en `fixed_prices.csv` (publicado en Supabase) y overrides del panel borrados. Ojo: el `discounted_price` centinela caducado seguía fijando el precio de venta, así que se reenvió al importe nuevo. Además se subió el SKU duplicado del mismo ASIN `7988VC0` (99 uds, DE/FR/IT) a 21,95 € y se le quitó la oferta de 12,83 € (DE), que se llevaba la Buy Box | 2026-12-01 |
 | Claude (ads-fase1) | wt/ads-fase1 → main | Ads fase 1: aislamiento de exactas (ES 58, DE 12 negativas), poda de `substitutes`, MARCA pausadas, objetivo ACoS por SKU, motor de cobertura (activo desde 2026-12-09) | 2026-11-25 |
 | Codex | wt/291163dci-price (PR #28) | 291163DCI fijado a 34,95 € en ES; precio verificado en la API de precios Amazon, override manual eliminado y reglas publicadas en Supabase y `fixed_prices.csv` | 2026-11-23 |
