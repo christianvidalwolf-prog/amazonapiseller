@@ -24,6 +24,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama | Tarea | Fecha |
 |---|---|---|---|
+| opencode | wt/precio-40071mdfba → main | `40071MDFBA` (FBA) a 16,95 € en ES/DE y 18,95 € en FR/IT (regla FBA: DE = ES, FR/IT = ES + 2); B2B 0,95× y mínimos/máximos explícitos; feed `JSON_LISTINGS_FEED` con centinela al importe nuevo; fijo en `fixed_prices.csv` + Supabase y overrides del panel borrados. Ojo: el ASIN B074PCMGRD tiene también el FBM `40071MD` a ES 13,60 (86 uds) y el FBA no tiene stock, así que la oferta FBA no es comprable | 2026-12-02 |
 | opencode | wt/precio-39204sgi → main | `39204SGI` a 27,95 € en DE/FR/IT (ES sin cambios, 15,50 €); B2B 26,55 y límites intactos; feed `JSON_LISTINGS_FEED` con centinela al importe nuevo; fijo en `fixed_prices.csv` + Supabase y overrides del panel borrados | 2026-12-01 |
 | opencode | wt/precio-37710sgri → main | `37710SGRI` a 24,95 € en DE/FR/IT (ES sin cambios, 12,00 €); B2B 23,70 y límites intactos; feed `JSON_LISTINGS_FEED` con centinela al importe nuevo; fijo en `fixed_prices.csv` + Supabase y overrides del panel borrados | 2026-12-01 |
 | opencode | wt/precio-3041466dci → main | `3041466DCI` a 16,95 € en ES y regla FBM en el resto: DE 21,95 · FR 22,95 · IT 23,95; B2B 0,95× y mínimos/máximos recalculados; `discounted_price` centinela reenviado al importe nuevo por feed (el PATCH lo dejaba en el precio viejo); fijo en `fixed_prices.csv` + Supabase y overrides del panel borrados | 2026-12-01 |
