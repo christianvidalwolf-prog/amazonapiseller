@@ -138,12 +138,6 @@ This project is indexed in the `codebase-memory-mcp` knowledge graph. Use its to
 
 Plain grep/read is still fine for configs, CSVs and non-code files, and always read a file before editing it.
 
-## Persistent Memory: Mem0 (permanently active)
-
-This project has Mem0 integrated as a persistent memory layer (`mem0ai`, repository in `./mem0`).
-- Use Mem0 to persist, recall, and retrieve long-term user context, strategic decisions, preferences, and operations across sessions.
-- Memory modules: `from mem0 import Memory` (local/OSS) or `from mem0 import MemoryClient` (Platform).
-- Reference skills and workflows are available in `.agents/skills/mem0/`.
 
 ## Listing cleanup (archive → delete → reactivate)
 
