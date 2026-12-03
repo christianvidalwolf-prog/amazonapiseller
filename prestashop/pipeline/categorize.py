@@ -17,6 +17,18 @@ PARENT = {**{i: 12 for i in range(22, 26)}, **{i: 13 for i in range(26, 36)},
 
 # (regex sobre texto sin acentos en minúsculas, id_category)
 RULES = [
+    # fumador: encendedores, mecheros, pipas, cortapuros (categoría 37 Artículos Fumador)
+    (r'\bencendedor(es)?\b|\bmecheros?\b|\bzippo\b|\bpipas?\b|\bcortapuros?\b|\bpetacas?\b', 37),
+    # accesorios de fumador aunque el título empiece por funda/estuche/caja
+    (r'\b(funda|estuche|caja|pitillera|purera)\b[^,]*\bmecheros?\b|\bpurera', 37),
+    # estuches de juegos de cartas (mus, fournier)
+    (r'\bestuche\b[^,]*\b(mus|fournier)\b', 65),
+    # marroquinería: tarjeteros, cinturones y billeteros van con carteras y monederos
+    (r'\btarjeteros?\b|\bcinturon(es)?\b|\bbilleteros?\b', 67),
+    # juegos que otras reglas se llevan por palabras sueltas (estuche, mesa, mikado, bolas)
+    (r'\bjuego de (la )?oca\b|\boca (magnetic|madera|retro|clasico)|\bbarajas?\b|\bpeonzas?\b|\byo-?yo\b|\bfournier\b|\bmikado\b|\bbolos?\b|\bcubo de habilidad\b|\btapetes?\b', 65),
+    # miniaturas de vehículos (camioneta no coincide con \bcamion\b)
+    (r'\bcamionetas?\b', 42),
     # frases específicas antes que palabras sueltas
     (r'\b(cinta|cordon|funda|correa)\b[^,]*\bmovil', 62),
     (r'\bfunda (de )?tablet', 62),

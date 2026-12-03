@@ -45,3 +45,8 @@ Este proyecto opera bajo **SDD (Spec-Driven Development)**:
    - : Cuotas y rate limits de Amazon.
    - : Cumplimiento Amazon DPP y no persistencia de datos PII.
 4. **Al crear nuevas funcionalidades**: Añade siempre su especificación en  para que cualquier desarrollador o agente de IA en otro ordenador mantenga la coherencia total del sistema.
+
+## Restricciones de copy para listings Amazon
+
+- En futuras altas y actualizaciones, no incluir «Sagrada Madre» en títulos, bullets ni descripciones: el usuario ha indicado que provoca problemas de copyright.
+- En Amazon Francia, no incluir afirmaciones de sanación o curación, como «pouvoir de guérison», «guérison énergétique/spirituelle», «guérisseur», «curatif/curative», «propriétés curatives» o «guérir». Redactar con datos neutrales y verificables del producto y sus usos no médicos.

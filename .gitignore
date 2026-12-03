@@ -40,3 +40,31 @@ logs_replicate/
 
 # Informes diarios de Amazon Ads (datos de negocio, generados cada día)
 informes-ads/
+
+backend/coverage/
+.backup-*/
+
+# Estado operativo del alta Trediser en Cdiscount (traducciones, progreso, paquetes)
+cdiscount/data_trediser/
+cdiscount/logs/
+
+# Local-only artefacts (untracked 2026-12-03 audit): one-off probes, reports, logs, media
+/test_*.py
+/check_*.py
+/inspect_*.py
+/print_*.py
+/*.xlsx
+/business_price_plan_*.json
+/business_price_result_*.json
+/*write_log*.jsonl
+/fixed_prices.csv.bak-*
+/temporary_offer_results.json
+/video_funnels_busqueda/
+/mem0/
+!/test_connection.py
+
+# Runtime state/caches read by the root scripts (moved out of git 2026-12-03)
+/data/
+
+# Variant-job state/specs/progress (untracked 2026-12-03; scripts read them in place)
+/backend/scripts/variantes/*.json
