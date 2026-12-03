@@ -61,3 +61,4 @@ cdiscount/logs/
 /temporary_offer_results.json
 /video_funnels_busqueda/
 /mem0/
+!/test_connection.py
