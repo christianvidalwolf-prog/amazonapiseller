@@ -65,3 +65,6 @@ cdiscount/logs/
 
 # Runtime state/caches read by the root scripts (moved out of git 2026-12-03)
 /data/
+
+# Variant-job state/specs/progress (untracked 2026-12-03; scripts read them in place)
+/backend/scripts/variantes/*.json
