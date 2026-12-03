@@ -47,3 +47,17 @@ backend/coverage/
 # Estado operativo del alta Trediser en Cdiscount (traducciones, progreso, paquetes)
 cdiscount/data_trediser/
 cdiscount/logs/
+
+# Local-only artefacts (untracked 2026-12-03 audit): one-off probes, reports, logs, media
+/test_*.py
+/check_*.py
+/inspect_*.py
+/print_*.py
+/*.xlsx
+/business_price_plan_*.json
+/business_price_result_*.json
+/*write_log*.jsonl
+/fixed_prices.csv.bak-*
+/temporary_offer_results.json
+/video_funnels_busqueda/
+/mem0/
