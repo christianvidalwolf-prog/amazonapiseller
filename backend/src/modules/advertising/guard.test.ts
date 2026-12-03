@@ -69,6 +69,9 @@ describe("regulate", () => {
     // country ACoS above the 25 % limit: pacing raises nothing
     const hot = [c("prof", 0.3, 22, 100, 1, 40), c("new", 0.05, 0.2, 0, 0, 2), c("loss", 0.3, 80, 100, 1, 200)];
     expect(regulate(hot, new Set(), 0.4).changes.filter((x) => x.newBid > x.oldBid)).toEqual([]);
+    // reported country ACoS (daily report) above 25 % closes exploration even when the regulator's own ACoS is low
+    expect(regulate(ents, new Set(), 0.4, 29.7).changes.map((x) => x.id)).toEqual(["prof", "base"]);
+    expect(regulate(ents, new Set(), 0.4, 24).changes.map((x) => x.id)).toEqual(["prof", "new", "base"]);
   });
 });
 describe("regulator pause at the bid floor", () => {

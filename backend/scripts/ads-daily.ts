@@ -275,7 +275,9 @@ async function controlCountry(profile: AdsProfile, ads: AdsApiClient, store: Ads
       utilization = spent / days / daily.budget;
       console.log(`${cc}: uso de presupuesto ${Math.round(utilization * 100)} % (${(spent / days).toFixed(2)} de ${daily.budget.toFixed(2)} €/día)`);
     }
-    const result = regulate(entities, cooling, utilization);
+    // Country ACoS as the daily report judges it (PF campaigns while the window still predates launch).
+    const reportedAcos = camp ? money(camp.startDate < LAUNCH ? camp.rows.filter((r) => ids.includes(String(r.campaignId))) : camp.rows).acos : null;
+    const result = regulate(entities, cooling, utilization, reportedAcos);
     const kw = result.changes.filter((c) => c.kind === "keyword").map((c) => (c.pause ? { keywordId: c.id, state: "PAUSED" } : { keywordId: c.id, bid: c.newBid }));
     const tg = result.changes.filter((c) => c.kind === "target").map((c) => (c.pause ? { targetId: c.id, state: "PAUSED" } : { targetId: c.id, bid: c.newBid }));
     if (APPLY && kw.length) await w.put("/sp/keywords", MT.keyword, { keywords: kw });

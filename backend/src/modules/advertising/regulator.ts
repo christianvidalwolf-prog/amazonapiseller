@@ -137,10 +137,11 @@ function raiseFor(e: BidEntity, countryAcos: number | null): { step: number; why
  * no verdict yet (< 10 clicks, < 1 € without sales) also +12 % up to 0,40 €; non-losers bidding under
  * 0,15 € are lifted to 0,15 €. Above the 25 % country limit pacing does nothing.
  */
-function paceFor(e: BidEntity, countryAcos: number | null, utilization: number | undefined): { bid: number; why: string } | null {
+function paceFor(e: BidEntity, countryAcos: number | null, utilization: number | undefined, reportedAcos: number | null): { bid: number; why: string } | null {
   if (utilization === undefined || utilization >= PACING_UTILIZATION) return null;
   if (countryAcos !== null && countryAcos > LIMIT_ACOS) return null;
-  const open = countryAcos === null || countryAcos < PACING_MAX_COUNTRY_ACOS;
+  // Exploration also needs the country's reported 30-day ACoS (the one the daily report judges) within the limit.
+  const open = (countryAcos === null || countryAcos < PACING_MAX_COUNTRY_ACOS) && (reportedAcos === null || reportedAcos <= LIMIT_ACOS);
   const use = `uso presupuesto ${Math.round(utilization * 100)} %`;
   if (e.sales > 0 && (e.spend / e.sales) * 100 < Math.min(PACING_GOOD_ACOS, e.targetAcos ?? PACING_GOOD_ACOS)) {
     return { bid: Math.max(USEFUL_BID, e.bid * (1 + PACING_STEP)), why: `ritmo: ${use}, rentable (ACoS ${round2((e.spend / e.sales) * 100)} %) → +12 %` };
@@ -152,7 +153,7 @@ function paceFor(e: BidEntity, countryAcos: number | null, utilization: number |
   return null;
 }
 
-export function regulate(entities: BidEntity[], maturing: Set<string> = new Set(), utilization?: number): RegulatorResult {
+export function regulate(entities: BidEntity[], maturing: Set<string> = new Set(), utilization?: number, reportedAcos: number | null = null): RegulatorResult {
   const spend = entities.reduce((a, e) => a + e.spend, 0);
   const sales = entities.reduce((a, e) => a + e.sales, 0);
   if (sales <= 0 && spend <= 0) return { countryAcos: null, mode: "no_data", changes: [] };
@@ -176,7 +177,7 @@ export function regulate(entities: BidEntity[], maturing: Set<string> = new Set(
   for (const e of live) {
     if (cut.has(e.id)) continue;
     const up = raiseFor(e, countryAcos);
-    const pace = paceFor(e, countryAcos, utilization);
+    const pace = paceFor(e, countryAcos, utilization, reportedAcos);
     const byRaise = up ? e.bid * (1 + up.step) : 0;
     const best = pace && pace.bid > byRaise ? { bid: pace.bid, why: pace.why } : up ? { bid: byRaise, why: up.why } : null;
     if (!best) continue;
