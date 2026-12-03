@@ -21,7 +21,7 @@ from auth import get_access_token, get_base_url
 
 ROOT = Path(__file__).resolve().parent
 SALES = ROOT / "ventas_2026.csv"
-OUT = ROOT / "temu_top_sales_50.json"
+OUT = ROOT / "data" / "temu_top_sales_50.json"
 
 
 def env() -> dict[str, str]:

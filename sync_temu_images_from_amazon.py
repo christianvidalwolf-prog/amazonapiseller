@@ -41,7 +41,7 @@ def amazon_images(asin, c, session):
 
 def main():
     c=load_env(); api=TemuApi(c); session=requests.Session()
-    rows=json.load(open('temu_top_sales_50.json'))
+    rows=json.load(open('data/temu_top_sales_50.json'))
     candidates=[]
     for row in rows:
         p=row.get('prestashop',{}).get('product',{})

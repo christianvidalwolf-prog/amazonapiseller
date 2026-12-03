@@ -61,8 +61,8 @@ TOKEN_URL = "https://auth.octopia.com/auth/realms/maas/protocol/openid-connect/t
 API_BASE = "https://api.octopia-io.net/seller/v2"
 REPORT_URL = f"{API_BASE}/products-integration-reports"
 
-DUMP_FILE = "cdiscount_fichas_audit.json"
-PROGRESS_FILE = "cdiscount_fix_es_progress.json"
+DUMP_FILE = "data/cdiscount_fichas_audit.json"
+PROGRESS_FILE = "data/cdiscount_fix_es_progress.json"
 TRANSLATION_CACHE_FILE = "cdiscount_fix_translations.json"
 CSV_OUT = "cdiscount_fichas_a_corregir.csv"
 

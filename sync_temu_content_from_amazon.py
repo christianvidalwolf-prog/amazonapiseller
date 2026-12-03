@@ -29,7 +29,7 @@ def clean(s, limit):
     return s[:limit]
 
 def main():
-    api=TemuApi(load_env()); session=requests.Session(); rows=json.load(open('temu_top_sales_50.json')); bysku={r['sku']:r for r in rows}
+    api=TemuApi(load_env()); session=requests.Session(); rows=json.load(open('data/temu_top_sales_50.json')); bysku={r['sku']:r for r in rows}
     goods={}
     for status in (1,4,5):
         z=api.call('bg.local.goods.list.query',goodsStatusFilterType=status,pageSize=100,pageNo=1).get('result') or {}

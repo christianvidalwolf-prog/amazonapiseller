@@ -40,7 +40,7 @@ from cdiscount_client import CdiscountClient
 from sync_daily_cdiscount_stock import find_latest_stock_file, load_dropbox_stock
 
 API_BASE_URL = "https://api.octopia-io.net/seller/v2"
-BACKUP_FILE = "cdiscount_archived_deleted_offers.json"
+BACKUP_FILE = "data/cdiscount_archived_deleted_offers.json"
 REPORT_CSV = "cdiscount_ofertas_a_borrar.csv"
 
 SUPABASE_URL = os.getenv("SUPABASE_URL", "").strip()

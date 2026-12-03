@@ -62,3 +62,6 @@ cdiscount/logs/
 /video_funnels_busqueda/
 /mem0/
 !/test_connection.py
+
+# Runtime state/caches read by the root scripts (moved out of git 2026-12-03)
+/data/

@@ -18,7 +18,7 @@ def amazon_ids(asin, session):
     return [i['identifier'] for b in r.json().get('identifiers',[]) for i in b.get('identifiers',[]) if i.get('identifierType') in ('EAN','GTIN','UPC')]
 
 def main():
-    c=load_env(); api=TemuApi(c); ps=PS(c); session=requests.Session(); rows=json.load(open('temu_top_sales_50.json'))
+    c=load_env(); api=TemuApi(c); ps=PS(c); session=requests.Session(); rows=json.load(open('data/temu_top_sales_50.json'))
     bysku={r['sku']:r for r in rows}; result=[]; goods={}
     for status in range(1,6):
         try:

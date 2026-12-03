@@ -18,10 +18,10 @@ import json, warnings
 warnings.filterwarnings("ignore")
 import sys; sys.path.insert(0, ".")
 from fix_cdiscount_spanish_fichas import select_fiches
-items = json.load(open("cdiscount_fichas_audit.json", encoding="utf-8"))
+items = json.load(open("data/cdiscount_fichas_audit.json", encoding="utf-8"))
 skus = {((it.get("sellers") or [{}])[0].get("productReference")) for v, it in select_fiches(items)}
 skus.discard(None)
-p = json.load(open("cdiscount_fix_es_progress.json"))
+p = json.load(open("data/cdiscount_fix_es_progress.json"))
 print(len(skus - set(p["fixed_skus"]) - set(p["blocked_skus"])))
 PYEOF
 )

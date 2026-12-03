@@ -17,7 +17,7 @@ from datetime import datetime
 from cdiscount_client import CdiscountClient
 from amazon_fr_catalog import AmazonFRCatalog
 
-STATE_FILE = "cdiscount_sync_state.json"
+STATE_FILE = "data/cdiscount_sync_state.json"
 AMZ_CACHE_FILE = "amz_fr_catalog_cache.json"
 
 def log(msg: str):

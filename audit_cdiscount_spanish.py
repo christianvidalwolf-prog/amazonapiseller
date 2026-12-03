@@ -44,7 +44,7 @@ SALES_CHANNEL_ID = os.getenv("CDISCOUNT_SALES_CHANNEL_ID", "CDISFR")
 TOKEN_URL = "https://auth.octopia.com/auth/realms/maas/protocol/openid-connect/token"
 API_BASE = "https://api.octopia-io.net/seller/v2"
 
-DUMP_FILE = "cdiscount_fichas_audit.json"
+DUMP_FILE = "data/cdiscount_fichas_audit.json"
 
 # --- Heurísticas de detección de español -----------------------------------
 # Palabras y sufijos muy característicos del castellano que casi no aparecen
