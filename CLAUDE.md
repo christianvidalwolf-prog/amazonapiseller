@@ -16,7 +16,7 @@ Both talk to the same Amazon account; the Python scripts' refresh token/client i
 Everything below is run from `backend/` or `frontend/` respectively — there is no root-level package.json.
 
 ```bash
-# infra (Postgres + Redis + ClickHouse)
+# infra (Postgres, local dev only)
 docker compose up -d          # from repo root
 
 # backend (Node/TS API, port 4000)
@@ -63,15 +63,15 @@ Current state per module:
   - **Views:** `period=WEEK|MONTH|LAST_3_MONTHS|LAST_12_MONTHS` (the last two add up stored months with `mergePeriods`), `marketplace=ES|DE|FR|IT`. The response carries `rows` (per term) and `asinRows` (`aggregateByAsin`, every term of an ASIN added up); both are classified on read by `searchFunnel.classifier.ts`.
   - **ASINs:** `SQP_ASINS`, or the top `SQP_MAX_ASINS` sellers of `SQP_BRAND` in that marketplace's sales channel of `ventas_2026.csv`.
   - **Endpoints:** `GET /api/brand-analytics/search-funnel` (`refresh=true` waits for a sync; used only by `publish-snapshots.ts`, which publishes one snapshot per marketplace in `SQP_MARKETPLACES` and view) and `POST|GET /api/brand-analytics/search-funnel/sync`. `frontend/lib/searchFunnel.ts` mirrors the types and `summarizeFunnel`; the Next route serves the snapshot when the backend is absent or empty.
-- **`pricing/`, `finance/`, `account-health/`** — structure only. Each has a `README.md` describing which `spapi/endpoints/*` wrapper it should use and which Prisma model it should write to; no service/controller/routes exist yet.
+- **`pricing/`, `finance/`, `account-health/`, `advertising/`, `bsr/`, `listing-copy/`, `sync/`** — implemented; read each module's service and its spec under `specs/` before changing it.
 
 ### Persistence (`backend/src/db/`)
 
 `schema.prisma` models one table per monitoring panel (`SalesTrafficDaily`, `InventorySnapshot`, `PriceHistory`/`PricingAlert`, `FinancialEvent`/`UnitEconomics`, `AccountHealthSnapshot`) plus `ListingSubmission` and `SellingPartnerAccount`. In practice only `ListingSubmission` is actually written to today (via `listings.repository.ts`) — `inventory` and `sales` currently return live API data straight through without persisting a snapshot, so the other models are schema-only until their module's service is built out.
 
-### Async work (`backend/src/workers/`)
+### Async work
 
-`queues.ts` declares three BullMQ queues (`report-ingestion`, `feed-processing`, `pricing-poll`) against Redis. No `Worker` consumers exist yet — `workers/jobs/README.md` describes the intended one-job-per-file layout. Right now report-backed endpoints (`sales`) run synchronously inline in the HTTP request instead of going through a queue; moving them to a worker is the natural next step if request-time latency (currently up to ~2 min) becomes a problem.
+There is no queue. Report-backed endpoints (`sales`) run inline in the HTTP request, and recurring jobs run as scheduled scripts (GitHub workflow, launchd via the `-runner` worktree). Redis, BullMQ and ClickHouse were removed on 2026-12-03 because nothing used them.
 
 ### Frontend (`frontend/app/`)
 
