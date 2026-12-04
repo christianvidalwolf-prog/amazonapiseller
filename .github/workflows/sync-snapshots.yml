@@ -37,7 +37,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 240
     env:
       # Publish new BSR/order/sales/finance payloads immediately when their code reaches production.
       ONLY: ${{ github.event_name == 'push' && 'bsr,sales,pricing,finance' || '' }}
