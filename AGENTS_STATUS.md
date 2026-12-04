@@ -27,6 +27,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama | Tarea | Fecha |
 |---|---|---|---|
+| opencode | wt/precio-3041582dci → main | `3041582DCI` a 9,95 € en ES (5,20 antes); B2B 9,45 (0,95×) con mín/máx explícitos en ALL y B2B; feed `JSON_LISTINGS_FEED`; fijo ES actualizado en `fixed_prices.csv` + Supabase y override del panel borrado. DE/FR/IT sin tocar | 2026-12-04 |
 | opencode | wt/precio-3041469dci → main | `3041469DCI` a 13,95 € en ES y regla FBM en el resto: DE 18,95 · FR 19,95 · IT 20,95; B2B 0,95× (13,25/18,00/18,95/19,90) con mín/máx explícitos en ALL y B2B; feed `JSON_LISTINGS_FEED`; fijo en `fixed_prices.csv` + Supabase y overrides del panel borrados | 2026-12-03 |
 | opencode | wt/precio-306347clmfba → main | `306347CLMFBA` (FBA) a 28,95 € en ES (26,99 antes); B2B 27,50 y bounds explícitos en ALL y B2B; fijo en `fixed_prices.csv` + Supabase. Ojo: el FBA está sin stock (`DISCOVERABLE`, issue 18448) y el mismo ASIN tiene el FBM `306347CLM` a 28,34 (99 uds), que es el que vende; DE/FR/IT siguen la replicación FBA (26,99/28,99/28,99) y cambiarán a 28,95/30,95/30,95 en la próxima pasada | 2026-12-03 |
 | opencode | wt/precio-3041502dci → main | `3041502DCI` a 19,90 € en DE/FR/IT (ES sin cambios, 9,50 €); B2B 18,91 y oferta B2B reenviada con mín/máx explícitos (evitar 19038); feed `JSON_LISTINGS_FEED`; fijo en `fixed_prices.csv` + Supabase y overrides del panel borrados | 2026-12-02 |
