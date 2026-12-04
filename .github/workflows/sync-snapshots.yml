@@ -65,14 +65,14 @@ jobs:
       DATABASE_URL: postgresql://unused:unused@localhost:5432/unused
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install requests python-dotenv
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
@@ -81,7 +81,7 @@ jobs:
       # Los CSV (ventas 2025/2026, devoluciones, inventario, catálogo) no están en git: se conservan entre ejecuciones con la caché.
       - name: Restore CSV cache
         id: csv-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             ventas_2025.csv
@@ -145,7 +145,7 @@ jobs:
           fi
 
       - name: Save CSV cache
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             ventas_2025.csv
