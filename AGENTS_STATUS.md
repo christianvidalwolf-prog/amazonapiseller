@@ -26,6 +26,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama | Tarea | Fecha |
 |---|---|---|---|
+| opencode | main (sin worktree) | Alta de la versión FBA de 2597678CLM (`listing:fba`): SKU `2597678CLMFBA` creado en ES a 17,50 €, DE 17,50 €, FR/IT 19,50 € (regla ES/DE = ES, FR/IT = ES+2), DISCOVERABLE sin stock FBA; precios registrados en `fixed_prices.csv` y publicados en Supabase | 2026-12-05 |
 | opencode (5 subagentes) | main (sin worktree) | Análisis Navidad/Reyes ES + plan de Ads 9-nov→16-dic: catálogo (1.717 ASIN), estacionalidad 2025/2026, keywords, estado de Ads y plan en `docs/planes/navidad-2026/`. Solo lectura, nada aplicado en Amazon | 2026-11-08 |
 | opencode | main (sin worktree) | Auditoría en vivo (solo lectura) de la reactivación de 19 SKU top-2025: 19/19 publicados, 4 comprables, 13 sin stock, 1 bloqueado por 100390. Resultado en `docs/planes/navidad-2026/07-reactivacion-resultado.md` | 2026-11-08 |
 | opencode | main (sin worktree) | Opción C Navidad: 19 ASIN `BUYABLE` verificados y **6 campañas NAV creadas en Amazon Ads ES** (71/71 operaciones, 20,50 €/día); **ola 1 (AUTO + EXACTA Reyes, 10 €/día) activada el 8-nov**, resto en pausa. Reposición: 246 uds núcleo. En `docs/planes/navidad-2026/08-*` | 2026-11-08 |
