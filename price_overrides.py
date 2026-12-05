@@ -91,8 +91,12 @@ def publish_fixed_prices(path: str = "fixed_prices.csv") -> int:
     return sum(len(v) for v in prices.values())
 
 
-def check_fixed_prices(path: str = "fixed_prices.csv") -> int:
-    """Fail closed when the tracked CSV differs from the fixed prices already in Supabase."""
+def check_fixed_prices(path: str = "fixed_prices.csv", allow_additions: bool = False) -> int:
+    """Fail closed when the tracked CSV differs from the fixed prices already in Supabase.
+
+    With allow_additions, SKU/country pairs present only in the CSV (new fixed prices) are accepted;
+    a pair missing from the CSV or with a different price still fails.
+    """
     local = read_fixed_prices_csv(path)
     remote_data = _read(FIXED_KEY)
     if remote_data is None:
@@ -103,6 +107,8 @@ def check_fixed_prices(path: str = "fixed_prices.csv") -> int:
         for country in sorted(set(local.get(sku, {})) | set(remote.get(sku, {}))):
             local_price = local.get(sku, {}).get(country)
             remote_price = remote.get(sku, {}).get(country)
+            if allow_additions and remote_price is None and local_price is not None:
+                continue
             if local_price is None or remote_price is None or round(float(local_price), 2) != round(float(remote_price), 2):
                 mismatches.append((sku, country, local_price, remote_price))
     if mismatches:
@@ -178,6 +184,8 @@ def main():
     parser.add_argument("--csv", default="fixed_prices.csv")
     parser.add_argument("--sku")
     parser.add_argument("--pais")
+    parser.add_argument("--allow-additions", action="store_true",
+                        help="check-fixed: acepta filas nuevas del CSV que aún no están en Supabase")
     args = parser.parse_args()
     if args.command == "clear-manual":
         if not args.sku or not args.pais:
@@ -188,7 +196,7 @@ def main():
         n = publish_fixed_prices(args.csv)
         print(f"☁️ {n} precios fijos publicados en Supabase ({FIXED_KEY}).")
     elif args.command == "check-fixed":
-        n = check_fixed_prices(args.csv)
+        n = check_fixed_prices(args.csv, allow_additions=args.allow_additions)
         print(f"✅ Los {n} precios fijos de {args.csv} coinciden con Supabase ({FIXED_KEY}).")
     else:
         fixed, sales = load_overrides()
