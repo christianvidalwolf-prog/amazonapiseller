@@ -47,6 +47,7 @@ const DEFAULTS: Record<string, unknown> = {
   is_fragile: { value: false },
   number_of_items: { value: 1 },
   number_of_boxes: { value: 1 },
+  supplier_declared_dg_hz_regulation: { value: "not_applicable" },
 };
 
 function bounds(price: number) {
