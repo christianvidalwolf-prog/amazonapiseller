@@ -27,6 +27,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama | Tarea | Fecha |
 |---|---|---|---|
+| opencode | wt/precio-3067555dci → main | `3067555DCI` a 11,95 € en ES y regla FBM: DE 16,95 · FR 17,95 · IT 18,95; sin oferta B2B; **máximos subidos** a 2× precio (los anteriores, 11,60/16,60/17,60/18,60, quedaban por debajo del precio nuevo); feed `JSON_LISTINGS_FEED`; fijo en `fixed_prices.csv` + Supabase y overrides del panel borrados | 2026-12-08 |
 | opencode | main (sin worktree) | Alta de la versión FBA de 2726368CLM (`listing:fba`): SKU `2726368CLMFBA` creado en ES a 39,00 €, DE 39,00 €, FR/IT 41,00 € (regla ES/DE = ES, FR/IT = ES+2), DISCOVERABLE sin stock FBA; precios en `fixed_prices.csv` + Supabase | 2026-12-07 |
 | opencode | main (sin worktree) | Alta de la versión FBA de 2546171CLM (`listing:fba`): SKU `2546171CLMFBA` creado en ES a 19,95 €, DE 19,95 €, FR/IT 21,95 € (regla ES/DE = ES, FR/IT = ES+2), DISCOVERABLE sin stock FBA; precios en `fixed_prices.csv` + Supabase | 2026-12-06 |
 | opencode | wt/precio-309272dci2 → main | `309272DCI` a 19,90 € en ES y regla FBM: DE 24,90 · FR 25,90 · IT 26,90; B2B 0,95× con bounds explícitos; feed `JSON_LISTINGS_FEED`; fijo en `fixed_prices.csv` + Supabase. De paso: (1) **reconciliado `3041418DCI`** en la CSV a 19,95 DE/FR/IT (Supabase y Amazon ya lo tenían; la CSV seguía en 18,50 y publicarla lo habría revertido); (2) arreglado el **100720** de FR (`brand` en `es_ES` → solo `fr_FR` con `op=delete`) | 2026-12-04 |
