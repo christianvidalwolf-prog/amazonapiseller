@@ -27,6 +27,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama | Tarea | Fecha |
 |---|---|---|---|
+| opencode | wt/precio-2004vcfba → main | `2004VCFBA` (FBA) a 11,99 € en ES/DE y 13,99 € en FR/IT (regla FBA); B2B 11,39/13,29 y **eliminados los descuentos** que tenía (10,13 / 9,89) reenviando el centinela al precio nuevo; bounds explícitos; feed `JSON_LISTINGS_FEED`; fijo en `fixed_prices.csv` + Supabase. Ojo: FBA sin stock (0 uds); el ASIN B00KAIYBP2 vende por el FBM `2004VC` (294 uds) a ES 11,95 / DE 16,95 | 2026-12-08 |
 | opencode | wt/precio-3067555dci → main | `3067555DCI` a 11,95 € en ES y regla FBM: DE 16,95 · FR 17,95 · IT 18,95; sin oferta B2B; **máximos subidos** a 2× precio (los anteriores, 11,60/16,60/17,60/18,60, quedaban por debajo del precio nuevo); feed `JSON_LISTINGS_FEED`; fijo en `fixed_prices.csv` + Supabase y overrides del panel borrados | 2026-12-08 |
 | opencode | main (sin worktree) | Alta de la versión FBA de 2726368CLM (`listing:fba`): SKU `2726368CLMFBA` creado en ES a 39,00 €, DE 39,00 €, FR/IT 41,00 € (regla ES/DE = ES, FR/IT = ES+2), DISCOVERABLE sin stock FBA; precios en `fixed_prices.csv` + Supabase | 2026-12-07 |
 | opencode | main (sin worktree) | Alta de la versión FBA de 2546171CLM (`listing:fba`): SKU `2546171CLMFBA` creado en ES a 19,95 €, DE 19,95 €, FR/IT 21,95 € (regla ES/DE = ES, FR/IT = ES+2), DISCOVERABLE sin stock FBA; precios en `fixed_prices.csv` + Supabase | 2026-12-06 |
