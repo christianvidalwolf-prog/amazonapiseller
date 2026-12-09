@@ -25,15 +25,19 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { env } from "../src/config/env";
-import { EU_MARKETPLACES } from "../src/modules/account-health/account-health.service";
-import { SpApiClient } from "../src/spapi/client";
-import { getListingsItem, patchListingsItem } from "../src/spapi/endpoints/listingsItems";
-import { sleep } from "../src/spapi/rateLimiter";
+import { env } from "../../src/config/env";
+import { EU_MARKETPLACES } from "../../src/modules/account-health/account-health.service";
+import { SpApiClient } from "../../src/spapi/client";
+import { getListingsItem, patchListingsItem } from "../../src/spapi/endpoints/listingsItems";
+import { sleep } from "../../src/spapi/rateLimiter";
 
 interface Spec {
   parent: string;
   theme: "COLOR" | "SIZE" | "SIZE/COLOR" | "COLOR/SIZE";
+  /** Reescribe el `variation_theme` del padre si no coincide con `theme` (cambio de eje de la familia). */
+  updateParentTheme?: boolean;
+  /** Títulos del padre por país (PATCH de `item_name`); útil al cambiar el eje de la familia. */
+  parentNames?: Record<string, string>;
   /** Atributo que hace de eje de la variante. Por defecto se deduce del theme. */
   attribute?: "color" | "size";
   children: Array<{
@@ -95,6 +99,7 @@ interface ListingSnapshot {
   parentSku: string;
   currentValue: string;
   title: string;
+  theme: string;
 }
 
 function first(attributes: Record<string, unknown> | undefined, key: string): string {
@@ -125,10 +130,11 @@ async function snapshot(sku: string, marketplaceId: string): Promise<ListingSnap
       parentSku: String(parentEntries[0]?.parent_sku ?? ""),
       currentValue: first(attributes, axis),
       title: String(summary.itemName ?? ""),
+      theme: first(attributes, "variation_theme"),
     };
   } catch (error) {
     if (!isNotFound(error)) console.warn(`  aviso ${sku}: ${String(error).slice(0, 120)}`);
-    return { exists: false, asin: "", productType: "", brand: "", parentage: "", parentSku: "", currentValue: "", title: "" };
+    return { exists: false, asin: "", productType: "", brand: "", parentage: "", parentSku: "", currentValue: "", title: "", theme: "" };
   }
 }
 
@@ -232,6 +238,60 @@ async function main() {
       console.log(`  aviso: ${spec.parent} no está marcado como parent (${parent.parentage || "sin parentage"})`);
     }
     console.log(`  padre ${parent.asin} · ${parent.productType} · ${parent.title.slice(0, 60)}`);
+
+    if (spec.parentNames?.[country]) {
+      try {
+        const response: any = await patchListingsItem(
+          client,
+          { sellerId: env.sellerId, sku: spec.parent, marketplaceIds: [marketplaceId], ...(APPLY ? {} : { mode: "VALIDATION_PREVIEW" }) },
+          {
+            productType: parent.productType,
+            patches: [
+              {
+                op: "replace",
+                path: "/attributes/item_name",
+                value: [
+                  {
+                    value: spec.parentNames[country],
+                    language_tag: MARKETPLACE_LANG[country] ?? "es_ES",
+                    marketplace_id: marketplaceId,
+                  },
+                ],
+              },
+            ],
+          }
+        );
+        const errs = (response.issues ?? []).filter((i: any) => i.severity === "ERROR");
+        console.log(`  padre: título → "${spec.parentNames[country]}" · ${response.status ?? "?"} · errores ${errs.length}`);
+        for (const e of errs.slice(0, 4)) console.log(`     ${e.code}: ${String(e.message).slice(0, 150)}`);
+      } catch (error) {
+        console.log(`  padre: no se pudo cambiar el título (${String(error).slice(0, 140)})`);
+      }
+    }
+
+    if (spec.updateParentTheme && parent.theme !== spec.theme) {
+      try {
+        const response: any = await patchListingsItem(
+          client,
+          { sellerId: env.sellerId, sku: spec.parent, marketplaceIds: [marketplaceId], ...(APPLY ? {} : { mode: "VALIDATION_PREVIEW" }) },
+          {
+            productType: parent.productType,
+            patches: [
+              {
+                op: "replace",
+                path: "/attributes/variation_theme",
+                value: [{ name: spec.theme, marketplace_id: marketplaceId }],
+              },
+            ],
+          }
+        );
+        const errs = (response.issues ?? []).filter((i: any) => i.severity === "ERROR");
+        console.log(`  padre: tema ${parent.theme || "—"} → ${spec.theme} · ${response.status ?? "?"} · errores ${errs.length}${APPLY ? "" : " (preview)"}`);
+        for (const e of errs.slice(0, 4)) console.log(`     ${e.code}: ${String(e.message).slice(0, 150)}`);
+      } catch (error) {
+        console.log(`  padre: no se pudo cambiar el tema (${String(error).slice(0, 140)})`);
+      }
+    }
 
     const results: Array<PatchResult & { asin: string; productType: string; brand: string; current: string; value: string }> = [];
     for (const child of spec.children) {
