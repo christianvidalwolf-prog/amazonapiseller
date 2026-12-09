@@ -1,0 +1,60 @@
+{
+  "parent": "PARENT-B379-FIGURADECORA",
+  "theme": "COLOR/SIZE",
+  "attribute": "color",
+  "parentNames": {
+    "ES": "ROCKING GIFTS Figura Decorativa Perro Acostado Resina - Varios Modelos",
+    "DE": "ROCKING GIFTS Dekofigur liegender Hund aus Kunstharz - Verschiedene Modelle",
+    "FR": "ROCKING GIFTS Figurine décorative de Chien couché en résine - Plusieurs Modèles",
+    "IT": "ROCKING GIFTS Statuetta decorativa a forma di cane sdraiato in resina - Vari Modelli"
+  },
+  "children": [
+    {
+      "sku": "39632SGI",
+      "value": "Perro Beige 11 cm",
+      "values": { "ES": "Perro Beige 11 cm", "DE": "Hund Beige 11 cm", "FR": "Chien beige 11 cm", "IT": "Cane beige 11 cm" },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } },
+      "allowParentChange": true
+    },
+    {
+      "sku": "39633SGI",
+      "value": "Perro Beige 16,5 cm",
+      "values": { "ES": "Perro Beige 16,5 cm", "DE": "Hund Beige 16,5 cm", "FR": "Chien beige 16,5 cm", "IT": "Cane beige 16,5 cm" },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } },
+      "allowParentChange": true
+    },
+    {
+      "sku": "39634SGI",
+      "value": "Bulldog Francés 13,5 cm",
+      "values": { "ES": "Bulldog Francés 13,5 cm", "DE": "Französische Bulldogge 13,5 cm", "FR": "Bouledogue français 13,5 cm", "IT": "Bulldog francese 13,5 cm" },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } },
+      "allowParentChange": true
+    },
+    {
+      "sku": "39635SGI",
+      "value": "Bulldog Francés 20,5 cm",
+      "values": { "ES": "Bulldog Francés 20,5 cm", "DE": "Französische Bulldogge 20,5 cm", "FR": "Bouledogue français 20,5 cm", "IT": "Bulldog francese 20,5 cm" },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } },
+      "allowParentChange": true
+    },
+    {
+      "sku": "39638SGI",
+      "value": "Perro Blanco y Dorado 10,5 cm",
+      "values": { "ES": "Perro Blanco y Dorado 10,5 cm", "DE": "Hund Weiß und Gold 10,5 cm", "FR": "Chien blanc et doré 10,5 cm", "IT": "Cane bianco e oro 10,5 cm" },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } },
+      "allowParentChange": true
+    },
+    {
+      "sku": "39639SGI",
+      "value": "Perro Blanco y Dorado 16 cm",
+      "values": { "ES": "Perro Blanco y Dorado 16 cm", "DE": "Hund Weiß und Gold 16 cm", "FR": "Chien blanc et doré 16 cm", "IT": "Cane bianco e oro 16 cm" },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } },
+      "allowParentChange": true
+    }
+  ],
+  "defaults": {
+    "extra": {
+      "power_plug_type": "no_plug"
+    }
+  }
+}
