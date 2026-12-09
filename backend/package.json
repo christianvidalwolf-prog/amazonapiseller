@@ -37,6 +37,8 @@
     "ads:funnel-insights": "tsx scripts/ads-funnel-insights.ts",
     "ads:fase1-week1": "tsx scripts/ads-fase1-week1.ts",
     "build:costs-index": "tsx scripts/build-costs-index.ts",
+    "listing:variations": "tsx scripts/variantes/inspect-variations.ts",
+    "listing:attach": "tsx scripts/variantes/attach-spec.ts",
     "replicate:fba": "tsx scripts/replicate-fba-offers.ts",
     "enforce:price-bounds": "tsx scripts/enforce-price-bounds.ts",
     "watch:inactive-fba": "tsx scripts/watch-inactive-fba.ts",
