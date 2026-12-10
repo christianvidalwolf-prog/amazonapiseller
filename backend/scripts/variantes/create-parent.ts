@@ -82,7 +82,7 @@ for (const [cc, info] of Object.entries(EU_MARKETPLACES)) {
     console.log(`${cc}: sin plantilla ${TEMPLATE} (${String(e).slice(0, 100)}) → omitido`);
     continue;
   }
-  const productType = (tpl.summaries ?? [])[0]?.productType ?? "SCULPTURE";
+  const productType = process.env.PT ?? (tpl.summaries ?? [])[0]?.productType ?? "SCULPTURE";
   const attrs: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(tpl.attributes ?? {})) if (!DROP.has(k)) attrs[k] = v;
   const lang = NAME[cc].lang;
