@@ -13,7 +13,7 @@
 import { env } from "../../src/config/env";
 import { EU_MARKETPLACES } from "../../src/modules/account-health/account-health.service";
 import { SpApiClient } from "../../src/spapi/client";
-import { getListingsItem, putListingsItem } from "../../src/spapi/endpoints/listingsItems";
+import { getListingsItem, previewListingsItem, putListingsItem } from "../../src/spapi/endpoints/listingsItems";
 
 const APPLY = process.env.APPLY === "1";
 const PARENT = process.env.SKU_PADRE ?? "";
@@ -94,7 +94,7 @@ for (const [cc, info] of Object.entries(EU_MARKETPLACES)) {
   attrs.variation_theme = [{ name: THEME, marketplace_id: mp }];
   const payload = { productType, requirements: "LISTING" as const, attributes: attrs };
   const params = { sellerId: env.sellerId, sku: PARENT, marketplaceIds: [mp] };
-  const preview = await putListingsItem(client, { ...params, mode: "VALIDATION_PREVIEW" }, payload);
+  const preview = await previewListingsItem(client, params, payload);
   const errs = (preview.issues ?? []).filter((i: any) => i.severity === "ERROR");
   console.log(`${cc}: preview ${preview.status} · errores ${errs.length}`);
   for (const i of errs.slice(0, 6)) console.log(`   ${i.code}: ${String(i.message).slice(0, 160)}`);

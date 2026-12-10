@@ -184,8 +184,9 @@ async function attach(sku: string, marketplaceId: string, productType: string, p
   try {
     const response = (await patchListingsItem(
       client,
-      { sellerId: env.sellerId, sku, marketplaceIds: [marketplaceId], ...(preview ? { mode: "VALIDATION_PREVIEW" } : {}) },
-      { productType, patches }
+      { sellerId: env.sellerId, sku, marketplaceIds: [marketplaceId] },
+      { productType, patches },
+      preview ? { mode: "VALIDATION_PREVIEW" } : {}
     )) as { status?: string; issues?: Array<{ code: string; message: string; severity: string }> };
 
     return {
@@ -243,7 +244,7 @@ async function main() {
       try {
         const response: any = await patchListingsItem(
           client,
-          { sellerId: env.sellerId, sku: spec.parent, marketplaceIds: [marketplaceId], ...(APPLY ? {} : { mode: "VALIDATION_PREVIEW" }) },
+          { sellerId: env.sellerId, sku: spec.parent, marketplaceIds: [marketplaceId] },
           {
             productType: parent.productType,
             patches: [
@@ -259,7 +260,8 @@ async function main() {
                 ],
               },
             ],
-          }
+          },
+          APPLY ? {} : { mode: "VALIDATION_PREVIEW" }
         );
         const errs = (response.issues ?? []).filter((i: any) => i.severity === "ERROR");
         console.log(`  padre: título → "${spec.parentNames[country]}" · ${response.status ?? "?"} · errores ${errs.length}`);
@@ -273,7 +275,7 @@ async function main() {
       try {
         const response: any = await patchListingsItem(
           client,
-          { sellerId: env.sellerId, sku: spec.parent, marketplaceIds: [marketplaceId], ...(APPLY ? {} : { mode: "VALIDATION_PREVIEW" }) },
+          { sellerId: env.sellerId, sku: spec.parent, marketplaceIds: [marketplaceId] },
           {
             productType: parent.productType,
             patches: [
@@ -283,7 +285,8 @@ async function main() {
                 value: [{ name: spec.theme, marketplace_id: marketplaceId }],
               },
             ],
-          }
+          },
+          APPLY ? {} : { mode: "VALIDATION_PREVIEW" }
         );
         const errs = (response.issues ?? []).filter((i: any) => i.severity === "ERROR");
         console.log(`  padre: tema ${parent.theme || "—"} → ${spec.theme} · ${response.status ?? "?"} · errores ${errs.length}${APPLY ? "" : " (preview)"}`);
