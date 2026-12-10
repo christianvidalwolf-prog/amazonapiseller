@@ -339,7 +339,7 @@ export default function BsrDashboardPage() {
   };
 
   return (
-    <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <main className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pb-6 border-b border-slate-800">
         <div>
@@ -1023,7 +1023,7 @@ export default function BsrDashboardPage() {
                         className={`px-2.5 py-1 rounded text-[11px] font-medium transition-colors ${
                           isSelected
                             ? "bg-indigo-600 text-white"
-                            : "bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white"
+                            : "bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-slate-50"
                         }`}
                       >
                         {isSelected ? "Activo" : "Ver Gráfico"}

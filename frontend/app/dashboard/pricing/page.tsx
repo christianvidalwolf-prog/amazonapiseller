@@ -162,7 +162,7 @@ export default function PricingPage() {
   });
 
   return (
-    <main className="max-w-7xl mx-auto px-6 py-8">
+    <main className="max-w-[1600px] mx-auto px-6 py-8">
       {/* Header y Migas */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-800 pb-6 mb-8">
         <div>
@@ -358,7 +358,7 @@ export default function PricingPage() {
           <button
             onClick={() => setFilterStatus("NONE")}
             className={`px-3 py-1.5 rounded-lg font-medium transition-all ${
-              filterStatus === "NONE" ? "bg-slate-700 text-white shadow" : "text-slate-400 hover:text-slate-200"
+              filterStatus === "NONE" ? "bg-slate-50 text-slate-950 shadow" : "text-slate-400 hover:text-slate-200"
             }`}
           >
             Sin Buy Box ({data?.noBuyBoxCount ?? 0})

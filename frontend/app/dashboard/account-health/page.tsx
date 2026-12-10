@@ -152,7 +152,7 @@ export default function AccountHealthPage() {
   const totalViolationsCount = (data?.policyCompliance || []).reduce((acc, p) => acc + (p.count || 0), 0);
 
   return (
-    <main className="max-w-7xl mx-auto px-6 py-8">
+    <main className="max-w-[1600px] mx-auto px-6 py-8">
       {/* Cabecera */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-800 pb-6 mb-8">
         <div>
@@ -241,7 +241,7 @@ export default function AccountHealthPage() {
           <span>{error}</span>
           <button
             onClick={() => loadData(selectedMarketplace, true)}
-            className="text-xs underline text-rose-200 hover:text-white"
+            className="text-xs underline text-rose-200 hover:text-slate-50"
           >
             Reintentar
           </button>

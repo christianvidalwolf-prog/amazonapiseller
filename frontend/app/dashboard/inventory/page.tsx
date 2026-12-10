@@ -453,7 +453,7 @@ export default function InventoryPage() {
   };
 
   return (
-    <main className="p-6 sm:p-10 max-w-7xl mx-auto">
+    <main className="p-6 sm:p-10 max-w-[1600px] mx-auto">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -580,7 +580,7 @@ export default function InventoryPage() {
                   <button
                     type="button"
                     onClick={() => setSearch("")}
-                    className="absolute right-3 top-2.5 text-slate-400 hover:text-white text-xs"
+                    className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-50 text-xs"
                   >
                     ✕
                   </button>
@@ -674,25 +674,25 @@ export default function InventoryPage() {
               {channelFilter !== "ALL" && (
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-800 text-slate-200 border border-slate-700">
                   Canal: <strong>{channelFilter}</strong>
-                  <button type="button" onClick={() => setChannelFilter("ALL")} className="text-slate-400 hover:text-white">✕</button>
+                  <button type="button" onClick={() => setChannelFilter("ALL")} className="text-slate-400 hover:text-slate-50">✕</button>
                 </span>
               )}
               {onlyWithStock && (
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
                   Solo con stock
-                  <button type="button" onClick={() => setOnlyWithStock(false)} className="text-emerald-400 hover:text-white">✕</button>
+                  <button type="button" onClick={() => setOnlyWithStock(false)} className="text-emerald-400 hover:text-slate-50">✕</button>
                 </span>
               )}
               {search && (
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-800 text-slate-200 border border-slate-700">
                   Búsqueda: <strong>{search}</strong>
-                  <button type="button" onClick={() => setSearch("")} className="text-slate-400 hover:text-white">✕</button>
+                  <button type="button" onClick={() => setSearch("")} className="text-slate-400 hover:text-slate-50">✕</button>
                 </span>
               )}
               {sortColumn && sortDirection && (
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">
                   Orden: <strong>{sortColumn.toUpperCase()} ({sortDirection === "asc" ? "▲ Asc" : "▼ Desc"})</strong>
-                  <button type="button" onClick={() => { setSortColumn(null); setSortDirection(null); }} className="text-indigo-400 hover:text-white">✕</button>
+                  <button type="button" onClick={() => { setSortColumn(null); setSortDirection(null); }} className="text-indigo-400 hover:text-slate-50">✕</button>
                 </span>
               )}
               {activeExcelFiltersCount > 0 && (

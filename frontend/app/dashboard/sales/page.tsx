@@ -224,7 +224,7 @@ function StatCard({
   value,
   subtitle,
   comparison,
-  accent,
+  accent: _accent,
 }: {
   label: string;
   value: string;
@@ -232,36 +232,26 @@ function StatCard({
   comparison?: { text: string; positive?: boolean | null };
   accent: "emerald" | "blue" | "indigo" | "amber" | "rose" | "slate";
 }) {
-  const accentClass = {
-    emerald: "from-emerald-500/60 to-emerald-500/0",
-    blue: "from-blue-500/60 to-blue-500/0",
-    indigo: "from-indigo-500/60 to-indigo-500/0",
-    amber: "from-amber-500/60 to-amber-500/0",
-    rose: "from-rose-500/60 to-rose-500/0",
-    slate: "from-slate-500/60 to-slate-500/0",
-  }[accent];
-
   return (
-    <div className="relative overflow-hidden rounded-xl border border-slate-800 bg-slate-900/50 p-5 shadow-sm">
-      <div className={`absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r ${accentClass}`} />
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-400">{label}</p>
-      <p className="mt-2 text-2xl font-bold text-slate-100 font-mono">{value}</p>
-      {subtitle && <p className="mt-1 text-xs text-slate-400">{subtitle}</p>}
+    <div className="relative overflow-hidden rounded-xl bg-[#0a0a0a] p-5 text-white">
+      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#a3a3a3]">{label}</p>
+      <p className="mt-2 text-2xl font-bold tracking-tight tabular-nums text-white">{value}</p>
+      {subtitle && <p className="mt-1 text-xs text-[#a3a3a3]">{subtitle}</p>}
       {comparison && comparison.text && (
         <div className="mt-2 flex items-center gap-1.5 text-xs">
           <span
             className={`font-semibold flex items-center gap-0.5 ${
               comparison.positive === true
-                ? "text-emerald-400"
+                ? "text-[#34d399]"
                 : comparison.positive === false
-                ? "text-rose-400"
-                : "text-slate-400"
+                ? "text-[#f87171]"
+                : "text-[#a3a3a3]"
             }`}
           >
             {comparison.positive === true ? "▲ " : comparison.positive === false ? "▼ " : ""}
             {comparison.text}
           </span>
-          <span className="text-slate-500">vs año anterior</span>
+          <span className="text-[#737373]">vs año anterior</span>
         </div>
       )}
     </div>
@@ -830,7 +820,7 @@ export default function SalesPage() {
   const netUnits = summary ? (summary.netUnits ?? (summary.totalUnits - returnedUnits)) : 0;
 
   return (
-    <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <main className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
       <div className="flex flex-col gap-4 pb-6 border-b border-slate-800">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -883,7 +873,7 @@ export default function SalesPage() {
             className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all border ${
               channel === GLOBAL_CHANNEL
                 ? "bg-indigo-600 text-white border-indigo-500 shadow-sm shadow-indigo-500/20"
-                : "bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-white"
+                : "bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-slate-50"
             }`}
           >
             <span>🌐 Total Global</span>
@@ -904,7 +894,7 @@ export default function SalesPage() {
                   ? "bg-amber-500 text-slate-950 font-bold shadow-sm shadow-amber-500/20"
                   : channel.startsWith("Amazon") || channel === "Non-Amazon"
                   ? "bg-amber-500/20 text-amber-300 hover:bg-amber-500/30"
-                  : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                  : "text-slate-300 hover:bg-slate-800 hover:text-slate-50"
               }`}
             >
               <span>🛒 Amazon (Todos los Países)</span>
@@ -945,7 +935,7 @@ export default function SalesPage() {
               className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all border ${
                 channel === "PrestaShop"
                   ? "bg-emerald-600 text-white border-emerald-500 shadow-sm shadow-emerald-500/20"
-                  : "bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-white"
+                  : "bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-slate-50"
               }`}
             >
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
@@ -966,7 +956,7 @@ export default function SalesPage() {
               className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all border ${
                 channel === "Cdiscount"
                   ? "bg-rose-600 text-white border-rose-500 shadow-sm shadow-rose-500/20"
-                  : "bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-white"
+                  : "bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-slate-50"
               }`}
             >
               <span className="w-2 h-2 rounded-full bg-rose-400" />
@@ -1375,7 +1365,7 @@ export default function SalesPage() {
                               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-medium transition-colors ${
                                 isSelected
                                   ? "bg-indigo-600 text-white shadow-sm"
-                                  : "bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white"
+                                  : "bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-slate-50"
                               }`}
                             >
                               <span>{isSelected ? "Ocultar ▲" : "Ver detalle ▼"}</span>

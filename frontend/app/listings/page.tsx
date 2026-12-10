@@ -220,7 +220,7 @@ export default function ListingsPage() {
   };
 
   return (
-    <main className="p-10 max-w-7xl mx-auto space-y-6">
+    <main className="p-10 max-w-[1600px] mx-auto space-y-6">
       {/* Encabezado */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-6">
         <div>

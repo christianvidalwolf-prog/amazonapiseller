@@ -5,8 +5,8 @@ import { NavLink } from "@/components/NavLink";
 import { CompanyBadge, PrivacyToggleButton } from "@/components/PrivacyToggleButton";
 import { PrivacyProvider } from "@/lib/PrivacyContext";
 
-const NAV_TAB = "hover:text-slate-100 hover:bg-slate-800/60 transition-colors px-2 py-1 rounded-md shrink-0";
-const ACTIVE_TAB = "bg-amber-400/15 text-amber-300 ring-1 ring-amber-400/50 font-semibold";
+const NAV_TAB = "text-slate-500 hover:text-slate-50 hover:bg-slate-800 transition-colors px-3 py-1.5 rounded-lg font-medium shrink-0";
+const ACTIVE_TAB = "!bg-slate-50 !text-slate-900 font-semibold";
 
 export const metadata: Metadata = {
   title: "Amazon Seller Ops",
@@ -16,13 +16,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es">
-      <body className="bg-slate-950 text-slate-100 antialiased min-h-screen flex flex-col">
+      <body className="bg-slate-950 text-slate-100 antialiased font-sans min-h-screen flex flex-col">
         <PrivacyProvider>
-          <header className="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 min-h-[3.5rem] py-2 flex flex-wrap items-center justify-between gap-y-2">
+          <header className="border-b border-slate-800 bg-slate-900/90 backdrop-blur-md sticky top-0 z-50">
+            <div className="max-w-[1600px] mx-auto px-4 sm:px-6 min-h-[3.75rem] py-2 flex flex-wrap items-center justify-between gap-y-2">
               <div className="flex items-center gap-3">
-                <Link href="/" className="font-bold text-sm sm:text-base text-slate-100 flex items-center gap-2 shrink-0">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <Link href="/" className="font-extrabold tracking-tight text-base sm:text-lg text-slate-50 flex items-center gap-2 shrink-0">
+                  <span className="w-2.5 h-2.5 rounded-full bg-slate-50"></span>
                   Amazon Seller Ops
                   <CompanyBadge />
                 </Link>
