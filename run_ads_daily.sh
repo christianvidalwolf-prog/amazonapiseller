@@ -10,7 +10,7 @@
 # launchd lo lanza vía scripts/run-from-main.sh desde el checkout ...-runner (sigue origin/main).
 # ==============================================================================
 
-export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
+export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 BASE_DIR="$(cd "$(dirname "$0")" && pwd)"
 LOG_DIR="$BASE_DIR/backend/data/logs"
 LOG_FILE="$LOG_DIR/ads-daily.log"
