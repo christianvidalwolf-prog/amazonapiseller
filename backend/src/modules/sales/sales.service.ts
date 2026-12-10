@@ -423,11 +423,11 @@ export class SalesService {
       const rowChannel = row["sales-channel"] || "";
 
       totalUnits += quantity;
-        // Sellerboard's Sales column is the item price only.
+        // Sellerboard's Sales column: item price + shipping charged (both VAT-inclusive).
         const promotion = Number.parseFloat((row["item-promotion-discount"] ?? "0").replace(",", ".")) || 0;
         const shipPromotion = Number.parseFloat((row["ship-promotion-discount"] ?? "0").replace(",", ".")) || 0;
         const giftWrap = Number.parseFloat((row["gift-wrap-price"] ?? "0").replace(",", ".")) || 0;
-        totalRevenue += price;
+        totalRevenue += price + shipping;
 
       // Product grouping
       const prod = productsMap.get(sku) ?? {
@@ -442,7 +442,7 @@ export class SalesService {
         channels: new Set<string>(),
       };
       prod.units += quantity;
-        prod.revenue += price;
+        prod.revenue += price + shipping;
       if (orderId) prod.orders.add(orderId);
       if (rowChannel) prod.channels.add(rowChannel);
       productsMap.set(sku, prod);
@@ -456,7 +456,7 @@ export class SalesService {
         itemPrice: Number(price.toFixed(2)),
         itemTax: Number(tax.toFixed(2)),
         shippingPrice: Number(shipping.toFixed(2)),
-          totalPrice: Number(price.toFixed(2)),
+          totalPrice: Number((price + shipping).toFixed(2)),
       };
 
       // Order grouping
@@ -484,7 +484,7 @@ export class SalesService {
           isBusinessOrder: row["is-business-order"] === "True" || row["is-business-order"] === "true",
           currency: row["currency"] || "EUR",
           totalUnits: quantity,
-            totalRevenue: Number(price.toFixed(2)),
+            totalRevenue: Number((price + shipping).toFixed(2)),
           items: [itemDetail],
         });
       }
@@ -823,7 +823,8 @@ function aggregate(
     const quantity = Number.parseInt(row["quantity"] ?? "1", 10) || 1;
     const parseMoney = (key: string) => Number.parseFloat((row[key] ?? "0").replace(",", ".")) || 0;
     const price = parseMoney("item-price");
-      const fullRevenue = price;
+    // Same definition as Sellerboard's Sales column: item price + shipping.
+    const fullRevenue = price + parseMoney("shipping-price");
     prevYearTotalRevenue += fullRevenue;
     prevYearTotalUnits += quantity;
 
@@ -901,8 +902,8 @@ function aggregate(
     const shipTax = parseMoney("shipping-tax");
     const promotion = parseMoney("item-promotion-discount") + parseMoney("ship-promotion-discount");
     const reimbursements = parseMoney("gift-wrap-price") + parseMoney("gift-wrap-tax");
-      // Match Sellerboard's Sales column: item price only.
-      const fullRevenue = price;
+    // Match Sellerboard's Sales column: item price + shipping (both VAT-inclusive).
+    const fullRevenue = price + shipping;
     productRevenue += price;
     shippingRevenue += shipping;
     productTax += itemTax;
