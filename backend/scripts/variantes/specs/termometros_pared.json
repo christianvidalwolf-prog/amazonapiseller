@@ -1,0 +1,107 @@
+{
+  "parent": "TERMOPARED-PARENT",
+  "theme": "COLOR/SIZE",
+  "attribute": "color",
+  "children": [
+    {
+      "sku": "1673SGI",
+      "value": "Lagarto Hierro Colado 21,5 cm",
+      "values": {
+        "ES": "Lagarto Hierro Colado 21,5 cm",
+        "DE": "Eidechse aus Gusseisen 21,5 cm",
+        "FR": "Lézard en fonte 21,5 cm",
+        "IT": "Lucertola in ghisa 21,5 cm"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } },
+      "note": "ASIN B0HKG72GWJ"
+    },
+    {
+      "sku": "36702SGI",
+      "value": "Surtidor Gasolina Vintage 47,5 cm",
+      "values": {
+        "ES": "Surtidor Gasolina Vintage 47,5 cm",
+        "DE": "Vintage Zapfsäule 47,5 cm",
+        "FR": "Pompe à essence vintage 47,5 cm",
+        "IT": "Distributore vintage 47,5 cm"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } }
+    },
+    {
+      "sku": "36685SGI",
+      "value": "Limones, pack de 3 (25x8 cm)",
+      "values": {
+        "ES": "Limones, pack de 3 (25x8 cm)",
+        "DE": "Zitronen, 3er-Pack (25x8 cm)",
+        "FR": "Citrons, lot de 3 (25x8 cm)",
+        "IT": "Limoni, set da 3 (25x8 cm)"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } },
+      "allowParentChange": true
+    },
+    {
+      "sku": "41269SGI",
+      "value": "Cítricos y Olivo, pack de 3 (25x8 cm)",
+      "values": {
+        "ES": "Cítricos y Olivo, pack de 3 (25x8 cm)",
+        "DE": "Zitrus und Olive, 3er-Pack (25x8 cm)",
+        "FR": "Agrumes et olivier, lot de 3 (25x8 cm)",
+        "IT": "Agrumi e olivo, set da 3 (25x8 cm)"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } },
+      "allowParentChange": true
+    },
+    {
+      "sku": "41283SGI",
+      "value": "Perro, pack de 3 (25x8 cm)",
+      "values": {
+        "ES": "Perro, pack de 3 (25x8 cm)",
+        "DE": "Hund, 3er-Pack (25x8 cm)",
+        "FR": "Chien, lot de 3 (25x8 cm)",
+        "IT": "Cane, set da 3 (25x8 cm)"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } },
+      "allowParentChange": true
+    },
+    {
+      "sku": "41292SGI",
+      "value": "Lavanda, pack de 2 (25x8 cm)",
+      "values": {
+        "ES": "Lavanda, pack de 2 (25x8 cm)",
+        "DE": "Lavendel, 2er-Pack (25x8 cm)",
+        "FR": "Lavande, lot de 2 (25x8 cm)",
+        "IT": "Lavanda, set da 2 (25x8 cm)"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } },
+      "allowParentChange": true
+    },
+    {
+      "sku": "41303SGI",
+      "value": "Surtidos, pack de 3 (29,5 cm)",
+      "values": {
+        "ES": "Surtidos, pack de 3 (29,5 cm)",
+        "DE": "Gemischte Motive, 3er-Pack (29,5 cm)",
+        "FR": "Assortis, lot de 3 (29,5 cm)",
+        "IT": "Assortiti, set da 3 (29,5 cm)"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } },
+      "allowParentChange": true
+    },
+    {
+      "sku": "41309SGI",
+      "value": "Tortuga y Faro, pack de 2 (25x8 cm)",
+      "values": {
+        "ES": "Tortuga y Faro, pack de 2 (25x8 cm)",
+        "DE": "Schildkröte und Leuchtturm, 2er-Pack (25x8 cm)",
+        "FR": "Tortue et phare, lot de 2 (25x8 cm)",
+        "IT": "Tartaruga e faro, set da 2 (25x8 cm)"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } },
+      "allowParentChange": true
+    }
+  ],
+  "defaults": {
+    "extra": {
+      "power_plug_type": "no_plug"
+    }
+  }
+}

@@ -20,48 +20,47 @@ const PARENT = process.env.SKU_PADRE ?? "";
 const TEMPLATE = process.env.PLANTILLA ?? "";
 const THEME = (process.env.THEME ?? "COLOR").toUpperCase();
 const COUNTRIES = (process.env.COUNTRIES ?? "ES,DE,FR,IT").split(",").map((c) => c.trim().toUpperCase());
-const TITLE_ES = process.env.NOMBRE_ES ?? "ROCKING GIFTS Figura Decorativa Perro Acostado Resina - Varios Modelos";
+const TITLE_ES = process.env.NOMBRE_ES ?? "ROCKING GIFTS Producto Decorativo - Varios Modelos";
 const NAME: Record<string, { lang: string; name: string }> = {
   ES: { lang: "es_ES", name: TITLE_ES },
-  DE: { lang: "de_DE", name: process.env.NOMBRE_DE ?? "ROCKING GIFTS Dekofigur liegender Hund aus Kunstharz - Verschiedene Modelle" },
-  FR: { lang: "fr_FR", name: process.env.NOMBRE_FR ?? "ROCKING GIFTS Figurine décorative de Chien couché en résine - Plusieurs Modèles" },
-  IT: { lang: "it_IT", name: process.env.NOMBRE_IT ?? "ROCKING GIFTS Statuetta decorativa a forma di cane sdraiato in resina - Vari Modelli" },
+  DE: { lang: "de_DE", name: process.env.NOMBRE_DE ?? TITLE_ES },
+  FR: { lang: "fr_FR", name: process.env.NOMBRE_FR ?? TITLE_ES },
+  IT: { lang: "it_IT", name: process.env.NOMBRE_IT ?? TITLE_ES },
 };
-/** Textos traducidos de respaldo para el padre (Amazon exige contenido en cada marketplace). */
-const CONTENT: Record<string, { bullets: string[]; description: string }> = {
+
+/** Contenido del padre por país: DESC_xx y BULLETS_xx (separados por "|"). Sin ellos, texto neutro. */
+const bulletsFrom = (raw: string | undefined, fallback: string[]): string[] => {
+  const parts = (raw ?? "").split("|").map((x) => x.trim()).filter(Boolean);
+  return parts.length ? parts : fallback;
+};
+const NEUTRAL: Record<string, { bullets: string[]; desc: string }> = {
   ES: {
-    bullets: [
-      "Figura decorativa de perro acostado fabricada en resina, disponible en varios modelos y tamaños.",
-      "Acabado realista pintado a mano que reproduce el pelaje y la expresión relajada del animal.",
-      "Perfecta para decorar estanterías, mesas, recibidores y dormitorios.",
-    ],
-    description: "Colección de figuras decorativas de perros acostados fabricadas en resina. Cada modelo está modelado y pintado a mano, con detalles realistas en el pelaje y la postura. Elige el modelo y el tamaño que mejor encaje con tu decoración.",
+    bullets: ["Varios modelos y diseños disponibles en la misma ficha.", "Acabado decorativo de calidad, listo para regalar.", "Ideal para decorar cualquier estancia del hogar."],
+    desc: "Colección de productos decorativos de ROCKING GIFTS. Elige el modelo y el formato que mejor encaje con tu decoración.",
   },
   DE: {
-    bullets: [
-      "Dekorative Hundefigur aus Kunstharz, erhältlich in verschiedenen Modellen und Größen.",
-      "Realistische, handbemalte Oberfläche mit Fellstruktur und entspanntem Ausdruck.",
-      "Ideal für Regale, Tische, Flure und Schlafzimmer.",
-    ],
-    description: "Kollektion dekorativer liegender Hundefiguren aus Kunstharz. Jedes Modell ist von Hand modelliert und bemalt, mit realistischen Details in Fell und Haltung. Wähle das Modell und die Größe, die zu deiner Einrichtung passt.",
+    bullets: ["Verschiedene Modelle und Designs in einem Angebot.", "Hochwertige dekorative Verarbeitung, ideal als Geschenk.", "Perfekt für jede Wohnumgebung."],
+    desc: "Kollektion dekorativer Produkte von ROCKING GIFTS. Wähle das Modell und Format, das zu deiner Einrichtung passt.",
   },
   FR: {
-    bullets: [
-      "Figurine décorative de chien couché en résine, disponible en plusieurs modèles et tailles.",
-      "Finition réaliste peinte à la main qui reproduit le pelage et l'expression détendue.",
-      "Idéale pour décorer étagères, tables, entrées et chambres.",
-    ],
-    description: "Collection de figurines décoratives de chiens couchés en résine. Chaque modèle est sculpté et peint à la main, avec des détails réalistes dans le pelage et la posture. Choisissez le modèle et la taille adaptés à votre décoration.",
+    bullets: ["Plusieurs modèles et designs disponibles sur la même fiche.", "Finition décorative de qualité, idéale à offrir.", "Parfait pour décorer toutes les pièces de la maison."],
+    desc: "Collection de produits décoratifs ROCKING GIFTS. Choisissez le modèle et le format adaptés à votre décoration.",
   },
   IT: {
-    bullets: [
-      "Statuetta decorativa a forma di cane sdraiato in resina, disponibile in vari modelli e misure.",
-      "Finitura realistica dipinta a mano che riproduce il pelo e l'espressione rilassata.",
-      "Ideale per decorare mensole, tavoli, ingressi e camere da letto.",
-    ],
-    description: "Collezione di statuette decorative di cani sdraiati in resina. Ogni modello è scolpito e dipinto a mano, con dettagli realistici nel pelo e nella posa. Scegli il modello e la misura adatti alla tua decorazione.",
+    bullets: ["Vari modelli e design disponibili nella stessa scheda.", "Finitura decorativa di qualità, ideale come regalo.", "Perfetto per arredare ogni stanza della casa."],
+    desc: "Collezione di prodotti decorativi ROCKING GIFTS. Scegli il modello e il formato adatti alla tua decorazione.",
   },
 };
+const CONTENT: Record<string, { bullets: string[]; description: string }> = Object.fromEntries(
+  Object.entries(NEUTRAL).map(([cc, n]) => [
+    cc,
+    {
+      bullets: bulletsFrom(process.env[`BULLETS_${cc}`], n.bullets),
+      description: process.env[`DESC_${cc}`] ?? n.desc,
+    },
+  ])
+);
+
 const DROP = new Set([
   "externally_assigned_product_identifier", "purchasable_offer", "fulfillment_availability", "list_price",
   "color", "size", "model_number", "part_number", "item_depth_width_height", "item_weight", "item_dimensions",
@@ -87,6 +86,20 @@ for (const [cc, info] of Object.entries(EU_MARKETPLACES)) {
   const attrs: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(tpl.attributes ?? {})) if (!DROP.has(k)) attrs[k] = v;
   const lang = NAME[cc].lang;
+  // Obligatorios que la plantilla puede no traer en algún marketplace.
+  const FILL: Record<string, Record<string, string>> = {
+    brand: { ES: "ROCKING GIFTS", DE: "ROCKING GIFTS", FR: "ROCKING GIFTS", IT: "ROCKING GIFTS" },
+    country_of_origin: { ES: "ES", DE: "ES", FR: "ES", IT: "ES" },
+    batteries_required: { ES: "false", DE: "false", FR: "false", IT: "false" },
+    supplier_declared_dg_hz_regulation: { ES: "not_applicable", DE: "not_applicable", FR: "not_applicable", IT: "not_applicable" },
+  };
+  for (const [k, byCc] of Object.entries(FILL)) {
+    if (attrs[k]) continue;
+    const v = byCc[cc];
+    attrs[k] = k === "brand"
+      ? [{ value: v, language_tag: lang, marketplace_id: mp }]
+      : [{ value: v, marketplace_id: mp }];
+  }
   attrs.item_name = [{ value: NAME[cc].name, language_tag: lang, marketplace_id: mp }];
   attrs.bullet_point = CONTENT[cc].bullets.map((b) => ({ value: b, language_tag: lang, marketplace_id: mp }));
   attrs.product_description = [{ value: CONTENT[cc].description, language_tag: lang, marketplace_id: mp }];
