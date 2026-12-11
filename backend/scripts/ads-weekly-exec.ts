@@ -11,7 +11,7 @@ import { AdsApiClient } from "../src/ads/adsClient";
 import type { AdvertisedProductReportRow, CampaignReportRow, PlacementReportRow } from "../src/ads/reportTypes";
 import { env } from "../src/config/env";
 import type { AdContextSnapshot } from "../src/modules/advertising/adContext";
-import { loadMarginsForCountry } from "../src/modules/advertising/adMargins";
+import { loadMarginInputs } from "../src/modules/advertising/adMargins";
 import { aggregatePlacements } from "../src/modules/advertising/advertising.metrics";
 import { adsContextKey, createFileAdsReportStore } from "../src/modules/advertising/adsReports.store";
 import { type ChangeLogEntry, changelogKey, maturingEntities } from "../src/modules/advertising/changelog";
@@ -74,9 +74,9 @@ async function main(): Promise<void> {
 
     const prodRep = await store.load<AdvertisedProductReportRow>(pid, "advertisedProducts");
     if (prodRep?.rows?.length) {
-      const margins = await loadMarginsForCountry(store, pid, cc);
+      const margins = await loadMarginInputs(store, pid, cc);
       const ctx = await store.readSnapshot<AdContextSnapshot>(adsContextKey(pid));
-      const prof = computeProfitability(prodRep.rows, margins.items, ctx?.items ?? []);
+      const prof = computeProfitability(prodRep.rows, margins, ctx?.items ?? []);
       const scored = prof.skus.filter((s) => s.profitAfterAds !== null);
       for (const w of scored.filter((s) => (s.profitAfterAds ?? 0) > 0).sort((a, b) => (b.profitAfterAds ?? 0) - (a.profitAfterAds ?? 0)).slice(0, 3)) {
         winners.push({ country: cc, sku: w.sku, profitAfterAds: w.profitAfterAds ?? 0, spend: w.spend });
