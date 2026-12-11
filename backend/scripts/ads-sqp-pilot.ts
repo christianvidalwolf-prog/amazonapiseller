@@ -336,7 +336,7 @@ async function pause(reason: string, ads: AdsApiClient, profileId: string): Prom
     }
     token = res.nextToken;
   } while (token);
-  console.log("Watcher: campaña no encontrada");
+  console.log(`Watcher (${pilot.campaignName}): sin campaña creada aún (${reason})`);
 }
 
 async function main(): Promise<void> {

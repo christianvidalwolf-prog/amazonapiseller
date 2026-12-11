@@ -70,6 +70,10 @@ ADS_STORE=file npm run --silent listings:copy-agent >> "$LOG_FILE" 2>&1 || echo 
 
 ADS_STORE=file npm run --silent ads:audit > /dev/null 2>> "$LOG_FILE"
 
+if [ "$(date +%u)" = "5" ]; then
+  ADS_STORE=file npm run --silent ads:weekly-exec >> "$LOG_FILE" 2>&1 || echo "[$(date)] aviso: ads:weekly-exec falló" >> "$LOG_FILE"
+fi
+
 PDF="$BASE_DIR/informes-ads/$TODAY.pdf"
 if [ "$SYNC_EXIT" -ne 0 ] || [ "$SQP_SYNC_EXIT" -ne 0 ] || [ "$WATCH_EXIT" -ne 0 ] || [ "$DAILY_EXIT" -ne 0 ] || [ "$OPTIMIZER_EXIT" -ne 0 ]; then
   notify "Control diario con errores: revisa backend/data/logs/ads-daily.log"
