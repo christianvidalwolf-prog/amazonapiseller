@@ -75,6 +75,14 @@ function ClaimBadge({ status }: { status: FbaClaimStatus }) {
   );
 }
 
+const SHORT_TITLE_CHARS = 75;
+/** Product name cut to 75 characters; the full name stays in the cell's tooltip. */
+const shortTitle = (name: string | null | undefined) => {
+  if (!name) return "—";
+  const clean = name.replace(/\s+/g, " ").trim();
+  return clean.length > SHORT_TITLE_CHARS ? `${clean.slice(0, SHORT_TITLE_CHARS - 1).trimEnd()}…` : clean;
+};
+
 export default function FbaShipmentsPage() {
   const [data, setData] = useState<FbaShipmentsDashboardResponse | null>(null);
   const [snapshotUpdatedAt, setSnapshotUpdatedAt] = useState<string | null>(null);
@@ -704,8 +712,8 @@ export default function FbaShipmentsPage() {
                             {it.fnsku} {it.asin ? `· ${it.asin}` : ""}
                           </div>
                         </td>
-                        <td className="p-2.5 max-w-xs truncate" title={it.productName ?? ""}>
-                          {it.productName ?? "—"}
+                        <td className="p-2.5 max-w-md text-slate-300" title={it.productName ?? ""}>
+                          {shortTitle(it.productName)}
                         </td>
                         <td className="p-2.5 text-right font-mono">{int(it.quantityShipped)}</td>
                         <td className="p-2.5 text-right font-mono">{int(it.quantityReceived)}</td>

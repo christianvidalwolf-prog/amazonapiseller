@@ -1,3 +1,4 @@
+import { getInventorySummaries } from "../../spapi/endpoints/fbaInventory";
 import fs from "node:fs";
 import path from "node:path";
 import { readCatalogCsvLines } from "../../lib/catalogCsv";
@@ -54,6 +55,10 @@ interface CacheEntry {
 
 const CACHE_TTL_MS = 10 * 60 * 1000;
 const DAY_MS = 24 * 3600 * 1000;
+/** FBA Inventory API accepts at most 50 seller SKUs per request. */
+const INVENTORY_SKU_BATCH = 50;
+
+type CatalogMap = Map<string, { asin: string | null; title: string | null }>;
 
 function defaultLoadCatalogMap(): Map<string, { asin: string | null; title: string | null }> {
   const map = new Map<string, { asin: string | null; title: string | null }>();
@@ -132,6 +137,45 @@ export class FbaShipmentsService {
     this.loadCostsBatch = deps.loadCostsBatch ?? getSellerboardCostsBatch;
     this.loadCatalogMap = deps.loadCatalogMap ?? defaultLoadCatalogMap;
     this.now = deps.now ?? (() => new Date());
+  }
+
+  /**
+   * New SKUs are often missing from Sellerboard and catalogo_completo.csv; the FBA
+   * Inventory API always knows their product name, so ask it for those SKUs only.
+   */
+  private async withInventoryTitles(
+    catalogMap: CatalogMap,
+    costsMap: Map<string, SellerboardCost>,
+    skus: string[]
+  ): Promise<CatalogMap> {
+    const missing = skus.filter((sku) => {
+      const key = sku.trim().toUpperCase();
+      return !costsMap.get(key)?.title && !catalogMap.get(key)?.title;
+    });
+    if (missing.length === 0) return catalogMap;
+
+    const enriched: CatalogMap = new Map(catalogMap);
+    for (let i = 0; i < missing.length; i += INVENTORY_SKU_BATCH) {
+      const batch = missing.slice(i, i + INVENTORY_SKU_BATCH);
+      try {
+        const res = await getInventorySummaries(this.client, {
+          marketplaceIds: [this.primaryMarketplaceId],
+          sellerSkus: batch,
+        });
+        for (const summary of res.payload?.inventorySummaries ?? []) {
+          if (!summary.productName) continue;
+          const key = summary.sellerSku.trim().toUpperCase();
+          const previous = enriched.get(key);
+          enriched.set(key, {
+            asin: previous?.asin ?? summary.asin ?? null,
+            title: summary.productName,
+          });
+        }
+      } catch {
+        // Titles are best-effort: a failed batch leaves those SKUs without a name.
+      }
+    }
+    return enriched;
   }
 
   private async fetchAllShipments(days: number): Promise<InboundShipmentInfo[]> {
@@ -508,7 +552,7 @@ export class FbaShipmentsService {
       // Non-fatal: SKUs remain marked with cogsMissing = true
     }
 
-    const catalogMap = this.loadCatalogMap();
+    const catalogMap = await this.withInventoryTitles(this.loadCatalogMap(), costsMap, Array.from(allSkus));
     const dashboard = this.buildDashboardFromRaw({
       rawShipments,
       itemsByShipment,
@@ -552,7 +596,7 @@ export class FbaShipmentsService {
       reimbursements: reimbResult.rows,
       reimbursementsSource: reimbResult.source,
       costsMap,
-      catalogMap: this.loadCatalogMap(),
+      catalogMap: await this.withInventoryTitles(this.loadCatalogMap(), costsMap, skus),
       windowDays: 365,
     });
     return built.shipments[0] ?? null;
