@@ -2,7 +2,9 @@
 
 import { Fragment, useEffect, useMemo, useState } from "react";
 import {
+  Bar,
   CartesianGrid,
+  ComposedChart,
   Legend,
   Line,
   LineChart,
@@ -614,7 +616,19 @@ export default function SalesPage() {
 
   const summary = report?.summaries[channel] ?? null;
 
+
   const [channelDailyMetric, setChannelDailyMetric] = useState<"revenue" | "units">("revenue");
+
+  // Bars stack the sales of each macro-channel (Amazon / PrestaShop / Cdiscount) when the
+  // global view is selected; any other view draws a single bar in that channel's colour.
+  const barChannels = useMemo(() => {
+    if (!report) return [] as typeof CHANNEL_DEFS;
+    if (channel === GLOBAL_CHANNEL) return CHANNEL_DEFS.filter((def) => report.summaries[def.summaryKey]);
+    const own = CHANNEL_DEFS.find((def) => def.summaryKey === channel);
+    const isAmazon = channel === AMAZON_GLOBAL_CHANNEL || channel.startsWith("Amazon");
+    const color = own?.color ?? (isAmazon ? CHANNEL_DEFS[0].color : "#6366f1");
+    return [{ summaryKey: channel, label: channelLabel(channel), field: "selected", color }];
+  }, [report, channel]);
 
   // Daily breakdown per macro-channel (Amazon / PrestaShop / Cdiscount), built client-side
   // from each channel summary's byDay series.
@@ -646,7 +660,7 @@ export default function SalesPage() {
     return { rows, channels: defs };
   }, [report]);
 
-  const chartData: ChartRow[] = useMemo(() => {
+  const chartRows: ChartRow[] = useMemo(() => {
     if (!summary) return [];
     if (granularity === "month") {
       const monthMap = new Map<string, {
@@ -766,6 +780,41 @@ export default function SalesPage() {
       };
     });
   }, [summary, granularity]);
+
+  const chartData: ChartRow[] = useMemo(() => {
+    if (!report || chartRows.length === 0) return chartRows;
+    const weekStarts = (summary?.byWeek ?? []).map((w) => w.weekStart).sort();
+    const bucketOf = (date: string) => {
+      if (granularity === "month") return date.slice(0, 7);
+      if (granularity === "day") return date;
+      let key = weekStarts[0] ?? date;
+      for (const start of weekStarts) {
+        if (start <= date) key = start;
+        else break;
+      }
+      return key;
+    };
+
+    const totals = new Map<string, Record<string, number>>();
+    for (const def of barChannels) {
+      const days = report.summaries[def.summaryKey]?.byDay ?? [];
+      for (const day of days) {
+        const value = chartMetric === "net"
+          ? day.netRevenue ?? day.revenue - (day.returnedRevenue || 0)
+          : day.revenue;
+        const bucket = totals.get(bucketOf(day.date)) ?? {};
+        totals.set(bucketOf(day.date), { ...bucket, [def.field]: (bucket[def.field] ?? 0) + value });
+      }
+    }
+
+    return chartRows.map((row) => {
+      const bucket = totals.get(row.key) ?? {};
+      const stacks = Object.fromEntries(
+        barChannels.map((def) => [`bar_${def.field}`, Number((bucket[def.field] ?? 0).toFixed(2))]),
+      );
+      return { ...row, ...stacks };
+    });
+  }, [report, summary, chartRows, barChannels, granularity, chartMetric]);
 
   const handleSelectRow = (row: ChartRow) => {
     if (selectedPeriod?.key === row.key) {
@@ -1167,10 +1216,10 @@ export default function SalesPage() {
               </div>
             </div>
 
-            {/* Recharts Multi-Line Visualizer */}
+            {/* Stacked bars per channel + dashed previous-year line */}
             <div className="mt-6 h-72 sm:h-80">
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart
+                <ComposedChart
                   data={chartData}
                   margin={{ top: 8, right: 8, left: 8, bottom: 0 }}
                   className="cursor-pointer"
@@ -1181,11 +1230,11 @@ export default function SalesPage() {
                     }
                   }}
                 >
-                  <CartesianGrid vertical={false} stroke="#1e293b" />
+                  <CartesianGrid vertical={false} stroke="#ececec" />
                   <XAxis
                     dataKey="axisLabel"
                     tick={{ fill: "#64748b", fontSize: 11 }}
-                    axisLine={{ stroke: "#1e293b" }}
+                    axisLine={{ stroke: "#d4d4d4" }}
                     tickLine={false}
                     interval={granularity === "day" ? Math.max(0, Math.ceil(chartData.length / 15) - 1) : 0}
                   />
@@ -1197,45 +1246,45 @@ export default function SalesPage() {
                     width={64}
                   />
                   <Tooltip content={<ChartTooltip showNet={chartMetric === "net"} />} cursor={{ fill: "rgba(99,102,241,0.08)" }} />
-                  {compareYoY && (
-                    <Legend
-                      verticalAlign="top"
-                      align="right"
-                      wrapperStyle={{ paddingBottom: 12, fontSize: 11 }}
-                      formatter={(value) => (
-                        <span className="text-xs text-slate-300">
-                          {value === "netRevenue"
-                            ? "2026 (Neta)"
-                            : value === "revenue"
-                            ? "2026 (Bruta)"
-                            : value === "prevYearNetRevenue"
-                            ? "2025 (Neta)"
-                            : "2025 (Bruta)"}
-                        </span>
-                      )}
-                    />
-                  )}
-                  <Line
-                    type="monotone"
-                    dataKey={chartMetric === "net" ? "netRevenue" : "revenue"}
-                    name={chartMetric === "net" ? "netRevenue" : "revenue"}
-                    stroke={chartMetric === "net" ? "#10b981" : "#6366f1"}
-                    strokeWidth={2}
-                    dot={{ r: 3, fill: chartMetric === "net" ? "#10b981" : "#6366f1" }}
-                    activeDot={{ r: 5, cursor: "pointer" }}
+                  <Legend
+                    verticalAlign="top"
+                    align="right"
+                    wrapperStyle={{ paddingBottom: 12, fontSize: 11 }}
+                    formatter={(value) => {
+                      const def = barChannels.find((d) => `bar_${d.field}` === value);
+                      const label = def
+                        ? def.label
+                        : value === "prevYearNetRevenue" || value === "prevYearRevenue"
+                        ? `2025 (${chartMetric === "net" ? "Neta" : "Bruta"})`
+                        : String(value);
+                      return <span className="text-xs text-slate-300">{label}</span>;
+                    }}
                   />
+                  {barChannels.map((def, index) => (
+                    <Bar
+                      key={def.field}
+                      dataKey={`bar_${def.field}`}
+                      name={`bar_${def.field}`}
+                      stackId="sales"
+                      fill={def.color}
+                      maxBarSize={56}
+                      radius={index === barChannels.length - 1 ? [3, 3, 0, 0] : [0, 0, 0, 0]}
+                      cursor="pointer"
+                    />
+                  ))}
                   {compareYoY && (
                     <Line
                       type="monotone"
                       dataKey={chartMetric === "net" ? "prevYearNetRevenue" : "prevYearRevenue"}
                       name={chartMetric === "net" ? "prevYearNetRevenue" : "prevYearRevenue"}
-                      stroke="#94a3b8"
-                      strokeWidth={2}
-                      dot={{ r: 3, fill: "#94a3b8" }}
-                      activeDot={{ r: 5, cursor: "pointer" }}
+                      stroke="#525252"
+                      strokeWidth={1.5}
+                      strokeDasharray="4 4"
+                      dot={false}
+                      activeDot={{ r: 4, cursor: "pointer" }}
                     />
                   )}
-                </LineChart>
+                </ComposedChart>
               </ResponsiveContainer>
             </div>
 
@@ -1423,11 +1472,11 @@ export default function SalesPage() {
                     data={channelDaily.rows}
                     margin={{ top: 8, right: 8, left: 8, bottom: 0 }}
                   >
-                    <CartesianGrid vertical={false} stroke="#1e293b" />
+                    <CartesianGrid vertical={false} stroke="#ececec" />
                     <XAxis
                       dataKey="date"
                       tick={{ fill: "#64748b", fontSize: 11 }}
-                      axisLine={{ stroke: "#1e293b" }}
+                      axisLine={{ stroke: "#d4d4d4" }}
                       tickLine={false}
                       tickFormatter={(value: string) => shortDate(value)}
                       interval={Math.max(0, Math.ceil(channelDaily.rows.length / 15) - 1)}
