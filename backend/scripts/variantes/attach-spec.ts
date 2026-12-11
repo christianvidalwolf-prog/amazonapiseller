@@ -177,7 +177,11 @@ async function attach(sku: string, marketplaceId: string, productType: string, p
       value:
         typeof value === "string"
           ? [{ value, marketplace_id: marketplaceId }]
-          : [{ value: value.text[country] ?? value.text.ES, language_tag: MARKETPLACE_LANG[country] ?? "es_ES", marketplace_id: marketplaceId }],
+          : (value as any).raw !== undefined
+            ? [((value as any).raw && typeof (value as any).raw === "object")
+                ? { ...(value as any).raw, marketplace_id: marketplaceId }
+                : { value: (value as any).raw, marketplace_id: marketplaceId }]
+            : [{ value: (value as any).text?.[country] ?? (value as any).text?.ES, language_tag: MARKETPLACE_LANG[country] ?? "es_ES", marketplace_id: marketplaceId }],
     });
   }
 

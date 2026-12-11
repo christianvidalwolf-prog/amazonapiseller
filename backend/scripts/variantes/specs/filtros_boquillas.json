@@ -1,0 +1,153 @@
+{
+  "parent": "boquillasdeicotea",
+  "theme": "COLOR",
+  "attribute": "color",
+  "parentNames": {
+    "ES": "ROCKING GIFTS Filtros y Boquillas Denicotea - Varios Modelos",
+    "DE": "ROCKING GIFTS Filter und Denicotea-Mundstücke - Verschiedene Modelle",
+    "FR": "ROCKING GIFTS Filtres et Bouches Denicotea - Plusieurs Modèles",
+    "IT": "ROCKING GIFTS Filtri e Bocchini Denicotea - Vari Modelli"
+  },
+  "children": [
+    {
+      "sku": "30925MD",
+      "value": "Filtros Aktiv 9 mm (250 uds)",
+      "values": {
+        "ES": "Filtros Aktiv 9 mm (250 uds)",
+        "DE": "Aktiv-Filter 9 mm (250 St.)",
+        "FR": "Filtres Aktiv 9 mm (250 pcs)",
+        "IT": "Filtri Aktiv 9 mm (250 pz)"
+      },
+      "note": "ASIN B0FX3389S5 · caja jumbo 250 filtros",
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "30026MD",
+      "value": "Filtros Dry Rings (300 uds)",
+      "values": {
+        "ES": "Filtros Dry Rings (300 uds)",
+        "DE": "Dry-Rings-Filter (300 St.)",
+        "FR": "Filtres Dry Rings (300 pcs)",
+        "IT": "Filtri Dry Rings (300 pz)"
+      },
+      "note": "12 bolsas x 25 filtros Falcon Dry Rings",
+      "extra": {
+        "gpsr_safety_attestation": {
+          "raw": true
+        },
+        "gpsr_manufacturer_reference": {
+          "raw": {
+            "gpsr_manufacturer_email_address": "vidalregals@gmail.com"
+          }
+        },
+        "gdpr_risk": "no_electronic_information_stored"
+      }
+    },
+    {
+      "sku": "30036MD",
+      "value": "Filtros Pipa Aluminio (12 uds)",
+      "values": {
+        "ES": "Filtros Pipa Aluminio (12 uds)",
+        "DE": "Aluminium-Pfeifenfilter (12 St.)",
+        "FR": "Filtres pipe aluminium (12 pcs)",
+        "IT": "Filtri pipa alluminio (12 pz)"
+      },
+      "note": "pack 12 filtros pipa aluminio",
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "30048MDRG",
+      "value": "Boquilla cromada 75 mm",
+      "values": {
+        "ES": "Boquilla cromada 75 mm",
+        "DE": "Verchromt 75 mm",
+        "FR": "Chromé 75 mm",
+        "IT": "Cromato 75 mm"
+      },
+      "allowParentChange": true
+    },
+    {
+      "sku": "30049MD",
+      "value": "Boquilla dorada 9 mm",
+      "values": {
+        "ES": "Boquilla dorada 9 mm",
+        "DE": "Gold 9 mm",
+        "FR": "Doré 9 mm",
+        "IT": "Dorato 9 mm"
+      },
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "30051MD",
+      "value": "Boquilla cromada 100 mm",
+      "values": {
+        "ES": "Boquilla cromada 100 mm",
+        "DE": "Verchromt 100 mm",
+        "FR": "Chromé 100 mm",
+        "IT": "Cromato 100 mm"
+      }
+    },
+    {
+      "sku": "30052MDRG",
+      "value": "Boquilla dorada 100 mm",
+      "values": {
+        "ES": "Boquilla dorada 100 mm",
+        "DE": "Gold 100 mm",
+        "FR": "Doré 100 mm",
+        "IT": "Dorato 100 mm"
+      },
+      "allowParentChange": true
+    },
+    {
+      "sku": "30053MDRG",
+      "value": "Boquilla negra 100 mm",
+      "values": {
+        "ES": "Boquilla negra 100 mm",
+        "DE": "Schwarz 100 mm",
+        "FR": "Noir 100 mm",
+        "IT": "Nero 100 mm"
+      },
+      "allowParentChange": true
+    },
+    {
+      "sku": "30054MD",
+      "value": "Boquilla puros madera 12 mm",
+      "values": {
+        "ES": "Boquilla puros madera 12 mm",
+        "DE": "Holz 12 mm",
+        "FR": "Bois 12 mm",
+        "IT": "Legno 12 mm"
+      },
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "30055MDRG",
+      "value": "Boquilla puros madera 14 mm",
+      "values": {
+        "ES": "Boquilla puros madera 14 mm",
+        "DE": "Holz 14 mm",
+        "FR": "Bois 14 mm",
+        "IT": "Legno 14 mm"
+      },
+      "allowParentChange": true
+    },
+    {
+      "sku": "30057MDRGFBA",
+      "value": "Boquilla puros madera 17 mm",
+      "values": {
+        "ES": "Boquilla puros madera 17 mm",
+        "DE": "Holz 17 mm",
+        "FR": "Bois 17 mm",
+        "IT": "Legno 17 mm"
+      }
+    }
+  ]
+}
