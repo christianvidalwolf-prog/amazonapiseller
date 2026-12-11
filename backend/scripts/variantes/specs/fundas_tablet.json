@@ -1,0 +1,115 @@
+{
+  "parent": "PARENT-FUNDAS-TABLET",
+  "theme": "COLOR/SIZE",
+  "attribute": "color",
+  "children": [
+    {
+      "sku": "3098361DCI",
+      "value": "Vichy, pack de 3 (26x18 cm)",
+      "values": {
+        "ES": "Vichy, pack de 3 (26x18 cm)",
+        "DE": "Vichy, 3er-Pack (26x18 cm)",
+        "FR": "Vichy, lot de 3 (26x18 cm)",
+        "IT": "Vichy, set da 3 (26x18 cm)"
+      },
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      },
+      "allowParentChange": true
+    },
+    {
+      "sku": "3098375DCI",
+      "value": "Algodón, pack de 3 (26x18 cm)",
+      "values": {
+        "ES": "Algodón, pack de 3 (26x18 cm)",
+        "DE": "Baumwolle, 3er-Pack (26x18 cm)",
+        "FR": "Coton, lot de 3 (26x18 cm)",
+        "IT": "Cotone, set da 3 (26x18 cm)"
+      },
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      },
+      "allowParentChange": true
+    },
+    {
+      "sku": "3098503DCI",
+      "value": "Vichy fluor amarillo (26x18 cm)",
+      "values": {
+        "ES": "Vichy fluor amarillo (26x18 cm)",
+        "DE": "Vichy neon-gelb (26x18 cm)",
+        "FR": "Vichy fluo jaune (26x18 cm)",
+        "IT": "Vichy fluo giallo (26x18 cm)"
+      },
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      },
+      "allowParentChange": true,
+      "note": "ASIN B0HKNS2V5X"
+    },
+    {
+      "sku": "309004CLM",
+      "value": "Tejida algodón, pack de 2 (27 cm)",
+      "values": {
+        "ES": "Tejida algodón, pack de 2 (27 cm)",
+        "DE": "Gewebte Baumwolle, 2er-Pack (27 cm)",
+        "FR": "Coton tissé, lot de 2 (27 cm)",
+        "IT": "Cotone intrecciato, set da 2 (27 cm)"
+      },
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      },
+      "allowParentChange": true
+    },
+    {
+      "sku": "3098553DCI",
+      "value": "Flores acolchada, pack de 2 (30x23 cm)",
+      "values": {
+        "ES": "Flores acolchada, pack de 2 (30x23 cm)",
+        "DE": "Blumen, gepolstert, 2er-Pack (30x23 cm)",
+        "FR": "Fleurs matelassées, lot de 2 (30x23 cm)",
+        "IT": "Fiori imbottite, set da 2 (30x23 cm)"
+      },
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      },
+      "allowParentChange": true
+    }
+  ]
+}

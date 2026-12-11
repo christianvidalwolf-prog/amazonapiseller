@@ -94,7 +94,8 @@ for (const [cc, info] of Object.entries(EU_MARKETPLACES)) {
     supplier_declared_dg_hz_regulation: { ES: "not_applicable", DE: "not_applicable", FR: "not_applicable", IT: "not_applicable" },
   };
   for (const [k, byCc] of Object.entries(FILL)) {
-    if (attrs[k]) continue;
+    // `brand` se reescribe siempre: la plantilla puede traerlo con el idioma de otro marketplace (100720).
+    if (attrs[k] && k !== "brand") continue;
     const v = byCc[cc];
     attrs[k] = k === "brand"
       ? [{ value: v, language_tag: lang, marketplace_id: mp }]
