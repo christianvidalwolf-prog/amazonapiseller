@@ -277,7 +277,17 @@ interface ChartTooltipPayloadEntry {
   payload: ChartRow;
 }
 
-function ChartTooltip({ active, payload, showNet = true }: { active?: boolean; payload?: ChartTooltipPayloadEntry[]; showNet?: boolean }) {
+function ChartTooltip({
+  active,
+  payload,
+  showNet = true,
+  channels = [],
+}: {
+  active?: boolean;
+  payload?: ChartTooltipPayloadEntry[];
+  showNet?: boolean;
+  channels?: ChannelDailyDef[];
+}) {
   if (!active || !payload?.length) return null;
   const row = payload[0].payload;
   const hasPrevYear = (row.prevYearNetRevenue ?? row.prevYearRevenue ?? 0) > 0;
@@ -311,6 +321,32 @@ function ChartTooltip({ active, payload, showNet = true }: { active?: boolean; p
           {number(row.netUnits)} uds netas {row.orders !== undefined ? `· ${number(row.orders)} pedidos` : ""}
         </div>
       </div>
+
+      {/* Per-channel split of the bar (only when several channels are stacked) */}
+      {channels.length > 1 && (
+        <div className="mt-2.5 pt-2 border-t border-slate-800/80 space-y-1">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+            Por canal ({showNet ? "neta" : "bruta"})
+          </p>
+          {channels.map((def) => {
+            const value = Number((row as unknown as Record<string, number>)[`bar_${def.field}`] ?? 0);
+            const total = showNet ? row.netRevenue : row.revenue;
+            const share = total > 0 ? (value / total) * 100 : 0;
+            return (
+              <div key={def.field} className="flex items-center justify-between gap-4">
+                <span className="flex items-center gap-1.5 text-slate-300">
+                  <span className="w-2 h-2 rounded-sm inline-block" style={{ backgroundColor: def.color }} />
+                  {def.label}
+                </span>
+                <span className="font-mono text-slate-200">
+                  {currencyFull(value)}
+                  <span className="ml-1.5 text-slate-500">{share.toFixed(0)}%</span>
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      )}
 
       {/* Previous Year Comparison */}
       {hasPrevYear && (
@@ -1245,7 +1281,7 @@ export default function SalesPage() {
                     tickFormatter={(value: number) => currency(value)}
                     width={64}
                   />
-                  <Tooltip content={<ChartTooltip showNet={chartMetric === "net"} />} cursor={{ fill: "rgba(99,102,241,0.08)" }} />
+                  <Tooltip content={<ChartTooltip showNet={chartMetric === "net"} channels={barChannels} />} cursor={{ fill: "rgba(99,102,241,0.08)" }} />
                   <Legend
                     verticalAlign="top"
                     align="right"
