@@ -203,6 +203,15 @@ interface ChannelDailyRow {
   [key: string]: number | string;
 }
 
+const DEFAULT_DAY_WINDOW = 15;
+const DAY_WINDOW_PRESETS = [7, 15, 30, 60, 90] as const;
+
+const shiftIsoDate = (iso: string, days: number) => {
+  const date = new Date(`${iso}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+};
+
 const CHANNEL_DEFS: ChannelDailyDef[] = [
   { summaryKey: AMAZON_GLOBAL_CHANNEL, label: "Amazon", field: "amazon", color: "#f59e0b" },
   { summaryKey: "PrestaShop", label: "PrestaShop", field: "prestashop", color: "#10b981" },
@@ -453,6 +462,11 @@ export default function SalesPage() {
   const [period, setPeriod] = useState("2026");
   const [channel, setChannel] = useState(GLOBAL_CHANNEL);
   const [granularity, setGranularity] = useState<"month" | "week" | "day">("week");
+  // Daily view shows only the last N days by default so the bars stay readable;
+  // null = custom range from dayFrom/dayTo (empty = open-ended).
+  const [dayPreset, setDayPreset] = useState<number | null>(DEFAULT_DAY_WINDOW);
+  const [dayFrom, setDayFrom] = useState("");
+  const [dayTo, setDayTo] = useState("");
   const [compareYoY, setCompareYoY] = useState(true);
   const [chartMetric, setChartMetric] = useState<"net" | "gross">("net");
 
@@ -851,6 +865,25 @@ export default function SalesPage() {
       return { ...row, ...stacks };
     });
   }, [report, summary, chartRows, barChannels, granularity, chartMetric]);
+
+  const lastDataDay = chartData.length ? chartData[chartData.length - 1].key : "";
+  const firstDataDay = chartData.length ? chartData[0].key : "";
+  const visibleChartData: ChartRow[] = useMemo(() => {
+    if (granularity !== "day") return chartData;
+    if (dayPreset !== null) {
+      const from = shiftIsoDate(lastDataDay, -(dayPreset - 1));
+      return chartData.filter((row) => row.key >= from);
+    }
+    return chartData.filter((row) => (!dayFrom || row.key >= dayFrom) && (!dayTo || row.key <= dayTo));
+  }, [chartData, granularity, dayPreset, dayFrom, dayTo, lastDataDay]);
+
+  const applyDayPreset = (days: number | null) => {
+    setDayPreset(days);
+    if (days === null) {
+      setDayFrom("");
+      setDayTo("");
+    }
+  };
 
   const handleSelectRow = (row: ChartRow) => {
     if (selectedPeriod?.key === row.key) {
@@ -1252,11 +1285,70 @@ export default function SalesPage() {
               </div>
             </div>
 
+            {granularity === "day" && (
+              <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
+                <span className="text-slate-500 font-medium">Rango:</span>
+                <div className="flex items-center rounded-lg border border-slate-800 bg-slate-950 p-0.5">
+                  {DAY_WINDOW_PRESETS.map((days) => (
+                    <button
+                      key={days}
+                      type="button"
+                      onClick={() => applyDayPreset(days)}
+                      className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
+                        dayPreset === days ? "bg-slate-50 text-slate-900" : "text-slate-400 hover:text-slate-200"
+                      }`}
+                    >
+                      {days} días
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={() => applyDayPreset(null)}
+                    className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
+                      dayPreset === null && !dayFrom && !dayTo ? "bg-slate-50 text-slate-900" : "text-slate-400 hover:text-slate-200"
+                    }`}
+                  >
+                    Todo
+                  </button>
+                </div>
+                <label className="flex items-center gap-1.5 text-slate-500">
+                  Desde
+                  <input
+                    type="date"
+                    value={dayPreset !== null ? shiftIsoDate(lastDataDay || "2026-01-01", -(dayPreset - 1)) : dayFrom}
+                    min={firstDataDay}
+                    max={dayTo || lastDataDay}
+                    onChange={(event) => {
+                      setDayPreset(null);
+                      setDayFrom(event.target.value);
+                      if (dayPreset !== null) setDayTo(lastDataDay);
+                    }}
+                    className="rounded-md border border-slate-800 bg-slate-900 px-2 py-1 text-slate-200"
+                  />
+                </label>
+                <label className="flex items-center gap-1.5 text-slate-500">
+                  Hasta
+                  <input
+                    type="date"
+                    value={dayPreset !== null ? lastDataDay : dayTo}
+                    min={dayFrom || firstDataDay}
+                    max={lastDataDay}
+                    onChange={(event) => {
+                      if (dayPreset !== null) setDayFrom(shiftIsoDate(lastDataDay, -(dayPreset - 1)));
+                      setDayPreset(null);
+                      setDayTo(event.target.value);
+                    }}
+                    className="rounded-md border border-slate-800 bg-slate-900 px-2 py-1 text-slate-200"
+                  />
+                </label>
+              </div>
+            )}
+
             {/* Stacked bars per channel + dashed previous-year line */}
             <div className="mt-6 h-72 sm:h-80">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart
-                  data={chartData}
+                  data={visibleChartData}
                   margin={{ top: 8, right: 8, left: 8, bottom: 0 }}
                   className="cursor-pointer"
                   onClick={(state) => {
@@ -1272,7 +1364,7 @@ export default function SalesPage() {
                     tick={{ fill: "#64748b", fontSize: 11 }}
                     axisLine={{ stroke: "#d4d4d4" }}
                     tickLine={false}
-                    interval={granularity === "day" ? Math.max(0, Math.ceil(chartData.length / 15) - 1) : 0}
+                    interval={granularity === "day" ? Math.max(0, Math.ceil(visibleChartData.length / 31) - 1) : 0}
                   />
                   <YAxis
                     tick={{ fill: "#64748b", fontSize: 11 }}
@@ -1341,7 +1433,7 @@ export default function SalesPage() {
             <div className="mt-8 border-t border-slate-800/80 pt-6">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
-                  Tabla de Desglose {granularity === "month" ? "Mensual" : granularity === "week" ? "Semanal" : "Día a Día"} ({chartData.length} registros)
+                  Tabla de Desglose {granularity === "month" ? "Mensual" : granularity === "week" ? "Semanal" : "Día a Día"} ({visibleChartData.length} registros)
                 </h3>
                 <span className="text-[11px] text-slate-500">
                   Haz clic en cualquier fila o en &quot;Ver detalle&quot; para desplegar sus pedidos y devoluciones
@@ -1363,7 +1455,7 @@ export default function SalesPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-800/60">
-                    {[...chartData].reverse().map((row) => {
+                    {[...visibleChartData].reverse().map((row) => {
                       const growth = row.revenueGrowthPct;
                       const hasGrowth = growth !== undefined && growth !== null;
                       const isPositive = hasGrowth && growth > 0;
