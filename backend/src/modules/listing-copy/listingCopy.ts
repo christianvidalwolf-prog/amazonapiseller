@@ -1,3 +1,4 @@
+import { blockedBrandIn } from "../advertising/blockedBrands";
 import { aggregateWeeks, listingLeaks, normalizeTerm } from "../brand-analytics/funnelInsights";
 import type { SearchQueryMetrics } from "../brand-analytics/searchFunnel.types";
 
@@ -62,7 +63,7 @@ const ageDays = (iso: string, now: Date) => (now.getTime() - new Date(iso).getTi
 
 export function convertingTerms(rows: SearchQueryMetrics[], asin: string, top = 8): TermSignal[] {
   return aggregateWeeks(rows.filter((r) => r.asin === asin))
-    .filter((m) => m.totalPurchases > 0 && m.asinImpressions > 0)
+    .filter((m) => m.totalPurchases > 0 && m.asinImpressions > 0 && !blockedBrandIn(m.queryText))
     .map((m) => ({ term: normalizeTerm(m.queryText), purchases: m.asinPurchases, clicks: m.asinClicks, volume: m.totalQueryVolume }))
     .sort((a, b) => b.purchases - a.purchases || b.volume - a.volume)
     .slice(0, top);
@@ -123,6 +124,8 @@ export function checkCopy(title: string, bullets: string[], brand = BRAND): stri
     const lower = ` ${text.toLowerCase()} `;
     const hit = BANNED.find((w) => new RegExp(`[^\\p{L}]${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[^\\p{L}]`, "u").test(lower));
     if (hit) errors.push(`palabra promocional: "${hit}"`);
+    const blockedBrand = blockedBrandIn(text);
+    if (blockedBrand) errors.push(`contiene marca de terceros prohibida: ${blockedBrand}`);
     if (/[€$£]\s?\d|\d\s?(€|eur\b)/i.test(text)) errors.push("menciona un precio");
   }
   const words = title.toLowerCase().match(/\p{L}{3,}/gu) ?? [];
