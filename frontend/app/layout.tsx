@@ -38,6 +38,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <NavLink href="/dashboard/inventory" className={NAV_TAB} activeClassName={ACTIVE_TAB}>
                   Inventario
                 </NavLink>
+                <NavLink href="/dashboard/fba-shipments" className={NAV_TAB} activeClassName={ACTIVE_TAB}>
+                  Envíos FBA
+                </NavLink>
                 <NavLink href="/dashboard/finance" className={NAV_TAB} activeClassName={ACTIVE_TAB}>
                   Finanzas
                 </NavLink>

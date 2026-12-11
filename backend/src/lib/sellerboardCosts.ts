@@ -104,3 +104,64 @@ export async function getSellerboardCost(skuInput: string): Promise<SellerboardC
   }
   return null;
 }
+
+function rowToSellerboardCost(sku: string, row: CostRow): SellerboardCost {
+  return {
+    sku,
+    unitCost: toNumber(row.Cost),
+    vatRate: toNumber(row.VAT),
+    asin: row.ASIN ?? null,
+    title: row.Title ?? null,
+    marketplace: row.Marketplace ?? null,
+    costPeriodStartDate: row.CostPeriodStartDate ?? null,
+    domesticShippingCost: toNumber(row.DomesticShippingCost),
+    restOfWorldShippingCost: toNumber(row.RestofworldShippingCost),
+    sourceFile: row.SourceFile ?? null,
+  };
+}
+
+/**
+ * Carga costes COGS de Sellerboard en lote leyendo `costs:products:index` una
+ * sola vez y cada chunk necesario una sola vez. Devuelve un Map indexado por
+ * SKU normalizado en mayúsculas.
+ */
+export async function getSellerboardCostsBatch(skuInputs: string[]): Promise<Map<string, SellerboardCost>> {
+  const result = new Map<string, SellerboardCost>();
+  const config = supabaseConfig();
+  if (!config || skuInputs.length === 0) return result;
+
+  const wantedSkus = new Set(skuInputs.map((s) => s.trim().toUpperCase()).filter(Boolean));
+  if (wantedSkus.size === 0) return result;
+
+  const index = await readIndex(config.url, config.key);
+  if (!index) return result;
+
+  const neededChunks = new Set<number>();
+  for (const sku of wantedSkus) {
+    for (const chunk of index.bySku[sku] ?? []) {
+      neededChunks.add(chunk);
+    }
+  }
+
+  const chunkList = Array.from(neededChunks);
+  const CONCURRENCY = 5;
+  for (let i = 0; i < chunkList.length; i += CONCURRENCY) {
+    const slice = chunkList.slice(i, i + CONCURRENCY);
+    await Promise.all(
+      slice.map(async (chunk) => {
+        const data = await readSnapshot<{ rows: CostRow[] }>(
+          config.url,
+          config.key,
+          `costs:products:${String(chunk).padStart(4, "0")}`
+        );
+        for (const row of data?.rows ?? []) {
+          const rowSku = String(row.SKU ?? "").trim().toUpperCase();
+          if (!rowSku || !wantedSkus.has(rowSku) || result.has(rowSku)) continue;
+          result.set(rowSku, rowToSellerboardCost(rowSku, row));
+        }
+      })
+    );
+  }
+
+  return result;
+}

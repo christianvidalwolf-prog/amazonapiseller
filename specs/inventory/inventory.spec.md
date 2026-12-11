@@ -22,6 +22,9 @@ Control bidireccional de existencias en almacenes de Amazon (FBA) y almacén pro
 - `GET /api/inventory/alerts`: Productos en situación de rotura de stock inminente o sobrestock.
 - `POST /api/inventory/sync-local`: Sincronización con los ficheros CSV locales de stock del almacén.
 
+## 4. Envíos FBA entrantes y Discrepancias
+- Especificación dedicada en `specs/inventory/fba-shipments.spec.md` (módulo `fba-shipments`, endpoints `/api/fba-shipments*`, Claim Pack y tracker en `fba-shipments:claims`).
+
 ## Vigilante FBA (listings inactivos con stock)
 - Diario a las 7:00 (Europe/Madrid), `.github/workflows/agents-inactive-listings.yml` → `backend/scripts/agents/inactive-listings.ts`: escanea, clasifica, corrige por API y verifica en ES/DE/FR/IT. Contrato y guardrails en `specs/inventory/inactive-listings-agents.spec.md`.
 - El vigilante anterior (`.github/workflows/watch-inactive-fba.yml`, solo lectura) queda para ejecución manual; escribe el mismo informe compatible en `alerts:fba-inactive:last-run`.

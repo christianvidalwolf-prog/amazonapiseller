@@ -19,6 +19,13 @@ const PANELS = [
     badgeColor: "text-blue-400 bg-blue-500/10 border-blue-500/20",
   },
   {
+    href: "/dashboard/fba-shipments",
+    title: "Envíos FBA y Discrepancias",
+    description: "Control de envíos a almacenes FBA, enviado vs. recibido, discrepancias, Claim Pack y seguimiento de casos.",
+    badge: "Inbound FBA",
+    badgeColor: "text-amber-400 bg-amber-500/10 border-amber-500/20",
+  },
+  {
     href: "/listings",
     title: "Catálogo de Productos",
     description: "Gestión y búsqueda de productos, SKUs, ASINs y enlaces a Amazon.",

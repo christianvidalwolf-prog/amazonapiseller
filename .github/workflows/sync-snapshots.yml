@@ -12,6 +12,7 @@ on:
       - 'backend/src/modules/pricing/**'
       - 'backend/src/modules/sales/**'
       - 'backend/src/modules/finance/**'
+      - 'backend/src/modules/fba-shipments/**'
       - 'frontend/app/api/pricing/**'
       - 'frontend/app/api/bsr/**'
       - 'frontend/app/dashboard/bsr/**'
@@ -20,6 +21,8 @@ on:
       - 'frontend/components/sales/**'
       - 'frontend/app/api/finance/**'
       - 'frontend/app/dashboard/reimbursements/**'
+      - 'frontend/app/api/fba-shipments/**'
+      - 'frontend/app/dashboard/fba-shipments/**'
   schedule:
     # 4 ejecuciones repartidas por la noche (hora España) en vez de una sola
     # ráfaga, para no agotar de golpe los lotes/límites de tasa de Amazon.
@@ -45,7 +48,7 @@ jobs:
     timeout-minutes: 240
     env:
       # Publish new BSR/order/sales/finance payloads immediately when their code reaches production.
-      ONLY: ${{ github.event_name == 'push' && 'bsr,sales,pricing,finance' || '' }}
+      ONLY: ${{ github.event_name == 'push' && 'bsr,sales,pricing,finance,fba-shipments' || '' }}
       # SP-API (secretos del repo: Settings → Secrets and variables → Actions)
       LWA_CLIENT_ID: ${{ secrets.LWA_CLIENT_ID }}
       LWA_CLIENT_SECRET: ${{ secrets.LWA_CLIENT_SECRET }}
