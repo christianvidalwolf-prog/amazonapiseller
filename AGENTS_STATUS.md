@@ -27,6 +27,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama | Tarea | Fecha |
 |---|---|---|---|
+| opencode | wt/precio-314333dcifba → main | `314333DCIFBA` (FBA) a 33,95 € en FR (31 antes); mín 16,98 y máx 67,90 (no tenía máximo); feed `JSON_LISTINGS_FEED`; fijo en `fixed_prices.csv` + Supabase. Ojo: FBA sin stock (`AMAZON_EU` sin qty) y el mismo ASIN tiene el FBM `314333DCI` a 33,80 (99 uds), que quedará por debajo del suelo FBM (1,05 × 33,95 = 35,65) | 2026-12-11 |
 | opencode | wt/precio-20008md-107 → main | `20008MDFBA` (FBA) a 107 € en ES/DE y 109 € en FR/IT (regla FBA); B2B 101,65 / 103,55; bounds mantenidos; feed `JSON_LISTINGS_FEED` con reintentos (hubo fallo de red transitorio: solo entró ES en la primera pasada). Sigue sin stock: el ASIN se vende por el FBM `20008MDRG` a 120,75. Fijo en `fixed_prices.csv` + Supabase | 2026-12-10 |
 | opencode | wt/precio-3067566dci → main | `3067566DCI` a 8,95 € en ES y regla FBM (DE 13,95 / FR 14,95 / IT 15,95); sin B2B; mínimos al 50 % y máximos mantenidos (todos por encima del precio nuevo); feed `JSON_LISTINGS_FEED`; fijo en `fixed_prices.csv` + Supabase y overrides del panel borrados | 2026-12-09 |
 | opencode | wt/precio-18837vci → main | `18837VCI` a 8,95 € en ES y regla FBM (DE 13,95 / FR 14,95 / IT 15,95); sin B2B; **máximos subidos** a 2× precio (7,20/12,20/13,20/14,20 quedaban por debajo); feed `JSON_LISTINGS_FEED`; fijo en `fixed_prices.csv` + Supabase y overrides del panel borrados | 2026-12-09 |
