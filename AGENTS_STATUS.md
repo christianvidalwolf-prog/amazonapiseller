@@ -13,6 +13,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama · worktree | Tarea | Archivos o zona | Desde |
 |---|---|---|---|---|
+| Codex | wt/fba-live | Stock SP-API en reposición | frontend + cron | 2026-12-12 |
 | Codex | wt/31442sgfba-price | 31442SGFBA a 24,95 € en IT; cambio aceptado por Amazon y pendiente de verificación efectiva | `fixed_prices.csv`, Supabase, precios Amazon | 2026-11-23 |
 | Codex (Temu audit) | christianvidalwolf-prog/temu-integration-validation | Cliente Temu + auditoría/correcciones seguras ES; PR #22 abierto y pendiente de integración | `backend/scripts/temu*`, `specs/external-integrations/temu-catalog-audit.spec.md` | 2026-11-22 |
 | Claude (amazonapiseller) | wt/precio-3041402dci | 3041402DCI a 18,95 € en DE/FR/IT → `fixed_prices.csv` (precio ya aplicado en Amazon con `sync_prices_stock.py`) | `fixed_prices.csv` | 2026-10-29 |
