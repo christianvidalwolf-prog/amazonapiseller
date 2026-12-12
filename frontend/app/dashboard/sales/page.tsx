@@ -18,6 +18,7 @@ import { ReturnReasonDetailModal } from "@/components/sales/ReturnReasonDetailMo
 import { calcPctChange, DeltaBadge, YoYComparisonPanel } from "@/components/sales/YoYComparisonPanel";
 import { API_ORIGIN } from "@/lib/apiBase";
 import { usePrivacy } from "@/lib/PrivacyContext";
+import { formatSelectedMonthsLabel, sliceSalesReportByDates } from "@/lib/salesFilter";
 
 const API_URL = API_ORIGIN;
 
@@ -487,10 +488,23 @@ function ChannelDailyTooltip({
 
 export default function SalesPage() {
   const { maskProductName, maskSku } = usePrivacy();
-  const [report, setReport] = useState<SalesReport | null>(null);
+  const [rawReport, setRawReport] = useState<SalesReport | null>(null);
+  const [yearReport, setYearReport] = useState<SalesReport | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [period, setPeriod] = useState("2026");
+  const [customFrom, setCustomFrom] = useState("2026-11-01");
+  const [customTo, setCustomTo] = useState(() => new Date().toISOString().slice(0, 10));
+  const [selectedMonths, setSelectedMonths] = useState<string[]>(() => {
+    const now = new Date();
+    const y = now.getUTCFullYear();
+    const m = now.getUTCMonth() + 1;
+    const months: string[] = [];
+    for (let i = Math.max(1, m - 2); i <= m; i++) {
+      months.push(`${y}-${String(i).padStart(2, "0")}`);
+    }
+    return months;
+  });
   const [channel, setChannel] = useState(GLOBAL_CHANNEL);
   const [granularity, setGranularity] = useState<"month" | "week" | "day">("week");
   // Daily view shows only the last N days by default so the bars stay readable;
@@ -500,6 +514,7 @@ export default function SalesPage() {
   const [dayTo, setDayTo] = useState("");
   const [compareYoY, setCompareYoY] = useState(true);
   const [chartMetric, setChartMetric] = useState<"net" | "gross">("net");
+  const isCustomFilter = period === "custom_range" || period === "multi_month";
 
   // Selected period detail state
   const [selectedPeriod, setSelectedPeriod] = useState<{
@@ -524,15 +539,29 @@ export default function SalesPage() {
   const handlePeriodChange = (newPeriod: string) => {
     setPeriod(newPeriod);
     setSelectedPeriod(null);
-    if (newPeriod === "this_month" || MONTH_PERIOD.test(newPeriod)) {
+    if (newPeriod === "this_month" || MONTH_PERIOD.test(newPeriod) || newPeriod === "custom_range") {
       setGranularity("day");
-    } else if (newPeriod === "2026") {
+      if (newPeriod === "custom_range") {
+        setDayPreset(null);
+        setDayFrom("");
+        setDayTo("");
+      }
+    } else if (newPeriod === "2026" || newPeriod === "multi_month") {
       setGranularity("month");
     }
   };
 
   useEffect(() => {
+    const needsYearData = period === "2026" || period === "custom_range" || period === "multi_month";
+    if (needsYearData && yearReport) {
+      setRawReport(yearReport);
+      setLoading(false);
+      setError(null);
+      return;
+    }
+
     setLoading(true);
+    setError(null);
     let url = `${API_URL}/api/sales/summary`;
     const isMonth = MONTH_PERIOD.test(period);
     const periodKey = isMonth || period === "this_month" || period === "last_30d" ? period : "year";
@@ -564,12 +593,43 @@ export default function SalesPage() {
         return res.json();
       })
       .then((data: SalesReport) => {
-        setReport(data);
+        setRawReport(data);
+        if (periodKey === "year") {
+          setYearReport(data);
+          const allDays = data.summaries[GLOBAL_CHANNEL]?.byDay ?? [];
+          if (allDays.length > 0) {
+            const lastDay = allDays[allDays.length - 1].date;
+            setCustomTo((prev) => (prev > lastDay ? lastDay : prev));
+          }
+        }
         setChannel(GLOBAL_CHANNEL);
       })
       .catch((err) => setError(err instanceof Error ? err.message : "Error cargando ventas"))
       .finally(() => setLoading(false));
-  }, [period]);
+  }, [period, yearReport]);
+
+  const report = useMemo<SalesReport | null>(() => {
+    if (period === "custom_range") {
+      const base = yearReport ?? rawReport;
+      if (!base) return null;
+      return sliceSalesReportByDates(base, (d) => (!customFrom || d >= customFrom) && (!customTo || d <= customTo));
+    }
+    if (period === "multi_month") {
+      const base = yearReport ?? rawReport;
+      if (!base) return null;
+      const monthSet = new Set(selectedMonths);
+      return sliceSalesReportByDates(base, (d) => monthSet.has(d.slice(0, 7)));
+    }
+    return rawReport;
+  }, [period, yearReport, rawReport, customFrom, customTo, selectedMonths]);
+
+  const yearBounds = useMemo(() => {
+    const days = yearReport?.summaries[GLOBAL_CHANNEL]?.byDay ?? [];
+    return {
+      min: days[0]?.date ?? "2026-01-01",
+      max: days[days.length - 1]?.date ?? new Date().toISOString().slice(0, 10),
+    };
+  }, [yearReport]);
 
   // Fetch detailed breakdown whenever selectedPeriod or channel changes
   useEffect(() => {
@@ -614,6 +674,18 @@ export default function SalesPage() {
   const currentPeriodRange = useMemo(() => {
     const isMonth = MONTH_PERIOD.test(period);
     const now = new Date();
+    if (period === "custom_range") {
+      const s = customFrom || yearBounds.min;
+      const e = customTo || yearBounds.max;
+      return { start: `${s}T00:00:00.000Z`, end: `${e}T23:59:59.999Z` };
+    }
+    if (period === "multi_month" && selectedMonths.length > 0) {
+      const sorted = [...selectedMonths].sort();
+      const first = sorted[0];
+      const [ly, lm] = sorted[sorted.length - 1].split("-").map(Number);
+      const lastEnd = new Date(Date.UTC(ly, lm, 0, 23, 59, 59, 999)).toISOString();
+      return { start: `${first}-01T00:00:00.000Z`, end: lastEnd };
+    }
     if (isMonth) {
       const [year, month] = period.split("-").map(Number);
       const monthStart = new Date(Date.UTC(year, month - 1, 1)).toISOString();
@@ -632,19 +704,25 @@ export default function SalesPage() {
     } else {
       return { start: "2026-01-01T00:00:00.000Z", end: now.toISOString() };
     }
-  }, [period]);
+  }, [period, customFrom, customTo, selectedMonths, yearBounds]);
 
   // Period human-readable label
   const currentPeriodLabel = useMemo(() => {
     if (period === "2026") return "Todo el año 2026";
-    if (period === "this_month") return "Mes actual";
+    if (period === "this_month") return `Mes actual (${MONTH_NAMES[new Date().getUTCMonth()]})`;
     if (period === "last_30d") return "Últimos 30 días";
+    if (period === "custom_range") {
+      return `${customFrom ? shortDate(customFrom) : "Inicio"} – ${customTo ? shortDate(customTo) : "Hoy"} 2026`;
+    }
+    if (period === "multi_month") {
+      return formatSelectedMonthsLabel(selectedMonths);
+    }
     if (MONTH_PERIOD.test(period)) {
       const [y, m] = period.split("-").map(Number);
       return `${MONTH_NAMES[m - 1]} ${y}`;
     }
     return period;
-  }, [period]);
+  }, [period, customFrom, customTo, selectedMonths]);
 
   // Fetch details for the return reason modal when selectedReason is set
   useEffect(() => {
@@ -900,13 +978,13 @@ export default function SalesPage() {
   const lastDataDay = chartData.length ? chartData[chartData.length - 1].key : "";
   const firstDataDay = chartData.length ? chartData[0].key : "";
   const visibleChartData: ChartRow[] = useMemo(() => {
-    if (granularity !== "day") return chartData;
+    if (granularity !== "day" || isCustomFilter) return chartData;
     if (dayPreset !== null) {
       const from = shiftIsoDate(lastDataDay, -(dayPreset - 1));
       return chartData.filter((row) => row.key >= from);
     }
     return chartData.filter((row) => (!dayFrom || row.key >= dayFrom) && (!dayTo || row.key <= dayTo));
-  }, [chartData, granularity, dayPreset, dayFrom, dayTo, lastDataDay]);
+  }, [chartData, granularity, isCustomFilter, dayPreset, dayFrom, dayTo, lastDataDay]);
 
   const applyDayPreset = (days: number | null) => {
     setDayPreset(days);
@@ -1021,7 +1099,9 @@ export default function SalesPage() {
               <option value="2026">Todo el año 2026</option>
               <option value="this_month">Mes actual ({MONTH_NAMES[new Date().getUTCMonth()]})</option>
               <option value="last_30d">Últimos 30 días</option>
-              <optgroup label="Por meses">
+              <option value="custom_range">📅 Rango personalizado (Desde – Hasta)</option>
+              <option value="multi_month">🗓️ Seleccionar varios meses</option>
+              <optgroup label="Un mes concreto">
                 {monthOptions().map((opt) => (
                   <option key={opt.value} value={opt.value}>
                     {opt.label}
@@ -1029,8 +1109,155 @@ export default function SalesPage() {
                 ))}
               </optgroup>
             </select>
+            <button
+              type="button"
+              onClick={() => handlePeriodChange("custom_range")}
+              className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                period === "custom_range"
+                  ? "bg-indigo-600 text-white border-indigo-500"
+                  : "bg-slate-900 text-slate-300 border-slate-800 hover:bg-slate-800"
+              }`}
+            >
+              📅 Rango custom
+            </button>
+            <button
+              type="button"
+              onClick={() => handlePeriodChange("multi_month")}
+              className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                period === "multi_month"
+                  ? "bg-indigo-600 text-white border-indigo-500"
+                  : "bg-slate-900 text-slate-300 border-slate-800 hover:bg-slate-800"
+              }`}
+            >
+              🗓️ Varios meses
+            </button>
           </div>
         </div>
+
+        {/* Custom Date Range Picker Bar */}
+        {period === "custom_range" && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-indigo-500/30 bg-indigo-950/20 px-4 py-3 text-xs">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="font-semibold text-indigo-300">Rango personalizado:</span>
+              <label className="flex items-center gap-1.5 text-slate-300">
+                <span>Desde</span>
+                <input
+                  type="date"
+                  value={customFrom}
+                  min={yearBounds.min}
+                  max={customTo || yearBounds.max}
+                  onChange={(e) => {
+                    setCustomFrom(e.target.value);
+                    setSelectedPeriod(null);
+                  }}
+                  className="rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1 text-slate-100 focus:border-indigo-500 focus:outline-none"
+                />
+              </label>
+              <label className="flex items-center gap-1.5 text-slate-300">
+                <span>Hasta</span>
+                <input
+                  type="date"
+                  value={customTo}
+                  min={customFrom || yearBounds.min}
+                  max={yearBounds.max}
+                  onChange={(e) => {
+                    setCustomTo(e.target.value);
+                    setSelectedPeriod(null);
+                  }}
+                  className="rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1 text-slate-100 focus:border-indigo-500 focus:outline-none"
+                />
+              </label>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {[
+                { label: "Últimos 7d", from: shiftIsoDate(yearBounds.max, -6), to: yearBounds.max },
+                { label: "Últimos 14d", from: shiftIsoDate(yearBounds.max, -13), to: yearBounds.max },
+                { label: "Últimos 30d", from: shiftIsoDate(yearBounds.max, -29), to: yearBounds.max },
+                { label: "Black Friday (20 Nov–2 Dic)", from: "2026-11-20", to: "2026-12-02" },
+                { label: "Q4 (Oct–Dic)", from: "2026-10-01", to: yearBounds.max },
+              ].map((preset) => (
+                <button
+                  key={preset.label}
+                  type="button"
+                  onClick={() => {
+                    setCustomFrom(preset.from < yearBounds.min ? yearBounds.min : preset.from);
+                    setCustomTo(preset.to > yearBounds.max ? yearBounds.max : preset.to);
+                    setSelectedPeriod(null);
+                  }}
+                  className="rounded-md border border-slate-700 bg-slate-900/80 px-2 py-1 text-[11px] text-slate-300 hover:border-indigo-400 hover:text-white transition"
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Multi-Month Picker Bar */}
+        {period === "multi_month" && (
+          <div className="space-y-2.5 rounded-xl border border-indigo-500/30 bg-indigo-950/20 px-4 py-3 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-semibold text-indigo-300">
+                Selecciona uno o varios meses ({selectedMonths.length} seleccionados):
+              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {[
+                  { label: "Q1 (Ene–Mar)", months: ["2026-01", "2026-02", "2026-03"] },
+                  { label: "Q2 (Abr–Jun)", months: ["2026-04", "2026-05", "2026-06"] },
+                  { label: "Q3 (Jul–Sep)", months: ["2026-07", "2026-08", "2026-09"] },
+                  { label: "Q4 (Oct–Dic)", months: ["2026-10", "2026-11", "2026-12"] },
+                  { label: "1er Sem", months: ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06"] },
+                  { label: "2º Sem", months: ["2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"] },
+                  {
+                    label: "Todos",
+                    months: Array.from({ length: 12 }, (_, i) => `2026-${String(i + 1).padStart(2, "0")}`),
+                  },
+                ].map((preset) => (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() => {
+                      setSelectedMonths(preset.months);
+                      setSelectedPeriod(null);
+                    }}
+                    className="rounded-md border border-slate-700 bg-slate-900/80 px-2 py-1 text-[11px] text-slate-300 hover:border-indigo-400 hover:text-white transition"
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {MONTH_NAMES.map((mName, idx) => {
+                const ym = `2026-${String(idx + 1).padStart(2, "0")}`;
+                const active = selectedMonths.includes(ym);
+                return (
+                  <button
+                    key={ym}
+                    type="button"
+                    onClick={() => {
+                      setSelectedMonths((prev) => {
+                        if (prev.includes(ym)) {
+                          return prev.length > 1 ? prev.filter((x) => x !== ym) : prev;
+                        }
+                        return [...prev, ym].sort();
+                      });
+                      setSelectedPeriod(null);
+                    }}
+                    className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+                      active
+                        ? "bg-indigo-600 text-white border-indigo-400 shadow-sm"
+                        : "bg-slate-950/70 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-700"
+                    }`}
+                  >
+                    {mName.slice(0, 3)}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {/* Marketplace Switcher Tabs */}
         <div className="flex flex-wrap items-center gap-2 pt-2">
@@ -1198,7 +1425,11 @@ export default function SalesPage() {
             <StatCard
               label="Facturación Bruta"
               value={currencyFull(summary.totalRevenue)}
-              subtitle={`${number(summary.uniqueOrders)} pedidos`}
+              subtitle={
+                isCustomFilter
+                  ? `${summary.byDay.length} días en selección`
+                  : `${number(summary.uniqueOrders)} pedidos`
+              }
               comparison={
                 prevGrossRevenue > 0
                   ? {
@@ -1252,9 +1483,25 @@ export default function SalesPage() {
               accent="slate"
             />
             <StatCard
-              label="Ticket medio (Neto)"
-              value={summary.uniqueOrders ? currencyFull(netRevenue / summary.uniqueOrders) : "-"}
-              subtitle={summary.uniqueOrders ? `Bruto: ${currencyFull(summary.totalRevenue / summary.uniqueOrders)}` : undefined}
+              label={isCustomFilter ? "Precio medio / ud (Neto)" : "Ticket medio (Neto)"}
+              value={
+                isCustomFilter
+                  ? netUnits > 0
+                    ? currencyFull(netRevenue / netUnits)
+                    : "-"
+                  : summary.uniqueOrders
+                  ? currencyFull(netRevenue / summary.uniqueOrders)
+                  : "-"
+              }
+              subtitle={
+                isCustomFilter
+                  ? summary.totalUnits > 0
+                    ? `Bruto: ${currencyFull(summary.totalRevenue / summary.totalUnits)}/ud`
+                    : undefined
+                  : summary.uniqueOrders
+                  ? `Bruto: ${currencyFull(summary.totalRevenue / summary.uniqueOrders)}`
+                  : undefined
+              }
               comparison={
                 netUnits > 0 && prevNetUnits > 0
                   ? {
@@ -1268,32 +1515,38 @@ export default function SalesPage() {
             />
           </div>
 
-          {/* Breakdown Pills */}
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
-            {[
-              ["Producto", summary.productRevenue, "text-slate-200"],
-              ["Envíos", summary.shippingRevenue, "text-slate-200"],
-              ["IVA producto", summary.productTax, "text-slate-200"],
-              ["IVA envío", summary.shippingTax, "text-slate-200"],
-              ["Promociones", summary.promotions, "text-amber-400"],
-              ["Devoluciones", -returnedRevenue, "text-rose-400 font-semibold"],
-              ["Otros", summary.customerReimbursements, "text-slate-200"],
-            ].map(([label, value, colorClass]) => (
-              <div
-                key={String(label)}
-                className={`rounded-lg border p-3 ${
-                  label === "Devoluciones"
-                    ? "border-rose-900/50 bg-rose-950/20"
-                    : "border-slate-800 bg-slate-900/40"
-                }`}
-              >
-                <p className="text-[11px] text-slate-400">{label}</p>
-                <p className={`mt-1 text-sm font-mono ${colorClass}`}>
-                  {currencyFull(Number(value || 0))}
-                </p>
-              </div>
-            ))}
-          </div>
+          {/* Breakdown Pills (hidden on client-side custom slices where per-day tax/promo breakdown isn't stored) */}
+          {!isCustomFilter ? (
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
+              {[
+                ["Producto", summary.productRevenue, "text-slate-200"],
+                ["Envíos", summary.shippingRevenue, "text-slate-200"],
+                ["IVA producto", summary.productTax, "text-slate-200"],
+                ["IVA envío", summary.shippingTax, "text-slate-200"],
+                ["Promociones", summary.promotions, "text-amber-400"],
+                ["Devoluciones", -returnedRevenue, "text-rose-400 font-semibold"],
+                ["Otros", summary.customerReimbursements, "text-slate-200"],
+              ].map(([label, value, colorClass]) => (
+                <div
+                  key={String(label)}
+                  className={`rounded-lg border p-3 ${
+                    label === "Devoluciones"
+                      ? "border-rose-900/50 bg-rose-950/20"
+                      : "border-slate-800 bg-slate-900/40"
+                  }`}
+                >
+                  <p className="text-[11px] text-slate-400">{label}</p>
+                  <p className={`mt-1 text-sm font-mono ${colorClass}`}>
+                    {currencyFull(Number(value || 0))}
+                  </p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-lg border border-slate-800 bg-slate-900/40 px-4 py-2.5 text-xs text-slate-400">
+              Filtro personalizado activo (<strong className="text-slate-200">{currentPeriodLabel}</strong> · {summary.byDay.length} días): KPIs, comparativa 2026 vs 2025 (Global, Canales y Países), gráfico y tablas reflejan exactamente las fechas seleccionadas. Haz clic en cualquier día, semana o mes del desglose para ver sus pedidos y productos.
+            </div>
+          )}
 
           {/* Dedicated YoY 2026 vs 2025 Panel: Global, by Channel, and by Country */}
           {report && (
