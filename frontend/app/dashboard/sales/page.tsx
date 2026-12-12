@@ -1052,6 +1052,27 @@ export default function SalesPage() {
     () => visibleChartData.reduce((acc, row) => acc + row.netRevenue, 0),
     [visibleChartData]
   );
+  const yearDailyRecords = useMemo(() => {
+    const yearData = yearReport?.summaries[channel]?.byDay ?? [];
+    const periodData = report?.summaries[channel]?.byDay ?? [];
+    const records = period === "2026" ? yearData : periodData;
+    const completeThrough = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    const completeDays = records.filter((row) => row.date < new Date().toISOString().slice(0, 10));
+    const selected = isCustomFilter
+      ? completeDays.filter((row) => (!customFrom || row.date >= customFrom) && (!customTo || row.date <= customTo))
+      : completeDays;
+    return selected.length ? selected : completeDays;
+  }, [yearReport, report, channel, period, isCustomFilter, customFrom, customTo]);
+  const bestAndLowestDay = useMemo(() => {
+    const currentYear = new Date().getUTCFullYear();
+    const records = yearDailyRecords.filter((row) => row.date.startsWith(String(currentYear)));
+    if (!records.length) return { best: null, lowest: null };
+    return {
+      best: records.reduce((a, b) => b.revenue > a.revenue ? b : a),
+      lowest: records.reduce((a, b) => b.revenue < a.revenue ? b : a),
+    };
+  }, [yearDailyRecords]);
+
   const totalFulfillmentUnits = useMemo(
     () => (summary?.byFulfillment ?? []).reduce((acc, row) => acc + row.units, 0),
     [summary]
@@ -1541,6 +1562,23 @@ export default function SalesPage() {
             />
           </div>
 
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {([
+              { label: "Mejor día del año", row: bestAndLowestDay.best, color: "text-emerald-300", icon: "🏆" },
+              { label: "Día con menos ventas", row: bestAndLowestDay.lowest, color: "text-rose-300", icon: "📉" },
+            ] as const).map(({ label, row, color, icon }) => (
+              <div key={label} className="rounded-xl border border-slate-800 bg-slate-900/50 px-4 py-3">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">{icon} {label}</p>
+                {row ? (
+                  <div className="mt-1 flex flex-wrap items-baseline justify-between gap-2">
+                    <span className={"text-lg font-bold "+color}>{currencyFull(row.revenue)}</span>
+                    <time className="text-sm text-slate-300">{fullDisplayDate(row.date)}</time>
+                  </div>
+                ) : <p className="mt-1 text-sm text-slate-500">Sin datos diarios del año.</p>}
+              </div>
+            ))}
+          </div>
+
           {/* Breakdown Pills (hidden on client-side custom slices where per-day tax/promo breakdown isn't stored) */}
           {!isCustomFilter ? (
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
@@ -2010,162 +2048,6 @@ export default function SalesPage() {
               </div>
             </div>
           </div>
-
-          {/* Daily Breakdown by Channel (Amazon / PrestaShop / Cdiscount) */}
-          {channelDaily.rows.length > 0 && (
-            <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-6 shadow-sm">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-300 flex items-center gap-2">
-                    <span>Desglose Diario de Pedidos por Canal</span>
-                    <span className="text-[11px] px-2 py-0.5 rounded font-mono bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                      Día a Día
-                    </span>
-                  </h2>
-                  <p className="mt-0.5 text-xs text-slate-400">
-                    Pedidos diarios por canal — {channelDaily.channels.map((def) => def.label).join(" · ")} en euros y unidades (periodo {period}).
-                  </p>
-                </div>
-                <div className="inline-flex rounded-lg border border-slate-800 bg-slate-950 p-1 text-xs">
-                  <button
-                    type="button"
-                    onClick={() => setChannelDailyMetric("revenue")}
-                    className={`rounded-md px-2.5 py-1 transition-colors font-medium ${
-                      channelDailyMetric === "revenue" ? "bg-indigo-600 text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
-                    }`}
-                  >
-                    Euros (€)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setChannelDailyMetric("units")}
-                    className={`rounded-md px-2.5 py-1 transition-colors font-medium ${
-                      channelDailyMetric === "units" ? "bg-indigo-600 text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
-                    }`}
-                  >
-                    Unidades
-                  </button>
-                </div>
-              </div>
-
-              <div className="mt-6 h-64 sm:h-72">
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart
-                    data={channelDaily.rows}
-                    margin={{ top: 8, right: 8, left: 8, bottom: 0 }}
-                  >
-                    <CartesianGrid vertical={false} stroke="#ececec" />
-                    <XAxis
-                      dataKey="date"
-                      tick={{ fill: "#64748b", fontSize: 11 }}
-                      axisLine={{ stroke: "#d4d4d4" }}
-                      tickLine={false}
-                      tickFormatter={(value: string) => shortDate(value)}
-                      interval={Math.max(0, Math.ceil(channelDaily.rows.length / 15) - 1)}
-                    />
-                    <YAxis
-                      tick={{ fill: "#64748b", fontSize: 11 }}
-                      axisLine={false}
-                      tickLine={false}
-                      tickFormatter={(value: number) => (channelDailyMetric === "revenue" ? currency(value) : number(value))}
-                      width={64}
-                    />
-                    <Tooltip
-                      content={
-                        <ChannelDailyTooltip defs={channelDaily.channels} metric={channelDailyMetric} />
-                      }
-                      cursor={{ fill: "rgba(99,102,241,0.08)" }}
-                    />
-                    <Legend
-                      verticalAlign="top"
-                      align="right"
-                      wrapperStyle={{ paddingBottom: 12, fontSize: 11 }}
-                    />
-                    {channelDaily.channels.map((def) => (
-                      <Line
-                        key={def.field}
-                        type="monotone"
-                        dataKey={`${def.field}${channelDailyMetric === "revenue" ? "Revenue" : "Units"}`}
-                        name={def.label}
-                        stroke={def.color}
-                        strokeWidth={2}
-                        dot={false}
-                        activeDot={{ r: 5, stroke: def.color }}
-                        connectNulls
-                      />
-                    ))}
-                  </LineChart>
-                </ResponsiveContainer>
-              </div>
-
-              <div className="mt-6 border-t border-slate-800/80 pt-4">
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
-                    Tabla Diaria por Canal ({channelDaily.rows.length} días)
-                  </h3>
-                  <span className="text-[11px] text-slate-500">Facturación bruta (€) y unidades vendidas por canal y día</span>
-                </div>
-                <div className="overflow-x-auto overflow-y-auto max-h-80 rounded-lg border border-slate-800 bg-slate-950/40">
-                  <table className="w-full text-left text-xs">
-                    <thead className="sticky top-0 bg-slate-950 text-slate-400 font-semibold uppercase tracking-wider border-b border-slate-800 z-10">
-                      <tr>
-                        <th className="py-2.5 px-4">Fecha</th>
-                        {channelDaily.channels.map((def) => (
-                          <Fragment key={def.field}>
-                            <th className="py-2.5 px-4 text-right" colSpan={2}>
-                              <span className="inline-flex items-center gap-1.5">
-                                <span className="w-2 h-2 rounded-full inline-block" style={{ backgroundColor: def.color }} />
-                                {def.label}
-                              </span>
-                            </th>
-                          </Fragment>
-                        ))}
-                        <th className="py-2.5 px-4 text-right" colSpan={2}>Total</th>
-                      </tr>
-                      <tr className="text-[10px] text-slate-500 border-b border-slate-800/60">
-                        <th className="py-1.5 px-4"></th>
-                        {channelDaily.channels.map((def) => (
-                          <Fragment key={def.field}>
-                            <th className="py-1.5 px-3 text-right font-normal">{channelDailyMetric === "revenue" ? "€" : "Uds"}</th>
-                            <th className="py-1.5 px-3 text-right font-normal">{channelDailyMetric === "revenue" ? "Uds" : "€"}</th>
-                          </Fragment>
-                        ))}
-                        <th className="py-1.5 px-3 text-right font-normal">{channelDailyMetric === "revenue" ? "€" : "Uds"}</th>
-                        <th className="py-1.5 px-3 text-right font-normal">{channelDailyMetric === "revenue" ? "Uds" : "€"}</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-800/60">
-                      {[...channelDaily.rows].reverse().map((row) => (
-                        <tr key={row.date} className="hover:bg-slate-800/30 transition-colors">
-                          <td className="py-2 px-4 font-medium text-slate-200">{fullDisplayDate(row.date)}</td>
-                          {channelDaily.channels.map((def) => (
-                            <Fragment key={def.field}>
-                              <td className="py-2 px-3 text-right font-mono text-slate-400">
-                                {channelDailyMetric === "revenue"
-                                  ? currencyFull(Number(row[`${def.field}Revenue`] ?? 0))
-                                  : number(Number(row[`${def.field}Units`] ?? 0))}
-                              </td>
-                              <td className="py-2 px-3 text-right font-mono text-slate-500">
-                                {channelDailyMetric === "revenue"
-                                  ? number(Number(row[`${def.field}Units`] ?? 0))
-                                  : currencyFull(Number(row[`${def.field}Revenue`] ?? 0))}
-                              </td>
-                            </Fragment>
-                          ))}
-                          <td className="py-2 px-3 text-right font-mono font-semibold text-emerald-400">
-                            {channelDailyMetric === "revenue" ? currencyFull(row.totalRevenue ?? 0) : number(row.totalUnits ?? 0)}
-                          </td>
-                          <td className="py-2 px-3 text-right font-mono text-slate-500">
-                            {channelDailyMetric === "revenue" ? number(row.totalUnits ?? 0) : currencyFull(row.totalRevenue ?? 0)}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          )}
 
           {/* Channels & Logistics Grid */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
