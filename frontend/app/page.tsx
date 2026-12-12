@@ -33,13 +33,6 @@ const PANELS = [
     badgeColor: "text-amber-400 bg-amber-500/10 border-amber-500/20",
   },
   {
-    href: "/listings",
-    title: "Catálogo de Productos",
-    description: "Gestión y búsqueda de productos, SKUs, ASINs y enlaces a Amazon.",
-    badge: "Activo",
-    badgeColor: "text-indigo-400 bg-indigo-500/10 border-indigo-500/20",
-  },
-  {
     href: "/dashboard/pricing",
     title: "Buy Box y Precios",
     description: "Monitorización de precios competitivos y estado de la oferta destacada.",

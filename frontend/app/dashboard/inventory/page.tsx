@@ -495,12 +495,6 @@ export default function InventoryPage() {
           >
             <span>⬇</span> Exportar a Excel ({sorted.length.toLocaleString("es-ES")})
           </button>
-          <Link
-            href="/listings"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-sm"
-          >
-            <span>📄</span> Subir Precios / Stock CSV
-          </Link>
         </div>
       </div>
 
