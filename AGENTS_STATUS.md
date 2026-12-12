@@ -27,6 +27,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama | Tarea | Fecha |
 |---|---|---|---|
+| opencode | wt/precio-35218sgi → main | `35218SGI` a 11,95 € en ES y regla FBM (DE 16,95 / FR 17,95 / IT 18,95); B2B 0,95× (11,35/16,10/17,05/18,00) con mín/máx explícitos; feed `JSON_LISTINGS_FEED` con reintentos; fijo en `fixed_prices.csv` + Supabase y overrides del panel borrados | 2026-12-12 |
 | Codex | wt/fba-live | Stock SP-API en reposición | frontend + cron | 2026-12-12 |
 | Codex | wt/reposicion | Panel de reposición | frontend + snapshot FbaStock | 2026-12-12 |
 | Claude (amazonapiseller) | main (uno-off) | Auditoría FBA ES→DE/FR/IT: 335 SKU FBA activos en ES; creadas 19 ofertas FBA (7 SKU) con la regla DE=ES, FR/IT=ES+2 vía `replicate:fba` con apply. Sin replicar: ofertas amzn.gr (Amazon Segunda Mano), 30626TDFBA (sin ficha en DE/FR/IT) y 33 ofertas inactivas por bloqueos de cumplimiento/marca. Informe `auditoria_fba_eu_2026-12-11.csv` | 2026-12-11 |
