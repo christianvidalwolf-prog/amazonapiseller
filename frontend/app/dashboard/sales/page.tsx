@@ -1042,6 +1042,28 @@ export default function SalesPage() {
   };
 
   const netRevenue = summary ? (summary.netRevenue ?? (summary.totalRevenue - (summary.returnedRevenue || 0))) : 0;
+  const globalNetRevenue = useMemo(() => {
+    const g = report?.summaries[GLOBAL_CHANNEL];
+    return g ? (g.netRevenue ?? (g.totalRevenue - (g.returnedRevenue || 0))) : 0;
+  }, [report]);
+  const selectedChannelWeightPct =
+    channel !== GLOBAL_CHANNEL && globalNetRevenue > 0 ? (netRevenue / globalNetRevenue) * 100 : null;
+  const visibleNetRevenueTotal = useMemo(
+    () => visibleChartData.reduce((acc, row) => acc + row.netRevenue, 0),
+    [visibleChartData]
+  );
+  const totalFulfillmentUnits = useMemo(
+    () => (summary?.byFulfillment ?? []).reduce((acc, row) => acc + row.units, 0),
+    [summary]
+  );
+  const topProductsNetSharePct = useMemo(() => {
+    if (!summary?.topProducts?.length || netRevenue <= 0) return 0;
+    const sumTop = summary.topProducts.reduce(
+      (acc, p) => acc + (p.netRevenue ?? (p.revenue - (p.returnedRevenue || 0))),
+      0
+    );
+    return (sumTop / netRevenue) * 100;
+  }, [summary, netRevenue]);
   const returnedRevenue = summary?.returnedRevenue || 0;
   const returnedUnits = summary?.returnedUnits || 0;
   const netUnits = summary ? (summary.netUnits ?? (summary.totalUnits - returnedUnits)) : 0;
@@ -1410,7 +1432,11 @@ export default function SalesPage() {
             <StatCard
               label="Facturación Neta"
               value={currencyFull(netRevenue)}
-              subtitle="Bruta - Devoluciones"
+              subtitle={
+                selectedChannelWeightPct !== null
+                  ? `Peso global: ${selectedChannelWeightPct.toFixed(1)}% del total`
+                  : "Bruta - Devoluciones"
+              }
               comparison={
                 prevNetRevenue > 0
                   ? {
@@ -1526,21 +1552,44 @@ export default function SalesPage() {
                 ["Promociones", summary.promotions, "text-amber-400"],
                 ["Devoluciones", -returnedRevenue, "text-rose-400 font-semibold"],
                 ["Otros", summary.customerReimbursements, "text-slate-200"],
-              ].map(([label, value, colorClass]) => (
-                <div
-                  key={String(label)}
-                  className={`rounded-lg border p-3 ${
-                    label === "Devoluciones"
-                      ? "border-rose-900/50 bg-rose-950/20"
-                      : "border-slate-800 bg-slate-900/40"
-                  }`}
-                >
-                  <p className="text-[11px] text-slate-400">{label}</p>
-                  <p className={`mt-1 text-sm font-mono ${colorClass}`}>
-                    {currencyFull(Number(value || 0))}
-                  </p>
-                </div>
-              ))}
+              ].map(([label, value, colorClass]) => {
+                const numVal = Number(value || 0);
+                const weightPct =
+                  summary.totalRevenue > 0 ? (Math.abs(numVal) / summary.totalRevenue) * 100 : 0;
+                return (
+                  <div
+                    key={String(label)}
+                    className={`rounded-lg border p-3 ${
+                      label === "Devoluciones"
+                        ? "border-rose-900/50 bg-rose-950/20"
+                        : "border-slate-800 bg-slate-900/40"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-1">
+                      <p className="text-[11px] text-slate-400">{label}</p>
+                      <span className="text-[10px] font-mono text-slate-400">
+                        {numVal < 0 ? "-" : ""}
+                        {weightPct.toFixed(1)}%
+                      </span>
+                    </div>
+                    <p className={`mt-1 text-sm font-mono ${colorClass}`}>
+                      {currencyFull(numVal)}
+                    </p>
+                    <div className="mt-2 h-1 w-full rounded-full bg-slate-800 overflow-hidden">
+                      <div
+                        className={`h-full rounded-full ${
+                          label === "Devoluciones"
+                            ? "bg-rose-500"
+                            : label === "Promociones"
+                            ? "bg-amber-400"
+                            : "bg-indigo-400"
+                        }`}
+                        style={{ width: `${Math.min(100, Math.max(0, weightPct))}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           ) : (
             <div className="rounded-lg border border-slate-800 bg-slate-900/40 px-4 py-2.5 text-xs text-slate-400">
@@ -1817,6 +1866,7 @@ export default function SalesPage() {
                       <th className="py-2.5 px-4 text-right">Fact. Bruta 2026</th>
                       <th className="py-2.5 px-4 text-right">Devoluciones</th>
                       <th className="py-2.5 px-4 text-right font-bold text-emerald-400">Fact. Neta 2026</th>
+                      <th className="py-2.5 px-4 text-right">Peso %</th>
                       {compareYoY && <th className="py-2.5 px-4 text-right">Fact. Neta 2025</th>}
                       {compareYoY && <th className="py-2.5 px-4 text-right">Var. € YoY</th>}
                       <th className="py-2.5 px-4 text-right">Uds Netas</th>
@@ -1871,6 +1921,25 @@ export default function SalesPage() {
                           </td>
                           <td className="py-2 px-4 text-right font-semibold text-emerald-400 font-mono">
                             {currencyFull(row.netRevenue)}
+                          </td>
+                          <td className="py-2 px-4 text-right font-mono whitespace-nowrap">
+                            {visibleNetRevenueTotal > 0 ? (
+                              <div className="flex items-center justify-end gap-1.5">
+                                <div className="hidden md:block w-10 h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                                  <div
+                                    className="h-full rounded-full bg-indigo-400"
+                                    style={{
+                                      width: `${Math.min(100, Math.max(2, (row.netRevenue / visibleNetRevenueTotal) * 100))}%`,
+                                    }}
+                                  />
+                                </div>
+                                <span className="text-slate-300 text-[11px]">
+                                  {((row.netRevenue / visibleNetRevenueTotal) * 100).toFixed(1)}%
+                                </span>
+                              </div>
+                            ) : (
+                              <span className="text-slate-600">—</span>
+                            )}
                           </td>
                           {compareYoY && (
                             <td className="py-2 px-4 text-right font-medium text-slate-400 font-mono">
@@ -2107,6 +2176,7 @@ export default function SalesPage() {
                     <tr>
                       <th className="py-2">Canal / Marketplace</th>
                       <th className="py-2 text-right">Fact. Neta 2026</th>
+                      <th className="py-2 text-right">Peso %</th>
                       <th className="py-2 text-right">Fact. Neta 2025</th>
                       <th className="py-2 text-right">Var. %</th>
                       <th className="py-2 text-right">Uds Netas (YoY)</th>
@@ -2116,6 +2186,7 @@ export default function SalesPage() {
                     {summary.byChannel.map((row) => {
                       const chReturned = row.returnedRevenue || 0;
                       const chNet = row.netRevenue ?? (row.revenue - chReturned);
+                      const chWeightPct = netRevenue > 0 ? (chNet / netRevenue) * 100 : 0;
                       const chSummary = report?.summaries[row.channel];
                       const chPrevNet = chSummary
                         ? (chSummary.prevYearNetRevenue ?? ((chSummary.prevYearTotalRevenue ?? 0) - (chSummary.prevYearReturnedRevenue || 0)))
@@ -2138,6 +2209,17 @@ export default function SalesPage() {
                             {channelLabel(row.channel)}
                           </td>
                           <td className="py-2 text-right font-mono font-semibold text-emerald-400">{currencyFull(chNet)}</td>
+                          <td className="py-2 text-right font-mono whitespace-nowrap">
+                            <div className="flex items-center justify-end gap-1.5">
+                              <div className="hidden sm:block w-12 h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                                <div
+                                  className="h-full rounded-full bg-indigo-400"
+                                  style={{ width: `${Math.min(100, Math.max(2, chWeightPct))}%` }}
+                                />
+                              </div>
+                              <span className="text-slate-200 font-semibold">{chWeightPct.toFixed(1)}%</span>
+                            </div>
+                          </td>
                           <td className="py-2 text-right font-mono text-slate-400">
                             {chPrevNet > 0 ? currencyFull(chPrevNet) : "—"}
                           </td>
@@ -2167,25 +2249,40 @@ export default function SalesPage() {
               subtitle="Unidades acumuladas vendidas y despachadas según el canal logístico en este periodo (no es el stock actual de almacén)"
             >
               <ul className="divide-y divide-slate-800/80">
-                {summary.byFulfillment.map((row) => (
-                  <li key={row.channel} className="flex justify-between py-2.5 text-sm">
-                    <div className="flex flex-col">
-                      <span className="font-medium text-slate-300">
-                        {row.channel.toLowerCase().includes("amazon") || row.channel.toLowerCase().includes("afn")
-                          ? "FBA (Enviado por almacenes de Amazon)"
-                          : "FBM (Enviado por Vendedor / Almacén propio)"}
-                      </span>
-                      <span className="text-[11px] text-slate-500">
-                        {row.channel.toLowerCase().includes("amazon") || row.channel.toLowerCase().includes("afn")
-                          ? "Ventas gestionadas vía Prime / logística Amazon"
-                          : "Ventas gestionadas con stock de proveedor / propio"}
-                      </span>
-                    </div>
-                    <div className="text-right">
-                      <span className="font-semibold text-blue-400 font-mono">{number(row.units)} uds vendidas</span>
-                    </div>
-                  </li>
-                ))}
+                {summary.byFulfillment.map((row) => {
+                  const pctUnits = totalFulfillmentUnits > 0 ? (row.units / totalFulfillmentUnits) * 100 : 0;
+                  const isFba = row.channel.toLowerCase().includes("amazon") || row.channel.toLowerCase().includes("afn");
+                  return (
+                    <li key={row.channel} className="py-3 text-sm space-y-2">
+                      <div className="flex justify-between gap-3">
+                        <div className="flex flex-col">
+                          <span className="font-medium text-slate-300">
+                            {isFba
+                              ? "FBA (Enviado por almacenes de Amazon)"
+                              : "FBM (Enviado por Vendedor / Almacén propio)"}
+                          </span>
+                          <span className="text-[11px] text-slate-500">
+                            {isFba
+                              ? "Ventas gestionadas vía Prime / logística Amazon"
+                              : "Ventas gestionadas con stock de proveedor / propio"}
+                          </span>
+                        </div>
+                        <div className="text-right shrink-0">
+                          <div className="font-semibold text-blue-400 font-mono">{number(row.units)} uds</div>
+                          <div className="text-xs font-mono font-semibold text-slate-300">
+                            {pctUnits.toFixed(1)}% del total
+                          </div>
+                        </div>
+                      </div>
+                      <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+                        <div
+                          className={`h-full rounded-full ${isFba ? "bg-amber-400" : "bg-blue-400"}`}
+                          style={{ width: `${Math.min(100, Math.max(0, pctUnits))}%` }}
+                        />
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
             </SectionCard>
           </div>
@@ -2254,7 +2351,10 @@ export default function SalesPage() {
 
           {/* Top 10 Productos Más Vendidos Section */}
           {summary.topProducts && summary.topProducts.length > 0 && (
-            <SectionCard title="Top 10 productos más vendidos" subtitle="Por facturación en el periodo seleccionado (incluye devoluciones y facturación neta)">
+            <SectionCard
+              title="Top 10 productos más vendidos"
+              subtitle={`Por facturación en el periodo seleccionado · El Top 10 representa el ${topProductsNetSharePct.toFixed(1)}% de la facturación neta total`}
+            >
               <div className="overflow-x-auto rounded-lg border border-slate-800">
                 <table className="w-full text-left text-xs sm:text-sm">
                   <thead className="border-b border-slate-800 bg-slate-950/80 text-slate-400 uppercase font-semibold">
@@ -2266,6 +2366,7 @@ export default function SalesPage() {
                       <th className="py-2.5 px-4 font-medium text-right">Fact. Bruta</th>
                       <th className="py-2.5 px-4 font-medium text-right">Devoluciones</th>
                       <th className="py-2.5 px-4 font-medium text-right">Fact. Neta</th>
+                      <th className="py-2.5 px-4 font-medium text-right">Peso Fact. %</th>
                       <th className="py-2.5 px-4 font-medium text-center">Tasa Dev.</th>
                     </tr>
                   </thead>
@@ -2277,6 +2378,7 @@ export default function SalesPage() {
                       const pNetUnits = p.netUnits ?? (p.units - pReturnedUnits);
                       const pReturnedRev = p.returnedRevenue || 0;
                       const pNetRev = p.netRevenue ?? (p.revenue - pReturnedRev);
+                      const pWeightPct = netRevenue > 0 ? (pNetRev / netRevenue) * 100 : 0;
                       const pRate = p.returnRatePct ?? (p.units > 0 ? (pReturnedUnits / p.units) * 100 : 0);
 
                       return (
@@ -2317,6 +2419,19 @@ export default function SalesPage() {
                           </td>
                           <td className="py-2.5 px-4 text-right font-semibold text-emerald-400 font-mono">
                             {currencyFull(pNetRev)}
+                          </td>
+                          <td className="py-2.5 px-4 text-right font-mono whitespace-nowrap">
+                            <div className="flex items-center justify-end gap-1.5">
+                              <div className="hidden sm:block w-10 h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                                <div
+                                  className="h-full rounded-full bg-indigo-400"
+                                  style={{ width: `${Math.min(100, Math.max(2, pWeightPct * 3))}%` }}
+                                />
+                              </div>
+                              <span className="text-slate-200 font-semibold text-xs">
+                                {pWeightPct.toFixed(1)}%
+                              </span>
+                            </div>
                           </td>
                           <td className="py-2.5 px-4 text-center">
                             {pReturnedUnits > 0 ? (
