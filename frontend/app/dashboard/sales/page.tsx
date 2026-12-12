@@ -15,6 +15,7 @@ import {
 } from "recharts";
 import { PeriodSalesDetail, type PeriodSalesDetailResult } from "@/components/sales/PeriodSalesDetail";
 import { ReturnReasonDetailModal } from "@/components/sales/ReturnReasonDetailModal";
+import { calcPctChange, DeltaBadge, YoYComparisonPanel } from "@/components/sales/YoYComparisonPanel";
 import { API_ORIGIN } from "@/lib/apiBase";
 import { usePrivacy } from "@/lib/PrivacyContext";
 
@@ -240,29 +241,59 @@ function StatCard({
   label: string;
   value: string;
   subtitle?: string;
-  comparison?: { text: string; positive?: boolean | null };
+  comparison?: {
+    pct?: number | null;
+    deltaText?: string;
+    prevText?: string;
+    invertColors?: boolean;
+    text?: string;
+    positive?: boolean | null;
+  };
   accent: "emerald" | "blue" | "indigo" | "amber" | "rose" | "slate";
 }) {
   return (
-    <div className="relative overflow-hidden rounded-xl bg-[#0a0a0a] p-5 text-white">
+    <div className="relative overflow-hidden rounded-xl border border-slate-800/80 bg-[#0a0a0a] p-5 text-white">
       <p className="text-[11px] font-semibold uppercase tracking-wider text-[#a3a3a3]">{label}</p>
       <p className="mt-2 text-2xl font-bold tracking-tight tabular-nums text-white">{value}</p>
       {subtitle && <p className="mt-1 text-xs text-[#a3a3a3]">{subtitle}</p>}
-      {comparison && comparison.text && (
-        <div className="mt-2 flex items-center gap-1.5 text-xs">
-          <span
-            className={`font-semibold flex items-center gap-0.5 ${
-              comparison.positive === true
-                ? "text-[#34d399]"
-                : comparison.positive === false
-                ? "text-[#f87171]"
-                : "text-[#a3a3a3]"
-            }`}
-          >
-            {comparison.positive === true ? "▲ " : comparison.positive === false ? "▼ " : ""}
-            {comparison.text}
-          </span>
-          <span className="text-[#737373]">vs año anterior</span>
+      {comparison && (comparison.pct !== undefined || comparison.text) && (
+        <div className="mt-2.5 pt-2 border-t border-slate-800/80 space-y-1 text-xs">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {comparison.pct !== undefined ? (
+              <DeltaBadge pct={comparison.pct} invertColors={comparison.invertColors} compact />
+            ) : comparison.text ? (
+              <span
+                className={`font-semibold flex items-center gap-0.5 ${
+                  comparison.positive === true
+                    ? "text-[#34d399]"
+                    : comparison.positive === false
+                    ? "text-[#f87171]"
+                    : "text-[#a3a3a3]"
+                }`}
+              >
+                {comparison.positive === true ? "▲ " : comparison.positive === false ? "▼ " : ""}
+                {comparison.text}
+              </span>
+            ) : null}
+            {comparison.deltaText && (
+              <span
+                className={`font-mono text-[11px] font-semibold ${
+                  comparison.pct !== undefined && comparison.pct !== null
+                    ? (comparison.invertColors ? comparison.pct < 0 : comparison.pct > 0)
+                      ? "text-emerald-400"
+                      : (comparison.invertColors ? comparison.pct > 0 : comparison.pct < 0)
+                      ? "text-rose-400"
+                      : "text-slate-400"
+                    : "text-slate-400"
+                }`}
+              >
+                {comparison.deltaText}
+              </span>
+            )}
+          </div>
+          {comparison.prevText && (
+            <p className="text-[11px] text-slate-500 font-mono">{comparison.prevText}</p>
+          )}
         </div>
       )}
     </div>
@@ -936,6 +967,24 @@ export default function SalesPage() {
   const returnedRevenue = summary?.returnedRevenue || 0;
   const returnedUnits = summary?.returnedUnits || 0;
   const netUnits = summary ? (summary.netUnits ?? (summary.totalUnits - returnedUnits)) : 0;
+  const prevNetRevenue = summary
+    ? (summary.prevYearNetRevenue ?? ((summary.prevYearTotalRevenue ?? 0) - (summary.prevYearReturnedRevenue || 0)))
+    : 0;
+  const prevGrossRevenue = summary?.prevYearTotalRevenue ?? 0;
+  const prevReturnedRevenue = summary?.prevYearReturnedRevenue ?? 0;
+  const prevNetUnits = summary
+    ? (summary.prevYearNetUnits ?? ((summary.prevYearTotalUnits ?? 0) - (summary.prevYearReturnedUnits || 0)))
+    : 0;
+  const netRevDiff = netRevenue - prevNetRevenue;
+  const netRevPct = summary?.revenueGrowthYoY ?? calcPctChange(netRevenue, prevNetRevenue);
+  const grossRevDiff = (summary?.totalRevenue ?? 0) - prevGrossRevenue;
+  const grossRevPct = calcPctChange(summary?.totalRevenue ?? 0, prevGrossRevenue);
+  const returnedRevDiff = returnedRevenue - prevReturnedRevenue;
+  const returnedRevPct = calcPctChange(returnedRevenue, prevReturnedRevenue);
+  const netUnitsDiff = netUnits - prevNetUnits;
+  const netUnitsPct = summary?.unitsGrowthYoY ?? calcPctChange(netUnits, prevNetUnits);
+  const signedEur = (v: number) => `${v > 0 ? "+" : ""}${currency(v)}`;
+  const signedInt = (v: number) => `${v > 0 ? "+" : ""}${number(v)}`;
 
   return (
     <main className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -970,7 +1019,7 @@ export default function SalesPage() {
               className="rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs text-slate-200 focus:border-indigo-500 focus:outline-none"
             >
               <option value="2026">Todo el año 2026</option>
-              <option value="this_month">Mes actual (Septiembre)</option>
+              <option value="this_month">Mes actual ({MONTH_NAMES[new Date().getUTCMonth()]})</option>
               <option value="last_30d">Últimos 30 días</option>
               <optgroup label="Por meses">
                 {monthOptions().map((opt) => (
@@ -996,9 +1045,14 @@ export default function SalesPage() {
           >
             <span>🌐 Total Global</span>
             {report?.summaries[GLOBAL_CHANNEL] && (
-              <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${channel === GLOBAL_CHANNEL ? "bg-indigo-700 text-white" : "bg-slate-800 text-slate-400"}`}>
-                {currency(report.summaries[GLOBAL_CHANNEL].totalRevenue)}
-              </span>
+              <>
+                <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${channel === GLOBAL_CHANNEL ? "bg-indigo-700 text-white" : "bg-slate-800 text-slate-400"}`}>
+                  {currency(report.summaries[GLOBAL_CHANNEL].totalRevenue)}
+                </span>
+                {report.summaries[GLOBAL_CHANNEL].revenueGrowthYoY !== undefined && report.summaries[GLOBAL_CHANNEL].revenueGrowthYoY !== null && (
+                  <DeltaBadge pct={report.summaries[GLOBAL_CHANNEL].revenueGrowthYoY} compact />
+                )}
+              </>
             )}
           </button>
 
@@ -1017,9 +1071,14 @@ export default function SalesPage() {
             >
               <span>🛒 Amazon (Todos los Países)</span>
               {report?.summaries[AMAZON_GLOBAL_CHANNEL] && (
-                <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${channel === AMAZON_GLOBAL_CHANNEL ? "bg-amber-600 text-white" : "bg-slate-800 text-slate-400"}`}>
-                  {currency(report.summaries[AMAZON_GLOBAL_CHANNEL].totalRevenue)}
-                </span>
+                <>
+                  <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${channel === AMAZON_GLOBAL_CHANNEL ? "bg-amber-600 text-white" : "bg-slate-800 text-slate-400"}`}>
+                    {currency(report.summaries[AMAZON_GLOBAL_CHANNEL].totalRevenue)}
+                  </span>
+                  {report.summaries[AMAZON_GLOBAL_CHANNEL].revenueGrowthYoY !== undefined && report.summaries[AMAZON_GLOBAL_CHANNEL].revenueGrowthYoY !== null && (
+                    <DeltaBadge pct={report.summaries[AMAZON_GLOBAL_CHANNEL].revenueGrowthYoY} compact />
+                  )}
+                </>
               )}
             </button>
 
@@ -1037,11 +1096,16 @@ export default function SalesPage() {
               }`}
             >
               <option value={AMAZON_GLOBAL_CHANNEL}>🌍 Todos los países de Amazon</option>
-              {report?.availableChannels.filter((c) => c.startsWith("Amazon") || c === "Non-Amazon").map((ch) => (
-                <option key={ch} value={ch}>
-                  {channelLabel(ch)} {report.summaries[ch] ? `(${currency(report.summaries[ch].totalRevenue)})` : ""}
-                </option>
-              ))}
+              {report?.availableChannels.filter((c) => c.startsWith("Amazon") || c === "Non-Amazon").map((ch) => {
+                const chSum = report.summaries[ch];
+                const yoy = chSum?.revenueGrowthYoY;
+                const yoyTxt = yoy !== undefined && yoy !== null ? ` · ${yoy > 0 ? "+" : ""}${yoy.toFixed(1)}%` : "";
+                return (
+                  <option key={ch} value={ch}>
+                    {channelLabel(ch)} {chSum ? `(${currency(chSum.totalRevenue)}${yoyTxt})` : ""}
+                  </option>
+                );
+              })}
             </select>
           </div>
 
@@ -1059,9 +1123,14 @@ export default function SalesPage() {
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
               <span>PrestaShop</span>
               {report?.summaries["PrestaShop"] && (
-                <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${channel === "PrestaShop" ? "bg-emerald-700 text-white" : "bg-slate-800 text-slate-400"}`}>
-                  {currency(report.summaries["PrestaShop"].totalRevenue)}
-                </span>
+                <>
+                  <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${channel === "PrestaShop" ? "bg-emerald-700 text-white" : "bg-slate-800 text-slate-400"}`}>
+                    {currency(report.summaries["PrestaShop"].totalRevenue)}
+                  </span>
+                  {report.summaries["PrestaShop"].revenueGrowthYoY !== undefined && report.summaries["PrestaShop"].revenueGrowthYoY !== null && (
+                    <DeltaBadge pct={report.summaries["PrestaShop"].revenueGrowthYoY} compact />
+                  )}
+                </>
               )}
             </button>
           )}
@@ -1080,9 +1149,14 @@ export default function SalesPage() {
               <span className="w-2 h-2 rounded-full bg-rose-400" />
               <span>Cdiscount</span>
               {report?.summaries["Cdiscount"] && (
-                <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${channel === "Cdiscount" ? "bg-rose-700 text-white" : "bg-slate-800 text-slate-400"}`}>
-                  {currency(report.summaries["Cdiscount"].totalRevenue)}
-                </span>
+                <>
+                  <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${channel === "Cdiscount" ? "bg-rose-700 text-white" : "bg-slate-800 text-slate-400"}`}>
+                    {currency(report.summaries["Cdiscount"].totalRevenue)}
+                  </span>
+                  {report.summaries["Cdiscount"].revenueGrowthYoY !== undefined && report.summaries["Cdiscount"].revenueGrowthYoY !== null && (
+                    <DeltaBadge pct={report.summaries["Cdiscount"].revenueGrowthYoY} compact />
+                  )}
+                </>
               )}
             </button>
           )}
@@ -1109,12 +1183,13 @@ export default function SalesPage() {
             <StatCard
               label="Facturación Neta"
               value={currencyFull(netRevenue)}
-              subtitle={`Bruta - Devoluciones`}
+              subtitle="Bruta - Devoluciones"
               comparison={
-                summary.revenueGrowthYoY !== undefined && summary.revenueGrowthYoY !== null
+                prevNetRevenue > 0
                   ? {
-                      text: `${summary.revenueGrowthYoY > 0 ? "+" : ""}${summary.revenueGrowthYoY}%`,
-                      positive: summary.revenueGrowthYoY >= 0,
+                      pct: netRevPct,
+                      deltaText: signedEur(netRevDiff),
+                      prevText: `2025: ${currency(prevNetRevenue)}`,
                     }
                   : undefined
               }
@@ -1124,12 +1199,31 @@ export default function SalesPage() {
               label="Facturación Bruta"
               value={currencyFull(summary.totalRevenue)}
               subtitle={`${number(summary.uniqueOrders)} pedidos`}
+              comparison={
+                prevGrossRevenue > 0
+                  ? {
+                      pct: grossRevPct,
+                      deltaText: signedEur(grossRevDiff),
+                      prevText: `2025: ${currency(prevGrossRevenue)}`,
+                    }
+                  : undefined
+              }
               accent="indigo"
             />
             <StatCard
               label="Devoluciones"
               value={`-${currencyFull(returnedRevenue)}`}
               subtitle={`${number(returnedUnits)} uds devueltas (${summary.returnRateUnits?.toFixed(1) ?? "0"}%)`}
+              comparison={
+                prevReturnedRevenue > 0
+                  ? {
+                      pct: returnedRevPct,
+                      deltaText: signedEur(returnedRevDiff),
+                      prevText: `2025: -${currency(prevReturnedRevenue)}`,
+                      invertColors: true,
+                    }
+                  : undefined
+              }
               accent="rose"
             />
             <StatCard
@@ -1137,21 +1231,22 @@ export default function SalesPage() {
               value={number(netUnits)}
               subtitle={`${number(summary.totalUnits)} uds brutas`}
               comparison={
-                summary.unitsGrowthYoY !== undefined && summary.unitsGrowthYoY !== null
+                prevNetUnits > 0
                   ? {
-                      text: `${summary.unitsGrowthYoY > 0 ? "+" : ""}${summary.unitsGrowthYoY}%`,
-                      positive: summary.unitsGrowthYoY >= 0,
+                      pct: netUnitsPct,
+                      deltaText: `${signedInt(netUnitsDiff)} uds`,
+                      prevText: `2025: ${number(prevNetUnits)} uds`,
                     }
                   : undefined
               }
               accent="blue"
             />
             <StatCard
-              label="Facturación Año Ant."
-              value={currencyFull(summary.prevYearNetRevenue ?? summary.prevYearTotalRevenue ?? 0)}
-              subtitle={`${number(summary.prevYearNetUnits ?? summary.prevYearTotalUnits ?? 0)} uds netas`}
+              label="Facturación 2025 (Neta)"
+              value={currencyFull(prevNetRevenue)}
+              subtitle={`${number(prevNetUnits)} uds netas · ${number(summary.prevYearTotalUnits ?? 0)} brutas`}
               comparison={{
-                text: `${number(summary.prevYearTotalUnits ?? 0)} uds brutas`,
+                text: `Bruta 2025: ${currency(prevGrossRevenue)}`,
                 positive: null,
               }}
               accent="slate"
@@ -1160,6 +1255,15 @@ export default function SalesPage() {
               label="Ticket medio (Neto)"
               value={summary.uniqueOrders ? currencyFull(netRevenue / summary.uniqueOrders) : "-"}
               subtitle={summary.uniqueOrders ? `Bruto: ${currencyFull(summary.totalRevenue / summary.uniqueOrders)}` : undefined}
+              comparison={
+                netUnits > 0 && prevNetUnits > 0
+                  ? {
+                      pct: calcPctChange(netRevenue / netUnits, prevNetRevenue / prevNetUnits),
+                      deltaText: `${currencyFull(netRevenue / netUnits)}/ud`,
+                      prevText: `2025: ${currencyFull(prevNetRevenue / prevNetUnits)}/ud`,
+                    }
+                  : undefined
+              }
               accent="amber"
             />
           </div>
@@ -1190,6 +1294,19 @@ export default function SalesPage() {
               </div>
             ))}
           </div>
+
+          {/* Dedicated YoY 2026 vs 2025 Panel: Global, by Channel, and by Country */}
+          {report && (
+            <YoYComparisonPanel
+              summaries={report.summaries}
+              availableChannels={report.availableChannels}
+              selectedChannel={channel}
+              onSelectChannel={setChannel}
+              metric={chartMetric}
+              onMetricChange={setChartMetric}
+              periodLabel={currentPeriodLabel}
+            />
+          )}
 
           {/* Trend & Chart Card */}
           <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-6 shadow-sm">
@@ -1448,18 +1565,21 @@ export default function SalesPage() {
                       <th className="py-2.5 px-4 text-right">Devoluciones</th>
                       <th className="py-2.5 px-4 text-right font-bold text-emerald-400">Fact. Neta 2026</th>
                       {compareYoY && <th className="py-2.5 px-4 text-right">Fact. Neta 2025</th>}
-                      {compareYoY && <th className="py-2.5 px-4 text-right">Variación YoY</th>}
+                      {compareYoY && <th className="py-2.5 px-4 text-right">Var. € YoY</th>}
                       <th className="py-2.5 px-4 text-right">Uds Netas</th>
-                      {compareYoY && <th className="py-2.5 px-4 text-right">Uds Netas 2025</th>}
+                      {compareYoY && <th className="py-2.5 px-4 text-right">Uds 2025</th>}
+                      {compareYoY && <th className="py-2.5 px-4 text-right">Var. Uds YoY</th>}
                       <th className="py-2.5 px-4 text-center">Detalle</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-800/60">
                     {[...visibleChartData].reverse().map((row) => {
-                      const growth = row.revenueGrowthPct;
-                      const hasGrowth = growth !== undefined && growth !== null;
-                      const isPositive = hasGrowth && growth > 0;
-                      const isNegative = hasGrowth && growth < 0;
+                      const prevNetRevRow = row.prevYearNetRevenue ?? row.prevYearRevenue ?? 0;
+                      const prevNetUnitsRow = row.prevYearNetUnits ?? row.prevYearUnits ?? 0;
+                      const revDiffRow = row.netRevenue - prevNetRevRow;
+                      const growth = row.revenueGrowthPct ?? calcPctChange(row.netRevenue, prevNetRevRow);
+                      const unitsDiffRow = row.netUnits - prevNetUnitsRow;
+                      const unitsGrowth = calcPctChange(row.netUnits, prevNetUnitsRow);
                       const isSelected = selectedPeriod?.key === row.key;
 
                       return (
@@ -1501,35 +1621,47 @@ export default function SalesPage() {
                           </td>
                           {compareYoY && (
                             <td className="py-2 px-4 text-right font-medium text-slate-400 font-mono">
-                              {currencyFull(row.prevYearNetRevenue ?? row.prevYearRevenue ?? 0)}
+                              {currencyFull(prevNetRevRow)}
                             </td>
                           )}
                           {compareYoY && (
-                            <td className="py-2 px-4 text-right">
-                              {hasGrowth ? (
-                                <span
-                                  className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded font-semibold text-[11px] ${
-                                    isPositive
-                                      ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
-                                      : isNegative
-                                      ? "bg-rose-500/10 text-rose-400 border border-rose-500/20"
-                                      : "bg-slate-800 text-slate-400"
-                                  }`}
-                                >
-                                  {isPositive ? "▲ +" : isNegative ? "▼ " : ""}
-                                  {growth.toFixed(1)}%
-                                </span>
-                              ) : (
-                                <span className="text-slate-500 text-[11px]">-</span>
-                              )}
+                            <td className="py-2 px-4 text-right whitespace-nowrap">
+                              <div className="flex flex-col items-end gap-0.5">
+                                <DeltaBadge pct={growth} compact />
+                                {prevNetRevRow > 0 && (
+                                  <span
+                                    className={`text-[10px] font-mono ${
+                                      revDiffRow > 0 ? "text-emerald-400/90" : revDiffRow < 0 ? "text-rose-400/90" : "text-slate-500"
+                                    }`}
+                                  >
+                                    {signedEur(revDiffRow)}
+                                  </span>
+                                )}
+                              </div>
                             </td>
                           )}
-                          <td className="py-2 px-4 text-right text-slate-300 font-medium">
+                          <td className="py-2 px-4 text-right text-slate-300 font-medium font-mono">
                             {number(row.netUnits)}
                           </td>
                           {compareYoY && (
-                            <td className="py-2 px-4 text-right text-slate-500">
-                              {number(row.prevYearNetUnits ?? row.prevYearUnits ?? 0)}
+                            <td className="py-2 px-4 text-right text-slate-500 font-mono">
+                              {number(prevNetUnitsRow)}
+                            </td>
+                          )}
+                          {compareYoY && (
+                            <td className="py-2 px-4 text-right whitespace-nowrap">
+                              <div className="flex flex-col items-end gap-0.5">
+                                <DeltaBadge pct={unitsGrowth} compact />
+                                {prevNetUnitsRow > 0 && (
+                                  <span
+                                    className={`text-[10px] font-mono ${
+                                      unitsDiffRow > 0 ? "text-emerald-400/90" : unitsDiffRow < 0 ? "text-rose-400/90" : "text-slate-500"
+                                    }`}
+                                  >
+                                    {signedInt(unitsDiffRow)} uds
+                                  </span>
+                                )}
+                              </div>
                             </td>
                           )}
                           <td className="py-2 px-4 text-center">
@@ -1715,21 +1847,32 @@ export default function SalesPage() {
 
           {/* Channels & Logistics Grid */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <SectionCard title="Ventas por marketplace / canal">
+            <SectionCard title="Ventas por marketplace / canal" subtitle="Comparativa 2026 vs 2025 en facturación neta y unidades">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead className="border-b border-slate-800 text-slate-400 uppercase font-semibold">
                     <tr>
                       <th className="py-2">Canal / Marketplace</th>
-                      <th className="py-2 text-right">Fact. Bruta</th>
-                      <th className="py-2 text-right">Devoluciones</th>
-                      <th className="py-2 text-right">Fact. Neta</th>
+                      <th className="py-2 text-right">Fact. Neta 2026</th>
+                      <th className="py-2 text-right">Fact. Neta 2025</th>
+                      <th className="py-2 text-right">Var. %</th>
+                      <th className="py-2 text-right">Uds Netas (YoY)</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-800/60">
                     {summary.byChannel.map((row) => {
                       const chReturned = row.returnedRevenue || 0;
                       const chNet = row.netRevenue ?? (row.revenue - chReturned);
+                      const chSummary = report?.summaries[row.channel];
+                      const chPrevNet = chSummary
+                        ? (chSummary.prevYearNetRevenue ?? ((chSummary.prevYearTotalRevenue ?? 0) - (chSummary.prevYearReturnedRevenue || 0)))
+                        : 0;
+                      const chRevPct = chSummary?.revenueGrowthYoY ?? calcPctChange(chNet, chPrevNet);
+                      const chNetUnits = chSummary ? (chSummary.netUnits ?? (chSummary.totalUnits - (chSummary.returnedUnits || 0))) : null;
+                      const chPrevUnits = chSummary
+                        ? (chSummary.prevYearNetUnits ?? ((chSummary.prevYearTotalUnits ?? 0) - (chSummary.prevYearReturnedUnits || 0)))
+                        : 0;
+                      const chUnitsPct = chNetUnits !== null ? (chSummary?.unitsGrowthYoY ?? calcPctChange(chNetUnits, chPrevUnits)) : null;
 
                       return (
                         <tr
@@ -1738,18 +1881,26 @@ export default function SalesPage() {
                           className="hover:bg-slate-800/50 cursor-pointer transition-colors"
                         >
                           <td className="py-2 font-medium text-slate-300 flex items-center gap-2">
-                            <span className={`w-2 h-2 rounded-full ${row.channel === 'PrestaShop' ? 'bg-emerald-400' : row.channel === 'Cdiscount' ? 'bg-rose-400' : 'bg-amber-400'}`} />
+                            <span className={`w-2 h-2 rounded-full ${row.channel === "PrestaShop" ? "bg-emerald-400" : row.channel === "Cdiscount" ? "bg-rose-400" : "bg-amber-400"}`} />
                             {channelLabel(row.channel)}
                           </td>
-                          <td className="py-2 text-right font-mono text-slate-400">{currencyFull(row.revenue)}</td>
+                          <td className="py-2 text-right font-mono font-semibold text-emerald-400">{currencyFull(chNet)}</td>
+                          <td className="py-2 text-right font-mono text-slate-400">
+                            {chPrevNet > 0 ? currencyFull(chPrevNet) : "—"}
+                          </td>
+                          <td className="py-2 text-right">
+                            <DeltaBadge pct={chRevPct} compact />
+                          </td>
                           <td className="py-2 text-right font-mono">
-                            {chReturned > 0 ? (
-                              <span className="text-rose-400">-{currencyFull(chReturned)}</span>
+                            {chNetUnits !== null ? (
+                              <span className="inline-flex items-center gap-1.5">
+                                <span className="text-blue-300 font-semibold">{number(chNetUnits)}</span>
+                                <DeltaBadge pct={chUnitsPct} compact />
+                              </span>
                             ) : (
-                              <span className="text-slate-600">-</span>
+                              <span className="text-slate-600">—</span>
                             )}
                           </td>
-                          <td className="py-2 text-right font-mono font-semibold text-emerald-400">{currencyFull(chNet)}</td>
                         </tr>
                       );
                     })}
