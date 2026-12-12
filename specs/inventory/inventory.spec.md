@@ -40,3 +40,18 @@ SKU retirados para siempre. Se borran a mano de Amazon en todos los países (Lis
 - `create_listings_eu.py` no los da de alta.
 
 Para retirar un SKU: añadirlo al fichero (uno por línea) y borrarlo en Amazon. Para volver a venderlo: quitarlo del fichero.
+
+## Reposición FBA · /dashboard/replenishment
+
+El Mac lee cada hora ~/Stock/fba-replenishment/public/data.json y publica en
+snapshots (replenishment:v1) únicamente el resumen de fecha de Madrid y campos
+de producto validados. Conservar la última versión válida ante errores o datos
+anteriores. El panel autenticado lee desde servidor, avisa tras 30 horas y
+permite actualizar. Sin pedidos, feeds ni cambios en Amazon.
+Mostrar unidades por SKU en 7/30/60/365 días, proveedor, disponible Amazon,
+enviado, reservado, cobertura y sugerencia original de FbaStock. Separar
+reservas de envíos. Tratar cantidades negativas del proveedor como cero.
+Agrupar duplicados idénticos y señalar los SKU ambiguos para revisión manual.
+Excluir bloqueados de sugerencias. Filtrar por disponibilidad, proveedor,
+texto, roturas con demanda, retorno de stock y baja rotación. Ordenar por
+ventas del periodo elegido o urgencia. No sumar ventas entre filas ambiguas.

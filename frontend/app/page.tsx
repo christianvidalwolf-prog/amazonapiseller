@@ -5,6 +5,13 @@ import { usePrivacy } from "@/lib/PrivacyContext";
 
 const PANELS = [
   {
+    href: "/dashboard/replenishment",
+    title: "Reposición FBA",
+    description: "Consulta las ventas por periodo, el stock de proveedores y las cantidades recomendadas.",
+    badge: "Compras",
+    badgeColor: "text-teal-400 bg-teal-500/10 border-teal-500/20",
+  },
+  {
     href: "/dashboard/sales",
     title: "Ventas y Rendimiento Multicanal",
     description: "Amazon, PrestaShop y Cdiscount unificados con comparativa interanual (YoY) y desglose por canal.",
