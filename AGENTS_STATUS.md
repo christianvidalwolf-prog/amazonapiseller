@@ -13,7 +13,6 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama · worktree | Tarea | Archivos o zona | Desde |
 |---|---|---|---|---|
-| Codex | wt/fba-live | Stock SP-API en reposición | frontend + cron | 2026-12-12 |
 | Codex | wt/31442sgfba-price | 31442SGFBA a 24,95 € en IT; cambio aceptado por Amazon y pendiente de verificación efectiva | `fixed_prices.csv`, Supabase, precios Amazon | 2026-11-23 |
 | Codex (Temu audit) | christianvidalwolf-prog/temu-integration-validation | Cliente Temu + auditoría/correcciones seguras ES; PR #22 abierto y pendiente de integración | `backend/scripts/temu*`, `specs/external-integrations/temu-catalog-audit.spec.md` | 2026-11-22 |
 | Claude (amazonapiseller) | wt/precio-3041402dci | 3041402DCI a 18,95 € en DE/FR/IT → `fixed_prices.csv` (precio ya aplicado en Amazon con `sync_prices_stock.py`) | `fixed_prices.csv` | 2026-10-29 |
@@ -28,6 +27,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama | Tarea | Fecha |
 |---|---|---|---|
+| Codex | wt/fba-live | Stock SP-API en reposición | frontend + cron | 2026-12-12 |
 | Codex | wt/reposicion | Panel de reposición | frontend + snapshot FbaStock | 2026-12-12 |
 | Claude (amazonapiseller) | main (uno-off) | Auditoría FBA ES→DE/FR/IT: 335 SKU FBA activos en ES; creadas 19 ofertas FBA (7 SKU) con la regla DE=ES, FR/IT=ES+2 vía `replicate:fba` con apply. Sin replicar: ofertas amzn.gr (Amazon Segunda Mano), 30626TDFBA (sin ficha en DE/FR/IT) y 33 ofertas inactivas por bloqueos de cumplimiento/marca. Informe `auditoria_fba_eu_2026-12-11.csv` | 2026-12-11 |
 | Antigravity | wt/fba-shipments → main | Pestaña "Envíos FBA" (SP-API Fulfillment Inbound v0, detección de discrepancias con COGS Sellerboard, auto-conciliación de reembolsos, generador de Claim Pack ES/EN + tracker persistente `fba-shipments:claims`, snapshot Supabase `fba-shipments:snapshot`) | 2026-12-11 |

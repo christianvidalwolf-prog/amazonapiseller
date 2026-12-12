@@ -35,3 +35,11 @@ Ingesta, normalización y análisis de pedidos (Orders API y Reports API). Segui
 
 ### 2.2 Desglose Detallado de Ventas por Producto
 - **Columna Canal:** La vista de desglose por producto (`PeriodSalesDetailResult.products`) incluye los canales de venta (`channels: string[]`) donde se vendió cada referencia (p. ej. `Amazon.es`, `Amazon.de`, `PrestaShop`, `Cdiscount`). En la interfaz se presenta una columna "Canal" previa a "Producto / Referencia" mostrando badges identificativos con el marketplace/canal correspondiente.
+
+## Reposición FBA
+Agregar en servidor las unidades Shipped de pedidos FBA Amazon.* de los
+últimos 7, 30 y 60 días completos (Madrid), por SKU, sobre sales:details
+mensual de informes SP-API. Sin PII al cliente. Si faltan meses, están
+desactualizados o no hay coincidencias, indicar respaldo FbaStock.
+365 días permanece en FbaStock. Excluir devoluciones del cálculo de demanda
+bruta y excluir pedidos pendientes para no duplicar reservas.

@@ -1,27 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import { usePrivacy } from "@/lib/PrivacyContext";
 
 const periods = [7, 30, 60, 365] as const;
 type Period = (typeof periods)[number];
-type Row = Record<`sales_${Period}`, number> & {
-  sku: string;
-  asin: string;
-  title: string;
-  provider: string;
-  stock_amz: number;
-  supp_stock: number;
-  sent_to_fba: number;
-  reserved: number;
-  days_left: number;
-  final_rec: number;
-  review: boolean;
-  blocked: boolean;
-  is_back_in_stock: boolean;
-  is_slow_moving: boolean;
-};
-export type Snapshot = { asOf: string; products: Row[] };
+type Snapshot = Awaited<
+  ReturnType<typeof import("@/lib/replenishment").report>
+>;
+type Row = Snapshot["products"][number];
 const views = [
   "Reponer ahora",
   "Más vendidos",
@@ -36,14 +23,42 @@ type View = (typeof views)[number];
 const control =
   "rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm";
 const size = 50;
-const available = (units: number, filter: string) =>
-  !filter || (filter === "yes" ? units > 0 : units === 0);
+const available = (units: number | null, filter: string) =>
+  filter === "unknown"
+    ? units === null
+    : !filter ||
+      (units !== null && (filter === "yes" ? units > 0 : units === 0));
 
-export default function Report({
-  products,
-  asOf,
-  stale,
-}: Snapshot & { stale: boolean }) {
+export default function Report({ initial }: { initial: Snapshot }) {
+  const [data, setData] = useState(initial);
+  const { products, asOf, source, at, useSales } = data;
+  const stale = Date.now() - Date.parse(asOf) > 30 * 3600000;
+  const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const busy = useRef(false);
+  const update = useCallback(async (auto = false) => {
+    if (busy.current) return;
+    busy.current = true;
+    setLoading(true);
+    try {
+      const res = await fetch("/api/replenishment" + (auto ? "?auto=1" : ""), {
+        method: "POST",
+      });
+      if (!res.ok) throw Error();
+      setData(await res.json());
+      go(0);
+      setFailed(false);
+    } catch {
+      setFailed(true);
+    } finally {
+      busy.current = false;
+      setLoading(false);
+    }
+  }, []);
+  useEffect(() => {
+    const timer = setInterval(() => update(true), 900000);
+    return () => clearInterval(timer);
+  }, [update]);
   const { maskSku, maskProductName, maskAsin, isPrivacyMode } = usePrivacy();
   const [view, setView] = useState<View>(views[0]);
   const [period, setPeriod] = useState<Period>(30);
@@ -56,7 +71,7 @@ export default function Report({
   const filters: Record<View, (p: Row) => boolean> = {
     "Reponer ahora": (p) => p.final_rec > 0,
     "Más vendidos": (p) => sales(p) > 0 && !p.review,
-    "Roturas FBA": (p) => !p.stock_amz && sales(p) > 0,
+    "Roturas FBA": (p) => p.stock_amz === 0 && sales(p) > 0,
     "Sin proveedor": (p) => !p.supp_stock && sales(p) > 0,
     "Stock recuperado": (p) => p.is_back_in_stock && p.supp_stock > 0,
     "Baja rotación": (p) => p.is_slow_moving,
@@ -78,7 +93,9 @@ export default function Report({
     .filter(filters[view])
     .sort(
       (a, b) =>
-        (view === views[0] ? a.days_left - b.days_left : 0) ||
+        (view === views[0]
+          ? (a.days_left ?? Infinity) - (b.days_left ?? Infinity)
+          : 0) ||
         sales(b) - sales(a) ||
         b.final_rec - a.final_rec,
     );
@@ -102,6 +119,9 @@ export default function Report({
       }}
     >
       <option value="">{label} · Todo</option>
+      {label === "Amazon" && (
+        <option value="unknown">Amazon · Sin verificar</option>
+      )}
       <option value="yes">{label} · Con stock</option>
       <option value="no">{label} · Sin stock</option>
     </select>
@@ -112,7 +132,7 @@ export default function Report({
         <div>
           <h1 className="text-2xl font-semibold">Reposición FBA</h1>
           <p className="text-sm text-slate-400">
-            FbaStock ·{" "}
+            Proveedores y ventas de 365 d · FbaStock ·{" "}
             {new Date(asOf).toLocaleString("es-ES", {
               timeZone: "Europe/Madrid",
               dateStyle: "medium",
@@ -121,10 +141,35 @@ export default function Report({
             · Madrid
           </p>
         </div>
-        <a className={control} href="/dashboard/replenishment">
-          Actualizar
-        </a>
+        <button disabled={loading} className={control} onClick={() => update()}>
+          {loading ? "Consultando Amazon…" : "Actualizar desde Amazon"}
+        </button>
       </header>
+      <div className="rounded-xl border border-slate-700 bg-slate-900 p-4 text-sm">
+        <strong
+          className={
+            failed || source.includes("Respaldo") || !at
+              ? "text-amber-300"
+              : "text-teal-300"
+          }
+        >
+          {failed ? "Error al actualizar · datos anteriores" : source}{" "}
+          {at &&
+            " · " +
+              new Date(at).toLocaleString("es-ES", {
+                timeZone: "Europe/Madrid",
+              }) +
+              " Madrid"}
+        </strong>
+        <p className="mt-1 text-slate-300">
+          Ventas 7/30/60 d ·{" "}
+          {useSales
+            ? "Amazon FBA · pedidos enviados · días completos"
+            : "Respaldo FbaStock"}{" "}
+          · {products.filter((p) => p.stock_amz === null).length} filas sin
+          stock verificable (—), excluidas de las propuestas.
+        </p>
+      </div>
       {stale && (
         <p role="alert" className="rounded-lg bg-amber-950 p-3 text-amber-200">
           El informe tiene más de 30 horas. Confirma existencias antes de
@@ -218,9 +263,10 @@ export default function Report({
         </div>
       </div>
       <p className="text-xs text-slate-400">
-        El periodo determina el ranking y las roturas con ventas. Reponer ahora
-        se ordena por menor cobertura y mantiene la sugerencia de FbaStock. Los
-        SKU ambiguos quedan fuera del ranking y de las propuestas.
+        Objetivo de 30 días según ventas diarias de 7, 30 y 60 días (50 %, 30 %
+        y 20 %). Se descuentan las unidades disponibles, enviadas y en
+        recepción. Las reservas y la preparación se muestran aparte. El periodo
+        seleccionado solo cambia el ranking y los filtros de ventas.
       </p>
       <div
         key={[page, view, period, query, provider, amazon, supplier].join("|")}
@@ -246,7 +292,9 @@ export default function Report({
               ))}
               {[
                 "Disponible FBA",
+                "Preparación",
                 "Enviado",
+                "Recepción",
                 "Reservado",
                 "Stock prov.",
                 "Cobertura",
@@ -305,25 +353,33 @@ export default function Report({
                     {p[`sales_${d}`]}
                   </td>
                 ))}
-                {[p.stock_amz, p.sent_to_fba, p.reserved, p.supp_stock].map(
-                  (n, j) => (
-                    <td
-                      key={j}
-                      className={
-                        "p-3 " +
-                        (!n && (j === 0 || j === 3) ? "text-rose-300" : "")
-                      }
-                    >
-                      {n}
-                    </td>
-                  ),
-                )}
+                {[
+                  p.stock_amz,
+                  p.working,
+                  p.sent_to_fba,
+                  p.receiving,
+                  p.reserved,
+                  p.supp_stock,
+                ].map((n, j) => (
+                  <td
+                    key={j}
+                    className={
+                      "p-3 " +
+                      (n === 0 && (j === 0 || j === 5) ? "text-rose-300" : "")
+                    }
+                  >
+                    {n ?? "—"}
+                  </td>
+                ))}
                 <td
                   className={
-                    "p-3 " + (p.days_left < 14 ? "text-amber-300" : "")
+                    "p-3 " +
+                    (p.days_left !== null && p.days_left < 14
+                      ? "text-amber-300"
+                      : "")
                   }
                 >
-                  {p.days_left} d
+                  {p.days_left === null ? "—" : p.days_left + " d"}
                 </td>
                 <td className="p-3 font-semibold text-teal-300">
                   {p.final_rec || "—"}

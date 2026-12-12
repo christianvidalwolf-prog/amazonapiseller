@@ -55,3 +55,19 @@ Agrupar duplicados idénticos y señalar los SKU ambiguos para revisión manual.
 Excluir bloqueados de sugerencias. Filtrar por disponibilidad, proveedor,
 texto, roturas con demanda, retorno de stock y baja rotación. Ordenar por
 ventas del periodo elegido o urgencia. No sumar ventas entre filas ambiguas.
+
+### Stock directo en reposición (sustituye el stock y la sugerencia anteriores)
+El servidor consulta getInventorySummaries de España A1RKKUPIHCS9HS con
+detalles y todas las páginas. POST /api/replenishment protegido por sesión
+y mismo origen fuerza actualización. El Mac actualiza la copia de respaldo
+replenishment:fba:es:v1 cada 15 min. Al abrir o refrescar el panel consultar
+Amazon si la copia tiene más de 15 minutos. Identificar hora, fuente y errores.
+No sustituir datos ausentes por ceros. Validar SKU y ASIN. Sin coincidencia
+mostrar desconocido y omitir propuesta. Conservar bloqueos y ambigüedades.
+Demanda diaria = 50% ventas7/7 + 30% ventas30/30 + 20% ventas60/60.
+Objetivo 30 días redondeado hacia arriba. Restar disponible, enviado y en
+recepción. Mostrar reservas y preparación por separado sin sumarlas. Limitar
+por proveedor. Cobertura en días completos con el mismo stock proyectado.
+Conservar ventas y proveedores del informe hasta validar ventas por SKU.
+La demanda para los tres periodos procede del agregado descrito en
+specs/sales/sales.spec.md. FbaStock queda como respaldo de ventas.
