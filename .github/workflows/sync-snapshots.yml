@@ -210,6 +210,9 @@ jobs:
         working-directory: backend
         env:
           FBA_REPLICATION_APPLY: ${{ vars.FBA_REPLICATION_APPLY }}
+          # Crea también la oferta en DE/FR/IT cuando el FBA de ES es DISCOVERABLE (sin stock o suprimido),
+          # para que el catálogo tenga el mismo estado en los cuatro países. "0" lo desactiva.
+          FBA_REPLICATION_CREATE_DISCOVERABLE: ${{ vars.FBA_REPLICATION_CREATE_DISCOVERABLE || '1' }}
         run: npm run replicate:fba
 
       # Regla FBM ≥ FBA × 1,05 en ES/DE/FR/IT (backend/scripts/lib/fbm-floor.ts): sube los FBM que estén
