@@ -2,7 +2,9 @@
 
 import { Fragment, useEffect, useMemo, useState } from "react";
 import {
+  Bar,
   CartesianGrid,
+  ComposedChart,
   Legend,
   Line,
   LineChart,
@@ -13,8 +15,10 @@ import {
 } from "recharts";
 import { PeriodSalesDetail, type PeriodSalesDetailResult } from "@/components/sales/PeriodSalesDetail";
 import { ReturnReasonDetailModal } from "@/components/sales/ReturnReasonDetailModal";
+import { calcPctChange, DeltaBadge, YoYComparisonPanel } from "@/components/sales/YoYComparisonPanel";
 import { API_ORIGIN } from "@/lib/apiBase";
 import { usePrivacy } from "@/lib/PrivacyContext";
+import { formatSelectedMonthsLabel, sliceSalesReportByDates } from "@/lib/salesFilter";
 
 const API_URL = API_ORIGIN;
 
@@ -201,6 +205,15 @@ interface ChannelDailyRow {
   [key: string]: number | string;
 }
 
+const DEFAULT_DAY_WINDOW = 15;
+const DAY_WINDOW_PRESETS = [7, 15, 30, 60, 90] as const;
+
+const shiftIsoDate = (iso: string, days: number) => {
+  const date = new Date(`${iso}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+};
+
 const CHANNEL_DEFS: ChannelDailyDef[] = [
   { summaryKey: AMAZON_GLOBAL_CHANNEL, label: "Amazon", field: "amazon", color: "#f59e0b" },
   { summaryKey: "PrestaShop", label: "PrestaShop", field: "prestashop", color: "#10b981" },
@@ -224,44 +237,64 @@ function StatCard({
   value,
   subtitle,
   comparison,
-  accent,
+  accent: _accent,
 }: {
   label: string;
   value: string;
   subtitle?: string;
-  comparison?: { text: string; positive?: boolean | null };
+  comparison?: {
+    pct?: number | null;
+    deltaText?: string;
+    prevText?: string;
+    invertColors?: boolean;
+    text?: string;
+    positive?: boolean | null;
+  };
   accent: "emerald" | "blue" | "indigo" | "amber" | "rose" | "slate";
 }) {
-  const accentClass = {
-    emerald: "from-emerald-500/60 to-emerald-500/0",
-    blue: "from-blue-500/60 to-blue-500/0",
-    indigo: "from-indigo-500/60 to-indigo-500/0",
-    amber: "from-amber-500/60 to-amber-500/0",
-    rose: "from-rose-500/60 to-rose-500/0",
-    slate: "from-slate-500/60 to-slate-500/0",
-  }[accent];
-
   return (
-    <div className="relative overflow-hidden rounded-xl border border-slate-800 bg-slate-900/50 p-5 shadow-sm">
-      <div className={`absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r ${accentClass}`} />
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-400">{label}</p>
-      <p className="mt-2 text-2xl font-bold text-slate-100 font-mono">{value}</p>
-      {subtitle && <p className="mt-1 text-xs text-slate-400">{subtitle}</p>}
-      {comparison && comparison.text && (
-        <div className="mt-2 flex items-center gap-1.5 text-xs">
-          <span
-            className={`font-semibold flex items-center gap-0.5 ${
-              comparison.positive === true
-                ? "text-emerald-400"
-                : comparison.positive === false
-                ? "text-rose-400"
-                : "text-slate-400"
-            }`}
-          >
-            {comparison.positive === true ? "▲ " : comparison.positive === false ? "▼ " : ""}
-            {comparison.text}
-          </span>
-          <span className="text-slate-500">vs año anterior</span>
+    <div className="relative overflow-hidden rounded-xl border border-slate-800/80 bg-[#0a0a0a] p-5 text-white">
+      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#a3a3a3]">{label}</p>
+      <p className="mt-2 text-2xl font-bold tracking-tight tabular-nums text-white">{value}</p>
+      {subtitle && <p className="mt-1 text-xs text-[#a3a3a3]">{subtitle}</p>}
+      {comparison && (comparison.pct !== undefined || comparison.text) && (
+        <div className="mt-2.5 pt-2 border-t border-slate-800/80 space-y-1 text-xs">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {comparison.pct !== undefined ? (
+              <DeltaBadge pct={comparison.pct} invertColors={comparison.invertColors} compact />
+            ) : comparison.text ? (
+              <span
+                className={`font-semibold flex items-center gap-0.5 ${
+                  comparison.positive === true
+                    ? "text-[#34d399]"
+                    : comparison.positive === false
+                    ? "text-[#f87171]"
+                    : "text-[#a3a3a3]"
+                }`}
+              >
+                {comparison.positive === true ? "▲ " : comparison.positive === false ? "▼ " : ""}
+                {comparison.text}
+              </span>
+            ) : null}
+            {comparison.deltaText && (
+              <span
+                className={`font-mono text-[11px] font-semibold ${
+                  comparison.pct !== undefined && comparison.pct !== null
+                    ? (comparison.invertColors ? comparison.pct < 0 : comparison.pct > 0)
+                      ? "text-emerald-400"
+                      : (comparison.invertColors ? comparison.pct > 0 : comparison.pct < 0)
+                      ? "text-rose-400"
+                      : "text-slate-400"
+                    : "text-slate-400"
+                }`}
+              >
+                {comparison.deltaText}
+              </span>
+            )}
+          </div>
+          {comparison.prevText && (
+            <p className="text-[11px] text-slate-500 font-mono">{comparison.prevText}</p>
+          )}
         </div>
       )}
     </div>
@@ -285,7 +318,17 @@ interface ChartTooltipPayloadEntry {
   payload: ChartRow;
 }
 
-function ChartTooltip({ active, payload, showNet = true }: { active?: boolean; payload?: ChartTooltipPayloadEntry[]; showNet?: boolean }) {
+function ChartTooltip({
+  active,
+  payload,
+  showNet = true,
+  channels = [],
+}: {
+  active?: boolean;
+  payload?: ChartTooltipPayloadEntry[];
+  showNet?: boolean;
+  channels?: ChannelDailyDef[];
+}) {
   if (!active || !payload?.length) return null;
   const row = payload[0].payload;
   const hasPrevYear = (row.prevYearNetRevenue ?? row.prevYearRevenue ?? 0) > 0;
@@ -319,6 +362,32 @@ function ChartTooltip({ active, payload, showNet = true }: { active?: boolean; p
           {number(row.netUnits)} uds netas {row.orders !== undefined ? `· ${number(row.orders)} pedidos` : ""}
         </div>
       </div>
+
+      {/* Per-channel split of the bar (only when several channels are stacked) */}
+      {channels.length > 1 && (
+        <div className="mt-2.5 pt-2 border-t border-slate-800/80 space-y-1">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+            Por canal ({showNet ? "neta" : "bruta"})
+          </p>
+          {channels.map((def) => {
+            const value = Number((row as unknown as Record<string, number>)[`bar_${def.field}`] ?? 0);
+            const total = showNet ? row.netRevenue : row.revenue;
+            const share = total > 0 ? (value / total) * 100 : 0;
+            return (
+              <div key={def.field} className="flex items-center justify-between gap-4">
+                <span className="flex items-center gap-1.5 text-slate-300">
+                  <span className="w-2 h-2 rounded-sm inline-block" style={{ backgroundColor: def.color }} />
+                  {def.label}
+                </span>
+                <span className="font-mono text-slate-200">
+                  {currencyFull(value)}
+                  <span className="ml-1.5 text-slate-500">{share.toFixed(0)}%</span>
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      )}
 
       {/* Previous Year Comparison */}
       {hasPrevYear && (
@@ -419,14 +488,33 @@ function ChannelDailyTooltip({
 
 export default function SalesPage() {
   const { maskProductName, maskSku } = usePrivacy();
-  const [report, setReport] = useState<SalesReport | null>(null);
+  const [rawReport, setRawReport] = useState<SalesReport | null>(null);
+  const [yearReport, setYearReport] = useState<SalesReport | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [period, setPeriod] = useState("2026");
+  const [customFrom, setCustomFrom] = useState("2026-11-01");
+  const [customTo, setCustomTo] = useState(() => new Date().toISOString().slice(0, 10));
+  const [selectedMonths, setSelectedMonths] = useState<string[]>(() => {
+    const now = new Date();
+    const y = now.getUTCFullYear();
+    const m = now.getUTCMonth() + 1;
+    const months: string[] = [];
+    for (let i = Math.max(1, m - 2); i <= m; i++) {
+      months.push(`${y}-${String(i).padStart(2, "0")}`);
+    }
+    return months;
+  });
   const [channel, setChannel] = useState(GLOBAL_CHANNEL);
   const [granularity, setGranularity] = useState<"month" | "week" | "day">("week");
+  // Daily view shows only the last N days by default so the bars stay readable;
+  // null = custom range from dayFrom/dayTo (empty = open-ended).
+  const [dayPreset, setDayPreset] = useState<number | null>(DEFAULT_DAY_WINDOW);
+  const [dayFrom, setDayFrom] = useState("");
+  const [dayTo, setDayTo] = useState("");
   const [compareYoY, setCompareYoY] = useState(true);
   const [chartMetric, setChartMetric] = useState<"net" | "gross">("net");
+  const isCustomFilter = period === "custom_range" || period === "multi_month";
 
   // Selected period detail state
   const [selectedPeriod, setSelectedPeriod] = useState<{
@@ -451,15 +539,29 @@ export default function SalesPage() {
   const handlePeriodChange = (newPeriod: string) => {
     setPeriod(newPeriod);
     setSelectedPeriod(null);
-    if (newPeriod === "this_month" || MONTH_PERIOD.test(newPeriod)) {
+    if (newPeriod === "this_month" || MONTH_PERIOD.test(newPeriod) || newPeriod === "custom_range") {
       setGranularity("day");
-    } else if (newPeriod === "2026") {
+      if (newPeriod === "custom_range") {
+        setDayPreset(null);
+        setDayFrom("");
+        setDayTo("");
+      }
+    } else if (newPeriod === "2026" || newPeriod === "multi_month") {
       setGranularity("month");
     }
   };
 
   useEffect(() => {
+    const needsYearData = period === "2026" || period === "custom_range" || period === "multi_month";
+    if (needsYearData && yearReport) {
+      setRawReport(yearReport);
+      setLoading(false);
+      setError(null);
+      return;
+    }
+
     setLoading(true);
+    setError(null);
     let url = `${API_URL}/api/sales/summary`;
     const isMonth = MONTH_PERIOD.test(period);
     const periodKey = isMonth || period === "this_month" || period === "last_30d" ? period : "year";
@@ -491,12 +593,43 @@ export default function SalesPage() {
         return res.json();
       })
       .then((data: SalesReport) => {
-        setReport(data);
+        setRawReport(data);
+        if (periodKey === "year") {
+          setYearReport(data);
+          const allDays = data.summaries[GLOBAL_CHANNEL]?.byDay ?? [];
+          if (allDays.length > 0) {
+            const lastDay = allDays[allDays.length - 1].date;
+            setCustomTo((prev) => (prev > lastDay ? lastDay : prev));
+          }
+        }
         setChannel(GLOBAL_CHANNEL);
       })
       .catch((err) => setError(err instanceof Error ? err.message : "Error cargando ventas"))
       .finally(() => setLoading(false));
-  }, [period]);
+  }, [period, yearReport]);
+
+  const report = useMemo<SalesReport | null>(() => {
+    if (period === "custom_range") {
+      const base = yearReport ?? rawReport;
+      if (!base) return null;
+      return sliceSalesReportByDates(base, (d) => (!customFrom || d >= customFrom) && (!customTo || d <= customTo));
+    }
+    if (period === "multi_month") {
+      const base = yearReport ?? rawReport;
+      if (!base) return null;
+      const monthSet = new Set(selectedMonths);
+      return sliceSalesReportByDates(base, (d) => monthSet.has(d.slice(0, 7)));
+    }
+    return rawReport;
+  }, [period, yearReport, rawReport, customFrom, customTo, selectedMonths]);
+
+  const yearBounds = useMemo(() => {
+    const days = yearReport?.summaries[GLOBAL_CHANNEL]?.byDay ?? [];
+    return {
+      min: days[0]?.date ?? "2026-01-01",
+      max: days[days.length - 1]?.date ?? new Date().toISOString().slice(0, 10),
+    };
+  }, [yearReport]);
 
   // Fetch detailed breakdown whenever selectedPeriod or channel changes
   useEffect(() => {
@@ -541,6 +674,18 @@ export default function SalesPage() {
   const currentPeriodRange = useMemo(() => {
     const isMonth = MONTH_PERIOD.test(period);
     const now = new Date();
+    if (period === "custom_range") {
+      const s = customFrom || yearBounds.min;
+      const e = customTo || yearBounds.max;
+      return { start: `${s}T00:00:00.000Z`, end: `${e}T23:59:59.999Z` };
+    }
+    if (period === "multi_month" && selectedMonths.length > 0) {
+      const sorted = [...selectedMonths].sort();
+      const first = sorted[0];
+      const [ly, lm] = sorted[sorted.length - 1].split("-").map(Number);
+      const lastEnd = new Date(Date.UTC(ly, lm, 0, 23, 59, 59, 999)).toISOString();
+      return { start: `${first}-01T00:00:00.000Z`, end: lastEnd };
+    }
     if (isMonth) {
       const [year, month] = period.split("-").map(Number);
       const monthStart = new Date(Date.UTC(year, month - 1, 1)).toISOString();
@@ -559,19 +704,25 @@ export default function SalesPage() {
     } else {
       return { start: "2026-01-01T00:00:00.000Z", end: now.toISOString() };
     }
-  }, [period]);
+  }, [period, customFrom, customTo, selectedMonths, yearBounds]);
 
   // Period human-readable label
   const currentPeriodLabel = useMemo(() => {
     if (period === "2026") return "Todo el año 2026";
-    if (period === "this_month") return "Mes actual";
+    if (period === "this_month") return `Mes actual (${MONTH_NAMES[new Date().getUTCMonth()]})`;
     if (period === "last_30d") return "Últimos 30 días";
+    if (period === "custom_range") {
+      return `${customFrom ? shortDate(customFrom) : "Inicio"} – ${customTo ? shortDate(customTo) : "Hoy"} 2026`;
+    }
+    if (period === "multi_month") {
+      return formatSelectedMonthsLabel(selectedMonths);
+    }
     if (MONTH_PERIOD.test(period)) {
       const [y, m] = period.split("-").map(Number);
       return `${MONTH_NAMES[m - 1]} ${y}`;
     }
     return period;
-  }, [period]);
+  }, [period, customFrom, customTo, selectedMonths]);
 
   // Fetch details for the return reason modal when selectedReason is set
   useEffect(() => {
@@ -624,7 +775,19 @@ export default function SalesPage() {
 
   const summary = report?.summaries[channel] ?? null;
 
+
   const [channelDailyMetric, setChannelDailyMetric] = useState<"revenue" | "units">("revenue");
+
+  // Bars stack the sales of each macro-channel (Amazon / PrestaShop / Cdiscount) when the
+  // global view is selected; any other view draws a single bar in that channel's colour.
+  const barChannels = useMemo(() => {
+    if (!report) return [] as typeof CHANNEL_DEFS;
+    if (channel === GLOBAL_CHANNEL) return CHANNEL_DEFS.filter((def) => report.summaries[def.summaryKey]);
+    const own = CHANNEL_DEFS.find((def) => def.summaryKey === channel);
+    const isAmazon = channel === AMAZON_GLOBAL_CHANNEL || channel.startsWith("Amazon");
+    const color = own?.color ?? (isAmazon ? CHANNEL_DEFS[0].color : "#6366f1");
+    return [{ summaryKey: channel, label: channelLabel(channel), field: "selected", color }];
+  }, [report, channel]);
 
   // Daily breakdown per macro-channel (Amazon / PrestaShop / Cdiscount), built client-side
   // from each channel summary's byDay series.
@@ -656,7 +819,7 @@ export default function SalesPage() {
     return { rows, channels: defs };
   }, [report]);
 
-  const chartData: ChartRow[] = useMemo(() => {
+  const chartRows: ChartRow[] = useMemo(() => {
     if (!summary) return [];
     if (granularity === "month") {
       const monthMap = new Map<string, {
@@ -777,6 +940,60 @@ export default function SalesPage() {
     });
   }, [summary, granularity]);
 
+  const chartData: ChartRow[] = useMemo(() => {
+    if (!report || chartRows.length === 0) return chartRows;
+    const weekStarts = (summary?.byWeek ?? []).map((w) => w.weekStart).sort();
+    const bucketOf = (date: string) => {
+      if (granularity === "month") return date.slice(0, 7);
+      if (granularity === "day") return date;
+      let key = weekStarts[0] ?? date;
+      for (const start of weekStarts) {
+        if (start <= date) key = start;
+        else break;
+      }
+      return key;
+    };
+
+    const totals = new Map<string, Record<string, number>>();
+    for (const def of barChannels) {
+      const days = report.summaries[def.summaryKey]?.byDay ?? [];
+      for (const day of days) {
+        const value = chartMetric === "net"
+          ? day.netRevenue ?? day.revenue - (day.returnedRevenue || 0)
+          : day.revenue;
+        const bucket = totals.get(bucketOf(day.date)) ?? {};
+        totals.set(bucketOf(day.date), { ...bucket, [def.field]: (bucket[def.field] ?? 0) + value });
+      }
+    }
+
+    return chartRows.map((row) => {
+      const bucket = totals.get(row.key) ?? {};
+      const stacks = Object.fromEntries(
+        barChannels.map((def) => [`bar_${def.field}`, Number((bucket[def.field] ?? 0).toFixed(2))]),
+      );
+      return { ...row, ...stacks };
+    });
+  }, [report, summary, chartRows, barChannels, granularity, chartMetric]);
+
+  const lastDataDay = chartData.length ? chartData[chartData.length - 1].key : "";
+  const firstDataDay = chartData.length ? chartData[0].key : "";
+  const visibleChartData: ChartRow[] = useMemo(() => {
+    if (granularity !== "day" || isCustomFilter) return chartData;
+    if (dayPreset !== null) {
+      const from = shiftIsoDate(lastDataDay, -(dayPreset - 1));
+      return chartData.filter((row) => row.key >= from);
+    }
+    return chartData.filter((row) => (!dayFrom || row.key >= dayFrom) && (!dayTo || row.key <= dayTo));
+  }, [chartData, granularity, isCustomFilter, dayPreset, dayFrom, dayTo, lastDataDay]);
+
+  const applyDayPreset = (days: number | null) => {
+    setDayPreset(days);
+    if (days === null) {
+      setDayFrom("");
+      setDayTo("");
+    }
+  };
+
   const handleSelectRow = (row: ChartRow) => {
     if (selectedPeriod?.key === row.key) {
       setSelectedPeriod(null);
@@ -825,12 +1042,73 @@ export default function SalesPage() {
   };
 
   const netRevenue = summary ? (summary.netRevenue ?? (summary.totalRevenue - (summary.returnedRevenue || 0))) : 0;
+  const globalNetRevenue = useMemo(() => {
+    const g = report?.summaries[GLOBAL_CHANNEL];
+    return g ? (g.netRevenue ?? (g.totalRevenue - (g.returnedRevenue || 0))) : 0;
+  }, [report]);
+  const selectedChannelWeightPct =
+    channel !== GLOBAL_CHANNEL && globalNetRevenue > 0 ? (netRevenue / globalNetRevenue) * 100 : null;
+  const visibleNetRevenueTotal = useMemo(
+    () => visibleChartData.reduce((acc, row) => acc + row.netRevenue, 0),
+    [visibleChartData]
+  );
+  const yearDailyRecords = useMemo(() => {
+    const yearData = yearReport?.summaries[channel]?.byDay ?? [];
+    const periodData = report?.summaries[channel]?.byDay ?? [];
+    const records = period === "2026" ? yearData : periodData;
+    const completeThrough = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    const completeDays = records.filter((row) => row.date < new Date().toISOString().slice(0, 10));
+    const selected = isCustomFilter
+      ? completeDays.filter((row) => (!customFrom || row.date >= customFrom) && (!customTo || row.date <= customTo))
+      : completeDays;
+    return selected.length ? selected : completeDays;
+  }, [yearReport, report, channel, period, isCustomFilter, customFrom, customTo]);
+  const bestAndLowestDay = useMemo(() => {
+    const currentYear = new Date().getUTCFullYear();
+    const records = yearDailyRecords.filter((row) => row.date.startsWith(String(currentYear)));
+    if (!records.length) return { best: null, lowest: null };
+    return {
+      best: records.reduce((a, b) => b.revenue > a.revenue ? b : a),
+      lowest: records.reduce((a, b) => b.revenue < a.revenue ? b : a),
+    };
+  }, [yearDailyRecords]);
+
+  const totalFulfillmentUnits = useMemo(
+    () => (summary?.byFulfillment ?? []).reduce((acc, row) => acc + row.units, 0),
+    [summary]
+  );
+  const topProductsNetSharePct = useMemo(() => {
+    if (!summary?.topProducts?.length || netRevenue <= 0) return 0;
+    const sumTop = summary.topProducts.reduce(
+      (acc, p) => acc + (p.netRevenue ?? (p.revenue - (p.returnedRevenue || 0))),
+      0
+    );
+    return (sumTop / netRevenue) * 100;
+  }, [summary, netRevenue]);
   const returnedRevenue = summary?.returnedRevenue || 0;
   const returnedUnits = summary?.returnedUnits || 0;
   const netUnits = summary ? (summary.netUnits ?? (summary.totalUnits - returnedUnits)) : 0;
+  const prevNetRevenue = summary
+    ? (summary.prevYearNetRevenue ?? ((summary.prevYearTotalRevenue ?? 0) - (summary.prevYearReturnedRevenue || 0)))
+    : 0;
+  const prevGrossRevenue = summary?.prevYearTotalRevenue ?? 0;
+  const prevReturnedRevenue = summary?.prevYearReturnedRevenue ?? 0;
+  const prevNetUnits = summary
+    ? (summary.prevYearNetUnits ?? ((summary.prevYearTotalUnits ?? 0) - (summary.prevYearReturnedUnits || 0)))
+    : 0;
+  const netRevDiff = netRevenue - prevNetRevenue;
+  const netRevPct = summary?.revenueGrowthYoY ?? calcPctChange(netRevenue, prevNetRevenue);
+  const grossRevDiff = (summary?.totalRevenue ?? 0) - prevGrossRevenue;
+  const grossRevPct = calcPctChange(summary?.totalRevenue ?? 0, prevGrossRevenue);
+  const returnedRevDiff = returnedRevenue - prevReturnedRevenue;
+  const returnedRevPct = calcPctChange(returnedRevenue, prevReturnedRevenue);
+  const netUnitsDiff = netUnits - prevNetUnits;
+  const netUnitsPct = summary?.unitsGrowthYoY ?? calcPctChange(netUnits, prevNetUnits);
+  const signedEur = (v: number) => `${v > 0 ? "+" : ""}${currency(v)}`;
+  const signedInt = (v: number) => `${v > 0 ? "+" : ""}${number(v)}`;
 
   return (
-    <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <main className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
       <div className="flex flex-col gap-4 pb-6 border-b border-slate-800">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -862,9 +1140,11 @@ export default function SalesPage() {
               className="rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs text-slate-200 focus:border-indigo-500 focus:outline-none"
             >
               <option value="2026">Todo el año 2026</option>
-              <option value="this_month">Mes actual (Septiembre)</option>
+              <option value="this_month">Mes actual ({MONTH_NAMES[new Date().getUTCMonth()]})</option>
               <option value="last_30d">Últimos 30 días</option>
-              <optgroup label="Por meses">
+              <option value="custom_range">📅 Rango personalizado (Desde – Hasta)</option>
+              <option value="multi_month">🗓️ Seleccionar varios meses</option>
+              <optgroup label="Un mes concreto">
                 {monthOptions().map((opt) => (
                   <option key={opt.value} value={opt.value}>
                     {opt.label}
@@ -872,8 +1152,155 @@ export default function SalesPage() {
                 ))}
               </optgroup>
             </select>
+            <button
+              type="button"
+              onClick={() => handlePeriodChange("custom_range")}
+              className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                period === "custom_range"
+                  ? "bg-indigo-600 text-white border-indigo-500"
+                  : "bg-slate-900 text-slate-300 border-slate-800 hover:bg-slate-800"
+              }`}
+            >
+              📅 Rango custom
+            </button>
+            <button
+              type="button"
+              onClick={() => handlePeriodChange("multi_month")}
+              className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                period === "multi_month"
+                  ? "bg-indigo-600 text-white border-indigo-500"
+                  : "bg-slate-900 text-slate-300 border-slate-800 hover:bg-slate-800"
+              }`}
+            >
+              🗓️ Varios meses
+            </button>
           </div>
         </div>
+
+        {/* Custom Date Range Picker Bar */}
+        {period === "custom_range" && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-indigo-500/30 bg-indigo-950/20 px-4 py-3 text-xs">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="font-semibold text-indigo-300">Rango personalizado:</span>
+              <label className="flex items-center gap-1.5 text-slate-300">
+                <span>Desde</span>
+                <input
+                  type="date"
+                  value={customFrom}
+                  min={yearBounds.min}
+                  max={customTo || yearBounds.max}
+                  onChange={(e) => {
+                    setCustomFrom(e.target.value);
+                    setSelectedPeriod(null);
+                  }}
+                  className="rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1 text-slate-100 focus:border-indigo-500 focus:outline-none"
+                />
+              </label>
+              <label className="flex items-center gap-1.5 text-slate-300">
+                <span>Hasta</span>
+                <input
+                  type="date"
+                  value={customTo}
+                  min={customFrom || yearBounds.min}
+                  max={yearBounds.max}
+                  onChange={(e) => {
+                    setCustomTo(e.target.value);
+                    setSelectedPeriod(null);
+                  }}
+                  className="rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1 text-slate-100 focus:border-indigo-500 focus:outline-none"
+                />
+              </label>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {[
+                { label: "Últimos 7d", from: shiftIsoDate(yearBounds.max, -6), to: yearBounds.max },
+                { label: "Últimos 14d", from: shiftIsoDate(yearBounds.max, -13), to: yearBounds.max },
+                { label: "Últimos 30d", from: shiftIsoDate(yearBounds.max, -29), to: yearBounds.max },
+                { label: "Black Friday (20 Nov–2 Dic)", from: "2026-11-20", to: "2026-12-02" },
+                { label: "Q4 (Oct–Dic)", from: "2026-10-01", to: yearBounds.max },
+              ].map((preset) => (
+                <button
+                  key={preset.label}
+                  type="button"
+                  onClick={() => {
+                    setCustomFrom(preset.from < yearBounds.min ? yearBounds.min : preset.from);
+                    setCustomTo(preset.to > yearBounds.max ? yearBounds.max : preset.to);
+                    setSelectedPeriod(null);
+                  }}
+                  className="rounded-md border border-slate-700 bg-slate-900/80 px-2 py-1 text-[11px] text-slate-300 hover:border-indigo-400 hover:text-white transition"
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Multi-Month Picker Bar */}
+        {period === "multi_month" && (
+          <div className="space-y-2.5 rounded-xl border border-indigo-500/30 bg-indigo-950/20 px-4 py-3 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-semibold text-indigo-300">
+                Selecciona uno o varios meses ({selectedMonths.length} seleccionados):
+              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {[
+                  { label: "Q1 (Ene–Mar)", months: ["2026-01", "2026-02", "2026-03"] },
+                  { label: "Q2 (Abr–Jun)", months: ["2026-04", "2026-05", "2026-06"] },
+                  { label: "Q3 (Jul–Sep)", months: ["2026-07", "2026-08", "2026-09"] },
+                  { label: "Q4 (Oct–Dic)", months: ["2026-10", "2026-11", "2026-12"] },
+                  { label: "1er Sem", months: ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06"] },
+                  { label: "2º Sem", months: ["2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"] },
+                  {
+                    label: "Todos",
+                    months: Array.from({ length: 12 }, (_, i) => `2026-${String(i + 1).padStart(2, "0")}`),
+                  },
+                ].map((preset) => (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() => {
+                      setSelectedMonths(preset.months);
+                      setSelectedPeriod(null);
+                    }}
+                    className="rounded-md border border-slate-700 bg-slate-900/80 px-2 py-1 text-[11px] text-slate-300 hover:border-indigo-400 hover:text-white transition"
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {MONTH_NAMES.map((mName, idx) => {
+                const ym = `2026-${String(idx + 1).padStart(2, "0")}`;
+                const active = selectedMonths.includes(ym);
+                return (
+                  <button
+                    key={ym}
+                    type="button"
+                    onClick={() => {
+                      setSelectedMonths((prev) => {
+                        if (prev.includes(ym)) {
+                          return prev.length > 1 ? prev.filter((x) => x !== ym) : prev;
+                        }
+                        return [...prev, ym].sort();
+                      });
+                      setSelectedPeriod(null);
+                    }}
+                    className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+                      active
+                        ? "bg-indigo-600 text-white border-indigo-400 shadow-sm"
+                        : "bg-slate-950/70 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-700"
+                    }`}
+                  >
+                    {mName.slice(0, 3)}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {/* Marketplace Switcher Tabs */}
         <div className="flex flex-wrap items-center gap-2 pt-2">
@@ -883,14 +1310,19 @@ export default function SalesPage() {
             className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all border ${
               channel === GLOBAL_CHANNEL
                 ? "bg-indigo-600 text-white border-indigo-500 shadow-sm shadow-indigo-500/20"
-                : "bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-white"
+                : "bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-slate-50"
             }`}
           >
             <span>🌐 Total Global</span>
             {report?.summaries[GLOBAL_CHANNEL] && (
-              <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${channel === GLOBAL_CHANNEL ? "bg-indigo-700 text-white" : "bg-slate-800 text-slate-400"}`}>
-                {currency(report.summaries[GLOBAL_CHANNEL].totalRevenue)}
-              </span>
+              <>
+                <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${channel === GLOBAL_CHANNEL ? "bg-indigo-700 text-white" : "bg-slate-800 text-slate-400"}`}>
+                  {currency(report.summaries[GLOBAL_CHANNEL].totalRevenue)}
+                </span>
+                {report.summaries[GLOBAL_CHANNEL].revenueGrowthYoY !== undefined && report.summaries[GLOBAL_CHANNEL].revenueGrowthYoY !== null && (
+                  <DeltaBadge pct={report.summaries[GLOBAL_CHANNEL].revenueGrowthYoY} compact />
+                )}
+              </>
             )}
           </button>
 
@@ -904,14 +1336,19 @@ export default function SalesPage() {
                   ? "bg-amber-500 text-slate-950 font-bold shadow-sm shadow-amber-500/20"
                   : channel.startsWith("Amazon") || channel === "Non-Amazon"
                   ? "bg-amber-500/20 text-amber-300 hover:bg-amber-500/30"
-                  : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                  : "text-slate-300 hover:bg-slate-800 hover:text-slate-50"
               }`}
             >
               <span>🛒 Amazon (Todos los Países)</span>
               {report?.summaries[AMAZON_GLOBAL_CHANNEL] && (
-                <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${channel === AMAZON_GLOBAL_CHANNEL ? "bg-amber-600 text-white" : "bg-slate-800 text-slate-400"}`}>
-                  {currency(report.summaries[AMAZON_GLOBAL_CHANNEL].totalRevenue)}
-                </span>
+                <>
+                  <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${channel === AMAZON_GLOBAL_CHANNEL ? "bg-amber-600 text-white" : "bg-slate-800 text-slate-400"}`}>
+                    {currency(report.summaries[AMAZON_GLOBAL_CHANNEL].totalRevenue)}
+                  </span>
+                  {report.summaries[AMAZON_GLOBAL_CHANNEL].revenueGrowthYoY !== undefined && report.summaries[AMAZON_GLOBAL_CHANNEL].revenueGrowthYoY !== null && (
+                    <DeltaBadge pct={report.summaries[AMAZON_GLOBAL_CHANNEL].revenueGrowthYoY} compact />
+                  )}
+                </>
               )}
             </button>
 
@@ -929,11 +1366,16 @@ export default function SalesPage() {
               }`}
             >
               <option value={AMAZON_GLOBAL_CHANNEL}>🌍 Todos los países de Amazon</option>
-              {report?.availableChannels.filter((c) => c.startsWith("Amazon") || c === "Non-Amazon").map((ch) => (
-                <option key={ch} value={ch}>
-                  {channelLabel(ch)} {report.summaries[ch] ? `(${currency(report.summaries[ch].totalRevenue)})` : ""}
-                </option>
-              ))}
+              {report?.availableChannels.filter((c) => c.startsWith("Amazon") || c === "Non-Amazon").map((ch) => {
+                const chSum = report.summaries[ch];
+                const yoy = chSum?.revenueGrowthYoY;
+                const yoyTxt = yoy !== undefined && yoy !== null ? ` · ${yoy > 0 ? "+" : ""}${yoy.toFixed(1)}%` : "";
+                return (
+                  <option key={ch} value={ch}>
+                    {channelLabel(ch)} {chSum ? `(${currency(chSum.totalRevenue)}${yoyTxt})` : ""}
+                  </option>
+                );
+              })}
             </select>
           </div>
 
@@ -945,15 +1387,20 @@ export default function SalesPage() {
               className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all border ${
                 channel === "PrestaShop"
                   ? "bg-emerald-600 text-white border-emerald-500 shadow-sm shadow-emerald-500/20"
-                  : "bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-white"
+                  : "bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-slate-50"
               }`}
             >
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
               <span>PrestaShop</span>
               {report?.summaries["PrestaShop"] && (
-                <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${channel === "PrestaShop" ? "bg-emerald-700 text-white" : "bg-slate-800 text-slate-400"}`}>
-                  {currency(report.summaries["PrestaShop"].totalRevenue)}
-                </span>
+                <>
+                  <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${channel === "PrestaShop" ? "bg-emerald-700 text-white" : "bg-slate-800 text-slate-400"}`}>
+                    {currency(report.summaries["PrestaShop"].totalRevenue)}
+                  </span>
+                  {report.summaries["PrestaShop"].revenueGrowthYoY !== undefined && report.summaries["PrestaShop"].revenueGrowthYoY !== null && (
+                    <DeltaBadge pct={report.summaries["PrestaShop"].revenueGrowthYoY} compact />
+                  )}
+                </>
               )}
             </button>
           )}
@@ -966,15 +1413,20 @@ export default function SalesPage() {
               className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all border ${
                 channel === "Cdiscount"
                   ? "bg-rose-600 text-white border-rose-500 shadow-sm shadow-rose-500/20"
-                  : "bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-white"
+                  : "bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-slate-50"
               }`}
             >
               <span className="w-2 h-2 rounded-full bg-rose-400" />
               <span>Cdiscount</span>
               {report?.summaries["Cdiscount"] && (
-                <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${channel === "Cdiscount" ? "bg-rose-700 text-white" : "bg-slate-800 text-slate-400"}`}>
-                  {currency(report.summaries["Cdiscount"].totalRevenue)}
-                </span>
+                <>
+                  <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${channel === "Cdiscount" ? "bg-rose-700 text-white" : "bg-slate-800 text-slate-400"}`}>
+                    {currency(report.summaries["Cdiscount"].totalRevenue)}
+                  </span>
+                  {report.summaries["Cdiscount"].revenueGrowthYoY !== undefined && report.summaries["Cdiscount"].revenueGrowthYoY !== null && (
+                    <DeltaBadge pct={report.summaries["Cdiscount"].revenueGrowthYoY} compact />
+                  )}
+                </>
               )}
             </button>
           )}
@@ -1001,12 +1453,17 @@ export default function SalesPage() {
             <StatCard
               label="Facturación Neta"
               value={currencyFull(netRevenue)}
-              subtitle={`Bruta - Devoluciones`}
+              subtitle={
+                selectedChannelWeightPct !== null
+                  ? `Peso global: ${selectedChannelWeightPct.toFixed(1)}% del total`
+                  : "Bruta - Devoluciones"
+              }
               comparison={
-                summary.revenueGrowthYoY !== undefined && summary.revenueGrowthYoY !== null
+                prevNetRevenue > 0
                   ? {
-                      text: `${summary.revenueGrowthYoY > 0 ? "+" : ""}${summary.revenueGrowthYoY}%`,
-                      positive: summary.revenueGrowthYoY >= 0,
+                      pct: netRevPct,
+                      deltaText: signedEur(netRevDiff),
+                      prevText: `2025: ${currency(prevNetRevenue)}`,
                     }
                   : undefined
               }
@@ -1015,13 +1472,36 @@ export default function SalesPage() {
             <StatCard
               label="Facturación Bruta"
               value={currencyFull(summary.totalRevenue)}
-              subtitle={`${number(summary.uniqueOrders)} pedidos`}
+              subtitle={
+                isCustomFilter
+                  ? `${summary.byDay.length} días en selección`
+                  : `${number(summary.uniqueOrders)} pedidos`
+              }
+              comparison={
+                prevGrossRevenue > 0
+                  ? {
+                      pct: grossRevPct,
+                      deltaText: signedEur(grossRevDiff),
+                      prevText: `2025: ${currency(prevGrossRevenue)}`,
+                    }
+                  : undefined
+              }
               accent="indigo"
             />
             <StatCard
               label="Devoluciones"
               value={`-${currencyFull(returnedRevenue)}`}
               subtitle={`${number(returnedUnits)} uds devueltas (${summary.returnRateUnits?.toFixed(1) ?? "0"}%)`}
+              comparison={
+                prevReturnedRevenue > 0
+                  ? {
+                      pct: returnedRevPct,
+                      deltaText: signedEur(returnedRevDiff),
+                      prevText: `2025: -${currency(prevReturnedRevenue)}`,
+                      invertColors: true,
+                    }
+                  : undefined
+              }
               accent="rose"
             />
             <StatCard
@@ -1029,59 +1509,144 @@ export default function SalesPage() {
               value={number(netUnits)}
               subtitle={`${number(summary.totalUnits)} uds brutas`}
               comparison={
-                summary.unitsGrowthYoY !== undefined && summary.unitsGrowthYoY !== null
+                prevNetUnits > 0
                   ? {
-                      text: `${summary.unitsGrowthYoY > 0 ? "+" : ""}${summary.unitsGrowthYoY}%`,
-                      positive: summary.unitsGrowthYoY >= 0,
+                      pct: netUnitsPct,
+                      deltaText: `${signedInt(netUnitsDiff)} uds`,
+                      prevText: `2025: ${number(prevNetUnits)} uds`,
                     }
                   : undefined
               }
               accent="blue"
             />
             <StatCard
-              label="Facturación Año Ant."
-              value={currencyFull(summary.prevYearNetRevenue ?? summary.prevYearTotalRevenue ?? 0)}
-              subtitle={`${number(summary.prevYearNetUnits ?? summary.prevYearTotalUnits ?? 0)} uds netas`}
+              label="Facturación 2025 (Neta)"
+              value={currencyFull(prevNetRevenue)}
+              subtitle={`${number(prevNetUnits)} uds netas · ${number(summary.prevYearTotalUnits ?? 0)} brutas`}
               comparison={{
-                text: `${number(summary.prevYearTotalUnits ?? 0)} uds brutas`,
+                text: `Bruta 2025: ${currency(prevGrossRevenue)}`,
                 positive: null,
               }}
               accent="slate"
             />
             <StatCard
-              label="Ticket medio (Neto)"
-              value={summary.uniqueOrders ? currencyFull(netRevenue / summary.uniqueOrders) : "-"}
-              subtitle={summary.uniqueOrders ? `Bruto: ${currencyFull(summary.totalRevenue / summary.uniqueOrders)}` : undefined}
+              label={isCustomFilter ? "Precio medio / ud (Neto)" : "Ticket medio (Neto)"}
+              value={
+                isCustomFilter
+                  ? netUnits > 0
+                    ? currencyFull(netRevenue / netUnits)
+                    : "-"
+                  : summary.uniqueOrders
+                  ? currencyFull(netRevenue / summary.uniqueOrders)
+                  : "-"
+              }
+              subtitle={
+                isCustomFilter
+                  ? summary.totalUnits > 0
+                    ? `Bruto: ${currencyFull(summary.totalRevenue / summary.totalUnits)}/ud`
+                    : undefined
+                  : summary.uniqueOrders
+                  ? `Bruto: ${currencyFull(summary.totalRevenue / summary.uniqueOrders)}`
+                  : undefined
+              }
+              comparison={
+                netUnits > 0 && prevNetUnits > 0
+                  ? {
+                      pct: calcPctChange(netRevenue / netUnits, prevNetRevenue / prevNetUnits),
+                      deltaText: `${currencyFull(netRevenue / netUnits)}/ud`,
+                      prevText: `2025: ${currencyFull(prevNetRevenue / prevNetUnits)}/ud`,
+                    }
+                  : undefined
+              }
               accent="amber"
             />
           </div>
 
-          {/* Breakdown Pills */}
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
-            {[
-              ["Producto", summary.productRevenue, "text-slate-200"],
-              ["Envíos", summary.shippingRevenue, "text-slate-200"],
-              ["IVA producto", summary.productTax, "text-slate-200"],
-              ["IVA envío", summary.shippingTax, "text-slate-200"],
-              ["Promociones", summary.promotions, "text-amber-400"],
-              ["Devoluciones", -returnedRevenue, "text-rose-400 font-semibold"],
-              ["Otros", summary.customerReimbursements, "text-slate-200"],
-            ].map(([label, value, colorClass]) => (
-              <div
-                key={String(label)}
-                className={`rounded-lg border p-3 ${
-                  label === "Devoluciones"
-                    ? "border-rose-900/50 bg-rose-950/20"
-                    : "border-slate-800 bg-slate-900/40"
-                }`}
-              >
-                <p className="text-[11px] text-slate-400">{label}</p>
-                <p className={`mt-1 text-sm font-mono ${colorClass}`}>
-                  {currencyFull(Number(value || 0))}
-                </p>
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {([
+              { label: "Mejor día del año", row: bestAndLowestDay.best, color: "text-emerald-300", icon: "🏆" },
+              { label: "Día con menos ventas", row: bestAndLowestDay.lowest, color: "text-rose-300", icon: "📉" },
+            ] as const).map(({ label, row, color, icon }) => (
+              <div key={label} className="rounded-xl border border-slate-800 bg-slate-900/50 px-4 py-3">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">{icon} {label}</p>
+                {row ? (
+                  <div className="mt-1 flex flex-wrap items-baseline justify-between gap-2">
+                    <span className={"text-lg font-bold "+color}>{currencyFull(row.revenue)}</span>
+                    <time className="text-sm text-slate-300">{fullDisplayDate(row.date)}</time>
+                  </div>
+                ) : <p className="mt-1 text-sm text-slate-500">Sin datos diarios del año.</p>}
               </div>
             ))}
           </div>
+
+          {/* Breakdown Pills (hidden on client-side custom slices where per-day tax/promo breakdown isn't stored) */}
+          {!isCustomFilter ? (
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
+              {[
+                ["Producto", summary.productRevenue, "text-slate-200"],
+                ["Envíos", summary.shippingRevenue, "text-slate-200"],
+                ["IVA producto", summary.productTax, "text-slate-200"],
+                ["IVA envío", summary.shippingTax, "text-slate-200"],
+                ["Promociones", summary.promotions, "text-amber-400"],
+                ["Devoluciones", -returnedRevenue, "text-rose-400 font-semibold"],
+                ["Otros", summary.customerReimbursements, "text-slate-200"],
+              ].map(([label, value, colorClass]) => {
+                const numVal = Number(value || 0);
+                const weightPct =
+                  summary.totalRevenue > 0 ? (Math.abs(numVal) / summary.totalRevenue) * 100 : 0;
+                return (
+                  <div
+                    key={String(label)}
+                    className={`rounded-lg border p-3 ${
+                      label === "Devoluciones"
+                        ? "border-rose-900/50 bg-rose-950/20"
+                        : "border-slate-800 bg-slate-900/40"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-1">
+                      <p className="text-[11px] text-slate-400">{label}</p>
+                      <span className="text-[10px] font-mono text-slate-400">
+                        {numVal < 0 ? "-" : ""}
+                        {weightPct.toFixed(1)}%
+                      </span>
+                    </div>
+                    <p className={`mt-1 text-sm font-mono ${colorClass}`}>
+                      {currencyFull(numVal)}
+                    </p>
+                    <div className="mt-2 h-1 w-full rounded-full bg-slate-800 overflow-hidden">
+                      <div
+                        className={`h-full rounded-full ${
+                          label === "Devoluciones"
+                            ? "bg-rose-500"
+                            : label === "Promociones"
+                            ? "bg-amber-400"
+                            : "bg-indigo-400"
+                        }`}
+                        style={{ width: `${Math.min(100, Math.max(0, weightPct))}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="rounded-lg border border-slate-800 bg-slate-900/40 px-4 py-2.5 text-xs text-slate-400">
+              Filtro personalizado activo (<strong className="text-slate-200">{currentPeriodLabel}</strong> · {summary.byDay.length} días): KPIs, comparativa 2026 vs 2025 (Global, Canales y Países), gráfico y tablas reflejan exactamente las fechas seleccionadas. Haz clic en cualquier día, semana o mes del desglose para ver sus pedidos y productos.
+            </div>
+          )}
+
+          {/* Dedicated YoY 2026 vs 2025 Panel: Global, by Channel, and by Country */}
+          {report && (
+            <YoYComparisonPanel
+              summaries={report.summaries}
+              availableChannels={report.availableChannels}
+              selectedChannel={channel}
+              onSelectChannel={setChannel}
+              metric={chartMetric}
+              onMetricChange={setChartMetric}
+              periodLabel={currentPeriodLabel}
+            />
+          )}
 
           {/* Trend & Chart Card */}
           <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-6 shadow-sm">
@@ -1177,11 +1742,70 @@ export default function SalesPage() {
               </div>
             </div>
 
-            {/* Recharts Multi-Line Visualizer */}
+            {granularity === "day" && (
+              <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
+                <span className="text-slate-500 font-medium">Rango:</span>
+                <div className="flex items-center rounded-lg border border-slate-800 bg-slate-950 p-0.5">
+                  {DAY_WINDOW_PRESETS.map((days) => (
+                    <button
+                      key={days}
+                      type="button"
+                      onClick={() => applyDayPreset(days)}
+                      className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
+                        dayPreset === days ? "bg-slate-50 text-slate-900" : "text-slate-400 hover:text-slate-200"
+                      }`}
+                    >
+                      {days} días
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={() => applyDayPreset(null)}
+                    className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
+                      dayPreset === null && !dayFrom && !dayTo ? "bg-slate-50 text-slate-900" : "text-slate-400 hover:text-slate-200"
+                    }`}
+                  >
+                    Todo
+                  </button>
+                </div>
+                <label className="flex items-center gap-1.5 text-slate-500">
+                  Desde
+                  <input
+                    type="date"
+                    value={dayPreset !== null ? shiftIsoDate(lastDataDay || "2026-01-01", -(dayPreset - 1)) : dayFrom}
+                    min={firstDataDay}
+                    max={dayTo || lastDataDay}
+                    onChange={(event) => {
+                      setDayPreset(null);
+                      setDayFrom(event.target.value);
+                      if (dayPreset !== null) setDayTo(lastDataDay);
+                    }}
+                    className="rounded-md border border-slate-800 bg-slate-900 px-2 py-1 text-slate-200"
+                  />
+                </label>
+                <label className="flex items-center gap-1.5 text-slate-500">
+                  Hasta
+                  <input
+                    type="date"
+                    value={dayPreset !== null ? lastDataDay : dayTo}
+                    min={dayFrom || firstDataDay}
+                    max={lastDataDay}
+                    onChange={(event) => {
+                      if (dayPreset !== null) setDayFrom(shiftIsoDate(lastDataDay, -(dayPreset - 1)));
+                      setDayPreset(null);
+                      setDayTo(event.target.value);
+                    }}
+                    className="rounded-md border border-slate-800 bg-slate-900 px-2 py-1 text-slate-200"
+                  />
+                </label>
+              </div>
+            )}
+
+            {/* Stacked bars per channel + dashed previous-year line */}
             <div className="mt-6 h-72 sm:h-80">
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart
-                  data={chartData}
+                <ComposedChart
+                  data={visibleChartData}
                   margin={{ top: 8, right: 8, left: 8, bottom: 0 }}
                   className="cursor-pointer"
                   onClick={(state) => {
@@ -1191,13 +1815,13 @@ export default function SalesPage() {
                     }
                   }}
                 >
-                  <CartesianGrid vertical={false} stroke="#1e293b" />
+                  <CartesianGrid vertical={false} stroke="#ececec" />
                   <XAxis
                     dataKey="axisLabel"
                     tick={{ fill: "#64748b", fontSize: 11 }}
-                    axisLine={{ stroke: "#1e293b" }}
+                    axisLine={{ stroke: "#d4d4d4" }}
                     tickLine={false}
-                    interval={granularity === "day" ? Math.max(0, Math.ceil(chartData.length / 15) - 1) : 0}
+                    interval={granularity === "day" ? Math.max(0, Math.ceil(visibleChartData.length / 31) - 1) : 0}
                   />
                   <YAxis
                     tick={{ fill: "#64748b", fontSize: 11 }}
@@ -1206,46 +1830,46 @@ export default function SalesPage() {
                     tickFormatter={(value: number) => currency(value)}
                     width={64}
                   />
-                  <Tooltip content={<ChartTooltip showNet={chartMetric === "net"} />} cursor={{ fill: "rgba(99,102,241,0.08)" }} />
-                  {compareYoY && (
-                    <Legend
-                      verticalAlign="top"
-                      align="right"
-                      wrapperStyle={{ paddingBottom: 12, fontSize: 11 }}
-                      formatter={(value) => (
-                        <span className="text-xs text-slate-300">
-                          {value === "netRevenue"
-                            ? "2026 (Neta)"
-                            : value === "revenue"
-                            ? "2026 (Bruta)"
-                            : value === "prevYearNetRevenue"
-                            ? "2025 (Neta)"
-                            : "2025 (Bruta)"}
-                        </span>
-                      )}
-                    />
-                  )}
-                  <Line
-                    type="monotone"
-                    dataKey={chartMetric === "net" ? "netRevenue" : "revenue"}
-                    name={chartMetric === "net" ? "netRevenue" : "revenue"}
-                    stroke={chartMetric === "net" ? "#10b981" : "#6366f1"}
-                    strokeWidth={2}
-                    dot={{ r: 3, fill: chartMetric === "net" ? "#10b981" : "#6366f1" }}
-                    activeDot={{ r: 5, cursor: "pointer" }}
+                  <Tooltip content={<ChartTooltip showNet={chartMetric === "net"} channels={barChannels} />} cursor={{ fill: "rgba(99,102,241,0.08)" }} />
+                  <Legend
+                    verticalAlign="top"
+                    align="right"
+                    wrapperStyle={{ paddingBottom: 12, fontSize: 11 }}
+                    formatter={(value) => {
+                      const def = barChannels.find((d) => `bar_${d.field}` === value);
+                      const label = def
+                        ? def.label
+                        : value === "prevYearNetRevenue" || value === "prevYearRevenue"
+                        ? `2025 (${chartMetric === "net" ? "Neta" : "Bruta"})`
+                        : String(value);
+                      return <span className="text-xs text-slate-300">{label}</span>;
+                    }}
                   />
+                  {barChannels.map((def, index) => (
+                    <Bar
+                      key={def.field}
+                      dataKey={`bar_${def.field}`}
+                      name={`bar_${def.field}`}
+                      stackId="sales"
+                      fill={def.color}
+                      maxBarSize={56}
+                      radius={index === barChannels.length - 1 ? [3, 3, 0, 0] : [0, 0, 0, 0]}
+                      cursor="pointer"
+                    />
+                  ))}
                   {compareYoY && (
                     <Line
                       type="monotone"
                       dataKey={chartMetric === "net" ? "prevYearNetRevenue" : "prevYearRevenue"}
                       name={chartMetric === "net" ? "prevYearNetRevenue" : "prevYearRevenue"}
-                      stroke="#94a3b8"
-                      strokeWidth={2}
-                      dot={{ r: 3, fill: "#94a3b8" }}
-                      activeDot={{ r: 5, cursor: "pointer" }}
+                      stroke="#525252"
+                      strokeWidth={1.5}
+                      strokeDasharray="4 4"
+                      dot={false}
+                      activeDot={{ r: 4, cursor: "pointer" }}
                     />
                   )}
-                </LineChart>
+                </ComposedChart>
               </ResponsiveContainer>
             </div>
 
@@ -1266,7 +1890,7 @@ export default function SalesPage() {
             <div className="mt-8 border-t border-slate-800/80 pt-6">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
-                  Tabla de Desglose {granularity === "month" ? "Mensual" : granularity === "week" ? "Semanal" : "Día a Día"} ({chartData.length} registros)
+                  Tabla de Desglose {granularity === "month" ? "Mensual" : granularity === "week" ? "Semanal" : "Día a Día"} ({visibleChartData.length} registros)
                 </h3>
                 <span className="text-[11px] text-slate-500">
                   Haz clic en cualquier fila o en &quot;Ver detalle&quot; para desplegar sus pedidos y devoluciones
@@ -1280,19 +1904,23 @@ export default function SalesPage() {
                       <th className="py-2.5 px-4 text-right">Fact. Bruta 2026</th>
                       <th className="py-2.5 px-4 text-right">Devoluciones</th>
                       <th className="py-2.5 px-4 text-right font-bold text-emerald-400">Fact. Neta 2026</th>
+                      <th className="py-2.5 px-4 text-right">Peso %</th>
                       {compareYoY && <th className="py-2.5 px-4 text-right">Fact. Neta 2025</th>}
-                      {compareYoY && <th className="py-2.5 px-4 text-right">Variación YoY</th>}
+                      {compareYoY && <th className="py-2.5 px-4 text-right">Var. € YoY</th>}
                       <th className="py-2.5 px-4 text-right">Uds Netas</th>
-                      {compareYoY && <th className="py-2.5 px-4 text-right">Uds Netas 2025</th>}
+                      {compareYoY && <th className="py-2.5 px-4 text-right">Uds 2025</th>}
+                      {compareYoY && <th className="py-2.5 px-4 text-right">Var. Uds YoY</th>}
                       <th className="py-2.5 px-4 text-center">Detalle</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-800/60">
-                    {[...chartData].reverse().map((row) => {
-                      const growth = row.revenueGrowthPct;
-                      const hasGrowth = growth !== undefined && growth !== null;
-                      const isPositive = hasGrowth && growth > 0;
-                      const isNegative = hasGrowth && growth < 0;
+                    {[...visibleChartData].reverse().map((row) => {
+                      const prevNetRevRow = row.prevYearNetRevenue ?? row.prevYearRevenue ?? 0;
+                      const prevNetUnitsRow = row.prevYearNetUnits ?? row.prevYearUnits ?? 0;
+                      const revDiffRow = row.netRevenue - prevNetRevRow;
+                      const growth = row.revenueGrowthPct ?? calcPctChange(row.netRevenue, prevNetRevRow);
+                      const unitsDiffRow = row.netUnits - prevNetUnitsRow;
+                      const unitsGrowth = calcPctChange(row.netUnits, prevNetUnitsRow);
                       const isSelected = selectedPeriod?.key === row.key;
 
                       return (
@@ -1332,37 +1960,68 @@ export default function SalesPage() {
                           <td className="py-2 px-4 text-right font-semibold text-emerald-400 font-mono">
                             {currencyFull(row.netRevenue)}
                           </td>
+                          <td className="py-2 px-4 text-right font-mono whitespace-nowrap">
+                            {visibleNetRevenueTotal > 0 ? (
+                              <div className="flex items-center justify-end gap-1.5">
+                                <div className="hidden md:block w-10 h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                                  <div
+                                    className="h-full rounded-full bg-indigo-400"
+                                    style={{
+                                      width: `${Math.min(100, Math.max(2, (row.netRevenue / visibleNetRevenueTotal) * 100))}%`,
+                                    }}
+                                  />
+                                </div>
+                                <span className="text-slate-300 text-[11px]">
+                                  {((row.netRevenue / visibleNetRevenueTotal) * 100).toFixed(1)}%
+                                </span>
+                              </div>
+                            ) : (
+                              <span className="text-slate-600">—</span>
+                            )}
+                          </td>
                           {compareYoY && (
                             <td className="py-2 px-4 text-right font-medium text-slate-400 font-mono">
-                              {currencyFull(row.prevYearNetRevenue ?? row.prevYearRevenue ?? 0)}
+                              {currencyFull(prevNetRevRow)}
                             </td>
                           )}
                           {compareYoY && (
-                            <td className="py-2 px-4 text-right">
-                              {hasGrowth ? (
-                                <span
-                                  className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded font-semibold text-[11px] ${
-                                    isPositive
-                                      ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
-                                      : isNegative
-                                      ? "bg-rose-500/10 text-rose-400 border border-rose-500/20"
-                                      : "bg-slate-800 text-slate-400"
-                                  }`}
-                                >
-                                  {isPositive ? "▲ +" : isNegative ? "▼ " : ""}
-                                  {growth.toFixed(1)}%
-                                </span>
-                              ) : (
-                                <span className="text-slate-500 text-[11px]">-</span>
-                              )}
+                            <td className="py-2 px-4 text-right whitespace-nowrap">
+                              <div className="flex flex-col items-end gap-0.5">
+                                <DeltaBadge pct={growth} compact />
+                                {prevNetRevRow > 0 && (
+                                  <span
+                                    className={`text-[10px] font-mono ${
+                                      revDiffRow > 0 ? "text-emerald-400/90" : revDiffRow < 0 ? "text-rose-400/90" : "text-slate-500"
+                                    }`}
+                                  >
+                                    {signedEur(revDiffRow)}
+                                  </span>
+                                )}
+                              </div>
                             </td>
                           )}
-                          <td className="py-2 px-4 text-right text-slate-300 font-medium">
+                          <td className="py-2 px-4 text-right text-slate-300 font-medium font-mono">
                             {number(row.netUnits)}
                           </td>
                           {compareYoY && (
-                            <td className="py-2 px-4 text-right text-slate-500">
-                              {number(row.prevYearNetUnits ?? row.prevYearUnits ?? 0)}
+                            <td className="py-2 px-4 text-right text-slate-500 font-mono">
+                              {number(prevNetUnitsRow)}
+                            </td>
+                          )}
+                          {compareYoY && (
+                            <td className="py-2 px-4 text-right whitespace-nowrap">
+                              <div className="flex flex-col items-end gap-0.5">
+                                <DeltaBadge pct={unitsGrowth} compact />
+                                {prevNetUnitsRow > 0 && (
+                                  <span
+                                    className={`text-[10px] font-mono ${
+                                      unitsDiffRow > 0 ? "text-emerald-400/90" : unitsDiffRow < 0 ? "text-rose-400/90" : "text-slate-500"
+                                    }`}
+                                  >
+                                    {signedInt(unitsDiffRow)} uds
+                                  </span>
+                                )}
+                              </div>
                             </td>
                           )}
                           <td className="py-2 px-4 text-center">
@@ -1375,7 +2034,7 @@ export default function SalesPage() {
                               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-medium transition-colors ${
                                 isSelected
                                   ? "bg-indigo-600 text-white shadow-sm"
-                                  : "bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white"
+                                  : "bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-slate-50"
                               }`}
                             >
                               <span>{isSelected ? "Ocultar ▲" : "Ver detalle ▼"}</span>
@@ -1390,179 +2049,36 @@ export default function SalesPage() {
             </div>
           </div>
 
-          {/* Daily Breakdown by Channel (Amazon / PrestaShop / Cdiscount) */}
-          {channelDaily.rows.length > 0 && (
-            <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-6 shadow-sm">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-300 flex items-center gap-2">
-                    <span>Desglose Diario de Pedidos por Canal</span>
-                    <span className="text-[11px] px-2 py-0.5 rounded font-mono bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                      Día a Día
-                    </span>
-                  </h2>
-                  <p className="mt-0.5 text-xs text-slate-400">
-                    Pedidos diarios por canal — {channelDaily.channels.map((def) => def.label).join(" · ")} en euros y unidades (periodo {period}).
-                  </p>
-                </div>
-                <div className="inline-flex rounded-lg border border-slate-800 bg-slate-950 p-1 text-xs">
-                  <button
-                    type="button"
-                    onClick={() => setChannelDailyMetric("revenue")}
-                    className={`rounded-md px-2.5 py-1 transition-colors font-medium ${
-                      channelDailyMetric === "revenue" ? "bg-indigo-600 text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
-                    }`}
-                  >
-                    Euros (€)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setChannelDailyMetric("units")}
-                    className={`rounded-md px-2.5 py-1 transition-colors font-medium ${
-                      channelDailyMetric === "units" ? "bg-indigo-600 text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
-                    }`}
-                  >
-                    Unidades
-                  </button>
-                </div>
-              </div>
-
-              <div className="mt-6 h-64 sm:h-72">
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart
-                    data={channelDaily.rows}
-                    margin={{ top: 8, right: 8, left: 8, bottom: 0 }}
-                  >
-                    <CartesianGrid vertical={false} stroke="#1e293b" />
-                    <XAxis
-                      dataKey="date"
-                      tick={{ fill: "#64748b", fontSize: 11 }}
-                      axisLine={{ stroke: "#1e293b" }}
-                      tickLine={false}
-                      tickFormatter={(value: string) => shortDate(value)}
-                      interval={Math.max(0, Math.ceil(channelDaily.rows.length / 15) - 1)}
-                    />
-                    <YAxis
-                      tick={{ fill: "#64748b", fontSize: 11 }}
-                      axisLine={false}
-                      tickLine={false}
-                      tickFormatter={(value: number) => (channelDailyMetric === "revenue" ? currency(value) : number(value))}
-                      width={64}
-                    />
-                    <Tooltip
-                      content={
-                        <ChannelDailyTooltip defs={channelDaily.channels} metric={channelDailyMetric} />
-                      }
-                      cursor={{ fill: "rgba(99,102,241,0.08)" }}
-                    />
-                    <Legend
-                      verticalAlign="top"
-                      align="right"
-                      wrapperStyle={{ paddingBottom: 12, fontSize: 11 }}
-                    />
-                    {channelDaily.channels.map((def) => (
-                      <Line
-                        key={def.field}
-                        type="monotone"
-                        dataKey={`${def.field}${channelDailyMetric === "revenue" ? "Revenue" : "Units"}`}
-                        name={def.label}
-                        stroke={def.color}
-                        strokeWidth={2}
-                        dot={false}
-                        activeDot={{ r: 5, stroke: def.color }}
-                        connectNulls
-                      />
-                    ))}
-                  </LineChart>
-                </ResponsiveContainer>
-              </div>
-
-              <div className="mt-6 border-t border-slate-800/80 pt-4">
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
-                    Tabla Diaria por Canal ({channelDaily.rows.length} días)
-                  </h3>
-                  <span className="text-[11px] text-slate-500">Facturación bruta (€) y unidades vendidas por canal y día</span>
-                </div>
-                <div className="overflow-x-auto overflow-y-auto max-h-80 rounded-lg border border-slate-800 bg-slate-950/40">
-                  <table className="w-full text-left text-xs">
-                    <thead className="sticky top-0 bg-slate-950 text-slate-400 font-semibold uppercase tracking-wider border-b border-slate-800 z-10">
-                      <tr>
-                        <th className="py-2.5 px-4">Fecha</th>
-                        {channelDaily.channels.map((def) => (
-                          <Fragment key={def.field}>
-                            <th className="py-2.5 px-4 text-right" colSpan={2}>
-                              <span className="inline-flex items-center gap-1.5">
-                                <span className="w-2 h-2 rounded-full inline-block" style={{ backgroundColor: def.color }} />
-                                {def.label}
-                              </span>
-                            </th>
-                          </Fragment>
-                        ))}
-                        <th className="py-2.5 px-4 text-right" colSpan={2}>Total</th>
-                      </tr>
-                      <tr className="text-[10px] text-slate-500 border-b border-slate-800/60">
-                        <th className="py-1.5 px-4"></th>
-                        {channelDaily.channels.map((def) => (
-                          <Fragment key={def.field}>
-                            <th className="py-1.5 px-3 text-right font-normal">{channelDailyMetric === "revenue" ? "€" : "Uds"}</th>
-                            <th className="py-1.5 px-3 text-right font-normal">{channelDailyMetric === "revenue" ? "Uds" : "€"}</th>
-                          </Fragment>
-                        ))}
-                        <th className="py-1.5 px-3 text-right font-normal">{channelDailyMetric === "revenue" ? "€" : "Uds"}</th>
-                        <th className="py-1.5 px-3 text-right font-normal">{channelDailyMetric === "revenue" ? "Uds" : "€"}</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-800/60">
-                      {[...channelDaily.rows].reverse().map((row) => (
-                        <tr key={row.date} className="hover:bg-slate-800/30 transition-colors">
-                          <td className="py-2 px-4 font-medium text-slate-200">{fullDisplayDate(row.date)}</td>
-                          {channelDaily.channels.map((def) => (
-                            <Fragment key={def.field}>
-                              <td className="py-2 px-3 text-right font-mono text-slate-400">
-                                {channelDailyMetric === "revenue"
-                                  ? currencyFull(Number(row[`${def.field}Revenue`] ?? 0))
-                                  : number(Number(row[`${def.field}Units`] ?? 0))}
-                              </td>
-                              <td className="py-2 px-3 text-right font-mono text-slate-500">
-                                {channelDailyMetric === "revenue"
-                                  ? number(Number(row[`${def.field}Units`] ?? 0))
-                                  : currencyFull(Number(row[`${def.field}Revenue`] ?? 0))}
-                              </td>
-                            </Fragment>
-                          ))}
-                          <td className="py-2 px-3 text-right font-mono font-semibold text-emerald-400">
-                            {channelDailyMetric === "revenue" ? currencyFull(row.totalRevenue ?? 0) : number(row.totalUnits ?? 0)}
-                          </td>
-                          <td className="py-2 px-3 text-right font-mono text-slate-500">
-                            {channelDailyMetric === "revenue" ? number(row.totalUnits ?? 0) : currencyFull(row.totalRevenue ?? 0)}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          )}
-
           {/* Channels & Logistics Grid */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <SectionCard title="Ventas por marketplace / canal">
+            <SectionCard title="Ventas por marketplace / canal" subtitle="Comparativa 2026 vs 2025 en facturación neta y unidades">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead className="border-b border-slate-800 text-slate-400 uppercase font-semibold">
                     <tr>
                       <th className="py-2">Canal / Marketplace</th>
-                      <th className="py-2 text-right">Fact. Bruta</th>
-                      <th className="py-2 text-right">Devoluciones</th>
-                      <th className="py-2 text-right">Fact. Neta</th>
+                      <th className="py-2 text-right">Fact. Neta 2026</th>
+                      <th className="py-2 text-right">Peso %</th>
+                      <th className="py-2 text-right">Fact. Neta 2025</th>
+                      <th className="py-2 text-right">Var. %</th>
+                      <th className="py-2 text-right">Uds Netas (YoY)</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-800/60">
                     {summary.byChannel.map((row) => {
                       const chReturned = row.returnedRevenue || 0;
                       const chNet = row.netRevenue ?? (row.revenue - chReturned);
+                      const chWeightPct = netRevenue > 0 ? (chNet / netRevenue) * 100 : 0;
+                      const chSummary = report?.summaries[row.channel];
+                      const chPrevNet = chSummary
+                        ? (chSummary.prevYearNetRevenue ?? ((chSummary.prevYearTotalRevenue ?? 0) - (chSummary.prevYearReturnedRevenue || 0)))
+                        : 0;
+                      const chRevPct = chSummary?.revenueGrowthYoY ?? calcPctChange(chNet, chPrevNet);
+                      const chNetUnits = chSummary ? (chSummary.netUnits ?? (chSummary.totalUnits - (chSummary.returnedUnits || 0))) : null;
+                      const chPrevUnits = chSummary
+                        ? (chSummary.prevYearNetUnits ?? ((chSummary.prevYearTotalUnits ?? 0) - (chSummary.prevYearReturnedUnits || 0)))
+                        : 0;
+                      const chUnitsPct = chNetUnits !== null ? (chSummary?.unitsGrowthYoY ?? calcPctChange(chNetUnits, chPrevUnits)) : null;
 
                       return (
                         <tr
@@ -1571,18 +2087,37 @@ export default function SalesPage() {
                           className="hover:bg-slate-800/50 cursor-pointer transition-colors"
                         >
                           <td className="py-2 font-medium text-slate-300 flex items-center gap-2">
-                            <span className={`w-2 h-2 rounded-full ${row.channel === 'PrestaShop' ? 'bg-emerald-400' : row.channel === 'Cdiscount' ? 'bg-rose-400' : 'bg-amber-400'}`} />
+                            <span className={`w-2 h-2 rounded-full ${row.channel === "PrestaShop" ? "bg-emerald-400" : row.channel === "Cdiscount" ? "bg-rose-400" : "bg-amber-400"}`} />
                             {channelLabel(row.channel)}
                           </td>
-                          <td className="py-2 text-right font-mono text-slate-400">{currencyFull(row.revenue)}</td>
+                          <td className="py-2 text-right font-mono font-semibold text-emerald-400">{currencyFull(chNet)}</td>
+                          <td className="py-2 text-right font-mono whitespace-nowrap">
+                            <div className="flex items-center justify-end gap-1.5">
+                              <div className="hidden sm:block w-12 h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                                <div
+                                  className="h-full rounded-full bg-indigo-400"
+                                  style={{ width: `${Math.min(100, Math.max(2, chWeightPct))}%` }}
+                                />
+                              </div>
+                              <span className="text-slate-200 font-semibold">{chWeightPct.toFixed(1)}%</span>
+                            </div>
+                          </td>
+                          <td className="py-2 text-right font-mono text-slate-400">
+                            {chPrevNet > 0 ? currencyFull(chPrevNet) : "—"}
+                          </td>
+                          <td className="py-2 text-right">
+                            <DeltaBadge pct={chRevPct} compact />
+                          </td>
                           <td className="py-2 text-right font-mono">
-                            {chReturned > 0 ? (
-                              <span className="text-rose-400">-{currencyFull(chReturned)}</span>
+                            {chNetUnits !== null ? (
+                              <span className="inline-flex items-center gap-1.5">
+                                <span className="text-blue-300 font-semibold">{number(chNetUnits)}</span>
+                                <DeltaBadge pct={chUnitsPct} compact />
+                              </span>
                             ) : (
-                              <span className="text-slate-600">-</span>
+                              <span className="text-slate-600">—</span>
                             )}
                           </td>
-                          <td className="py-2 text-right font-mono font-semibold text-emerald-400">{currencyFull(chNet)}</td>
                         </tr>
                       );
                     })}
@@ -1596,25 +2131,40 @@ export default function SalesPage() {
               subtitle="Unidades acumuladas vendidas y despachadas según el canal logístico en este periodo (no es el stock actual de almacén)"
             >
               <ul className="divide-y divide-slate-800/80">
-                {summary.byFulfillment.map((row) => (
-                  <li key={row.channel} className="flex justify-between py-2.5 text-sm">
-                    <div className="flex flex-col">
-                      <span className="font-medium text-slate-300">
-                        {row.channel.toLowerCase().includes("amazon") || row.channel.toLowerCase().includes("afn")
-                          ? "FBA (Enviado por almacenes de Amazon)"
-                          : "FBM (Enviado por Vendedor / Almacén propio)"}
-                      </span>
-                      <span className="text-[11px] text-slate-500">
-                        {row.channel.toLowerCase().includes("amazon") || row.channel.toLowerCase().includes("afn")
-                          ? "Ventas gestionadas vía Prime / logística Amazon"
-                          : "Ventas gestionadas con stock de proveedor / propio"}
-                      </span>
-                    </div>
-                    <div className="text-right">
-                      <span className="font-semibold text-blue-400 font-mono">{number(row.units)} uds vendidas</span>
-                    </div>
-                  </li>
-                ))}
+                {summary.byFulfillment.map((row) => {
+                  const pctUnits = totalFulfillmentUnits > 0 ? (row.units / totalFulfillmentUnits) * 100 : 0;
+                  const isFba = row.channel.toLowerCase().includes("amazon") || row.channel.toLowerCase().includes("afn");
+                  return (
+                    <li key={row.channel} className="py-3 text-sm space-y-2">
+                      <div className="flex justify-between gap-3">
+                        <div className="flex flex-col">
+                          <span className="font-medium text-slate-300">
+                            {isFba
+                              ? "FBA (Enviado por almacenes de Amazon)"
+                              : "FBM (Enviado por Vendedor / Almacén propio)"}
+                          </span>
+                          <span className="text-[11px] text-slate-500">
+                            {isFba
+                              ? "Ventas gestionadas vía Prime / logística Amazon"
+                              : "Ventas gestionadas con stock de proveedor / propio"}
+                          </span>
+                        </div>
+                        <div className="text-right shrink-0">
+                          <div className="font-semibold text-blue-400 font-mono">{number(row.units)} uds</div>
+                          <div className="text-xs font-mono font-semibold text-slate-300">
+                            {pctUnits.toFixed(1)}% del total
+                          </div>
+                        </div>
+                      </div>
+                      <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+                        <div
+                          className={`h-full rounded-full ${isFba ? "bg-amber-400" : "bg-blue-400"}`}
+                          style={{ width: `${Math.min(100, Math.max(0, pctUnits))}%` }}
+                        />
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
             </SectionCard>
           </div>
@@ -1683,7 +2233,10 @@ export default function SalesPage() {
 
           {/* Top 10 Productos Más Vendidos Section */}
           {summary.topProducts && summary.topProducts.length > 0 && (
-            <SectionCard title="Top 10 productos más vendidos" subtitle="Por facturación en el periodo seleccionado (incluye devoluciones y facturación neta)">
+            <SectionCard
+              title="Top 10 productos más vendidos"
+              subtitle={`Por facturación en el periodo seleccionado · El Top 10 representa el ${topProductsNetSharePct.toFixed(1)}% de la facturación neta total`}
+            >
               <div className="overflow-x-auto rounded-lg border border-slate-800">
                 <table className="w-full text-left text-xs sm:text-sm">
                   <thead className="border-b border-slate-800 bg-slate-950/80 text-slate-400 uppercase font-semibold">
@@ -1695,6 +2248,7 @@ export default function SalesPage() {
                       <th className="py-2.5 px-4 font-medium text-right">Fact. Bruta</th>
                       <th className="py-2.5 px-4 font-medium text-right">Devoluciones</th>
                       <th className="py-2.5 px-4 font-medium text-right">Fact. Neta</th>
+                      <th className="py-2.5 px-4 font-medium text-right">Peso Fact. %</th>
                       <th className="py-2.5 px-4 font-medium text-center">Tasa Dev.</th>
                     </tr>
                   </thead>
@@ -1706,6 +2260,7 @@ export default function SalesPage() {
                       const pNetUnits = p.netUnits ?? (p.units - pReturnedUnits);
                       const pReturnedRev = p.returnedRevenue || 0;
                       const pNetRev = p.netRevenue ?? (p.revenue - pReturnedRev);
+                      const pWeightPct = netRevenue > 0 ? (pNetRev / netRevenue) * 100 : 0;
                       const pRate = p.returnRatePct ?? (p.units > 0 ? (pReturnedUnits / p.units) * 100 : 0);
 
                       return (
@@ -1746,6 +2301,19 @@ export default function SalesPage() {
                           </td>
                           <td className="py-2.5 px-4 text-right font-semibold text-emerald-400 font-mono">
                             {currencyFull(pNetRev)}
+                          </td>
+                          <td className="py-2.5 px-4 text-right font-mono whitespace-nowrap">
+                            <div className="flex items-center justify-end gap-1.5">
+                              <div className="hidden sm:block w-10 h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                                <div
+                                  className="h-full rounded-full bg-indigo-400"
+                                  style={{ width: `${Math.min(100, Math.max(2, pWeightPct * 3))}%` }}
+                                />
+                              </div>
+                              <span className="text-slate-200 font-semibold text-xs">
+                                {pWeightPct.toFixed(1)}%
+                              </span>
+                            </div>
                           </td>
                           <td className="py-2.5 px-4 text-center">
                             {pReturnedUnits > 0 ? (

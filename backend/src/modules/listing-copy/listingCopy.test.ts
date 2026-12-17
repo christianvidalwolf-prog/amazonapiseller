@@ -29,19 +29,22 @@ const m = (over: Partial<SearchQueryMetrics>): SearchQueryMetrics => ({
 const bullets = ["Material natural de mimbre trenzado a mano", "Medidas 30 x 20 cm", "Ideal para regalo"];
 
 describe("listing copy agent", () => {
-  it("accepts a clean proposal and rejects promo words, prices, missing brand and long titles", () => {
+  it("accepts a clean proposal and rejects promo words, prices, missing brand, blocked brands and long titles", () => {
     expect(checkCopy("ROCKING GIFTS Cesta de mimbre natural 30 cm", bullets)).toEqual([]);
     expect(checkCopy("Cesta de mimbre", bullets).join()).toMatch(/empezar por/);
     expect(checkCopy("ROCKING GIFTS Cesta oferta", bullets).join()).toMatch(/oferta/);
+    expect(checkCopy("ROCKING GIFTS Croissant estilo jellycat", bullets).join()).toMatch(/marca de terceros prohibida: jellycat/);
     expect(checkCopy("ROCKING GIFTS Cesta", ["Solo 9,99 €", ...bullets]).join()).toMatch(/precio/);
     expect(checkCopy(`ROCKING GIFTS ${"x".repeat(200)}`, bullets).join()).toMatch(/caracteres/);
   });
 
-  it("picks a brand ASIN whose converting search is missing from the copy, and skips cooldowns", () => {
-    const rows = [m({}), m({ periodStart: "2026-10-08" })];
+  it("picks a brand ASIN whose converting search is missing from the copy, skips third-party brands and cooldowns", () => {
+    const rows = [m({}), m({ periodStart: "2026-10-08" }), m({ queryText: "jellycat croissant" })];
     const copy = new Map([["B0CESTA001", "ROCKING GIFTS Cesto natural"]]);
     const now = new Date("2026-11-15");
-    expect(pickCandidates(rows, new Set(["B0CESTA001"]), copy, { experiments: [] }, now, 3).map((c) => c.asin)).toEqual(["B0CESTA001"]);
+    const picked = pickCandidates(rows, new Set(["B0CESTA001"]), copy, { experiments: [] }, now, 3);
+    expect(picked.map((c) => c.asin)).toEqual(["B0CESTA001"]);
+    expect(picked[0].terms.map((t) => t.term)).toEqual(["cesta mimbre"]);
     const recent = { asin: "B0CESTA001", appliedAt: "2026-11-01T00:00:00Z", status: "kept" } as Experiment;
     expect(pickCandidates(rows, new Set(["B0CESTA001"]), copy, { experiments: [recent] }, now, 3)).toEqual([]);
     expect(pickCandidates(rows, new Set(), copy, { experiments: [] }, now, 3)).toEqual([]);

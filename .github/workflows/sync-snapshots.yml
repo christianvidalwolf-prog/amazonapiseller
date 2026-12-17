@@ -12,6 +12,7 @@ on:
       - 'backend/src/modules/pricing/**'
       - 'backend/src/modules/sales/**'
       - 'backend/src/modules/finance/**'
+      - 'backend/src/modules/fba-shipments/**'
       - 'frontend/app/api/pricing/**'
       - 'frontend/app/api/bsr/**'
       - 'frontend/app/dashboard/bsr/**'
@@ -20,6 +21,8 @@ on:
       - 'frontend/components/sales/**'
       - 'frontend/app/api/finance/**'
       - 'frontend/app/dashboard/reimbursements/**'
+      - 'frontend/app/api/fba-shipments/**'
+      - 'frontend/app/dashboard/fba-shipments/**'
   schedule:
     # 4 ejecuciones repartidas por la noche (hora España) en vez de una sola
     # ráfaga, para no agotar de golpe los lotes/límites de tasa de Amazon.
@@ -28,7 +31,12 @@ on:
     # horario de verano (CEST, UTC+2); en horario de invierno (CET, UTC+1)
     # se adelantan una hora (0, 2, 4, 6 de la madrugada).
     - cron: "0 23,1,3,5 * * *"
-  workflow_dispatch: {}       # botón "Run workflow" manual
+  workflow_dispatch:          # botón "Run workflow" manual
+    inputs:
+      sales_days:
+        description: "Días de ventas/devoluciones a re-sincronizar (más para rellenar huecos)"
+        required: false
+        default: "15"
 
 concurrency:
   group: sync-snapshots
@@ -40,7 +48,7 @@ jobs:
     timeout-minutes: 240
     env:
       # Publish new BSR/order/sales/finance payloads immediately when their code reaches production.
-      ONLY: ${{ github.event_name == 'push' && 'bsr,sales,pricing,finance' || '' }}
+      ONLY: ${{ github.event_name == 'push' && 'bsr,sales,pricing,finance,fba-shipments' || '' }}
       # SP-API (secretos del repo: Settings → Secrets and variables → Actions)
       LWA_CLIENT_ID: ${{ secrets.LWA_CLIENT_ID }}
       LWA_CLIENT_SECRET: ${{ secrets.LWA_CLIENT_SECRET }}
@@ -130,7 +138,7 @@ jobs:
       - name: Sync incremental (inventario + ventas + devoluciones recientes)
         if: github.event_name != 'push'
         run: |
-          DAYS=15
+          DAYS="${{ github.event.inputs.sales_days || 15 }}"
           if [ "${BOOTSTRAPPED:-0}" = "1" ]; then DAYS=120; fi
           python sync_recent_data.py --mode all --days "$DAYS"
 
@@ -202,6 +210,9 @@ jobs:
         working-directory: backend
         env:
           FBA_REPLICATION_APPLY: ${{ vars.FBA_REPLICATION_APPLY }}
+          # Crea también la oferta en DE/FR/IT cuando el FBA de ES es DISCOVERABLE (sin stock o suprimido),
+          # para que el catálogo tenga el mismo estado en los cuatro países. "0" lo desactiva.
+          FBA_REPLICATION_CREATE_DISCOVERABLE: ${{ vars.FBA_REPLICATION_CREATE_DISCOVERABLE || '1' }}
         run: npm run replicate:fba
 
       # Regla FBM ≥ FBA × 1,05 en ES/DE/FR/IT (backend/scripts/lib/fbm-floor.ts): sube los FBM que estén

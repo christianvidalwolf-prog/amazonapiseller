@@ -20,6 +20,13 @@ import { createSupabaseSearchQueryMetricsRepository } from "./modules/brand-anal
 import { BsrController } from "./modules/bsr/bsr.controller";
 import { buildBsrRouter } from "./modules/bsr/bsr.routes";
 import { BsrService } from "./modules/bsr/bsr.service";
+import { FbaShipmentsController } from "./modules/fba-shipments/fbaShipments.controller";
+import { buildFbaShipmentsRouter } from "./modules/fba-shipments/fbaShipments.routes";
+import { FbaShipmentsService } from "./modules/fba-shipments/fbaShipments.service";
+import {
+  createFileFbaShipmentClaimsStore,
+  createSupabaseFbaShipmentClaimsStore,
+} from "./modules/fba-shipments/fbaShipments.store";
 import { FinanceController } from "./modules/finance/finance.controller";
 import { buildFinanceRouter } from "./modules/finance/finance.routes";
 import { FinanceService } from "./modules/finance/finance.service";
@@ -71,6 +78,14 @@ export function buildApp(): Express {
   const inventoryService = new InventoryService(spApiClient, env.marketplaceIds, env.sellerId);
   const inventoryController = new InventoryController(inventoryService);
   app.use("/api/inventory", buildInventoryRouter(inventoryController));
+
+  const fbaClaimsStore =
+    env.supabase.url && env.supabase.serviceRoleKey
+      ? createSupabaseFbaShipmentClaimsStore(env.supabase.url, env.supabase.serviceRoleKey)
+      : createFileFbaShipmentClaimsStore(path.resolve(process.cwd(), "data/fba-shipments-claims.json"));
+  const fbaShipmentsService = new FbaShipmentsService(spApiClient, env.marketplaceIds, fbaClaimsStore);
+  const fbaShipmentsController = new FbaShipmentsController(fbaShipmentsService);
+  app.use("/api/fba-shipments", buildFbaShipmentsRouter(fbaShipmentsController));
 
   const salesService = new SalesService(spApiClient, env.marketplaceIds);
   const salesController = new SalesController(salesService);

@@ -71,7 +71,10 @@ export function parseCsv(text: string, delimiter = ";"): string[][] {
 
 export interface EsFbaListing { sku: string; asin: string; status: string }
 
-/** Listings FBA (AMAZON_EU) de catalogo_completo.csv, excluidos los Incomplete. */
+/**
+ * Listings FBA (AMAZON_EU) de catalogo_completo.csv, excluidos los Incomplete y las ofertas
+ * amzn.gr.* de Amazon Segunda Mano (Warehouse), que crea Amazon y no se replican.
+ */
 export function esFbaListingsFromCatalog(csvText: string): EsFbaListing[] {
   const delimiter = csvText.split(/\r?\n/, 1)[0]?.includes("\t") ? "\t" : ";";
   // Los reports tabulares de Amazon pueden contener saltos de línea sin entrecomillar
@@ -88,7 +91,7 @@ export function esFbaListingsFromCatalog(csvText: string): EsFbaListing[] {
   const sku = idx("seller-sku"), asin = idx("asin1"), channel = idx("fulfillment-channel"), status = idx("status");
   if ([sku, asin, channel, status].includes(-1)) throw new Error("catalogo_completo.csv sin las columnas esperadas");
   return rows
-    .filter((r) => r[channel] === "AMAZON_EU" && r[status] !== "Incomplete" && r[sku])
+    .filter((r) => r[channel] === "AMAZON_EU" && r[status] !== "Incomplete" && r[sku] && !r[sku].startsWith("amzn.gr."))
     .map((r) => ({ sku: r[sku], asin: r[asin], status: r[status] }));
 }
 

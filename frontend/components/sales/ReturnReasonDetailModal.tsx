@@ -170,7 +170,7 @@ export function ReturnReasonDetailModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white text-xs font-medium transition-colors flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-slate-50 text-xs font-medium transition-colors flex items-center gap-1.5"
             >
               <span>✕</span> Cerrar
             </button>

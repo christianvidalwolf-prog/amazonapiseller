@@ -3,6 +3,8 @@ import type { SpApiClient } from "../client";
 export interface InventorySummary {
   sellerSku: string;
   asin: string;
+  fnSku?: string;
+  productName?: string;
   condition: string;
   inventoryDetails?: {
     fulfillableQuantity: number;

@@ -562,19 +562,13 @@ def build_feed_payload(seller_id: str, items: List[Dict[str, Any]], marketplace_
                         ]
                     }
                 ],
-                # Sin oferta registrada se envía una caducada, que anula las ofertas sueltas.
-                "discounted_price": [
-                    {
-                        "schedule": [
-                            {
-                                "start_at": sale["start"] if sale else "2026-01-01",
-                                "end_at": sale["end"] if sale else "2026-01-02",
-                                "value_with_tax": float(sale["price"]) if sale else p,
-                            }
-                        ]
-                    }
-                ],
             }
+            if sale is not None:
+                offer["discounted_price"] = [{"schedule": [{
+                    "start_at": sale["start"],
+                    "end_at": sale["end"],
+                    "value_with_tax": float(sale["price"]),
+                }]}]
 
             attributes["purchasable_offer"] = [offer]
 

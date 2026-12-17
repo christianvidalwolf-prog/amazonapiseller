@@ -1,4 +1,5 @@
 import type { SearchTermReportRow } from "../../ads/reportTypes";
+import { blockedBrandIn } from "./blockedBrands";
 
 /**
  * Embudo de cosecha Auto → Frase → Exacta (spec advertising §15, Fase B).
@@ -101,7 +102,7 @@ export function planFunnel(
 
   const out: Promotion[] = [];
   for (const [term, t] of byTerm) {
-    if (blocked.has(term) || t.sales <= 0) continue;
+    if (blocked.has(term) || blockedBrandIn(term) || t.sales <= 0) continue;
     const acos = (t.spend / t.sales) * 100;
     const autoAcos = t.autoSales > 0 ? (t.autoSpend / t.autoSales) * 100 : Infinity;
     const cpc = t.clicks > 0 ? t.spend / t.clicks : 0;

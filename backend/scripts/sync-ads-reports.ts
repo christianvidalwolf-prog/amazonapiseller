@@ -34,6 +34,7 @@ import { syncAdsReports } from "../src/modules/advertising/adsReports.sync";
 import { PricingService } from "../src/modules/pricing/pricing.service";
 import { SalesService } from "../src/modules/sales/sales.service";
 import { SpApiClient } from "../src/spapi/client";
+import { sleep } from "../src/spapi/rateLimiter";
 
 const COUNTRIES = (process.env.ADS_SYNC_COUNTRIES ?? "ES,DE,FR,IT").split(",").map((c) => c.trim().toUpperCase()).filter(Boolean);
 const STEPS = new Set((process.env.ADS_SYNC_STEPS ?? "reports,margins,context").split(",").map((s) => s.trim()));
@@ -93,9 +94,30 @@ async function syncContext(store: AdsReportStore, profile: AdsProfile, units30: 
   console.log(`ok   ${profile.countryCode} contexto stock/Buy Box (${snapshot.items.length} SKUs, ${flagged} con alerta, ${buyBoxErrors} Buy Box sin respuesta)`);
 }
 
+const COVERAGE_RETRY_ATTEMPTS = 3;
+const COVERAGE_RETRY_WAIT_MS = 65_000;
+const COVERAGE_COUNTRY_GAP_MS = 15_000;
+
+function isQuotaExceeded(err: unknown): boolean {
+  const msg = err instanceof Error ? err.message : String(err);
+  const status = typeof err === "object" && err !== null && "statusCode" in err ? (err as { statusCode?: unknown }).statusCode : undefined;
+  return status === 429 || /QuotaExceeded/i.test(msg);
+}
+
 /** Organic sellers of the marketplace (Sales & Traffic 30 d) with their active SKUs. */
-async function syncCoverage(store: AdsReportStore, profile: AdsProfile): Promise<void> {
-  const input = await collectCoverageInput(new SpApiClient({ credentials: env.spApi }), profile.accountInfo.marketplaceStringId);
+async function syncCoverage(store: AdsReportStore, profile: AdsProfile, spClient: SpApiClient): Promise<void> {
+  let input: Awaited<ReturnType<typeof collectCoverageInput>> | undefined;
+  for (let attempt = 1; attempt <= COVERAGE_RETRY_ATTEMPTS; attempt++) {
+    try {
+      input = await collectCoverageInput(spClient, profile.accountInfo.marketplaceStringId);
+      break;
+    } catch (err) {
+      if (!isQuotaExceeded(err) || attempt === COVERAGE_RETRY_ATTEMPTS) throw err;
+      console.log(`wait ${profile.countryCode} cobertura (intento ${attempt}/${COVERAGE_RETRY_ATTEMPTS}): cuota SP-API, reintentando en ${COVERAGE_RETRY_WAIT_MS / 1000}s`);
+      await sleep(COVERAGE_RETRY_WAIT_MS);
+    }
+  }
+  if (!input) return;
   await store.writeSnapshot(adsCoverageKey(String(profile.profileId)), input);
   console.log(`ok   ${profile.countryCode} cobertura: ${input.asins.length} ASINs con venta orgánica (${input.window.start} → ${input.window.end})`);
 }
@@ -125,10 +147,14 @@ async function main(): Promise<void> {
     for (const p of profiles) await syncContext(store, p, units30, units90);
   }
   if (STEPS.has("coverage")) {
-    // One marketplace at a time: Sales & Traffic createReport has a small per-seller quota.
-    for (const p of profiles) {
+    // One shared SpApiClient preserves the createReport rate limiter across marketplaces;
+    // a brief pause between countries avoids exhausting the Sales & Traffic burst quota.
+    const coverageClient = new SpApiClient({ credentials: env.spApi });
+    for (let i = 0; i < profiles.length; i++) {
+      const p = profiles[i];
+      if (i > 0) await sleep(COVERAGE_COUNTRY_GAP_MS);
       try {
-        await syncCoverage(store, p);
+        await syncCoverage(store, p, coverageClient);
       } catch (err) {
         console.log(`FAIL ${p.countryCode} cobertura: ${err instanceof Error ? err.message : err}`);
         process.exitCode = 1;

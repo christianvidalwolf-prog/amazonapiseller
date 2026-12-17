@@ -99,4 +99,7 @@ export const SP_API_RATE_LIMITS: Record<string, RateLimitConfig> = {
   "feeds.createFeed": { rate: 0.0083, burst: 10 },
   "feeds.createFeedDocument": { rate: 0.0167, burst: 15 },
   "feeds.getFeed": { rate: 2, burst: 15 },
+  "fulfillmentInbound.getShipments": { rate: 2, burst: 30 },
+  "fulfillmentInbound.getShipmentItems": { rate: 2, burst: 30 },
+  "fulfillmentInbound.getShipmentItemsByShipmentId": { rate: 2, burst: 30 },
 };

@@ -138,16 +138,13 @@ def sync_inventory():
 # ----------------------------------------------------------------------
 # 2. SINCRONIZACIÓN DE VENTAS (ÚLTIMOS 15 DÍAS CON UPSERT)
 # ----------------------------------------------------------------------
-def sync_sales(days_back=15):
-    log(f"Iniciando sincronización incremental de ventas (últimos {days_back} días)...")
-    token = get_access_token()
-    base_url = get_base_url()
+# Amazon serves GET_FLAT_FILE_ALL_ORDERS_DATA_BY_ORDER_DATE_GENERAL for at most
+# 30 days per request; longer ranges come back as an empty document.
+SALES_WINDOW_DAYS = 30
 
-    now = datetime.utcnow()
-    start_dt = now - timedelta(days=days_back)
-    start_time = start_dt.strftime("%Y-%m-%dT00:00:00Z")
-    end_time = now.strftime("%Y-%m-%dT%H:%M:%SZ")
 
+def fetch_sales_window(token, base_url, start_time, end_time):
+    """Returns the report rows for one window, or None if the report failed."""
     url_report = f"{base_url}/reports/2021-06-30/reports"
     payload = {
         "reportType": "GET_FLAT_FILE_ALL_ORDERS_DATA_BY_ORDER_DATE_GENERAL",
@@ -156,7 +153,6 @@ def sync_sales(days_back=15):
         "dataEndTime": end_time,
     }
 
-    # Solicitar reporte
     for _ in range(5):
         res = requests.post(
             url_report,
@@ -166,20 +162,19 @@ def sync_sales(days_back=15):
         if res.status_code == 202:
             break
         elif res.status_code == 429:
-            log("   Rate limit al solicitar reporte de ventas. Esperando 10s...")
-            time.sleep(10)
+            log("   Rate limit al solicitar reporte de ventas. Esperando 60s...")
+            time.sleep(60)
         else:
             log(f"Error al solicitar reporte de ventas ({res.status_code}): {res.text}")
-            return False
+            return None
     else:
-        return False
+        return None
 
     report_id = res.json().get("reportId")
-    log(f"   Reporte en cola (ID: {report_id}). Esperando generación...")
+    log(f"   Reporte {start_time[:10]} → {end_time[:10]} en cola (ID: {report_id}). Esperando generación...")
 
-    # Esperar hasta DONE
     doc_id = None
-    for attempt in range(40):
+    for _attempt in range(60):
         time.sleep(4)
         status_res = requests.get(
             f"{base_url}/reports/2021-06-30/reports/{report_id}",
@@ -194,32 +189,52 @@ def sync_sales(days_back=15):
             break
         elif status in ["FATAL", "CANCELLED"]:
             log(f"El reporte terminó con estado: {status}")
-            return False
+            return None
     else:
         log("Timeout esperando reporte de ventas de Amazon.")
-        return False
+        return None
 
-    # Descargar documento
     doc_res = requests.get(
         f"{base_url}/reports/2021-06-30/documents/{doc_id}",
         headers={"x-amz-access-token": token},
     )
     doc_data = doc_res.json()
-    download_url = doc_data.get("url")
-    is_compressed = doc_data.get("compressionAlgorithm") == "GZIP"
-
-    raw_data = requests.get(download_url).content
-    if is_compressed:
+    raw_data = requests.get(doc_data.get("url")).content
+    if doc_data.get("compressionAlgorithm") == "GZIP":
         raw_data = gzip.decompress(raw_data)
 
-    content_str = raw_data.decode("latin1", errors="replace")
-    lines = content_str.splitlines()
+    lines = raw_data.decode("latin1", errors="replace").splitlines()
     if len(lines) <= 1:
+        return []
+    return list(csv.DictReader(lines, delimiter="\t"))
+
+
+def sync_sales(days_back=15):
+    log(f"Iniciando sincronización incremental de ventas (últimos {days_back} días)...")
+    token = get_access_token()
+    base_url = get_base_url()
+
+    now = datetime.utcnow()
+    start_dt = (now - timedelta(days=days_back)).replace(hour=0, minute=0, second=0, microsecond=0)
+
+    new_rows = []
+    window_start = start_dt
+    while window_start < now:
+        window_end = min(window_start + timedelta(days=SALES_WINDOW_DAYS), now)
+        rows = fetch_sales_window(
+            token,
+            base_url,
+            window_start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            window_end.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        )
+        if rows is None:
+            return False
+        new_rows.extend(rows)
+        window_start = window_end
+
+    if not new_rows:
         log("Reporte sin registros nuevos.")
         return True
-
-    reader = csv.DictReader(lines, delimiter="\t")
-    new_rows = list(reader)
     log(f"   Líneas obtenidas en el periodo reciente: {len(new_rows)}")
 
     # Cargar ventas_2026.csv existentes y realizar Upsert

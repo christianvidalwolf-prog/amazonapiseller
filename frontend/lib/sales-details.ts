@@ -5,7 +5,7 @@ import type {
   PeriodSalesDetailResult,
 } from "@/components/sales/PeriodSalesDetail";
 
-/** Keep the detail endpoint's item-price revenue convention when filtering saved orders and returns. */
+/** Keep the detail endpoint's item price + shipping revenue convention when filtering saved orders and returns. */
 export function filterSalesDetails(
   sourceOrders: PeriodOrderDetail[],
   start: string,
@@ -49,7 +49,7 @@ export function filterSalesDetails(
 
   for (const order of orders) {
     for (const item of order.items) {
-      // Same definition as Sellerboard and the backend aggregate(): item price only.
+      // Same definition as Sellerboard and the backend aggregate(): item price + shipping (item.totalPrice).
       totalRevenue += item.totalPrice;
       totalUnits += item.quantity;
       const product = products.get(item.sku) ?? {

@@ -18,7 +18,7 @@
 
 main() {
   set -uo pipefail
-  export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
+  export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
   local task="${1:?Uso: scripts/run-from-main.sh <script del repo>}"
   local runner
   runner="$(cd "$(dirname "$0")/.." && pwd)"

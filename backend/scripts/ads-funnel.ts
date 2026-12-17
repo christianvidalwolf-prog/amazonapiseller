@@ -20,6 +20,7 @@ import type { AdContextSnapshot } from "../src/modules/advertising/adContext";
 import { adsContextKey, createFileAdsReportStore } from "../src/modules/advertising/adsReports.store";
 import { safeName } from "../src/modules/advertising/campaignPlan";
 import { addDays, appendEntry, type ChangeLogEntry, changelogKey } from "../src/modules/advertising/changelog";
+import { blockedBrandIn } from "../src/modules/advertising/blockedBrands";
 import { type Destination, levelOf, normalize, planFunnel, type Promotion } from "../src/modules/advertising/funnel";
 import type { Recommendation } from "../src/modules/brand-analytics/funnelInsights";
 import { PREFIX } from "./lib/ads-proposals";
@@ -203,7 +204,7 @@ async function runCountry(ads: AdsApiClient, store: ReturnType<typeof createFile
     if (rec.kind !== "scale" || !rec.to) continue;
     const term = normalize(rec.term);
     const to: Destination = rec.to;
-    if (blocked.has(term) || blocked.has(`${to}:${term}`) || taken.has(`${to}:${term}`) || live[to].has(term) || live.exact.has(term)) continue;
+    if (blocked.has(term) || blocked.has(`${to}:${term}`) || blockedBrandIn(term) || taken.has(`${to}:${term}`) || live[to].has(term) || live.exact.has(term)) continue;
     const adsRows = terms.filter((r) => normalize(String(r.searchTerm ?? "")) === term);
     const origins = [...new Map(adsRows.flatMap((r) => {
       const campaignName = names.get(String(r.campaignId)) ?? "";

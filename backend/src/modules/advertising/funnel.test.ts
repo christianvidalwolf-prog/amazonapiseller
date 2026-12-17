@@ -45,5 +45,6 @@ describe("funnel", () => {
     live.exact.add("salero cerámica");
     expect(planFunnel([row("A", "salero cerámica", 10, 2, 2, 30)], names, live)).toEqual([]);
     expect(planFunnel([row("A", "figura buda", 5, 1, 1, 10)], names, empty(), new Set(["figura buda"]))).toEqual([]);
+    expect(planFunnel([row("A", "jellycat croissant", 10, 3, 2, 50)], names, empty())).toEqual([]);
   });
 });
