@@ -28,6 +28,7 @@ for (const [cc, data] of Object.entries<any>(spec.countries ?? {})) {
 
   if (data.item_name) patches.push({ op: "replace", path: "/attributes/item_name", value: text(data.item_name) });
   if (data.color) patches.push({ op: "replace", path: "/attributes/color", value: text(data.color) });
+  if (data.material) patches.push({ op: "replace", path: "/attributes/material", value: text(data.material) });
   if (Array.isArray(data.bullet_point)) patches.push({ op: "replace", path: "/attributes/bullet_point", value: data.bullet_point.map((v: string) => ({ value: v, language_tag: lang, marketplace_id: mp.id })) });
   if (data.product_description) patches.push({ op: "replace", path: "/attributes/product_description", value: text(data.product_description) });
   if (Array.isArray(data.dims)) {
