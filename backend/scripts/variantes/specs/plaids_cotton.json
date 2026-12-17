@@ -1,0 +1,303 @@
+{
+  "parent": "PARENT-OTROS-OTROS_PLAID_ALGODÓN_CON",
+  "theme": "COLOR/SIZE",
+  "attribute": "color",
+  "children": [
+    {
+      "sku": "3107100DCI",
+      "value": "Beige cuadrícula",
+      "values": {
+        "ES": "Beige cuadrícula",
+        "DE": "Beige Karo",
+        "FR": "Beige à carreaux",
+        "IT": "Beige a quadri"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "fabric_type": {
+          "text": {
+            "ES": "100 % Algodón",
+            "DE": "100 % Baumwolle",
+            "FR": "100 % Coton",
+            "IT": "100 % Cotone"
+          }
+        }
+      }
+    },
+    {
+      "sku": "310713CLM",
+      "value": "Pack de 2, diseño A",
+      "values": {
+        "ES": "Pack de 2, diseño A",
+        "DE": "2er-Pack, Design A",
+        "FR": "Lot de 2, modèle A",
+        "IT": "Set da 2, modello A"
+      },
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "310722CLM",
+      "value": "Pack de 2, diseño B",
+      "values": {
+        "ES": "Pack de 2, diseño B",
+        "DE": "2er-Pack, Design B",
+        "FR": "Lot de 2, modèle B",
+        "IT": "Set da 2, modello B"
+      },
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "310723CLM",
+      "value": "Pack de 2, diseño C",
+      "values": {
+        "ES": "Pack de 2, diseño C",
+        "DE": "2er-Pack, Design C",
+        "FR": "Lot de 2, modèle C",
+        "IT": "Set da 2, modello C"
+      },
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "fabric_type": {
+          "text": {
+            "ES": "100 % Algodón",
+            "DE": "100 % Baumwolle",
+            "FR": "100 % Coton",
+            "IT": "100 % Cotone"
+          }
+        }
+      }
+    },
+    {
+      "sku": "310724CLM",
+      "value": "Pack de 2, diseño D",
+      "values": {
+        "ES": "Pack de 2, diseño D",
+        "DE": "2er-Pack, Design D",
+        "FR": "Lot de 2, modèle D",
+        "IT": "Set da 2, modello D"
+      },
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "310787DCIFBA",
+      "value": "Verde con flecos",
+      "values": {
+        "ES": "Verde con flecos",
+        "DE": "Grün mit Fransen",
+        "FR": "Vert à franges",
+        "IT": "Verde con frange"
+      },
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "310788DCI",
+      "value": "Beige con flecos",
+      "values": {
+        "ES": "Beige con flecos",
+        "DE": "Beige mit Fransen",
+        "FR": "Beige à franges",
+        "IT": "Beige con frange"
+      },
+      "allowParentChange": true,
+      "note": "ASIN B0HKNFNSM3",
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "310791DCI",
+      "value": "Rayas verdes Blossom",
+      "values": {
+        "ES": "Rayas verdes Blossom",
+        "DE": "Grüne Streifen Blossom",
+        "FR": "Rayures vertes Blossom",
+        "IT": "Righe verdi Blossom"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "fabric_type": {
+          "text": {
+            "ES": "100 % Algodón",
+            "DE": "100 % Baumwolle",
+            "FR": "100 % Coton",
+            "IT": "100 % Cotone"
+          }
+        }
+      }
+    },
+    {
+      "sku": "310792DCI",
+      "value": "Blossom azul",
+      "values": {
+        "ES": "Blossom azul",
+        "DE": "Blossom blau",
+        "FR": "Blossom bleu",
+        "IT": "Blossom blu"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "310793DCI",
+      "value": "Rayas tierra",
+      "values": {
+        "ES": "Rayas tierra",
+        "DE": "Erdstreifen",
+        "FR": "Rayures terre",
+        "IT": "Righe terra"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "310796DCI",
+      "value": "Rayas natural",
+      "values": {
+        "ES": "Rayas natural",
+        "DE": "Naturstreifen",
+        "FR": "Rayures naturelles",
+        "IT": "Righe naturali"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "310797DCI",
+      "value": "Chevron verde",
+      "values": {
+        "ES": "Chevron verde",
+        "DE": "Chevron grün",
+        "FR": "Chevron vert",
+        "IT": "Chevron verde"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "310798DCI",
+      "value": "Chevron azul",
+      "values": {
+        "ES": "Chevron azul",
+        "DE": "Chevron blau",
+        "FR": "Chevron bleu",
+        "IT": "Chevron blu"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    }
+  ]
+}

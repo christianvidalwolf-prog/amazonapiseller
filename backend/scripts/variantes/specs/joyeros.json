@@ -1,0 +1,223 @@
+{
+  "parent": "PARENT-JOYEROS",
+  "theme": "COLOR/SIZE",
+  "attribute": "color",
+  "children": [
+    {
+      "sku": "42306MD",
+      "value": "Guarda gemelos 8 pares, moka",
+      "values": {
+        "ES": "Guarda gemelos 8 pares, moka",
+        "DE": "Manschettenknopf-Box 8 Paare, moka",
+        "FR": "Boîte à boutons de manchette 8 paires, moka",
+        "IT": "Scatola per gemelli 8 paia, moka"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "42150MD",
+      "value": "Joyero caballero, 3 gafas + 4 gemelos",
+      "values": {
+        "ES": "Joyero caballero, 3 gafas + 4 gemelos",
+        "DE": "Herren-Schmuckkasten, 3 Brillen + 4 Manschettenknöpfe",
+        "FR": "Coffret homme, 3 lunettes + 4 boutons",
+        "IT": "Portagioie uomo, 3 occhiali + 4 gemelli"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2293543CLM",
+      "value": "Joyero redondo con espejo 14 cm",
+      "values": {
+        "ES": "Joyero redondo con espejo 14 cm",
+        "DE": "Runder Schmuckspiegel 14 cm",
+        "FR": "Coffret rond avec miroir 14 cm",
+        "IT": "Portagioie rotondo con specchio 14 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2676104CLM",
+      "value": "Joyero expositor en árbol 31 cm",
+      "values": {
+        "ES": "Joyero expositor en árbol 31 cm",
+        "DE": "Schmuckbaum 31 cm",
+        "FR": "Présentoir à bijoux arbre 31 cm",
+        "IT": "Portagioie albero 31 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2676241CLM",
+      "value": "Caja joyero con espejo 14 cm",
+      "values": {
+        "ES": "Caja joyero con espejo 14 cm",
+        "DE": "Schmuckkasten mit Spiegel 14 cm",
+        "FR": "Coffret à bijoux avec miroir 14 cm",
+        "IT": "Scatola portagioie con specchio 14 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "2676321DCI",
+      "value": "Joyero terciopelo con cajón 19 cm",
+      "values": {
+        "ES": "Joyero terciopelo con cajón 19 cm",
+        "DE": "Samt-Schmuckkasten mit Schublade 19 cm",
+        "FR": "Coffret velours avec tiroir 19 cm",
+        "IT": "Portagioie velluto con cassetto 19 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "2676322DCI",
+      "value": "Joyero terciopelo 2 cajones",
+      "values": {
+        "ES": "Joyero terciopelo 2 cajones",
+        "DE": "Samt-Schmuckkasten 2 Schubladen",
+        "FR": "Coffret velours 2 tiroirs",
+        "IT": "Portagioie velluto 2 cassetti"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "2676324DCI",
+      "value": "Joyero terciopelo 3 cajones",
+      "values": {
+        "ES": "Joyero terciopelo 3 cajones",
+        "DE": "Samt-Schmuckkasten 3 Schubladen",
+        "FR": "Coffret velours 3 tiroirs",
+        "IT": "Portagioie velluto 3 cassetti"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "2714478DCI",
+      "value": "Caja joyero cristal filo oro",
+      "values": {
+        "ES": "Caja joyero cristal filo oro",
+        "DE": "Schmuckkasten Glas Goldrand",
+        "FR": "Coffret bijoux verre bord doré",
+        "IT": "Scatola portagioie vetro bordo oro"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "2714480DCI",
+      "value": "Joyero cristal filo oro",
+      "values": {
+        "ES": "Joyero cristal filo oro",
+        "DE": "Schmuckkasten Glas Goldrand Samt",
+        "FR": "Coffret bijoux verre bord doré velours",
+        "IT": "Portagioie vetro bordo oro velluto"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    }
+  ]
+}
