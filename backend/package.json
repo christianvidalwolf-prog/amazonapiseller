@@ -49,6 +49,7 @@
     "agents:inactive": "tsx scripts/agents/inactive-listings.ts",
     "agents:inactive:apply": "INACTIVE_AGENTS_APPLY=1 tsx scripts/agents/inactive-listings.ts",
     "listing:status": "tsx scripts/listing-status.ts",
+    "listing:fba": "tsx scripts/create-fba-sku.ts",
     "listings:archive": "tsx scripts/archive-stale-listings.ts",
     "listings:delete": "tsx scripts/delete-archived-listings.ts",
     "listings:reactivate": "tsx scripts/reactivate-listings.ts",
