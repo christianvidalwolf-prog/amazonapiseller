@@ -41,7 +41,7 @@ CDISC_EXIT_CODE=$?
 echo "[$(date)] 📦 Enviando cupo diario de nuevas fichas de producto a Cdiscount..." >> "$LOG_FILE"
 "$PYTHON" "$BASE_DIR/push_all_product_sheets.py" --batch-limit 25 >> "$LOG_FILE" 2>&1
 
-echo "[$(date)] 🔄 Sincronizando ventas de PrestaShop y Cdiscount..." >> "$LOG_FILE"
+echo "[$(date)] 🔄 Sincronizando ventas de PrestaShop, Cdiscount y Temu..." >> "$LOG_FILE"
 "$PYTHON" "$BASE_DIR/sync_external_sales.py" >> "$LOG_FILE" 2>&1
 
 # Verificar en Amazon que el stock FBM se aplicó y corregir SKU a SKU lo descuadrado

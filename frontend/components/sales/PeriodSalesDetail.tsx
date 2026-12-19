@@ -123,6 +123,9 @@ const getChannelBadge = (channel: string) => {
   if (lower === "cdiscount") {
     return { label: "Cdiscount", detail: channel, cls: "bg-rose-500/10 text-rose-400 border border-rose-500/20" };
   }
+  if (lower === "temu") {
+    return { label: "Temu", detail: channel, cls: "bg-orange-500/10 text-orange-400 border border-orange-500/20" };
+  }
   return {
     label: channel || "Desconocido",
     detail: channel || "",

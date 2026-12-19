@@ -14,7 +14,7 @@ const PANELS = [
   {
     href: "/dashboard/sales",
     title: "Ventas y Rendimiento Multicanal",
-    description: "Amazon, PrestaShop y Cdiscount unificados con comparativa interanual (YoY) y desglose por canal.",
+    description: "Amazon, PrestaShop, Cdiscount y Temu unificados con comparativa interanual (YoY) y desglose por canal.",
     badge: "Multicanal",
     badgeColor: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
   },

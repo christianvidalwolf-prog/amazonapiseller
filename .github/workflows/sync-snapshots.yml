@@ -7,6 +7,7 @@ on:
       - '.github/workflows/**'
       - 'sync_external_sales.py'
       - 'cdiscount_client.py'
+      - 'temu_api.py'
       - 'backend/scripts/**'
       - 'backend/src/modules/bsr/**'
       - 'backend/src/modules/pricing/**'
@@ -64,11 +65,15 @@ jobs:
       # Destino
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-      # Canales externos (PrestaShop y Cdiscount)
+      # Canales externos (PrestaShop, Cdiscount y Temu)
       PS_URL: ${{ secrets.PS_URL }}
       PS_API_KEY: ${{ secrets.PS_API_KEY }}
       CDISCOUNT_CLIENT_ID: ${{ secrets.CDISCOUNT_CLIENT_ID }}
       CDISCOUNT_CLIENT_SECRET: ${{ secrets.CDISCOUNT_CLIENT_SECRET }}
+      TEMU_API_BASE_URL: ${{ secrets.TEMU_API_BASE_URL }}
+      TEMU_APP_KEY: ${{ secrets.TEMU_APP_KEY }}
+      TEMU_APP_SECRET: ${{ secrets.TEMU_APP_SECRET }}
+      TEMU_ACCESS_TOKEN: ${{ secrets.TEMU_ACCESS_TOKEN }}
       # El backend exige estas al arrancar aunque este job no use BD ni Redis
       DATABASE_URL: postgresql://unused:unused@localhost:5432/unused
 
@@ -100,10 +105,14 @@ jobs:
             ventas_prestashop_2026.csv
             ventas_cdiscount_2025.csv
             ventas_cdiscount_2026.csv
+            ventas_temu_2025.csv
+            ventas_temu_2026.csv
             devoluciones_prestashop_2025.csv
             devoluciones_prestashop_2026.csv
             devoluciones_cdiscount_2025.csv
             devoluciones_cdiscount_2026.csv
+            devoluciones_temu_2025.csv
+            devoluciones_temu_2026.csv
             inventario_fba.csv
             catalogo_completo.csv
           key: csv-never-matches
@@ -131,7 +140,7 @@ jobs:
         run: |
           if [ ! -f devoluciones_2026.csv ]; then python sync_recent_data.py --mode returns --days 180; fi
 
-      - name: Sincronizar ventas PrestaShop y Cdiscount
+      - name: Sincronizar ventas PrestaShop, Cdiscount y Temu
         run: |
           python sync_external_sales.py || echo "Aviso: Sincronización externa falló, usando caché si existe"
 
@@ -164,10 +173,14 @@ jobs:
             ventas_prestashop_2026.csv
             ventas_cdiscount_2025.csv
             ventas_cdiscount_2026.csv
+            ventas_temu_2025.csv
+            ventas_temu_2026.csv
             devoluciones_prestashop_2025.csv
             devoluciones_prestashop_2026.csv
             devoluciones_cdiscount_2025.csv
             devoluciones_cdiscount_2026.csv
+            devoluciones_temu_2025.csv
+            devoluciones_temu_2026.csv
             inventario_fba.csv
             catalogo_completo.csv
           key: csv-${{ github.run_id }}

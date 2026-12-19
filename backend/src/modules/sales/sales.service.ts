@@ -25,7 +25,7 @@ export const RETURN_REASON_LABELS: Record<string, string> = {
   SWITCHEROO: "Artículo incorrecto devuelto",
   NEVER_ARRIVED: "No llegó a tiempo",
   CUSTOMER_DAMAGED: "Dañado por cliente",
-  REFUNDED: "Reembolsado (web / Cdiscount)",
+  REFUNDED: "Reembolsado (web / Cdiscount / Temu)",
 };
 
 export function getReturnReasonLabel(reason: string): string {
@@ -628,13 +628,22 @@ export class SalesService {
   }
 
   /**
-   * Price and channel of every order line in the 2025/2026 sales files (Amazon, PrestaShop, Cdiscount),
+   * Price and channel of every order line in the 2025/2026 sales files (Amazon, PrestaShop, Cdiscount, Temu),
    * so a return is valued the same in the table and in the breakdown even when the order is from an
    * earlier period. Refund = item price per unit, without shipping.
    */
   private buildOrderLookup(): Map<string, OrderLookupInfo> {
     const rows = this.readCsvFiles(
-      ["ventas_2025.csv", "ventas_prestashop_2025.csv", "ventas_cdiscount_2025.csv", "ventas_2026.csv", "ventas_prestashop_2026.csv", "ventas_cdiscount_2026.csv"],
+      [
+        "ventas_2025.csv",
+        "ventas_prestashop_2025.csv",
+        "ventas_cdiscount_2025.csv",
+        "ventas_temu_2025.csv",
+        "ventas_2026.csv",
+        "ventas_prestashop_2026.csv",
+        "ventas_cdiscount_2026.csv",
+        "ventas_temu_2026.csv",
+      ],
       "",
       ""
     );
@@ -656,11 +665,12 @@ export class SalesService {
     dataEndTime: string,
     preferredCsvFilename = "devoluciones_2026.csv"
   ): Promise<Record<string, string>[]> {
-    // Amazon returns plus the PrestaShop/Cdiscount refunds written in the same format by sync_external_sales.py.
+    // Amazon returns plus the PrestaShop/Cdiscount/Temu refunds written in the same format by sync_external_sales.py.
     const filenames = [
       preferredCsvFilename,
       preferredCsvFilename.replace("devoluciones_", "devoluciones_prestashop_"),
       preferredCsvFilename.replace("devoluciones_", "devoluciones_cdiscount_"),
+      preferredCsvFilename.replace("devoluciones_", "devoluciones_temu_"),
     ];
     const combined: Record<string, string>[] = [];
     for (const filename of filenames) {
@@ -718,11 +728,11 @@ export class SalesService {
     dataEndTime: string,
     preferredCsvFilename = "ventas_2026.csv"
   ): Promise<Record<string, string>[]> {
-    // Determine all relevant files for the period (Amazon + PrestaShop + Cdiscount)
+    // Determine all relevant files for the period (Amazon + PrestaShop + Cdiscount + Temu)
     const is2025 = preferredCsvFilename.includes("2025") || (dataStartTime && dataStartTime.startsWith("2025"));
     const filesToLoad = is2025
-      ? ["ventas_2025.csv", "ventas_prestashop_2025.csv", "ventas_cdiscount_2025.csv"]
-      : ["ventas_2026.csv", "ventas_prestashop_2026.csv", "ventas_cdiscount_2026.csv"];
+      ? ["ventas_2025.csv", "ventas_prestashop_2025.csv", "ventas_cdiscount_2025.csv", "ventas_temu_2025.csv"]
+      : ["ventas_2026.csv", "ventas_prestashop_2026.csv", "ventas_cdiscount_2026.csv", "ventas_temu_2026.csv"];
 
     const localRows = this.readCsvFiles(filesToLoad, dataStartTime, dataEndTime);
     if (localRows.length > 0) {

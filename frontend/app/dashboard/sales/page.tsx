@@ -186,6 +186,7 @@ const CHANNEL_LABELS: Record<string, string> = {
   "Amazon.co.uk": "Amazon Reino Unido",
   PrestaShop: "PrestaShop (vidalregals.com)",
   Cdiscount: "Cdiscount (Francia)",
+  Temu: "Temu (Europa)",
   "Non-Amazon": "Fuera de Amazon",
 };
 
@@ -218,6 +219,7 @@ const CHANNEL_DEFS: ChannelDailyDef[] = [
   { summaryKey: AMAZON_GLOBAL_CHANNEL, label: "Amazon", field: "amazon", color: "#f59e0b" },
   { summaryKey: "PrestaShop", label: "PrestaShop", field: "prestashop", color: "#10b981" },
   { summaryKey: "Cdiscount", label: "Cdiscount", field: "cdiscount", color: "#f43f5e" },
+  { summaryKey: "Temu", label: "Temu", field: "temu", color: "#f97316" },
 ];
 
 const currency = (value: number) =>
@@ -778,7 +780,7 @@ export default function SalesPage() {
 
   const [channelDailyMetric, setChannelDailyMetric] = useState<"revenue" | "units">("revenue");
 
-  // Bars stack the sales of each macro-channel (Amazon / PrestaShop / Cdiscount) when the
+  // Bars stack the sales of each macro-channel (Amazon / PrestaShop / Cdiscount / Temu) when the
   // global view is selected; any other view draws a single bar in that channel's colour.
   const barChannels = useMemo(() => {
     if (!report) return [] as typeof CHANNEL_DEFS;
@@ -789,7 +791,7 @@ export default function SalesPage() {
     return [{ summaryKey: channel, label: channelLabel(channel), field: "selected", color }];
   }, [report, channel]);
 
-  // Daily breakdown per macro-channel (Amazon / PrestaShop / Cdiscount), built client-side
+  // Daily breakdown per macro-channel (Amazon / PrestaShop / Cdiscount / Temu), built client-side
   // from each channel summary's byDay series.
   const channelDaily = useMemo(() => {
     if (!report) return { rows: [], channels: [] as typeof CHANNEL_DEFS };
@@ -1127,7 +1129,7 @@ export default function SalesPage() {
             </div>
             <p className="mt-1 text-sm text-slate-400">
               {channel === GLOBAL_CHANNEL
-                ? "Métricas consolidadas de facturación global (Amazon, PrestaShop y Cdiscount) comparadas con 2025."
+                ? "Métricas consolidadas de facturación global (Amazon, PrestaShop, Cdiscount y Temu) comparadas con 2025."
                 : `Métricas de facturación para ${channelLabel(channel)} comparadas con el año anterior (2025).`}
             </p>
           </div>
@@ -1427,6 +1429,27 @@ export default function SalesPage() {
                     <DeltaBadge pct={report.summaries["Cdiscount"].revenueGrowthYoY} compact />
                   )}
                 </>
+              )}
+            </button>
+          )}
+
+          {/* Temu */}
+          {report?.availableChannels.includes("Temu") && (
+            <button
+              type="button"
+              onClick={() => setChannel("Temu")}
+              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all border ${
+                channel === "Temu"
+                  ? "bg-orange-600 text-white border-orange-500 shadow-sm shadow-orange-500/20"
+                  : "bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-white"
+              }`}
+            >
+              <span className="w-2 h-2 rounded-full bg-orange-400" />
+              <span>Temu</span>
+              {report?.summaries["Temu"] && (
+                <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${channel === "Temu" ? "bg-orange-700 text-white" : "bg-slate-800 text-slate-400"}`}>
+                  {currency(report.summaries["Temu"].totalRevenue)}
+                </span>
               )}
             </button>
           )}
@@ -2087,7 +2110,7 @@ export default function SalesPage() {
                           className="hover:bg-slate-800/50 cursor-pointer transition-colors"
                         >
                           <td className="py-2 font-medium text-slate-300 flex items-center gap-2">
-                            <span className={`w-2 h-2 rounded-full ${row.channel === "PrestaShop" ? "bg-emerald-400" : row.channel === "Cdiscount" ? "bg-rose-400" : "bg-amber-400"}`} />
+                            <span className={`w-2 h-2 rounded-full ${row.channel === "PrestaShop" ? "bg-emerald-400" : row.channel === "Cdiscount" ? "bg-rose-400" : row.channel === "Temu" ? "bg-orange-400" : "bg-amber-400"}`} />
                             {channelLabel(row.channel)}
                           </td>
                           <td className="py-2 text-right font-mono font-semibold text-emerald-400">{currencyFull(chNet)}</td>
