@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/**'
       - 'sync_external_sales.py'
+      - 'get_sales_2025.py'
+      - 'get_sales_2026.py'
       - 'cdiscount_client.py'
       - 'temu_api.py'
       - 'backend/scripts/**'
@@ -128,13 +130,13 @@ jobs:
         if: github.event_name != 'push'
         run: python get_full_catalog.py || echo "No se pudo refrescar el catálogo; se usa la copia en caché"
 
-      - name: Bootstrap ventas 2025 (solo la primera vez)
-        run: |
-          if [ ! -f ventas_2025.csv ]; then python get_sales_2025.py; fi
+      - name: Bootstrap / completar meses faltantes ventas 2025
+        run: python get_sales_2025.py || echo "Aviso: no se pudieron completar todos los meses de 2025"
 
-      - name: Bootstrap ventas 2026 (solo la primera vez)
+      - name: Bootstrap / completar meses faltantes ventas 2026
         run: |
-          if [ ! -f ventas_2026.csv ]; then python get_sales_2026.py; echo "BOOTSTRAPPED=1" >> "$GITHUB_ENV"; fi
+          if [ ! -f ventas_2026.csv ]; then echo "BOOTSTRAPPED=1" >> "$GITHUB_ENV"; fi
+          python get_sales_2026.py || echo "Aviso: no se pudieron completar todos los meses de 2026"
 
       - name: Bootstrap devoluciones 2026 (solo la primera vez)
         run: |

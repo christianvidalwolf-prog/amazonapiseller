@@ -646,13 +646,84 @@ def _temu_parse_amount_response(result: dict) -> tuple[dict[str, float], float, 
     return by_order_sn, shipping, tax, currency
 
 
+from typing import Optional
+
+def _temu_supabase_headers() -> Optional[tuple[str, dict]]:
+    sb_url = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
+    sb_key = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+    if not sb_url or not sb_key:
+        return None
+    return sb_url, {
+        "apikey": sb_key,
+        "Authorization": f"Bearer {sb_key}",
+        "Content-Type": "application/json",
+    }
+
+
+def _save_temu_rows_supabase(year: str, rows: list[dict]) -> None:
+    cfg = _temu_supabase_headers()
+    if not cfg:
+        return
+    sb_url, headers = cfg
+    key = f"external:sales:temu:{year}"
+    payload = {
+        "key": key,
+        "data": {"rows": rows, "count": len(rows)},
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+    }
+    try:
+        r = requests.post(
+            f"{sb_url}/rest/v1/snapshots",
+            params={"on_conflict": "key"},
+            headers={**headers, "Prefer": "resolution=merge-duplicates"},
+            json=payload,
+            timeout=20,
+        )
+        if r.status_code in (200, 201, 204):
+            print(f"☁️ Respaldo Supabase actualizado: {key} ({len(rows)} filas).")
+        else:
+            print(f"⚠️ No se pudo guardar {key} en Supabase: HTTP {r.status_code}")
+    except Exception as err:
+        print(f"⚠️ Error guardando respaldo Temu en Supabase ({key}): {err}")
+
+
+def _restore_temu_from_supabase(year: str) -> bool:
+    """Restaura ventas_temu_<year>.csv desde Supabase cuando la API bloquea la IP."""
+    cfg = _temu_supabase_headers()
+    if not cfg:
+        return False
+    sb_url, headers = cfg
+    key = f"external:sales:temu:{year}"
+    try:
+        r = requests.get(
+            f"{sb_url}/rest/v1/snapshots",
+            params={"key": f"eq.{key}", "select": "data"},
+            headers=headers,
+            timeout=20,
+        )
+        if r.status_code != 200:
+            return False
+        items = r.json() or []
+        rows = (items[0].get("data") or {}).get("rows") if items else None
+        if not rows:
+            return False
+        write_csv(f"ventas_temu_{year}.csv", rows)
+        print(f"☁️ Restaurado ventas_temu_{year}.csv desde respaldo Supabase ({key}).")
+        return True
+    except Exception as err:
+        print(f"⚠️ Error restaurando respaldo Temu desde Supabase ({key}): {err}")
+        return False
+
+
 def sync_temu():
     print("\n--- Sincronizando Temu ---")
     required_keys = ("TEMU_API_BASE_URL", "TEMU_APP_KEY", "TEMU_APP_SECRET", "TEMU_ACCESS_TOKEN")
     temu_env = {k: os.getenv(k, "").strip() for k in required_keys}
     missing = [k for k, v in temu_env.items() if not v]
     if missing:
-        print(f"⚠️ Faltan variables Temu en el entorno ({', '.join(missing)}); se omite Temu.")
+        print(f"⚠️ Faltan variables Temu en el entorno ({', '.join(missing)}); se intenta respaldo Supabase.")
+        for year in ("2025", "2026"):
+            _restore_temu_from_supabase(year)
         return
 
     try:
@@ -669,6 +740,7 @@ def sync_temu():
 
     goods_cache: dict[int, dict[int, dict]] = {}
     amount_api_denied = False
+    api_failed = False
 
     def get_sku_catalog_info(goods_id: int, sku_id: int) -> dict:
         if goods_id not in goods_cache:
@@ -716,6 +788,7 @@ def sync_temu():
             res = api.call("bg.order.list.v2.get", pageNumber=page, pageSize=page_size)
         except Exception as err:
             print(f"❌ Error al consultar pedidos Temu (página {page}): {err}")
+            api_failed = True
             break
 
         result = res.get("result") or {}
@@ -848,8 +921,15 @@ def sync_temu():
         page += 1
 
     print(f"Total pedidos Temu procesados: {total_orders}")
+    if api_failed and total_orders == 0:
+        print("⚠️ No se sobrescriben los CSV de Temu tras el error de API; buscando respaldo en Supabase...")
+        for year in ("2025", "2026"):
+            _restore_temu_from_supabase(year)
+        return
     write_csv("ventas_temu_2025.csv", rows_2025)
     write_csv("ventas_temu_2026.csv", rows_2026)
+    _save_temu_rows_supabase("2025", rows_2025)
+    _save_temu_rows_supabase("2026", rows_2026)
     for year in ("2025", "2026"):
         write_returns(f"devoluciones_temu_{year}.csv", returns_by_year.get(year, []))
 

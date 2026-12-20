@@ -1,26 +1,39 @@
+import calendar
 import os
 import sys
 import time
 import gzip
 import csv
-from datetime import datetime
+from datetime import datetime, timezone
+from typing import Optional
 import requests
 from auth import get_access_token, get_base_url
 
 DEFAULT_MARKETPLACE_ID = "A1RKKUPIHCS9HS"
-
-# Meses de 2026 a procesar
-MONTHS_2026 = [
-    ("2026-01-01T00:00:00Z", "2026-01-31T23:59:59Z", "Enero 2026"),
-    ("2026-02-01T00:00:00Z", "2026-02-28T23:59:59Z", "Febrero 2026"),
-    ("2026-03-01T00:00:00Z", "2026-03-31T23:59:59Z", "Marzo 2026"),
-    ("2026-04-01T00:00:00Z", "2026-04-30T23:59:59Z", "Abril 2026"),
-    ("2026-05-01T00:00:00Z", "2026-05-31T23:59:59Z", "Mayo 2026"),
-    ("2026-06-01T00:00:00Z", "2026-06-30T23:59:59Z", "Junio 2026"),
-    ("2026-07-01T00:00:00Z", "2026-07-31T23:59:59Z", "Julio 2026"),
-    ("2026-08-01T00:00:00Z", "2026-08-31T23:59:59Z", "Agosto 2026"),
-    ("2026-09-01T00:00:00Z", "2026-09-19T23:59:59Z", "Septiembre 2026"),
+SPANISH_MONTHS = [
+    "", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+    "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre",
 ]
+
+
+def build_months_2026(now: Optional[datetime] = None):
+    """Genera los meses de 2026 desde enero hasta hoy (sin fecha fija)."""
+    now = now or datetime.now(timezone.utc)
+    if now.year < 2026:
+        return []
+    last_month = 12 if now.year > 2026 else now.month
+    months = []
+    for m in range(1, last_month + 1):
+        last_day = calendar.monthrange(2026, m)[1]
+        if now.year == 2026 and m == now.month:
+            end_str = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        else:
+            end_str = f"2026-{m:02d}-{last_day:02d}T23:59:59Z"
+        months.append((f"2026-{m:02d}-01T00:00:00Z", end_str, f"{SPANISH_MONTHS[m]} 2026"))
+    return months
+
+
+MONTHS_2026 = build_months_2026()
 
 def request_and_download_report(start_time, end_time, label):
     """Solicita un reporte a Amazon Reports API, espera a que finalice y devuelve su contenido."""
@@ -108,38 +121,93 @@ def request_and_download_report(start_time, end_time, label):
     print(f"   ⚠️ Tiempo de espera agotado para {label}.")
     return []
 
+def _row_key(r):
+    return r.get("order-item-id") or (r.get("amazon-order-id", "") + "_" + r.get("sku", ""))
+
+
+def _month_looks_complete(all_rows, month_prefix, end_time):
+    """Un mes pasado está completo si tiene filas y su última fecha llega al menos al día 25."""
+    dates = sorted(
+        (r.get("purchase-date") or "")[:10]
+        for r in all_rows
+        if (r.get("purchase-date") or "").startswith(month_prefix)
+    )
+    if not dates:
+        return False
+    # El mes en curso siempre lo actualiza sync_recent_data.py; aquí lo saltamos si ya tiene datos.
+    now_prefix = datetime.now(timezone.utc).strftime("%Y-%m")
+    if month_prefix == now_prefix:
+        return True
+    last_day_expected = int(end_time[8:10])
+    last_day_found = int(dates[-1][8:10])
+    return last_day_found >= max(1, last_day_expected - 3)
+
+
 def main():
     print("=" * 80)
-    print("🚀 EXTRAYENDO TODAS LAS VENTAS DE 2026 (SP-API REPORTS)")
+    print("🚀 EXTRAYENDO / COMPLETANDO VENTAS DE 2026 (SP-API REPORTS)")
     print("=" * 80)
 
+    output_csv = "ventas_2026.csv"
     all_rows = []
     seen_keys = set()
+    fieldnames = []
 
-    for start_time, end_time, label in MONTHS_2026:
+    if os.path.exists(output_csv):
+        try:
+            with open(output_csv, "r", encoding="utf-8-sig") as f:
+                reader = csv.DictReader(f, delimiter=";")
+                fieldnames = reader.fieldnames or []
+                for r in reader:
+                    uk = _row_key(r)
+                    if uk and uk not in seen_keys:
+                        seen_keys.add(uk)
+                        all_rows.append(r)
+            print(f"📦 Datos previos encontrados en {output_csv}: {len(all_rows)} filas.")
+        except Exception as e:
+            print(f"⚠️ Error leyendo {output_csv} existente: {e}")
+
+    months = build_months_2026()
+    updated_any = False
+
+    for start_time, end_time, label in months:
+        month_prefix = start_time[:7]
+        if _month_looks_complete(all_rows, month_prefix, end_time):
+            print(f"⏩ {label} ya está completo. Saltando...")
+            continue
+
         rows = request_and_download_report(start_time, end_time, label)
+        if not rows:
+            print(f"⚠️ {label} sin filas devueltas; se conserva el estado previo.")
+            time.sleep(2)
+            continue
+
+        new_count = 0
         for r in rows:
-            # Evitar duplicados por item ID o combinación de pedido+SKU
-            unique_key = r.get("order-item-id") or (r.get("amazon-order-id", "") + "_" + r.get("sku", ""))
+            unique_key = _row_key(r)
             if unique_key not in seen_keys:
                 seen_keys.add(unique_key)
                 all_rows.append(r)
-        time.sleep(2) # Pausa de cortesía
+                new_count += 1
+
+        if not fieldnames:
+            fieldnames = list(all_rows[0].keys())
+        all_rows.sort(key=lambda x: x.get("purchase-date", ""), reverse=True)
+        with open(output_csv, "w", newline="", encoding="utf-8-sig") as f:
+            writer = csv.DictWriter(f, fieldnames=fieldnames, delimiter=";", extrasaction="ignore")
+            writer.writeheader()
+            writer.writerows(all_rows)
+        updated_any = True
+        print(f"💾 Guardado incremental {label}: +{new_count} nuevas líneas (total: {len(all_rows)})")
+        time.sleep(2)  # Pausa de cortesía
 
     if not all_rows:
         print("❌ No se obtuvieron registros de ventas.")
         return
 
-    # Guardar en CSV completo delimitado por ;
-    output_csv = "ventas_2026.csv"
-    fieldnames = list(all_rows[0].keys())
-    with open(output_csv, "w", newline="", encoding="utf-8-sig") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames, delimiter=";")
-        writer.writeheader()
-        writer.writerows(all_rows)
-
     print("\n" + "=" * 80)
-    print(f"💾 Archivo guardado con éxito: {output_csv} ({len(all_rows)} líneas)")
+    status_label = "actualizado" if updated_any else "ya completo"
+    print(f"💾 {output_csv} {status_label} ({len(all_rows)} líneas)")
     print("=" * 80)
 
     # --- ANÁLISIS DE VENTAS ---
