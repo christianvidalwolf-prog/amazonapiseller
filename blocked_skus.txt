@@ -16,3 +16,5 @@
 2889140DCI
 # 2026-12-14 stock a 0 desde ahora por petición del dueño (sigue listado, no se borra)
 9985VC
+# 2026-12-20 stock a 0 desde ahora por petición del dueño (sigue listado, no se borra)
+5478VC
