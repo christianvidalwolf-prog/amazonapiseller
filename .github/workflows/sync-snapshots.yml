@@ -131,7 +131,8 @@ jobs:
         run: python get_full_catalog.py || echo "No se pudo refrescar el catálogo; se usa la copia en caché"
 
       - name: Bootstrap / completar meses faltantes ventas 2025
-        run: python get_sales_2025.py || echo "Aviso: no se pudieron completar todos los meses de 2025"
+        run: |
+          python get_sales_2025.py || echo "Aviso: no se pudieron completar todos los meses de 2025"
 
       - name: Bootstrap / completar meses faltantes ventas 2026
         run: |
