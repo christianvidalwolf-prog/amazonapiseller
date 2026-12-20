@@ -1,0 +1,1090 @@
+{
+  "parent": "PARENT-NECESER-TELA",
+  "theme": "COLOR/SIZE",
+  "attribute": "color",
+  "children": [
+    {
+      "sku": "2827191CLM",
+      "value": "Panot Flor gris 20 cm",
+      "values": {
+        "ES": "Panot Flor gris 20 cm",
+        "DE": "Grauer Blumenpanot 20 cm",
+        "FR": "Panot Fleur Gris 20 cm",
+        "IT": "Panot Fiore Grigio 20 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2827192CLMFBA",
+      "value": "Panot Flor gris 31 cm",
+      "values": {
+        "ES": "Panot Flor gris 31 cm",
+        "DE": "Grauer Blumenpanot 31 cm",
+        "FR": "Panot Fleur Gris 31 cm",
+        "IT": "Panot Fiore Grigio 31 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2827282CLM",
+      "value": "Panot Barcelona algodón 28 cm",
+      "values": {
+        "ES": "Panot Barcelona algodón 28 cm",
+        "DE": "Panot Barcelona Baumwolle 28 cm",
+        "FR": "Panot Barcelone coton 28 cm",
+        "IT": "Panot Barcellona cotone 28 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2827395CLM",
+      "value": "Arcoíris",
+      "values": {
+        "ES": "Arcoíris",
+        "DE": "Regenbogen",
+        "FR": "Arc-en-ciel",
+        "IT": "Arcobaleno"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "2827414CLM",
+      "value": "Euskadi tropical x2",
+      "values": {
+        "ES": "Euskadi tropical x2",
+        "DE": "Tropisches Baskenland x2",
+        "FR": "Pays Basque Tropical x2",
+        "IT": "Paesi Baschi tropicali x2"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "2827416CLM",
+      "value": "Mensaje en euskera x2",
+      "values": {
+        "ES": "Mensaje en euskera x2",
+        "DE": "Nachricht auf Baskisch x2",
+        "FR": "Message en basque x2",
+        "IT": "Messaggio in basco x2"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "2827431DCI",
+      "value": "Set 3 modelos 20x8,5x14 cm",
+      "values": {
+        "ES": "Set 3 modelos 20x8,5x14 cm",
+        "DE": "Set 3 Modelle 20x8,5x14 cm",
+        "FR": "Ensemble 3 modèles 20x8,5x14 cm",
+        "IT": "Set 3 modelli 20x8,5x14 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "2827444CLM",
+      "value": "Día de la Madre catalán 15 cm",
+      "values": {
+        "ES": "Día de la Madre catalán 15 cm",
+        "DE": "Katalanischer Muttertag 15 cm",
+        "FR": "Fête des Mères Catalanes 15 cm",
+        "IT": "Catalano Festa della Mamma 15 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2827446CLM",
+      "value": "Día de la Madre portugués 15 cm",
+      "values": {
+        "ES": "Día de la Madre portugués 15 cm",
+        "DE": "Portugiesischer Muttertag 15 cm",
+        "FR": "Fête des Mères Portugaise 15 cm",
+        "IT": "Festa della mamma portoghese 15 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "2827471CLM",
+      "value": "Plano verde 25 cm",
+      "values": {
+        "ES": "Plano verde 25 cm",
+        "DE": "Grünes Flugzeug 25 cm",
+        "FR": "Avion vert 25 cm",
+        "IT": "Aereo verde 25 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2827474CLM",
+      "value": "Plano azul marino 25 cm",
+      "values": {
+        "ES": "Plano azul marino 25 cm",
+        "DE": "Marineblaues Flugzeug 25 cm",
+        "FR": "Avion bleu marine 25 cm",
+        "IT": "Aereo blu navy 25 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "2827492CLM",
+      "value": "Boho colores x3 22 cm",
+      "values": {
+        "ES": "Boho colores x3 22 cm",
+        "DE": "Boho-Farben x3 22 cm",
+        "FR": "Couleurs bohèmes x3 22 cm",
+        "IT": "Colori Boho x3 22 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2827502CLM",
+      "value": "Corazones rojos x3 22 cm",
+      "values": {
+        "ES": "Corazones rojos x3 22 cm",
+        "DE": "Rote Herzen x3 22 cm",
+        "FR": "Coeurs rouges x3 22 cm",
+        "IT": "Cuori rossi x3 22 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2827510CLM",
+      "value": "Trencadis Barcelona 22x15 cm",
+      "values": {
+        "ES": "Trencadis Barcelona 22x15 cm",
+        "DE": "Trencadis Barcelona 22x15 cm",
+        "FR": "Trencadis Barcelone 22x15 cm",
+        "IT": "Trencadis Barcellona 22x15 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2827519CLM",
+      "value": "Asa marrón y beige x2 21 cm",
+      "values": {
+        "ES": "Asa marrón y beige x2 21 cm",
+        "DE": "Brauner und beiger Griff x2 21 cm",
+        "FR": "Anse marron et beige x2 21 cm",
+        "IT": "Manico marrone e beige x2 21 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2827520CLM",
+      "value": "Asa azul y beige x2 23 cm",
+      "values": {
+        "ES": "Asa azul y beige x2 23 cm",
+        "DE": "Blauer und beiger Griff x2 23 cm",
+        "FR": "Anse bleue et beige x2 23 cm",
+        "IT": "Manico blu e beige x2 23 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2827521CLM",
+      "value": "Asa azul y verde x2 23 cm",
+      "values": {
+        "ES": "Asa azul y verde x2 23 cm",
+        "DE": "Blauer und grüner Griff x2 23 cm",
+        "FR": "Manche bleu et vert x2 23 cm",
+        "IT": "Manico blu e verde x2 23 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2827538CLM",
+      "value": "Natural 22x15 cm",
+      "values": {
+        "ES": "Natural 22x15 cm",
+        "DE": "Natur 22x15cm",
+        "FR": "Naturel 22x15cm",
+        "IT": "Naturale 22x15 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "2827539CLM",
+      "value": "Verde 22x15 cm",
+      "values": {
+        "ES": "Verde 22x15 cm",
+        "DE": "Grün 22x15cm",
+        "FR": "Vert 22x15cm",
+        "IT": "Verde 22x15 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "2827540CLM",
+      "value": "Azul 22 cm",
+      "values": {
+        "ES": "Azul 22 cm",
+        "DE": "Blau 22cm",
+        "FR": "Bleu 22cm",
+        "IT": "Blu 22 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "2827543CLM",
+      "value": "Rosa 25x15 cm",
+      "values": {
+        "ES": "Rosa 25x15 cm",
+        "DE": "Rosa 25x15cm",
+        "FR": "Rose 25x15cm",
+        "IT": "Rosa 25x15 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "2827605DCI",
+      "value": "Mariposas x2 15x22 cm",
+      "values": {
+        "ES": "Mariposas x2 15x22 cm",
+        "DE": "Schmetterlinge x2 15x22 cm",
+        "FR": "Papillons x2 15x22 cm",
+        "IT": "Farfalle x2 15x22 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "2827655DCI",
+      "value": "Clotilde 35x25x13 cm",
+      "values": {
+        "ES": "Clotilde 35x25x13 cm",
+        "DE": "Clotilde 35x25x13 cm",
+        "FR": "Clotilde 35x25x13 cm",
+        "IT": "Clotilde 35x25x13 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "2827692DCI",
+      "value": "Corazones x2 35x25x13 cm",
+      "values": {
+        "ES": "Corazones x2 35x25x13 cm",
+        "DE": "Herzen x2 35x25x13 cm",
+        "FR": "Coeurs x2 35x25x13 cm",
+        "IT": "Cuori x2 35x25x13 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3064114CLM",
+      "value": "Plano colores x3 17 cm",
+      "values": {
+        "ES": "Plano colores x3 17 cm",
+        "DE": "Farbplan x3 17 cm",
+        "FR": "Plan couleur x3 17 cm",
+        "IT": "Piano colore x3 17 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3064118CLM",
+      "value": "Tela colores x3 24 cm",
+      "values": {
+        "ES": "Tela colores x3 24 cm",
+        "DE": "Farbiger Stoff x3 24 cm",
+        "FR": "Tissu coloré x3 24 cm",
+        "IT": "Tessuto colorato x3 24 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3064119CLM",
+      "value": "Vanity colores x3 24 cm",
+      "values": {
+        "ES": "Vanity colores x3 24 cm",
+        "DE": "Waschtischfarben x3 24 cm",
+        "FR": "Vanity coloris x3 24 cm",
+        "IT": "Colori di vanità x3 24 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "309602CLM",
+      "value": "Rayas negro y blanco 28 cm",
+      "values": {
+        "ES": "Rayas negro y blanco 28 cm",
+        "DE": "Schwarz-weiß gestreift 28 cm",
+        "FR": "Rayures noires et blanches 28 cm",
+        "IT": "Righe bianche e nere 28 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "309606CLM",
+      "value": "Rayas azul marino 28 cm",
+      "values": {
+        "ES": "Rayas azul marino 28 cm",
+        "DE": "Marineblaue Streifen 28 cm",
+        "FR": "Rayures bleu marine 28 cm",
+        "IT": "Righe blu navy 28 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "309610CLM",
+      "value": "Cinta tribal beige 28 cm",
+      "values": {
+        "ES": "Cinta tribal beige 28 cm",
+        "DE": "Beigefarbenes Stammesband 28 cm",
+        "FR": "Ruban tribal beige 28 cm",
+        "IT": "Nastro tribale beige 28 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "309612CLM",
+      "value": "Cinta tribal lila 28 cm",
+      "values": {
+        "ES": "Cinta tribal lila 28 cm",
+        "DE": "Lilafarbenes Stammesband 28 cm",
+        "FR": "Ruban tribal lilas 28 cm",
+        "IT": "Nastro tribale lilla 28 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "309614CLM",
+      "value": "Cinta tribal azul grisáceo 28 cm",
+      "values": {
+        "ES": "Cinta tribal azul grisáceo 28 cm",
+        "DE": "Graublaues Stammesband 28 cm",
+        "FR": "Ruban tribal bleu gris 28 cm",
+        "IT": "Nastro tribale blu grigio 28 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "309616CLM",
+      "value": "Cinta tribal rosa coral 28 cm",
+      "values": {
+        "ES": "Cinta tribal rosa coral 28 cm",
+        "DE": "Korallenrosa Stammesband 28 cm",
+        "FR": "Ruban tribal rose corail 28 cm",
+        "IT": "Nastro tribale rosa corallo 28 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "309618DCI",
+      "value": "Rayas beige 19x7x14 cm",
+      "values": {
+        "ES": "Rayas beige 19x7x14 cm",
+        "DE": "Beige Streifen 19x7x14 cm",
+        "FR": "Rayures beiges 19x7x14 cm",
+        "IT": "Righe beige 19x7x14 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098198DCI",
+      "value": "Rayas x3 24x12x16 cm",
+      "values": {
+        "ES": "Rayas x3 24x12x16 cm",
+        "DE": "Streifen x3 24x12x16 cm",
+        "FR": "Rayures x3 24x12x16 cm",
+        "IT": "Strisce x3 24x12x16 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098199DCI",
+      "value": "Colores x3 18x8x11 cm",
+      "values": {
+        "ES": "Colores x3 18x8x11 cm",
+        "DE": "Farben x3 18x8x11 cm",
+        "FR": "Couleurs x3 18x8x11 cm",
+        "IT": "Colori x3 18x8x11 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098200CLM",
+      "value": "Plano algodón x3 27 cm",
+      "values": {
+        "ES": "Plano algodón x3 27 cm",
+        "DE": "Baumwolle flach x3 27 cm",
+        "FR": "Plat en coton x3 27 cm",
+        "IT": "Piatto in cotone x3 27 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098201DCI",
+      "value": "Plano algodón x3 17x12 cm",
+      "values": {
+        "ES": "Plano algodón x3 17x12 cm",
+        "DE": "Baumwolle flach x3 17x12 cm",
+        "FR": "Plat coton x3 17x12 cm",
+        "IT": "Piatto in cotone x3 17x12 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "3098207DCI",
+      "value": "Plano flores 17x12 cm",
+      "values": {
+        "ES": "Plano flores 17x12 cm",
+        "DE": "Flache Blumen 17x12 cm",
+        "FR": "Fleurs plates 17x12 cm",
+        "IT": "Fiori piatti 17x12 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098208CLM",
+      "value": "Plano grande flores 27x19 cm",
+      "values": {
+        "ES": "Plano grande flores 27x19 cm",
+        "DE": "Große flache Blüten 27x19 cm",
+        "FR": "Grandes fleurs plates 27x19 cm",
+        "IT": "Grandi fiori piatti 27x19 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098217DCI",
+      "value": "Vichy flúor 18x8x11 cm",
+      "values": {
+        "ES": "Vichy flúor 18x8x11 cm",
+        "DE": "Vichy Fluor 18x8x11 cm",
+        "FR": "Vichy fluor 18x8x11 cm",
+        "IT": "Fluoro Vichy 18x8x11 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098367DCI",
+      "value": "Plano vichy x3 27x19 cm",
+      "values": {
+        "ES": "Plano vichy x3 27x19 cm",
+        "DE": "Vichy-Plan x3 27x19 cm",
+        "FR": "Plan Vichy x3 27x19 cm",
+        "IT": "Piano Vichy x3 27x19 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098369DCI",
+      "value": "Vichy x3 20x12x12 cm",
+      "values": {
+        "ES": "Vichy x3 20x12x12 cm",
+        "DE": "Vichy x3 20x12x12 cm",
+        "FR": "Vichyx3 20x12x12 cm",
+        "IT": "Vichy x3 20x12x12 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098469DCI",
+      "value": "Calma azul x3 20x10x10 cm",
+      "values": {
+        "ES": "Calma azul x3 20x10x10 cm",
+        "DE": "Blau ruhig x3 20x10x10 cm",
+        "FR": "Bleu calme x3 20x10x10 cm",
+        "IT": "Blu calmo x3 20x10x10 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098479DCI",
+      "value": "Calma rosa x3 20x10x10 cm",
+      "values": {
+        "ES": "Calma rosa x3 20x10x10 cm",
+        "DE": "Rosa ruhig x3 20x10x10 cm",
+        "FR": "Rose calme x3 20x10x10 cm",
+        "IT": "Rosa calma x3 20x10x10 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098480DCI",
+      "value": "Calma rosa x3 27x11x17 cm",
+      "values": {
+        "ES": "Calma rosa x3 27x11x17 cm",
+        "DE": "Rosa ruhig x3 27x11x17 cm",
+        "FR": "Rose calme x3 27x11x17 cm",
+        "IT": "Rosa calma x3 27x11x17 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098587DCI",
+      "value": "Cuadros London x2 41x39x32 cm",
+      "values": {
+        "ES": "Cuadros London x2 41x39x32 cm",
+        "DE": "Londoner Gemälde x2 41x39x32 cm",
+        "FR": "Tableaux Londres x2 41x39x32 cm",
+        "IT": "Dipinti di Londra x2 41x39x32 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "313404DCI",
+      "value": "Monedero rayas 24x15 cm",
+      "values": {
+        "ES": "Monedero rayas 24x15 cm",
+        "DE": "Gestreifte Geldbörse 24x15 cm",
+        "FR": "Bourse rayée 24x15 cm",
+        "IT": "Portamonete rigato 24x15 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "313416DCI",
+      "value": "Rayas con asa 24x15 cm",
+      "values": {
+        "ES": "Rayas con asa 24x15 cm",
+        "DE": "Streifen mit Griff 24x15 cm",
+        "FR": "Rayures avec anse 24x15 cm",
+        "IT": "Strisce con manico 24x15 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "313422DCI",
+      "value": "Rayas multicolor 24x15 cm",
+      "values": {
+        "ES": "Rayas multicolor 24x15 cm",
+        "DE": "Mehrfarbige Streifen 24x15 cm",
+        "FR": "Rayures multicolores 24x15 cm",
+        "IT": "Righe multicolori 24x15 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    }
+  ]
+}

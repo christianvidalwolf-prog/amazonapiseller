@@ -1,0 +1,551 @@
+{
+  "parent": "PARENT-NECESER-ACOLCHADO",
+  "theme": "COLOR/SIZE",
+  "attribute": "color",
+  "children": [
+    {
+      "sku": "2890544CLM",
+      "value": "Reflectante rosa y verde x2 27 cm",
+      "values": {
+        "ES": "Reflectante rosa y verde x2 27 cm",
+        "DE": "Reflektierendes Rosa und Grün x2 27 cm",
+        "FR": "Réfléchissant rose et vert x2 27 cm",
+        "IT": "Rosa riflettente e verde x2 27 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2890545CLM",
+      "value": "Tela reflectante verde y rosa x2 18 cm",
+      "values": {
+        "ES": "Tela reflectante verde y rosa x2 18 cm",
+        "DE": "Grüner und rosa reflektierender Stoff x2 18 cm",
+        "FR": "Tissu réfléchissant vert et rose x2 18 cm",
+        "IT": "Tessuto riflettente verde e rosa x2 18 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "3064244CLM",
+      "value": "Tela acolchada asa rojo y rosa x2 21 cm",
+      "values": {
+        "ES": "Tela acolchada asa rojo y rosa x2 21 cm",
+        "DE": "Gepolsterter Stoffgriff in Rot und Rosa x2 21 cm",
+        "FR": "Tissu matelassé anse rouge et rose x2 21 cm",
+        "IT": "Manico imbottito in tessuto rosso e rosa x2 21 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "3098204DCI",
+      "value": "Algodón acolchado x3 20x12x12 cm",
+      "values": {
+        "ES": "Algodón acolchado x3 20x12x12 cm",
+        "DE": "Gesteppte Baumwolle x3 20x12x12 cm",
+        "FR": "Coton matelassé x3 20x12x12 cm",
+        "IT": "Cotone trapuntato x3 20x12x12 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098230DCI",
+      "value": "Acolchado azul y negro x2 24x10x15 cm",
+      "values": {
+        "ES": "Acolchado azul y negro x2 24x10x15 cm",
+        "DE": "Blaue und schwarze Polsterung x2 24x10x15 cm",
+        "FR": "Rembourrage bleu et noir x2 24x10x15 cm",
+        "IT": "Imbottitura blu e nera x2 24x10x15 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098247DCI",
+      "value": "Aseo algodón estampado 20x12x12 cm",
+      "values": {
+        "ES": "Aseo algodón estampado 20x12x12 cm",
+        "DE": "Toilette aus bedruckter Baumwolle, 20 x 12 x 12 cm",
+        "FR": "Toilette en coton imprimé 20x12x12 cm",
+        "IT": "Toilette in cotone stampato 20x12x12 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098270DCI",
+      "value": "Acolchado Jason 24x10x15 cm",
+      "values": {
+        "ES": "Acolchado Jason 24x10x15 cm",
+        "DE": "Jason Polsterung 24x10x15 cm",
+        "FR": "Rembourrage Jason 24x10x15 cm",
+        "IT": "Imbottitura Jason 24x10x15 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "3098364DCI",
+      "value": "Vichy acolchado x3 42x21x35 cm",
+      "values": {
+        "ES": "Vichy acolchado x3 42x21x35 cm",
+        "DE": "Gestepptes Vichy x3 42x21x35 cm",
+        "FR": "Vichy matelassé x3 42x21x35 cm",
+        "IT": "Vichy trapuntato x3 42x21x35 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098444DCI",
+      "value": "Plano waffle x3 30x24 cm",
+      "values": {
+        "ES": "Plano waffle x3 30x24 cm",
+        "DE": "Waffel flach x3 30x24 cm",
+        "FR": "Gaufre plate x3 30x24 cm",
+        "IT": "Cialda piatta x3 30x24 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098445DCI",
+      "value": "Waffle x3 42x21x28 cm",
+      "values": {
+        "ES": "Waffle x3 42x21x28 cm",
+        "DE": "Waffel x3 42x21x28 cm",
+        "FR": "Gaufre x3 42x21x28 cm",
+        "IT": "Cialda x3 42x21x28 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098446DCI",
+      "value": "Waffle x3 41x39x28 cm",
+      "values": {
+        "ES": "Waffle x3 41x39x28 cm",
+        "DE": "Waffel x3 41x39x28cm",
+        "FR": "Gaufre x3 41x39x28cm",
+        "IT": "Cialda x3 41x39x28 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098529DCI",
+      "value": "Plano acolchado colores x3 30x23 cm",
+      "values": {
+        "ES": "Plano acolchado colores x3 30x23 cm",
+        "DE": "Farbiges gepolstertes Flugzeug x3 30x23 cm",
+        "FR": "Avion rembourré coloré x3 30x23 cm",
+        "IT": "Piano imbottito colorato x3 30x23 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098530DCI",
+      "value": "Acolchado x3 42x21x28 cm",
+      "values": {
+        "ES": "Acolchado x3 42x21x28 cm",
+        "DE": "Polsterung x3 42x21x28 cm",
+        "FR": "Rembourrage x3 42x21x28 cm",
+        "IT": "Imbottitura x3 42x21x28 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098531DCI",
+      "value": "Plano acolchado x3 22x15x26 cm",
+      "values": {
+        "ES": "Plano acolchado x3 22x15x26 cm",
+        "DE": "Gepolstertes Flugzeug x3 22x15x26 cm",
+        "FR": "Avion rembourré x3 22x15x26 cm",
+        "IT": "Piano imbottito x3 22x15x26 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098537DCI",
+      "value": "Acolchado x2 45x38x62 cm",
+      "values": {
+        "ES": "Acolchado x2 45x38x62 cm",
+        "DE": "Polsterung x2 45x38x62 cm",
+        "FR": "Rembourrage x2 45x38x62 cm",
+        "IT": "Imbottitura x2 45x38x62 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098538DCI",
+      "value": "Acolchado con asa x2 45x38x62 cm",
+      "values": {
+        "ES": "Acolchado con asa x2 45x38x62 cm",
+        "DE": "Gepolstert mit Griff x2 45x38x62 cm",
+        "FR": "Rembourré avec poignée x2 45x38x62 cm",
+        "IT": "Imbottito con maniglia x2 45x38x62 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098542DCI",
+      "value": "Plano pana x3 30x22 cm",
+      "values": {
+        "ES": "Plano pana x3 30x22 cm",
+        "DE": "Cord flach x3 30x22 cm",
+        "FR": "Plat velours côtelé x3 30x22 cm",
+        "IT": "Piatto in velluto a coste x3 30x22 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098560DCI",
+      "value": "Pana acolchado leopardo 42x21x28 cm",
+      "values": {
+        "ES": "Pana acolchado leopardo 42x21x28 cm",
+        "DE": "Gesteppter Cord mit Leopardenmuster, 42 x 21 x 28 cm",
+        "FR": "Velours côtelé matelassé léopard 42x21x28 cm",
+        "IT": "Velluto a coste trapuntato leopardato 42x21x28 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098561DCI",
+      "value": "Plano acolchado animal print 22x15x26 cm",
+      "values": {
+        "ES": "Plano acolchado animal print 22x15x26 cm",
+        "DE": "Flach gepolstert mit Tiermotiv, 22 x 15 x 26 cm",
+        "FR": "Plat rembourré imprimé animalier 22x15x26 cm",
+        "IT": "Piatto imbottito con stampa animalier 22x15x26 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098577DCI",
+      "value": "Plano borreguito x2 31x25 cm",
+      "values": {
+        "ES": "Plano borreguito x2 31x25 cm",
+        "DE": "Lammfell flach x2 31x25 cm",
+        "FR": "Peau lainée plate x2 31x25 cm",
+        "IT": "Shearling piatto x2 31x25 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098578DCI",
+      "value": "Borreguito x2 37x31x45 cm",
+      "values": {
+        "ES": "Borreguito x2 37x31x45 cm",
+        "DE": "Lammfell x2 37x31x45 cm",
+        "FR": "Mouton x2 37x31x45 cm",
+        "IT": "Montone x2 37x31x45 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098583DCI",
+      "value": "Pelo sintético acolchado 42x21x28 cm",
+      "values": {
+        "ES": "Pelo sintético acolchado 42x21x28 cm",
+        "DE": "Gepolstertes Kunsthaar 42x21x28 cm",
+        "FR": "Cheveux synthétiques rembourrés 42x21x28 cm",
+        "IT": "Capelli sintetici imbottiti 42x21x28 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "3098597DCI",
+      "value": "Plano sherpa Beauty x3 31x25x45 cm",
+      "values": {
+        "ES": "Plano sherpa Beauty x3 31x25x45 cm",
+        "DE": "Sherpa Beauty x3 flach 31x25x45 cm",
+        "FR": "Sherpa Beauté x3 plat 31x25x45 cm",
+        "IT": "Sherpa Beauty x3 piatto 31x25x45 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "3098598DCI",
+      "value": "Sherpa Beauty x3 31x25 cm",
+      "values": {
+        "ES": "Sherpa Beauty x3 31x25 cm",
+        "DE": "Sherpa Beauty x3 31x25 cm",
+        "FR": "Sherpa Beauté x3 31x25 cm",
+        "IT": "Sherpa Bellezza x3 31x25 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "3098599DCI",
+      "value": "Sherpa Beauty x3 41x39x55 cm",
+      "values": {
+        "ES": "Sherpa Beauty x3 41x39x55 cm",
+        "DE": "Sherpa Beauty x3 41x39x55 cm",
+        "FR": "Sherpa Beauté x3 41x39x55 cm",
+        "IT": "Sherpa Bellezza x3 41x39x55 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    }
+  ]
+}
