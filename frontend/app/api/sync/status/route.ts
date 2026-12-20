@@ -21,7 +21,7 @@ const MODULES: ModuleDef[] = [
     label: "Ventas y Rendimiento Multicanal",
     href: "/dashboard/sales",
     prefixes: ["sales:"],
-    description: "Amazon EU, PrestaShop y Cdiscount (año, mes actual, 30d y meses)",
+    description: "Amazon EU, PrestaShop, Cdiscount y Temu (año, mes actual, 30d y meses)",
   },
   {
     id: "inventory",

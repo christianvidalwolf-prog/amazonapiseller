@@ -75,6 +75,7 @@ const MACRO_CHANNELS: Array<{ key: string; label: string; flag: string; dotColor
   { key: "AMAZON_ALL", label: "Amazon (Todos los países)", flag: "🛒", dotColor: "#f59e0b" },
   { key: "PrestaShop", label: "PrestaShop (vidalregals.com)", flag: "🛍️", dotColor: "#10b981" },
   { key: "Cdiscount", label: "Cdiscount (Francia)", flag: "🏷️", dotColor: "#f43f5e" },
+  { key: "Temu", label: "Temu (Europa)", flag: "🧡", dotColor: "#f97316" },
 ];
 
 export function calcPctChange(curr: number, prev: number): number | null {
@@ -622,7 +623,7 @@ export function YoYComparisonPanel({
       {(viewMode === "both" || viewMode === "channels") && channelRows.length > 0 && (
         <YoYTable
           title="1. Comparativa Global y por Canal"
-          subtitle="Desglose de Amazon, PrestaShop y Cdiscount respecto a 2025 (cuota sobre el total global)"
+          subtitle="Desglose de Amazon, PrestaShop, Cdiscount y Temu respecto a 2025 (cuota sobre el total global)"
           rows={channelRows}
           footerRow={globalRow}
           selectedChannel={selectedChannel}
