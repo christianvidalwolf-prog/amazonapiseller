@@ -10,7 +10,7 @@ import path from "node:path";
 import { AdsApiClient } from "../src/ads/adsClient";
 import type { SearchTermReportRow } from "../src/ads/reportTypes";
 import { env } from "../src/config/env";
-import { createFileAdsReportStore } from "../src/modules/advertising/adsReports.store";
+import { createFileAdsReportStore, createSupabaseAdsReportStore } from "../src/modules/advertising/adsReports.store";
 import { type AdsTermStats, buildInsights, confirmedCuts, normalizeTerm, type Recommendation, recommend, type TrendPoint, trends } from "../src/modules/brand-analytics/funnelInsights";
 import { createSupabaseSearchQueryMetricsRepository } from "../src/modules/brand-analytics/searchFunnel.supabaseRepository";
 import { PREFIX, REPORTS_DIR } from "./lib/ads-proposals";
@@ -54,7 +54,10 @@ async function main(): Promise<void> {
   if (!env.supabase.url || !env.supabase.serviceRoleKey) throw new Error("El análisis SQP requiere Supabase configurado (ahí se guardan los informes de Brand Analytics)");
   const repo = createSupabaseSearchQueryMetricsRepository(env.supabase.url, env.supabase.serviceRoleKey);
   const ads = new AdsApiClient(env.adsApi);
-  const store = createFileAdsReportStore(path.resolve(process.cwd(), "data", "ads-reports"));
+  const store =
+    process.env.ADS_STORE !== "file" && env.supabase.url && env.supabase.serviceRoleKey
+      ? createSupabaseAdsReportStore(env.supabase.url, env.supabase.serviceRoleKey)
+      : createFileAdsReportStore(path.resolve(process.cwd(), "data", "ads-reports"));
   const profiles = (await ads.getProfiles()).filter((p) => COUNTRIES.includes(p.countryCode));
   const all: CountryInsights[] = [];
   for (const p of profiles) {
