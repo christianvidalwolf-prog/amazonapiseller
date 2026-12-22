@@ -1,0 +1,85 @@
+{
+  "parent": "pipasfalcon",
+  "theme": "COLOR",
+  "attribute": "color",
+  "children": [
+    {
+      "sku": "20003MD",
+      "value": "Falcon Internacional Curva",
+      "values": {
+        "ES": "Falcon Internacional Curva",
+        "DE": "Falcon International Gebogen",
+        "FR": "Falcon International Courbé",
+        "IT": "Falcon International Curva"
+      },
+      "allowParentChange": true
+    },
+    {
+      "sku": "21052MD",
+      "value": "Falcon Coolway Churchwarden 82 mm",
+      "values": {
+        "ES": "Falcon Coolway Churchwarden 82 mm",
+        "DE": "Falcon Coolway Churchwarden 82 mm",
+        "FR": "Falcon Coolway Churchwarden 82 mm",
+        "IT": "Falcon Coolway Churchwarden 82 mm"
+      },
+      "allowParentChange": true
+    },
+    {
+      "sku": "21053MD",
+      "value": "Falcon Coolway Churchwarden 84 mm",
+      "values": {
+        "ES": "Falcon Coolway Churchwarden 84 mm",
+        "DE": "Falcon Coolway Churchwarden 84 mm",
+        "FR": "Falcon Coolway Churchwarden 84 mm",
+        "IT": "Falcon Coolway Churchwarden 84 mm"
+      },
+      "allowParentChange": true
+    },
+    {
+      "sku": "30001MD",
+      "value": "Cazoleta Gigante Estambul",
+      "values": {
+        "ES": "Cazoleta Gigante Estambul",
+        "DE": "Pfeifenkopf Gigant Istanbul",
+        "FR": "Fourneau Géant Istanbul",
+        "IT": "Fornello Gigante Istanbul"
+      },
+      "allowParentChange": true
+    },
+    {
+      "sku": "30004MD",
+      "value": "Cazoleta STD Apple",
+      "values": {
+        "ES": "Cazoleta STD Apple",
+        "DE": "Pfeifenkopf STD Apple",
+        "FR": "Fourneau STD Apple",
+        "IT": "Fornello STD Apple"
+      },
+      "allowParentChange": true
+    },
+    {
+      "sku": "30007MD",
+      "value": "Cazoleta STD Dover",
+      "values": {
+        "ES": "Cazoleta STD Dover",
+        "DE": "Pfeifenkopf STD Dover",
+        "FR": "Fourneau STD Dover",
+        "IT": "Fornello STD Dover"
+      },
+      "note": "ASIN B01HU3TBEU",
+      "allowParentChange": true
+    },
+    {
+      "sku": "30008MD",
+      "value": "Cazoleta STD Dublin",
+      "values": {
+        "ES": "Cazoleta STD Dublin",
+        "DE": "Pfeifenkopf STD Dublin",
+        "FR": "Fourneau STD Dublin",
+        "IT": "Fornello STD Dublin"
+      },
+      "allowParentChange": true
+    }
+  ]
+}
