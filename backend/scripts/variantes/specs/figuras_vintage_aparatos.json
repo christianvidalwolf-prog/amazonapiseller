@@ -1,0 +1,324 @@
+{
+ "parent": "PARENT-APARATOS-VINTAGE-RG",
+ "theme": "STYLE_NAME/SIZE_NAME",
+ "productType": "FIGURINE",
+ "oldParent": "PARENT-FIGURAS-VINTAGE-RG",
+ "note": "Aparatos e instrumentos decorativos vintage con stock (2026-12-23). Movidos desde PARENT-FIGURAS-VINTAGE-RG. Excluidos sin stock: 31381SG, 312439DCI, 42290MD.",
+ "children": [
+  {
+   "sku": "312401DCI",
+   "style": {
+    "ES": "Hucha cabina telefónica London",
+    "DE": "Spardose Telefonzelle London",
+    "FR": "Tirelire cabine téléphonique London",
+    "IT": "Salvadanaio cabina telefonica London"
+   },
+   "size": {
+    "ES": "21,5 cm",
+    "DE": "21,5 cm",
+    "FR": "21,5 cm",
+    "IT": "21,5 cm"
+   }
+  },
+  {
+   "sku": "312405DCI",
+   "style": {
+    "ES": "Hucha radio antigua",
+    "DE": "Spardose altes Radio",
+    "FR": "Tirelire radio ancienne",
+    "IT": "Salvadanaio radio antica"
+   },
+   "size": {
+    "ES": "23,5x9x15 cm",
+    "DE": "23,5x9x15 cm",
+    "FR": "23,5x9x15 cm",
+    "IT": "23,5x9x15 cm"
+   }
+  },
+  {
+   "sku": "312406DCI",
+   "style": {
+    "ES": "Caja maleta radio antigua",
+    "DE": "Koffer-Box altes Radio",
+    "FR": "Boîte valise radio ancienne",
+    "IT": "Scatola valigia radio antica"
+   },
+   "size": {
+    "ES": "24,5x18 cm",
+    "DE": "24,5x18 cm",
+    "FR": "24,5x18 cm",
+    "IT": "24,5x18 cm"
+   }
+  },
+  {
+   "sku": "312407DCI",
+   "style": {
+    "ES": "Caja registradora con cajón",
+    "DE": "Registrierkasse mit Schublade",
+    "FR": "Caisse enregistreuse avec tiroir",
+    "IT": "Registratore di cassa con cassetto"
+   },
+   "size": {
+    "ES": "18x11x19,5 cm",
+    "DE": "18x11x19,5 cm",
+    "FR": "18x11x19,5 cm",
+    "IT": "18x11x19,5 cm"
+   }
+  },
+  {
+   "sku": "312408DCI",
+   "style": {
+    "ES": "Máquina de escribir",
+    "DE": "Schreibmaschine",
+    "FR": "Machine à écrire",
+    "IT": "Macchina da scrivere"
+   },
+   "size": {
+    "ES": "18 cm",
+    "DE": "18 cm",
+    "FR": "18 cm",
+    "IT": "18 cm"
+   }
+  },
+  {
+   "sku": "312409DCI",
+   "style": {
+    "ES": "Cámara de fotos con flash",
+    "DE": "Fotokamera mit Blitz",
+    "FR": "Appareil photo avec flash",
+    "IT": "Macchina fotografica con flash"
+   },
+   "size": {
+    "ES": "15x23x24 cm",
+    "DE": "15x23x24 cm",
+    "FR": "15x23x24 cm",
+    "IT": "15x23x24 cm"
+   }
+  },
+  {
+   "sku": "312410DCI",
+   "style": {
+    "ES": "Cámara de fotos",
+    "DE": "Fotokamera",
+    "FR": "Appareil photo",
+    "IT": "Macchina fotografica"
+   },
+   "size": {
+    "ES": "22,5x12,5x16 cm",
+    "DE": "22,5x12,5x16 cm",
+    "FR": "22,5x12,5x16 cm",
+    "IT": "22,5x12,5x16 cm"
+   }
+  },
+  {
+   "sku": "312411DCI",
+   "style": {
+    "ES": "Proyector de cine",
+    "DE": "Filmprojektor",
+    "FR": "Projecteur de cinéma",
+    "IT": "Proiettore cinematografico"
+   },
+   "size": {
+    "ES": "22x9x20 cm",
+    "DE": "22x9x20 cm",
+    "FR": "22x9x20 cm",
+    "IT": "22x9x20 cm"
+   }
+  },
+  {
+   "sku": "312412DCI",
+   "style": {
+    "ES": "Proyector de cine Keystone",
+    "DE": "Filmprojektor Keystone",
+    "FR": "Projecteur de cinéma Keystone",
+    "IT": "Proiettore cinematografico Keystone"
+   },
+   "size": {
+    "ES": "19x10x22 cm",
+    "DE": "19x10x22 cm",
+    "FR": "19x10x22 cm",
+    "IT": "19x10x22 cm"
+   }
+  },
+  {
+   "sku": "312413DCI",
+   "style": {
+    "ES": "Hucha teléfono antiguo",
+    "DE": "Spardose altes Telefon",
+    "FR": "Tirelire téléphone ancien",
+    "IT": "Salvadanaio telefono antico"
+   },
+   "size": {
+    "ES": "20x12x17 cm",
+    "DE": "20x12x17 cm",
+    "FR": "20x12x17 cm",
+    "IT": "20x12x17 cm"
+   }
+  },
+  {
+   "sku": "312414DCI",
+   "style": {
+    "ES": "Hucha gramófono",
+    "DE": "Spardose Grammophon",
+    "FR": "Tirelire gramophone",
+    "IT": "Salvadanaio grammofono"
+   },
+   "size": {
+    "ES": "17x17,5x23 cm",
+    "DE": "17x17,5x23 cm",
+    "FR": "17x17,5x23 cm",
+    "IT": "17x17,5x23 cm"
+   }
+  },
+  {
+   "sku": "312415DCI",
+   "style": {
+    "ES": "Máquina de coser con cajón",
+    "DE": "Nähmaschine mit Schublade",
+    "FR": "Machine à coudre avec tiroir",
+    "IT": "Macchina da cucire con cassetto"
+   },
+   "size": {
+    "ES": "23,5x11x23,5 cm",
+    "DE": "23,5x11x23,5 cm",
+    "FR": "23,5x11x23,5 cm",
+    "IT": "23,5x11x23,5 cm"
+   }
+  },
+  {
+   "sku": "312416DCI",
+   "style": {
+    "ES": "Ventilador",
+    "DE": "Ventilator",
+    "FR": "Ventilateur",
+    "IT": "Ventilatore"
+   },
+   "size": {
+    "ES": "19x12x26,5 cm",
+    "DE": "19x12x26,5 cm",
+    "FR": "19x12x26,5 cm",
+    "IT": "19x12x26,5 cm"
+   }
+  },
+  {
+   "sku": "312440DCI",
+   "style": {
+    "ES": "Cámara de fotos con trípode",
+    "DE": "Fotokamera mit Stativ",
+    "FR": "Appareil photo avec trépied",
+    "IT": "Macchina fotografica con treppiede"
+   },
+   "size": {
+    "ES": "30 cm",
+    "DE": "30 cm",
+    "FR": "30 cm",
+    "IT": "30 cm"
+   }
+  },
+  {
+   "sku": "312441DCI",
+   "style": {
+    "ES": "Hucha radio con reloj y termómetro",
+    "DE": "Spardose Radio mit Uhr und Thermometer",
+    "FR": "Tirelire radio avec horloge et thermomètre",
+    "IT": "Salvadanaio radio con orologio e termometro"
+   },
+   "size": {
+    "ES": "24x8x17 cm",
+    "DE": "24x8x17 cm",
+    "FR": "24x8x17 cm",
+    "IT": "24x8x17 cm"
+   }
+  },
+  {
+   "sku": "31380SG",
+   "style": {
+    "ES": "Máquina de coser de hierro fundido",
+    "DE": "Nähmaschine aus Gusseisen",
+    "FR": "Machine à coudre en fonte",
+    "IT": "Macchina da cucire in ghisa"
+   },
+   "size": {
+    "ES": "16 cm",
+    "DE": "16 cm",
+    "FR": "16 cm",
+    "IT": "16 cm"
+   }
+  },
+  {
+   "sku": "41230MDRG",
+   "style": {
+    "ES": "Máquina de escribir negra",
+    "DE": "Schreibmaschine schwarz",
+    "FR": "Machine à écrire noire",
+    "IT": "Macchina da scrivere nera"
+   },
+   "size": {
+    "ES": "17 cm",
+    "DE": "17 cm",
+    "FR": "17 cm",
+    "IT": "17 cm"
+   }
+  },
+  {
+   "sku": "41482MD",
+   "style": {
+    "ES": "Proyector de cine",
+    "DE": "Filmprojektor",
+    "FR": "Projecteur de cinéma",
+    "IT": "Proiettore cinematografico"
+   },
+   "size": {
+    "ES": "19,5x9x23,5 cm",
+    "DE": "19,5x9x23,5 cm",
+    "FR": "19,5x9x23,5 cm",
+    "IT": "19,5x9x23,5 cm"
+   }
+  },
+  {
+   "sku": "42061MD",
+   "style": {
+    "ES": "Cámara de fotos de fuelle negra y marrón",
+    "DE": "Balgenkamera schwarz und braun",
+    "FR": "Appareil photo à soufflet noir et marron",
+    "IT": "Macchina fotografica a soffietto nera e marrone"
+   },
+   "size": {
+    "ES": "16,5x19x15 cm",
+    "DE": "16,5x19x15 cm",
+    "FR": "16,5x19x15 cm",
+    "IT": "16,5x19x15 cm"
+   }
+  },
+  {
+   "sku": "42289MD",
+   "style": {
+    "ES": "Cámara de fotos de fuelle marrón",
+    "DE": "Balgenkamera braun",
+    "FR": "Appareil photo à soufflet marron",
+    "IT": "Macchina fotografica a soffietto marrone"
+   },
+   "size": {
+    "ES": "21x17x16 cm",
+    "DE": "21x17x16 cm",
+    "FR": "21x17x16 cm",
+    "IT": "21x17x16 cm"
+   }
+  },
+  {
+   "sku": "42292MD",
+   "style": {
+    "ES": "Máquina de escribir negra",
+    "DE": "Schreibmaschine schwarz",
+    "FR": "Machine à écrire noire",
+    "IT": "Macchina da scrivere nera"
+   },
+   "size": {
+    "ES": "26,5x20,5x16 cm",
+    "DE": "26,5x20,5x16 cm",
+    "FR": "26,5x20,5x16 cm",
+    "IT": "26,5x20,5x16 cm"
+   }
+  }
+ ]
+}
