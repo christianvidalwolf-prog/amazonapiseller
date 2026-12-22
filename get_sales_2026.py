@@ -122,11 +122,11 @@ def request_and_download_report(start_time, end_time, label):
     return []
 
 def _row_key(r):
-    return r.get("order-item-id") or (r.get("amazon-order-id", "") + "_" + r.get("sku", ""))
+    return f"{r.get('amazon-order-id', '')}|{r.get('sku', '')}|{r.get('order-item-id', '')}"
 
 
 def _month_looks_complete(all_rows, month_prefix, end_time):
-    """Un mes pasado está completo si tiene filas y su última fecha llega al menos al día 25."""
+    """Un mes está completo si cubre desde el día 1 y (si ya terminó) llega al final del mes."""
     dates = sorted(
         (r.get("purchase-date") or "")[:10]
         for r in all_rows
@@ -134,7 +134,10 @@ def _month_looks_complete(all_rows, month_prefix, end_time):
     )
     if not dates:
         return False
-    # El mes en curso siempre lo actualiza sync_recent_data.py; aquí lo saltamos si ya tiene datos.
+    first_day_found = int(dates[0][8:10])
+    if first_day_found > 1:
+        return False
+    # El mes en curso lo actualiza sync_recent_data.py; basta con verificar que no falte el inicio.
     now_prefix = datetime.now(timezone.utc).strftime("%Y-%m")
     if month_prefix == now_prefix:
         return True
@@ -149,8 +152,7 @@ def main():
     print("=" * 80)
 
     output_csv = "ventas_2026.csv"
-    all_rows = []
-    seen_keys = set()
+    rows_by_key = {}
     fieldnames = []
 
     if os.path.exists(output_csv):
@@ -160,10 +162,9 @@ def main():
                 fieldnames = reader.fieldnames or []
                 for r in reader:
                     uk = _row_key(r)
-                    if uk and uk not in seen_keys:
-                        seen_keys.add(uk)
-                        all_rows.append(r)
-            print(f"📦 Datos previos encontrados en {output_csv}: {len(all_rows)} filas.")
+                    if uk != "||":
+                        rows_by_key[uk] = r
+            print(f"📦 Datos previos encontrados en {output_csv}: {len(rows_by_key)} filas.")
         except Exception as e:
             print(f"⚠️ Error leyendo {output_csv} existente: {e}")
 
@@ -172,7 +173,7 @@ def main():
 
     for start_time, end_time, label in months:
         month_prefix = start_time[:7]
-        if _month_looks_complete(all_rows, month_prefix, end_time):
+        if _month_looks_complete(rows_by_key.values(), month_prefix, end_time):
             print(f"⏩ {label} ya está completo. Saltando...")
             continue
 
@@ -183,24 +184,27 @@ def main():
             continue
 
         new_count = 0
+        updated_count = 0
         for r in rows:
             unique_key = _row_key(r)
-            if unique_key not in seen_keys:
-                seen_keys.add(unique_key)
-                all_rows.append(r)
+            if unique_key in rows_by_key:
+                updated_count += 1
+            else:
                 new_count += 1
+            rows_by_key[unique_key] = r
 
+        all_rows = sorted(rows_by_key.values(), key=lambda x: x.get("purchase-date", ""), reverse=True)
         if not fieldnames:
             fieldnames = list(all_rows[0].keys())
-        all_rows.sort(key=lambda x: x.get("purchase-date", ""), reverse=True)
         with open(output_csv, "w", newline="", encoding="utf-8-sig") as f:
             writer = csv.DictWriter(f, fieldnames=fieldnames, delimiter=";", extrasaction="ignore")
             writer.writeheader()
             writer.writerows(all_rows)
         updated_any = True
-        print(f"💾 Guardado incremental {label}: +{new_count} nuevas líneas (total: {len(all_rows)})")
+        print(f"💾 Guardado incremental {label}: +{new_count} nuevas, {updated_count} actualizadas (total: {len(all_rows)})")
         time.sleep(2)  # Pausa de cortesía
 
+    all_rows = list(rows_by_key.values())
     if not all_rows:
         print("❌ No se obtuvieron registros de ventas.")
         return
