@@ -33,7 +33,7 @@ describe("analyzeHarvest", () => {
       ["HARVEST_EXACT", "salvamanteles mimbre"],
       ["HARVEST_PRODUCT_TARGET", "B0ABC12345"],
     ]);
-    expect(res[0]).toMatchObject({ rule: "harvest", breakEvenAcos: 41.32, targetAcos: 26.86, suggestedBid: 0.48, id: "G1|HARVEST_EXACT|salvamanteles mimbre" });
+    expect(res[0]).toMatchObject({ rule: "harvest", breakEvenAcos: 50, targetAcos: 32.5, suggestedBid: 0.59, id: "G1|HARVEST_EXACT|salvamanteles mimbre" });
   });
 
   it("flags high-ACoS terms with ≥ 5 orders: negate in discovery origin, lower the bid in exact", () => {

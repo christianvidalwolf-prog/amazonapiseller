@@ -1,5 +1,5 @@
 import type { AdvertisedProductReportRow, SearchTermReportRow } from "../../ads/reportTypes";
-import { type MarginInput, unitProfitBeforeAds } from "./profitability";
+import { breakEvenAcosOf, type MarginInput, unitProfitBeforeAds } from "./profitability";
 
 /**
  * Proceso 2 — fuga por términos de búsqueda y negativas en modo propuesta (spec advertising §7).
@@ -112,7 +112,7 @@ export function adGroupBaselines(products: AdvertisedProductReportRow[], margins
   const bySku = new Map(
     margins.map((m) => {
       const profit = unitProfitBeforeAds(m);
-      const breakEven = profit !== null && m.price ? (Math.max(0, profit) / m.price) * 100 : null;
+      const breakEven = breakEvenAcosOf(profit, m.price, m.vatRate);
       return [m.sku.trim().toUpperCase(), { profit, breakEven }];
     })
   );

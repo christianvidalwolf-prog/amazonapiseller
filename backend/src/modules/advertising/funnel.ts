@@ -7,7 +7,7 @@ import { blockedBrandIn } from "./blockedBrands";
  * From the 30-day search-term report of the profit-first campaigns:
  *  - → EXACTA: ≥ 2 orders, ACoS < 25 % and ≥ 8 clicks in the discovery levels (auto + phrase),
  *    or straight from auto with ≥ 3 orders and ACoS < 15 %. Starting bid = its CPC + 10 % (cap 1,50 €).
- *  - → FRASE: from auto, ≥ 1 order and ACoS < 35 % (not yet exact material). Starting bid = its CPC.
+ *  - → FRASE: from auto, ≥ 2 orders and ACoS < 35 % (not yet exact material). Starting bid = its CPC.
  *  - ASIN searches that meet the exact rule → product target in the ASIN campaign.
  * Every promotion negates the term (negative exact / negative product target) in the campaigns it
  * came from, the same day, so the levels never compete. A term already live at the destination is
@@ -19,7 +19,7 @@ export const EXACT_MAX_ACOS = 25;
 export const EXACT_MIN_CLICKS = 8;
 export const JUMP_MIN_ORDERS = 3;
 export const JUMP_MAX_ACOS = 15;
-export const PHRASE_MIN_ORDERS = 1;
+export const PHRASE_MIN_ORDERS = 2;
 export const PHRASE_MAX_ACOS = 35;
 export const MAX_PER_DAY = 10;
 const MAX_BID = 1.5;
@@ -58,6 +58,22 @@ export function levelOf(campaignName: string): Level {
   if (n.includes("EXACTA") || n.includes("EXACT") || n.includes("MARCA")) return "exact";
   if (n.includes("ASIN")) return "asin";
   return "other";
+}
+
+/** Days before judging a promotion; the report ends 3 days before today, so no-traffic waits 3 more. */
+export const TRIAL_DAYS = 14;
+export const NO_TRAFFIC_DAYS = 17;
+const FAIL_ACOS = 40;
+const FAIL_SPEND_NO_SALES = 2;
+
+export type TrialVerdict = "running" | "consolidated" | "failed" | "no_traffic";
+
+/** Verdict of a promotion from the 30-day numbers of its own ad group. */
+export function judgeTrial(ageDays: number, t: { clicks: number; spend: number; sales: number }): TrialVerdict {
+  if (ageDays < TRIAL_DAYS) return "running";
+  if (t.sales > 0) return (t.spend / t.sales) * 100 > FAIL_ACOS ? "failed" : "consolidated";
+  if (t.spend >= FAIL_SPEND_NO_SALES) return "failed";
+  return t.clicks === 0 && ageDays >= NO_TRAFFIC_DAYS ? "no_traffic" : "running";
 }
 
 const num = (v: unknown) => (Number.isFinite(Number(v)) ? Number(v) : 0);

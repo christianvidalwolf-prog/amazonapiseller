@@ -79,6 +79,11 @@ export interface RegulatorResult {
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
+/** Bid an entity really serves at: its own, or the ad group's default when it has none. 0 = unknown. */
+export function effectiveBid(own: number | null | undefined, groupDefault: number | null | undefined): number {
+  return own && own > 0 ? own : groupDefault && groupDefault > 0 ? groupDefault : 0;
+}
+
 /**
  * At the bid floor a cut can do nothing more: pause when it is clearly losing — ≥ 2 € without sales,
  * or ACoS above twice the 25 % limit with ≥ 2 €.

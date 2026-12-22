@@ -63,7 +63,7 @@ export function evaluateFbaLaunchCandidates(inputs: FbaLaunchCandidateInput[], a
       excluded.push({ sku: c.sku, reason: `Beneficio unitario ${c.unitProfit.toFixed(2)} € < ${MIN_LAUNCH_PROFIT} €` });
       continue;
     }
-    const rawCpc = c.price * accountCvr * (c.breakEvenAcos / 100) * TARGET_ACOS_SHARE;
+    const rawCpc = c.unitProfit * accountCvr * TARGET_ACOS_SHARE;
     const launchBid = clamp(rawCpc, MIN_LAUNCH_CPC, MAX_LAUNCH_CPC);
     eligible.push({
       sku: c.sku,

@@ -19,6 +19,7 @@ import { type AdsReportStore, adsReportKey, createFileAdsReportStore, createSupa
 import type { AdvertisedProductReportRow, CampaignReportRow, SearchTermReportRow } from "../src/ads/reportTypes";
 import { loadStockSnapshot } from "./lib/listing-archive-store";
 import { PricingService } from "../src/modules/pricing/pricing.service";
+import { netPrice } from "../src/modules/advertising/profitability";
 import { SpApiClient } from "../src/spapi/client";
 import { getInventorySummaries } from "../src/spapi/endpoints/fbaInventory";
 import { createSupabaseSearchQueryMetricsRepository } from "../src/modules/brand-analytics/searchFunnel.supabaseRepository";
@@ -108,7 +109,7 @@ async function checkLaunchReadiness(): Promise<{ stock: number; price: number; m
   const ownBuyBox = offers.offers.some((o) => o.isMyOffer && o.isBuyBoxWinner);
   if (!ownBuyBox) throw new Error(`El vendedor no tiene Buy Box para ${pilot.asin}`);
   if (margin.margin === null || margin.margin <= 0 || margin.price <= 0) throw new Error("Falta margen/precio positivo para el SKU");
-  const breakEvenAcos = (margin.margin / margin.price) * 100;
+  const breakEvenAcos = (margin.margin / netPrice(margin.price, margin.cost.vatRate)) * 100;
   if (breakEvenAcos <= pilot.targetAcosPct) throw new Error(`Margen de equilibrio ${breakEvenAcos.toFixed(1)} % no cubre el ACoS objetivo`);
   return { stock: qty, price: margin.price, margin: margin.margin, marginPct: margin.marginPct ?? 0 };
 }

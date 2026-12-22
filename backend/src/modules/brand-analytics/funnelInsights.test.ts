@@ -48,9 +48,9 @@ describe("funnel insights", () => {
     expect(listing[0].action).toMatch(/carrito/); // CTR ok (40/600 vs 400/6000), cart 0 % vs market 20 %
   });
 
-  it("sends a single organic purchase that converts above its click share to FRASE", () => {
+  it("does not promote on a single organic purchase", () => {
     const rec = recommend(buildInsights([m({ asinPurchases: 1, totalPurchases: 5 })], new Map()));
-    expect(rec.filter((r) => r.kind === "scale").map((r) => r.to)).toEqual(["phrase"]);
+    expect(rec.filter((r) => r.kind === "scale").map((r) => r.to)).toEqual([]);
   });
 
   it("cuts only with both signals: Ads pays without sales and SQP shows clicks without purchases", () => {

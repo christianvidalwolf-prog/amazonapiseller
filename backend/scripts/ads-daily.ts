@@ -24,7 +24,7 @@ import { addDays, appendEntry, type ChangeLogEntry, changelogKey, REVIEW_AFTER_D
 import { type CountryDaily, type HistoryPoint, judgedAcos, renderDailyReport } from "../src/modules/advertising/dailyReport";
 import { type Availability, type GuardState, guardAds } from "../src/modules/advertising/guard";
 import { profitPause } from "../src/modules/advertising/profitPause";
-import { BID_COOLDOWN_DAYS, type BidEntity, regulate } from "../src/modules/advertising/regulator";
+import { BID_COOLDOWN_DAYS, type BidEntity, effectiveBid, regulate } from "../src/modules/advertising/regulator";
 import { adGroupTargetAcos, TARGET_ACOS_CAP } from "../src/modules/advertising/structure";
 import { SpApiClient } from "../src/spapi/client";
 import { DECISIONS_FILE, loadProposals, PREFIX, pfStore, processDecisions, REPORTS_DIR, readDecisionsFile, writeProcessed } from "./lib/ads-proposals";
@@ -45,6 +45,7 @@ const MT = {
   productAd: "application/vnd.spProductAd.v3+json",
   keyword: "application/vnd.spKeyword.v3+json",
   target: "application/vnd.spTargetingClause.v3+json",
+  adGroup: "application/vnd.spAdGroup.v3+json",
 };
 const guardKey = (profileId: string) => `ads:guard:${profileId}`;
 const num = (v: unknown) => (Number.isFinite(Number(v)) ? Number(v) : 0);
@@ -246,6 +247,10 @@ async function controlCountry(profile: AdsProfile, ads: AdsApiClient, store: Ads
       campaignIdFilter: { include: ids },
       stateFilter: { include: ["ENABLED"] },
     });
+    // Clauses without a bid of their own (e.g. Cobertura) serve at the ad group's default bid: regulate them on it.
+    const adGroups = await listAll<{ adGroupId: string; defaultBid?: number }>(w, "/sp/adGroups/list", MT.adGroup, "adGroups", { campaignIdFilter: { include: ids }, stateFilter: { include: ["ENABLED"] } });
+    const defaultBids = new Map(adGroups.map((g) => [String(g.adGroupId), num(g.defaultBid)]));
+    const bidOf = (e: { bid?: number; adGroupId?: string }) => effectiveBid(e.bid, defaultBids.get(String(e.adGroupId ?? "")));
     const stats = new Map<string, { spend: number; sales: number; orders: number; clicks: number }>();
     for (const r of terms) {
       const id = String(r.keywordId ?? "");
@@ -255,11 +260,11 @@ async function controlCountry(profile: AdsProfile, ads: AdsApiClient, store: Ads
     const zero = { spend: 0, sales: 0, orders: 0, clicks: 0 };
     const autoName: Record<string, string> = { QUERY_HIGH_REL_MATCHES: "segmentación cercana", QUERY_BROAD_REL_MATCHES: "segmentación amplia", ASIN_SUBSTITUTE_RELATED: "productos sustitutos", ASIN_ACCESSORY_RELATED: "productos complementarios" };
     const entities: BidEntity[] = [
-      ...keywords.map((k) => ({ id: k.keywordId, kind: "keyword" as const, label: `la keyword «${k.keywordText}»`, bid: num(k.bid), ...(stats.get(k.keywordId) ?? zero), targetAcos: ownTarget(k.adGroupId) })),
+      ...keywords.map((k) => ({ id: k.keywordId, kind: "keyword" as const, label: `la keyword «${k.keywordText}»`, bid: bidOf(k), ...(stats.get(k.keywordId) ?? zero), targetAcos: ownTarget(k.adGroupId) })),
       ...targets.map((t) => {
         const e = t.expression?.[0];
         const label = e?.type === "ASIN_SAME_AS" ? `el ASIN ${e.value}` : `la ${autoName[e?.type ?? ""] ?? "segmentación"}`;
-        return { id: t.targetId, kind: "target" as const, label, bid: num(t.bid), ...(stats.get(t.targetId) ?? zero), targetAcos: ownTarget(t.adGroupId) };
+        return { id: t.targetId, kind: "target" as const, label, bid: bidOf(t), ...(stats.get(t.targetId) ?? zero), targetAcos: ownTarget(t.adGroupId) };
       }),
     ];
     // Bid entities cool down BID_COOLDOWN_DAYS after a bid change (not the 14-day proposal maturation).

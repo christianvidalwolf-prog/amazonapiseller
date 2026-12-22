@@ -21,16 +21,13 @@ import { adsContextKey, createFileAdsReportStore } from "../src/modules/advertis
 import { safeName } from "../src/modules/advertising/campaignPlan";
 import { addDays, appendEntry, type ChangeLogEntry, changelogKey } from "../src/modules/advertising/changelog";
 import { blockedBrandIn } from "../src/modules/advertising/blockedBrands";
-import { type Destination, levelOf, normalize, planFunnel, type Promotion } from "../src/modules/advertising/funnel";
+import { type Destination, judgeTrial, levelOf, normalize, planFunnel, type Promotion, TRIAL_DAYS } from "../src/modules/advertising/funnel";
 import type { Recommendation } from "../src/modules/brand-analytics/funnelInsights";
 import { PREFIX } from "./lib/ads-proposals";
 
 const COUNTRIES = (process.env.ADS_PLAN_COUNTRIES ?? "ES,DE,FR,IT").split(",").map((c) => c.trim().toUpperCase());
 const APPLY = process.env.ADS_FUNNEL_APPLY !== "0";
-const TRIAL_DAYS = 14;
 const BLOCK_DAYS = 60;
-const FAIL_ACOS = 40;
-const FAIL_SPEND_NO_SALES = 2;
 const HOT_COUNTRY_ACOS = 35;
 const MAX_SKUS = 5;
 const INSIGHTS_MAX_AGE_MS = 8 * 86_400_000;
@@ -59,7 +56,7 @@ interface Trial {
   campaignId: string;
   adGroupId: string;
   negatives: Array<{ kind: "keyword" | "target"; id: string }>;
-  status: "trial" | "consolidated" | "reverted";
+  status: "trial" | "consolidated" | "reverted" | "released";
   reviewedAt?: string;
   result?: string;
 }
@@ -130,10 +127,26 @@ async function runCountry(ads: AdsApiClient, store: ReturnType<typeof createFile
     const spend = rows.reduce((a, r) => a + num(r.cost), 0);
     const sales = rows.reduce((a, r) => a + num(r.sales7d), 0);
     const acos = sales > 0 ? (spend / sales) * 100 : null;
-    const failed = (acos !== null && acos > FAIL_ACOS) || (sales <= 0 && spend >= FAIL_SPEND_NO_SALES);
+    const clicks = rows.reduce((a, r) => a + num(r.clicks), 0);
+    const verdict = judgeTrial((Date.parse(today) - Date.parse(t.date)) / 86_400_000, { clicks, spend, sales });
     const facts = `${spend.toFixed(2)} € gasto, ${sales.toFixed(2)} € ventas${acos !== null ? `, ACoS ${acos.toFixed(1)} %` : ""}`;
-    if (!failed) {
-      if (sales <= 0) continue; // too little data yet: keep the trial running
+    if (verdict === "running") continue; // too little data yet: keep the trial running
+    if (verdict === "no_traffic") {
+      // The negatives keep the search away from its origin while the new group gets none of it: give it back.
+      if (!t.negatives.length && t.to !== "exact") continue;
+      if (APPLY) {
+        await pauseExact(w, t);
+        await dropNegatives(w, t);
+        log(t.adGroupId, "AD_GROUP", t.term, `${t.negatives.length} negativa(s) en origen`, "negativas retiradas", `${DEST[t.to].group} sin ningún clic; la búsqueda vuelve a servirse desde su origen`);
+        t.negatives = [];
+        t.status = "released";
+        t.reviewedAt = today;
+        t.result = "sin clics";
+      }
+      console.log(`${cc}: sin tráfico «${t.term}» (${DEST[t.to].group}) · negativas de origen retiradas${APPLY ? "" : " (solo plan)"}`);
+      continue;
+    }
+    if (verdict === "consolidated") {
       t.status = "consolidated";
       t.reviewedAt = today;
       t.result = facts;
@@ -142,10 +155,8 @@ async function runCountry(ads: AdsApiClient, store: ReturnType<typeof createFile
     }
     if (APPLY) {
       await w.put("/sp/adGroups", MT.adGroup, { adGroups: [{ adGroupId: t.adGroupId, state: "PAUSED" }] });
-      const kw = t.negatives.filter((n) => n.kind === "keyword").map((n) => n.id);
-      const tg = t.negatives.filter((n) => n.kind === "target").map((n) => n.id);
-      if (kw.length) await w.post("/sp/negativeKeywords/delete", MT.negKeyword, { negativeKeywordIdFilter: { include: kw } });
-      if (tg.length) await w.post("/sp/negativeTargets/delete", MT.negTarget, { negativeTargetIdFilter: { include: tg } });
+      await pauseExact(w, t);
+      await dropNegatives(w, t);
       log(t.adGroupId, "AD_GROUP", t.term, "ENABLED", "PAUSED", `subida fallida tras ${TRIAL_DAYS} días (${facts}); vuelve a su origen`);
     }
     t.status = "reverted";
@@ -277,6 +288,21 @@ async function runCountry(ads: AdsApiClient, store: ReturnType<typeof createFile
     await store.writeSnapshot(changelogKey(profileId), changelog);
   }
   await store.writeSnapshot(`ads:funnel:${profileId}`, { generatedAt: new Date().toISOString(), mode: APPLY ? "apply" : "plan", countryAcos, promotions: plan, trials: state.trials });
+}
+
+/** Pauses the exact keyword itself: while it is ENABLED, `runIsolation` (ads:daily) negates it again in its origin. */
+async function pauseExact(w: Writer, t: Trial): Promise<void> {
+  if (t.to !== "exact") return;
+  const found = await listAll<{ keywordId: string }>(w, "/sp/keywords/list", MT.keyword, "keywords", { adGroupIdFilter: { include: [t.adGroupId] }, stateFilter: { include: ["ENABLED"] } });
+  if (found.length) await w.put("/sp/keywords", MT.keyword, { keywords: found.map((k) => ({ keywordId: k.keywordId, state: "PAUSED" })) });
+}
+
+/** Deletes the negatives a promotion left in its origin ad groups. */
+async function dropNegatives(w: Writer, t: Trial): Promise<void> {
+  const kw = t.negatives.filter((n) => n.kind === "keyword").map((n) => n.id);
+  const tg = t.negatives.filter((n) => n.kind === "target").map((n) => n.id);
+  if (kw.length) await w.post("/sp/negativeKeywords/delete", MT.negKeyword, { negativeKeywordIdFilter: { include: kw } });
+  if (tg.length) await w.post("/sp/negativeTargets/delete", MT.negTarget, { negativeTargetIdFilter: { include: tg } });
 }
 
 async function promote(w: Writer, cc: string, campaigns: Array<{ campaignId: string; name: string; state: string }>, x: Promotion, skus: string[]): Promise<Trial> {

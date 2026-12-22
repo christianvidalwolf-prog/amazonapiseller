@@ -15,7 +15,7 @@ import { VAT_BY_COUNTRY } from "../src/modules/advertising/adMargins";
 import { createFileAdsReportStore } from "../src/modules/advertising/adsReports.store";
 import { addDays, appendEntry, type ChangeLogEntry, changelogKey, REVIEW_AFTER_DAYS } from "../src/modules/advertising/changelog";
 import { evaluateFbaLaunchCandidates, type FbaLaunchCandidateInput, medianLaunchBid, SD_DEFENSE_BID } from "../src/modules/advertising/fbaLaunch";
-import { unitProfitBeforeAds } from "../src/modules/advertising/profitability";
+import { breakEvenAcosOf, unitProfitBeforeAds } from "../src/modules/advertising/profitability";
 import { PricingService } from "../src/modules/pricing/pricing.service";
 import { SpApiClient } from "../src/spapi/client";
 import { getInventorySummaries } from "../src/spapi/endpoints/fbaInventory";
@@ -77,7 +77,7 @@ async function main(): Promise<void> {
     }
     const vatRate = VAT_BY_COUNTRY[COUNTRY] ?? 21;
     const unitProfit = unitProfitBeforeAds({ sku, price, feesTotal, landedCost, vatRate });
-    const breakEvenAcos = unitProfit !== null && price && price > 0 ? (Math.max(0, unitProfit) / price) * 100 : null;
+    const breakEvenAcos = breakEvenAcosOf(unitProfit, price, vatRate);
     const hasBuyBox = asin ? await sources.buyBox(asin).catch(() => null) : null;
     inputs.push({ sku, asin, fulfillable: stockBySku.get(sku) ?? 0, hasBuyBox, price, unitProfit, breakEvenAcos });
   }

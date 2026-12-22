@@ -23,7 +23,7 @@ import { type AdsReportStore, adsPlanKey, createFileAdsReportStore, createSupaba
 import { buildCampaignPlan, type PlanCandidate, type PlanInput } from "../src/modules/advertising/campaignPlan";
 import { autoTargetingMultipliers, convertingTermSeeds } from "../src/modules/advertising/campaignPlan.inputs";
 import { renderCampaignPlan } from "../src/modules/advertising/campaignPlan.render";
-import { unitProfitBeforeAds } from "../src/modules/advertising/profitability";
+import { breakEvenAcosOf, netPrice, unitProfitBeforeAds } from "../src/modules/advertising/profitability";
 import { PricingService } from "../src/modules/pricing/pricing.service";
 import { SalesService } from "../src/modules/sales/sales.service";
 import { SpApiClient } from "../src/spapi/client";
@@ -133,8 +133,9 @@ async function planCountry(
       family: catalog.get(asin)?.family ?? "Varios",
       brand: catalog.get(asin)?.brand ?? null,
       price,
+      priceNet: price === null ? null : netPrice(price, margin.vatRate),
       unitProfit,
-      breakEvenAcos: unitProfit !== null && price ? Math.round((Math.max(0, unitProfit) / price) * 10_000) / 100 : null,
+      breakEvenAcos: breakEvenAcosOf(unitProfit, price, margin.vatRate),
       alpha: ctx.alpha,
       flags: ctx.flags,
       clicks: history.get(sku)?.clicks ?? 0,
@@ -197,6 +198,7 @@ async function enrichInput(store: AdsReportStore, profile: AdsProfile, input: Pl
       family: meta?.family ?? "Varios",
       brand: meta?.brand ?? null,
       price: s.price,
+      priceNet: s.price === null ? null : netPrice(s.price, VAT_BY_COUNTRY[cc]),
       unitProfit: s.unitProfitBeforeAds,
       breakEvenAcos: s.breakEvenAcos,
       alpha: s.alpha,

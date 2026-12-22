@@ -18,7 +18,7 @@ import type { FunnelStatus, SearchQueryMetrics } from "./searchFunnel.types";
 
 export const MIN_WEEKS = 2;
 export const SCALE_MIN_PURCHASES = 2;
-export const PHRASE_MIN_PURCHASES = 1;
+export const PHRASE_MIN_PURCHASES = 2;
 /** Listing leaks per ASIN (all its search terms): minimum sample and how far below the market. */
 export const ASIN_MIN_IMPRESSIONS = 300;
 export const ASIN_MIN_CLICKS = 20;
