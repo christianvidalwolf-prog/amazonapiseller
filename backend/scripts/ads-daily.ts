@@ -22,11 +22,13 @@ import { isFbaSku, spApiContextSources } from "../src/modules/advertising/adCont
 import { type AdsReportStore, adsContextKey, createFileAdsReportStore, createSupabaseAdsReportStore } from "../src/modules/advertising/adsReports.store";
 import { addDays, appendEntry, type ChangeLogEntry, changelogKey, REVIEW_AFTER_DAYS } from "../src/modules/advertising/changelog";
 import { type CountryDaily, type HistoryPoint, judgedAcos, renderDailyReport } from "../src/modules/advertising/dailyReport";
+import { BOOST_COOLDOWN_DAYS, isStar, starRows } from "../src/modules/advertising/accelerator";
 import { type Availability, type GuardState, guardAds } from "../src/modules/advertising/guard";
 import { profitPause } from "../src/modules/advertising/profitPause";
 import { BID_COOLDOWN_DAYS, type BidEntity, effectiveBid, regulate } from "../src/modules/advertising/regulator";
 import { adGroupTargetAcos, TARGET_ACOS_CAP } from "../src/modules/advertising/structure";
 import { SpApiClient } from "../src/spapi/client";
+import { listLiveCampaigns, runAccelerator, topPctOf } from "./lib/ads-accelerator";
 import { DECISIONS_FILE, loadProposals, PREFIX, pfStore, processDecisions, REPORTS_DIR, readDecisionsFile, writeProcessed } from "./lib/ads-proposals";
 import { type ProductAdRow, runCoverage, runIsolation, runSubstitutes, type StructureAction } from "./lib/ads-structure";
 import { loadStockSnapshot } from "./lib/listing-archive-store";
@@ -37,6 +39,8 @@ const AUTO_NEGATIVES = process.env.ADS_AUTO_NEGATIVES !== "0";
 const LAUNCH = process.env.ADS_LAUNCH_DATE ?? "2026-10-18";
 /** Structure rules (isolation + substitutes) on unless ADS_STRUCTURE=0; coverage from this date (week 3 of the plan). */
 const STRUCTURE = process.env.ADS_STRUCTURE !== "0";
+/** Winners accelerator (spec §19) on unless ADS_ACCELERATOR=0. */
+const ACCELERATOR = process.env.ADS_ACCELERATOR !== "0";
 const COVERAGE_FROM = process.env.ADS_COVERAGE_FROM ?? "2026-12-09";
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 /** 30-day ACoS of every campaign before the launch (old structure), for the comparison. */
@@ -106,7 +110,7 @@ async function availabilityOf(profile: AdsProfile, productAds: Array<{ sku: stri
   return out;
 }
 
-async function controlCountry(profile: AdsProfile, ads: AdsApiClient, store: AdsReportStore, fbmStock: Map<string, number>, decisions: Decisions) {
+async function controlCountry(profile: AdsProfile, ads: AdsApiClient, store: AdsReportStore, fbmStock: Map<string, number>, decisions: Decisions, profiles: Array<{ profileId: string; country: string }>) {
   const cc = profile.countryCode;
   const profileId = String(profile.profileId);
   const w = ads.writer(profileId);
@@ -221,29 +225,45 @@ async function controlCountry(profile: AdsProfile, ads: AdsApiClient, store: Ads
     await safely("Aislamiento", () => runIsolation(structCtx));
     await safely("Sustitutos", () => runSubstitutes(structCtx));
   }
+  const sp = spApiContextSources(new SpApiClient({ credentials: env.spApi }), profile.accountInfo.marketplaceStringId, env.sellerId);
+  const stockOf = async (skus: Array<{ sku: string; fba: boolean }>) => {
+    const fba = await sp.fulfillable([...new Set(skus.filter((s) => s.fba && isFbaSku(s.sku)).map((s) => s.sku))]);
+    return (sku: string, isFba: boolean) => (isFba ? (fba.get(sku) ?? null) : (fbmStock.get(sku) ?? null));
+  };
   if (STRUCTURE && today >= COVERAGE_FROM) {
-    const sp = spApiContextSources(new SpApiClient({ credentials: env.spApi }), profile.accountInfo.marketplaceStringId, env.sellerId);
     await safely("Cobertura", () =>
       runCoverage({
         ...structCtx,
         cc,
         prefix: PREFIX,
-        stockOf: async (skus) => {
-          const fba = await sp.fulfillable([...new Set(skus.filter((s) => s.fba && isFbaSku(s.sku)).map((s) => s.sku))]);
-          return (sku, isFba) => (isFba ? (fba.get(sku) ?? null) : (fbmStock.get(sku) ?? null));
-        },
+        stockOf,
       })
     );
+  }
+
+  // 2e. Winners accelerator: top of search, budgets and expansion (its bid boost runs in the regulator).
+  const learningUntil = addDays(`${LAUNCH}T00:00:00Z`, REVIEW_AFTER_DAYS);
+  const due = today >= learningUntil && (state.lastRegulatorRun !== today || process.env.ADS_FORCE_REGULATOR === "1");
+  const camp = await store.load<CampaignReportRow>(profileId, "campaigns");
+  // Country ACoS as the daily report judges it (PF campaigns while the window still predates launch).
+  const reportedAcos = camp ? money(camp.startDate < LAUNCH ? camp.rows.filter((r) => ids.includes(String(r.campaignId))) : camp.rows).acos : null;
+  const topPct = new Map<string, number>();
+  if (ACCELERATOR && due) {
+    const live = await listLiveCampaigns(structCtx, ids);
+    for (const c of live) topPct.set(String(c.campaignId), topPctOf(c));
+    const boosted = await runAccelerator({ ...structCtx, cc, prefix: PREFIX, live, countryAcos: reportedAcos, changelog, profiles, stockOf, isFba: isFbaSku, buyBox: sp.buyBox });
+    for (const [id, pct] of boosted.topPct) topPct.set(id, pct);
+    structure.push(...boosted.actions);
+    daily.errors.push(...boosted.errors);
+    for (const a of boosted.actions) console.log(`${cc}: ⇧ ${a.what} · ${a.why}`);
   }
   daily.structure = structure;
   if (structure.length) console.log(`${cc}: estructura · ${structure.length} acciones`);
 
   // 3. Regulator
-  const learningUntil = addDays(`${LAUNCH}T00:00:00Z`, REVIEW_AFTER_DAYS);
-  const due = today >= learningUntil && (state.lastRegulatorRun !== today || process.env.ADS_FORCE_REGULATOR === "1");
   if (due) {
-    const keywords = await listAll<{ keywordId: string; adGroupId?: string; keywordText: string; bid?: number }>(w, "/sp/keywords/list", MT.keyword, "keywords", { campaignIdFilter: { include: ids }, stateFilter: { include: ["ENABLED"] } });
-    const targets = await listAll<{ targetId: string; adGroupId?: string; bid?: number; expression?: Array<{ type: string; value?: string }> }>(w, "/sp/targets/list", MT.target, "targetingClauses", {
+    const keywords = await listAll<{ keywordId: string; campaignId?: string; adGroupId?: string; keywordText: string; bid?: number }>(w, "/sp/keywords/list", MT.keyword, "keywords", { campaignIdFilter: { include: ids }, stateFilter: { include: ["ENABLED"] } });
+    const targets = await listAll<{ targetId: string; campaignId?: string; adGroupId?: string; bid?: number; expression?: Array<{ type: string; value?: string }> }>(w, "/sp/targets/list", MT.target, "targetingClauses", {
       campaignIdFilter: { include: ids },
       stateFilter: { include: ["ENABLED"] },
     });
@@ -260,18 +280,20 @@ async function controlCountry(profile: AdsProfile, ads: AdsApiClient, store: Ads
     const zero = { spend: 0, sales: 0, orders: 0, clicks: 0 };
     const autoName: Record<string, string> = { QUERY_HIGH_REL_MATCHES: "segmentación cercana", QUERY_BROAD_REL_MATCHES: "segmentación amplia", ASIN_SUBSTITUTE_RELATED: "productos sustitutos", ASIN_ACCESSORY_RELATED: "productos complementarios" };
     const entities: BidEntity[] = [
-      ...keywords.map((k) => ({ id: k.keywordId, kind: "keyword" as const, label: `la keyword «${k.keywordText}»`, bid: bidOf(k), ...(stats.get(k.keywordId) ?? zero), targetAcos: ownTarget(k.adGroupId) })),
+      ...keywords.map((k) => ({ id: k.keywordId, kind: "keyword" as const, label: `la keyword «${k.keywordText}»`, bid: bidOf(k), ...(stats.get(k.keywordId) ?? zero), targetAcos: ownTarget(k.adGroupId), topPct: topPct.get(String(k.campaignId)) })),
       ...targets.map((t) => {
         const e = t.expression?.[0];
         const label = e?.type === "ASIN_SAME_AS" ? `el ASIN ${e.value}` : `la ${autoName[e?.type ?? ""] ?? "segmentación"}`;
-        return { id: t.targetId, kind: "target" as const, label, bid: bidOf(t), ...(stats.get(t.targetId) ?? zero), targetAcos: ownTarget(t.adGroupId) };
+        return { id: t.targetId, kind: "target" as const, label, bid: bidOf(t), ...(stats.get(t.targetId) ?? zero), targetAcos: ownTarget(t.adGroupId), topPct: topPct.get(String(t.campaignId)) };
       }),
     ];
     // Bid entities cool down BID_COOLDOWN_DAYS after a bid change (not the 14-day proposal maturation).
+    // Stars wait less: their ceiling is what a click is worth, already known, not the effect of the last raise.
     const cooldownFrom = addDays(new Date().toISOString(), -BID_COOLDOWN_DAYS);
-    const cooling = new Set(changelog.filter((e) => (e.entityType === "KEYWORD" || e.entityType === "TARGET") && e.action === "applied" && e.date > cooldownFrom).map((e) => e.entityId));
+    const starCooldownFrom = addDays(new Date().toISOString(), -BOOST_COOLDOWN_DAYS);
+    const starIds = new Set(entities.filter((e) => isStar(e)).map((e) => e.id));
+    const cooling = new Set(changelog.filter((e) => (e.entityType === "KEYWORD" || e.entityType === "TARGET") && e.action === "applied" && e.date > (starIds.has(e.entityId) ? starCooldownFrom : cooldownFrom)).map((e) => e.entityId));
     // Budget use: average daily spend of the PF campaigns (since launch, inside the report window) / enabled budget.
-    const camp = await store.load<CampaignReportRow>(profileId, "campaigns");
     let utilization: number | undefined;
     if (camp && daily.budget > 0) {
       const from = camp.startDate > LAUNCH ? camp.startDate : LAUNCH;
@@ -280,8 +302,6 @@ async function controlCountry(profile: AdsProfile, ads: AdsApiClient, store: Ads
       utilization = spent / days / daily.budget;
       console.log(`${cc}: uso de presupuesto ${Math.round(utilization * 100)} % (${(spent / days).toFixed(2)} de ${daily.budget.toFixed(2)} €/día)`);
     }
-    // Country ACoS as the daily report judges it (PF campaigns while the window still predates launch).
-    const reportedAcos = camp ? money(camp.startDate < LAUNCH ? camp.rows.filter((r) => ids.includes(String(r.campaignId))) : camp.rows).acos : null;
     const result = regulate(entities, cooling, utilization, reportedAcos);
     const kw = result.changes.filter((c) => c.kind === "keyword").map((c) => (c.pause ? { keywordId: c.id, state: "PAUSED" } : { keywordId: c.id, bid: c.newBid }));
     const tg = result.changes.filter((c) => c.kind === "target").map((c) => (c.pause ? { targetId: c.id, state: "PAUSED" } : { targetId: c.id, bid: c.newBid }));
@@ -289,6 +309,11 @@ async function controlCountry(profile: AdsProfile, ads: AdsApiClient, store: Ads
     if (APPLY && tg.length) await w.put("/sp/targets", MT.target, { targetingClauses: tg });
     for (const c of result.changes) record(c.id, c.kind === "keyword" ? "KEYWORD" : "TARGET", c.label, `${c.oldBid} €`, c.pause ? "pausada" : `${c.newBid} €`, `Regulador: ${c.reason}`, `ACoS país ${result.countryAcos} %`);
     daily.regulator = { status: "ran", countryAcos: result.countryAcos, mode: result.mode, changes: result.changes };
+    const campaignName = new Map(campaigns.map((c) => [c.campaignId, c.name]));
+    const campaignOf = new Map([...keywords.map((k) => [k.keywordId, k.campaignId] as const), ...targets.map((t) => [t.targetId, t.campaignId] as const)]);
+    const named = entities.map((e) => ({ ...e, label: `${e.label} (${campaignName.get(String(campaignOf.get(e.id))) ?? "campaña desconocida"})` }));
+    daily.stars = starRows(named, new Map(result.changes.map((c) => [c.id, c.newBid])), cooling, result.countryAcos);
+    if (!APPLY) for (const s of daily.stars) console.log(`${cc}: ★ ${s.label} · ${s.orders} pedidos · ACoS ${s.acos} % · ${s.bid} € · ${s.status}`);
     nextState = { ...nextState, lastRegulatorRun: today };
   }
   if (APPLY) {
@@ -350,14 +375,16 @@ async function main(): Promise<void> {
       : createFileAdsReportStore(path.join(dataDir, "ads-reports"));
   const stockAmz = await loadStockSnapshot().catch(() => null);
   const fbmStock = new Map((stockAmz?.items ?? []).map((i) => [String(i.sku), Number(i.quantity) || 0]));
-  const profiles = (await ads.getProfiles()).filter((p) => COUNTRIES.includes(p.countryCode)).sort((a, b) => COUNTRIES.indexOf(a.countryCode) - COUNTRIES.indexOf(b.countryCode));
+  const reachable = await ads.getProfiles();
+  const allProfiles = reachable.filter((p) => p.countryCode in BASELINE_ACOS).map((p) => ({ profileId: String(p.profileId), country: p.countryCode }));
+  const profiles = reachable.filter((p) => COUNTRIES.includes(p.countryCode)).sort((a, b) => COUNTRIES.indexOf(a.countryCode) - COUNTRIES.indexOf(b.countryCode));
   const { text, parsed } = readDecisionsFile();
 
   const countries: CountryDaily[] = [];
   const outcomes: Array<{ code: string; result: string; line: number }> = [];
   for (const p of profiles) {
     try {
-      const daily = await controlCountry(p, ads, store, fbmStock, parsed.decisions);
+      const daily = await controlCountry(p, ads, store, fbmStock, parsed.decisions, allProfiles);
       countries.push(daily);
       for (const d of daily.decisions) {
         const line = parsed.decisions.find((x) => x.code === d.code)?.line;

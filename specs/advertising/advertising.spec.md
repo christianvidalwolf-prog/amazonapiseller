@@ -203,6 +203,17 @@ Auditoría de 90 días (ES/DE/FR/IT, Ads v3 + Sales & Traffic + SQP): TACoS 1,5�
 5. **Acciones únicas de la semana 1** (`npm run ads:fase1-week1`, simulacro salvo `ADS_APPLY=1`): pausar las campañas `PF | <CC> | MARCA` (búsquedas de marca ≈ 0) y la frase «zuccheriera» de IT (63 clics, 0 pedidos).
 6. **Pendiente (semanas 2–4 del plan):** parte superior de búsqueda +30 % en Exacta/Frase con ACoS < 25 % en ES/DE (no en FR/IT, donde la parte superior convierte peor), presupuesto +25 % cada 3 días en campañas que agotan ≥ 50 % de los días con ACoS ≤ objetivo, y caída de conversión (CVR 7 d < 0,5 × 30 d con ≥ 20 clics → puja × 0,7).
 
+## 19. Acelerador de ganadores (ACoS < 10 %, 2026-12-22)
+
+Petición del usuario: control diario que fomente lo que funciona excesivamente bien. Corre dentro de `ads:daily`, una vez al día junto al regulador (`accelerator.ts`, `scripts/lib/ads-accelerator.ts`); `ADS_ACCELERATOR=0` desactiva las palancas 2-4. «Ganador» = ACoS < 10 % en la ventana de 30 días.
+
+1. **Puja** (≥ 2 pedidos): +25 % cada 3 días en lugar de las subidas del regulador (§11). Techo = ingreso por clic × n/(n+1) pedidos × objetivo del grupo (§17.1) ÷ (1 + ajuste de parte superior), y nunca más de 1,50 €. En el techo no sube más.
+2. **Parte superior de búsqueda** (≥ 5 pedidos en esa ubicación): +15 puntos cada 7 días, hasta el 100 % o hasta el CPC sostenible. Si su ACoS pasa del 22 % o deja de vender, deshace solo lo que el acelerador subió, de 15 en 15 puntos.
+3. **Presupuesto** (campaña con ≥ 3 pedidos y uso ≥ 70 %): +30 % cada 7 días, sin recortar a otras. El total del país no pasa de 1,5 × el que había en la primera ejecución (`ADS_ACCELERATOR_BUDGET_<CC>` fija otro tope en €/día). Es la excepción a «el total nunca sube» de §14.
+4. **Otros países:** SKU ganador en un país (≥ 3 pedidos) sin anuncio PF en otro, en ningún estado: se añade a `PF | <CC> | AUTO | Cobertura` si allí hay stock y tiene la Buy Box. Máx. 3 al día por país.
+
+**Frenos:** país > 25 % → la subida de puja se reduce a la mitad y el presupuesto no sube; país > 35 % → ninguna subida de puja, ubicación ni presupuesto, y máx. 1 producto nuevo al día. Lo que deja de rendir lo recortan el regulador (§11) y la pausa por pérdidas (§11.y). Estado en `ads:accelerator:<profileId>`; todo va al Change Log y al informe diario (tabla «Lo que funciona muy bien»).
+
 ## 18. Fase 3: Playbook FBA (SP + SD), Resumen Ejecutivo Semanal y AMC
 1. **Playbook de lanzamiento FBA (`npm run ads:launch-fba`, `fbaLaunch.ts`):** evalúa SKUs FBA con stock vendible (`fulfillable > 0`), Buy Box propia y margen unitario ≥ 3 €; calcula puja inicial conservadora (`0,05–0,25 €`), crea o reutiliza `PF | <CC> | AUTO | Lanzamiento FBA` (`3 €/d`, `LEGACY_FOR_SALES`, negativa de marca `"rocking gifts"`) y añade el SKU + target `asinSameAs` (`0,12 €`) a `PF | <CC> | SD | Defensa Propia`. Simulacro salvo `--apply` / `ADS_APPLY=1`.
 2. **Resumen ejecutivo semanal (`npm run ads:weekly-exec`, `weeklyExec.ts`):** consolida KPIs por país, *placements*, Top ganadores/fugas de rentabilidad, resumen SQP y acciones en maduración en `informes-ads/resumen-ejecutivo-YYYY-MM-DD.md`.

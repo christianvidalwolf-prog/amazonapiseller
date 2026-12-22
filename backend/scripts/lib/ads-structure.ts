@@ -78,7 +78,7 @@ export function statsById(terms: SearchTermReportRow[]) {
   return stats;
 }
 
-interface StructureContext {
+export interface StructureContext {
   w: Writer;
   profileId: string;
   campaigns: AdCampaign[];
@@ -180,7 +180,18 @@ export async function runCoverage(
   const picks = selectCoverage(input, advertised, stockOf);
   if (!picks.length) return [];
 
+  return addCoverageAds(ctx, picks.map((p) => ({ sku: p.sku, asin: p.asin, reason: `Cobertura: ${p.reason}; stock para ${p.weeksCover} semanas`, baseline: `${p.units} uds orgánicas 30 d` })));
+}
+
+/** Adds product ads to "PF | <CC> | AUTO | Cobertura", creating campaign and ad group if needed. */
+export async function addCoverageAds(
+  ctx: StructureContext & { cc: string; prefix: string },
+  requested: Array<{ sku: string; asin: string; reason: string; baseline: string }>
+): Promise<StructureAction[]> {
   const state = (await ctx.store.readSnapshot<CoverageState>(coverageStateKey(ctx.profileId))) ?? { added: [] };
+  const already = new Set(state.added.flatMap((a) => [a.sku, a.asin]));
+  const picks = requested.filter((p) => !already.has(p.sku) && !already.has(p.asin));
+  if (!picks.length) return [];
   const name = coverageCampaignName(ctx.prefix, ctx.cc);
   const actions: StructureAction[] = [];
   let campaignId = ctx.campaigns.find((c) => c.name === name)?.campaignId ?? state.campaignId;
@@ -214,8 +225,8 @@ export async function runCoverage(
       return;
     }
     added.push({ sku: p.sku, asin: p.asin, adId: r.id, date: ctx.today });
-    ctx.record(r.id, "PRODUCT_AD", p.sku, null, "ENABLED", `Cobertura: ${p.reason}`, `${p.units} uds orgánicas 30 d`);
-    actions.push({ type: "Nuevo anuncio", what: `${p.sku} (${p.asin}) en ${name}`, why: `${p.reason}; stock para ${p.weeksCover} semanas.` });
+    ctx.record(r.id, "PRODUCT_AD", p.sku, null, "ENABLED", p.reason, p.baseline);
+    actions.push({ type: "Nuevo anuncio", what: `${p.sku} (${p.asin}) en ${name}`, why: `${p.reason}.` });
   });
   await ctx.store.writeSnapshot(coverageStateKey(ctx.profileId), { campaignId, adGroupId, added });
   return actions;

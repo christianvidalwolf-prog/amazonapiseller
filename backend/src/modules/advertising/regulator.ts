@@ -12,12 +12,16 @@
  *  - winners get a small daily raise (see raiseFor), cap 1,50 €.
  * Bids never go below 0,10 € by this rule. Entities changed less than BID_COOLDOWN_DAYS ago are
  * left alone so the cut shows in the data before the next one.
+ *  - stars (ACoS < 10 %, ≥ 2 orders) follow the accelerator instead of the winner raise and pacing:
+ *    +25 % every 3 days up to their sustainable CPC (accelerator.ts, spec §19).
  *
  * Country brake (2026-11-25, ACoS ES 38 %, FR 52 %, DE 77 % after pacing kept raising bids):
  *  - country ACoS above the 25 % limit → no pacing raises at all (only proven winners, halved);
  *  - country ACoS above 35 % → no raises of any kind, and cuts get harsher: entities aim at 18 %,
  *    step down up to −40 %, and no-sale spend is cut −30 % from 1 €, −50 % from 2 € or 8 clicks.
  */
+
+import { boostFor, isStar } from "./accelerator";
 
 export const BID_COOLDOWN_DAYS = 4;
 export const TARGET_ACOS = 22;
@@ -58,6 +62,8 @@ export interface BidEntity {
   clicks: number;
   /** Own target ACoS (ad group: min(22 %, 0.8 × break-even), structure.ts); default TARGET_ACOS. */
   targetAcos?: number;
+  /** Top-of-search adjustment (%) of its campaign, for the accelerator's bid ceiling. */
+  topPct?: number;
 }
 
 export interface BidChange {
@@ -181,6 +187,11 @@ export function regulate(entities: BidEntity[], maturing: Set<string> = new Set(
   const cut = new Set(changes.map((c) => c.id));
   for (const e of live) {
     if (cut.has(e.id)) continue;
+    if (isStar(e)) {
+      const boost = boostFor(e, countryAcos);
+      if (boost) changes.push({ id: e.id, kind: e.kind, label: e.label, oldBid: e.bid, newBid: boost.bid, reason: boost.why });
+      continue;
+    }
     const up = raiseFor(e, countryAcos);
     const pace = paceFor(e, countryAcos, utilization, reportedAcos);
     const byRaise = up ? e.bid * (1 + up.step) : 0;
