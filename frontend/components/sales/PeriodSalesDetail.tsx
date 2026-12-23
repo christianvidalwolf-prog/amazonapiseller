@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { usePrivacy } from "@/lib/PrivacyContext";
+import { formatEurFull, formatInt, formatPct } from "@/lib/salesFormat";
 
 export interface PeriodProductDetail {
   sku: string;
@@ -95,9 +96,8 @@ interface Props {
   onClose?: () => void;
 }
 
-const currencyFull = (value: number) =>
-  value.toLocaleString("es-ES", { style: "currency", currency: "EUR" });
-const number = (value: number) => value.toLocaleString("es-ES");
+const currencyFull = formatEurFull;
+const number = formatInt;
 
 const getChannelBadge = (channel: string) => {
   const c = (channel || "").trim();
@@ -528,7 +528,7 @@ export function PeriodSalesDetail({ title, data, loading, error, onClose }: Prop
                           <td className="py-2.5 px-3 text-center">
                             {pReturnedUnits > 0 ? (
                               <span className="inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20 font-mono">
-                                {pRate.toFixed(1)}%
+                                {formatPct(pRate)}
                               </span>
                             ) : (
                               <span className="text-slate-500 text-[10px]">0%</span>

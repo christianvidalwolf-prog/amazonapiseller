@@ -1,6 +1,17 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { DeltaBadge } from "@/components/sales/DeltaBadge";
+import { SegmentedControl } from "@/components/sales/SegmentedControl";
+import {
+  formatEur as eur,
+  formatEurSigned as eurSigned,
+  formatDecimal,
+  formatPct,
+  formatInt as int,
+  formatIntSigned as intSigned,
+} from "@/lib/salesFormat";
+import { calcPctChange } from "@/lib/salesMetrics";
 
 export interface YoYSalesSummaryLike {
   totalRevenue: number;
@@ -27,12 +38,12 @@ export interface YoYComparisonPanelProps {
   selectedChannel: string;
   onSelectChannel: (channel: string) => void;
   metric: "net" | "gross";
-  onMetricChange: (metric: "net" | "gross") => void;
   periodLabel: string;
 }
 
 type SortKey = "rev2026" | "revDiff" | "revPct" | "units2026" | "unitsDiff" | "unitsPct" | "share";
 type ViewMode = "both" | "channels" | "countries";
+const VIEW_OPTIONS = [["both", "Todo"], ["channels", "Canales"], ["countries", "Países de Amazon"]] as const;
 
 interface YoYRow {
   key: string;
@@ -71,62 +82,12 @@ const COUNTRY_META: Record<string, { label: string; flag: string }> = {
 };
 
 const MACRO_CHANNELS: Array<{ key: string; label: string; flag: string; dotColor: string; isTotal?: boolean }> = [
-  { key: "ALL", label: "Total Global", flag: "🌐", dotColor: "#6366f1", isTotal: true },
-  { key: "AMAZON_ALL", label: "Amazon (Todos los países)", flag: "🛒", dotColor: "#f59e0b" },
-  { key: "PrestaShop", label: "PrestaShop (vidalregals.com)", flag: "🛍️", dotColor: "#10b981" },
-  { key: "Cdiscount", label: "Cdiscount (Francia)", flag: "🏷️", dotColor: "#f43f5e" },
-  { key: "Temu", label: "Temu (Europa)", flag: "🧡", dotColor: "#f97316" },
+  { key: "ALL", label: "Total Global", flag: "", dotColor: "#6366f1", isTotal: true },
+  { key: "AMAZON_ALL", label: "Amazon (Todos los países)", flag: "", dotColor: "#f59e0b" },
+  { key: "PrestaShop", label: "PrestaShop (vidalregals.com)", flag: "", dotColor: "#10b981" },
+  { key: "Cdiscount", label: "Cdiscount (Francia)", flag: "", dotColor: "#f43f5e" },
+  { key: "Temu", label: "Temu (Europa)", flag: "", dotColor: "#f97316" },
 ];
-
-export function calcPctChange(curr: number, prev: number): number | null {
-  if (prev > 0) return ((curr - prev) / prev) * 100;
-  return null;
-}
-
-const eur = (v: number) =>
-  v.toLocaleString("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
-const eurSigned = (v: number) => `${v > 0 ? "+" : ""}${eur(v)}`;
-const int = (v: number) => Math.round(v).toLocaleString("es-ES");
-const intSigned = (v: number) => `${v > 0 ? "+" : ""}${int(v)}`;
-
-export function DeltaBadge({
-  pct,
-  invertColors = false,
-  compact = false,
-}: {
-  pct: number | null;
-  invertColors?: boolean;
-  compact?: boolean;
-}) {
-  if (pct === null || !Number.isFinite(pct)) {
-    return (
-      <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-800/80 text-slate-500">
-        N/D
-      </span>
-    );
-  }
-  const isUp = pct > 0.05;
-  const isDown = pct < -0.05;
-  const isGood = invertColors ? isDown : isUp;
-  const isBad = invertColors ? isUp : isDown;
-
-  const colorClass = isGood
-    ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
-    : isBad
-    ? "bg-rose-500/15 text-rose-400 border-rose-500/30"
-    : "bg-slate-800 text-slate-400 border-slate-700";
-
-  return (
-    <span
-      className={`inline-flex items-center gap-0.5 rounded border font-mono font-semibold tabular-nums ${
-        compact ? "px-1.5 py-0.5 text-[10px]" : "px-2 py-0.5 text-[11px]"
-      } ${colorClass}`}
-    >
-      {isUp ? "▲" : isDown ? "▼" : "•"} {pct > 0 ? "+" : ""}
-      {pct.toFixed(1)}%
-    </span>
-  );
-}
 
 function buildRow(
   meta: { key: string; label: string; flag: string; dotColor: string; isTotal?: boolean },
@@ -195,7 +156,6 @@ function YoYTable({
   sortKey,
   sortDir,
   onSort,
-  maxAbsPct,
   showGlobalSubShare = false,
 }: {
   title: string;
@@ -207,18 +167,12 @@ function YoYTable({
   sortKey: SortKey;
   sortDir: "asc" | "desc";
   onSort: (key: SortKey) => void;
-  maxAbsPct: number;
   showGlobalSubShare?: boolean;
 }) {
   const sortArrow = (k: SortKey) => (sortKey === k ? (sortDir === "desc" ? " ↓" : " ↑") : "");
 
   const renderRow = (row: YoYRow, isFooter = false) => {
     const isSelected = selectedChannel === row.key;
-    const barWidth =
-      row.revPct !== null && maxAbsPct > 0
-        ? Math.min(100, Math.max(4, (Math.abs(row.revPct) / maxAbsPct) * 100))
-        : 0;
-    const isUp = (row.revPct ?? 0) >= 0;
 
     return (
       <tr
@@ -234,8 +188,11 @@ function YoYTable({
       >
         <td className="py-2.5 px-3.5 whitespace-nowrap">
           <div className="flex items-center gap-2">
-            <span className="text-sm leading-none">{row.flag}</span>
-            <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: row.dotColor }} />
+            {row.flag ? (
+              <span className="text-sm leading-none">{row.flag}</span>
+            ) : (
+              <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: row.dotColor }} />
+            )}
             <span className={`font-medium ${isSelected ? "text-indigo-200 font-semibold" : "text-slate-200"}`}>
               {row.label}
             </span>
@@ -259,15 +216,7 @@ function YoYTable({
         </td>
 
         <td className="py-2.5 px-3 whitespace-nowrap">
-          <div className="flex items-center justify-end gap-2">
-            {row.revPct !== null && (
-              <div className="hidden sm:flex w-16 h-1.5 rounded-full bg-slate-800 overflow-hidden items-center">
-                <div
-                  className={`h-full rounded-full ${isUp ? "bg-emerald-500" : "bg-rose-500"}`}
-                  style={{ width: `${barWidth}%` }}
-                />
-              </div>
-            )}
+          <div className="flex justify-end">
             <DeltaBadge pct={row.revPct} />
           </div>
         </td>
@@ -276,7 +225,7 @@ function YoYTable({
           <div>{int(row.units2026)}</div>
           {!row.isTotal && (
             <div className="text-[10px] font-normal text-slate-500">
-              {row.unitsShare2026.toFixed(1)}% uds
+              {formatPct(row.unitsShare2026)} uds
             </div>
           )}
         </td>
@@ -305,11 +254,11 @@ function YoYTable({
                 style={{ width: `${Math.min(100, Math.max(2, row.globalShare2026))}%` }}
               />
             </div>
-            <span className="text-slate-100 font-semibold">{row.globalShare2026.toFixed(1)}%</span>
+            <span className="text-slate-100 font-semibold">{formatPct(row.globalShare2026)}</span>
           </div>
           <div className="flex items-center justify-end gap-1.5 text-[10px] mt-0.5">
             {showGlobalSubShare && !row.isTotal && (
-              <span className="text-amber-400/80">{row.share2026.toFixed(1)}% AMZ</span>
+              <span className="text-amber-400/80">{formatPct(row.share2026)} de Amazon</span>
             )}
             {row.rev2025 > 0 && !row.isTotal && (
               <span
@@ -322,7 +271,7 @@ function YoYTable({
                 }
               >
                 {row.globalShareDiffPp > 0 ? "+" : ""}
-                {row.globalShareDiffPp.toFixed(1)} pp
+                {formatDecimal(row.globalShareDiffPp)} pp
               </span>
             )}
           </div>
@@ -335,7 +284,7 @@ function YoYTable({
     <div className="space-y-2.5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-200">{title}</h3>
+          <h3 className="text-sm font-semibold text-slate-100">{title}</h3>
           <p className="text-[11px] text-slate-500">{subtitle}</p>
         </div>
         <span className="text-[11px] text-slate-500">Haz clic en cualquier fila para filtrar el panel</span>
@@ -343,7 +292,7 @@ function YoYTable({
 
       <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/60">
         <table className="w-full text-left text-xs border-collapse">
-          <thead className="bg-slate-950 text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-800">
+          <thead className="bg-slate-950 text-xs text-slate-400 border-b border-slate-800">
             <tr>
               <th className="py-2.5 px-3.5">Canal / País</th>
               <th className="py-2.5 px-3 text-right">
@@ -401,7 +350,6 @@ export function YoYComparisonPanel({
   selectedChannel,
   onSelectChannel,
   metric,
-  onMetricChange,
   periodLabel,
 }: YoYComparisonPanelProps) {
   const [viewMode, setViewMode] = useState<ViewMode>("both");
@@ -417,7 +365,7 @@ export function YoYComparisonPanel({
     }
   };
 
-  const { globalRow, channelRows, countryRows, amazonFooterRow, maxChannelPct, maxCountryPct } = useMemo(() => {
+  const { globalRow, channelRows, countryRows, amazonFooterRow } = useMemo(() => {
     const allSummary = summaries.ALL;
     const baseGlobal2026 = allSummary
       ? metric === "net"
@@ -482,7 +430,7 @@ export function YoYComparisonPanel({
 
     const amzFooter = amzSummary
       ? buildRow(
-          { key: "AMAZON_ALL", label: "Total Amazon EU", flag: "🌍", dotColor: "#f59e0b", isTotal: true },
+          { key: "AMAZON_ALL", label: "Total Amazon EU", flag: "", dotColor: "#f59e0b", isTotal: true },
           amzSummary,
           metric,
           baseAmz2026,
@@ -535,95 +483,33 @@ export function YoYComparisonPanel({
     const sortedChannels = [...cRows].sort(sortFn);
     const sortedCountries = [...rawCountries].sort(sortFn);
 
-    const maxCh = Math.max(
-      20,
-      ...sortedChannels.map((r) => Math.abs(r.revPct ?? 0)),
-      Math.abs(gRow?.revPct ?? 0)
-    );
-    const maxCo = Math.max(
-      20,
-      ...sortedCountries.map((r) => Math.abs(r.revPct ?? 0)),
-      Math.abs(amzFooter?.revPct ?? 0)
-    );
-
     return {
       globalRow: gRow,
       channelRows: sortedChannels,
       countryRows: sortedCountries,
       amazonFooterRow: amzFooter,
-      maxChannelPct: maxCh,
-      maxCountryPct: maxCo,
     };
   }, [summaries, availableChannels, metric, sortKey, sortDir]);
 
   if (!globalRow && channelRows.length === 0 && countryRows.length === 0) return null;
 
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-6 shadow-sm space-y-6">
+    <div className="rounded-xl border border-slate-800 bg-slate-900 p-5 sm:p-6 space-y-6">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between border-b border-slate-800 pb-4">
         <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-sm font-bold uppercase tracking-wide text-slate-100">
-              Comparativa 2026 vs 2025 — Global, Canales y Países
-            </h2>
-            <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-              {periodLabel}
-            </span>
-          </div>
+          <h2 className="text-base font-semibold text-slate-50">2026 frente a 2025 por canal y país</h2>
           <p className="mt-1 text-xs text-slate-400">
-            Subidas y bajadas en facturación ({metric === "net" ? "neta" : "bruta"}), unidades y cuota frente al mismo periodo de 2025.
+            Facturación {metric === "net" ? "neta" : "bruta"}, unidades y peso. {periodLabel}.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-lg border border-slate-800 bg-slate-950 p-1 text-xs">
-            {(
-              [
-                ["both", "Todo"],
-                ["channels", "Canales"],
-                ["countries", "Países Amazon"],
-              ] as Array<[ViewMode, string]>
-            ).map(([mode, label]) => (
-              <button
-                key={mode}
-                type="button"
-                onClick={() => setViewMode(mode)}
-                className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
-                  viewMode === mode ? "bg-indigo-600 text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-
-          <div className="inline-flex rounded-lg border border-slate-800 bg-slate-950 p-1 text-xs">
-            <button
-              type="button"
-              onClick={() => onMetricChange("net")}
-              className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
-                metric === "net" ? "bg-emerald-600 text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
-              }`}
-            >
-              Neta
-            </button>
-            <button
-              type="button"
-              onClick={() => onMetricChange("gross")}
-              className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
-                metric === "gross" ? "bg-indigo-600 text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
-              }`}
-            >
-              Bruta
-            </button>
-          </div>
-        </div>
+        <SegmentedControl label="Tablas visibles" options={VIEW_OPTIONS} value={viewMode} onChange={setViewMode} />
       </div>
 
       {(viewMode === "both" || viewMode === "channels") && channelRows.length > 0 && (
         <YoYTable
-          title="1. Comparativa Global y por Canal"
-          subtitle="Desglose de Amazon, PrestaShop, Cdiscount y Temu respecto a 2025 (cuota sobre el total global)"
+          title="Por canal"
+          subtitle="Peso sobre el total global"
           rows={channelRows}
           footerRow={globalRow}
           selectedChannel={selectedChannel}
@@ -631,14 +517,13 @@ export function YoYComparisonPanel({
           sortKey={sortKey}
           sortDir={sortDir}
           onSort={handleSort}
-          maxAbsPct={maxChannelPct}
         />
       )}
 
       {(viewMode === "both" || viewMode === "countries") && countryRows.length > 0 && (
         <YoYTable
-          title="2. Comparativa por País (Amazon EU)"
-          subtitle="Rendimiento 2026 vs 2025 por país — peso sobre el total global y % dentro de Amazon EU"
+          title="Por país de Amazon"
+          subtitle="Peso sobre el total global y dentro de Amazon"
           rows={countryRows}
           footerRow={amazonFooterRow}
           selectedChannel={selectedChannel}
@@ -646,7 +531,6 @@ export function YoYComparisonPanel({
           sortKey={sortKey}
           sortDir={sortDir}
           onSort={handleSort}
-          maxAbsPct={maxCountryPct}
           showGlobalSubShare
         />
       )}

@@ -19,7 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="bg-slate-950 text-slate-100 antialiased font-sans min-h-screen flex flex-col">
         <PrivacyProvider>
           <header className="border-b border-slate-800 bg-slate-900/90 backdrop-blur-md sticky top-0 z-50">
-            <div className="max-w-[1600px] mx-auto px-4 sm:px-6 min-h-[3.75rem] py-2 flex flex-wrap items-center justify-between gap-y-2">
+            <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 min-h-[3.75rem] py-2 flex flex-wrap items-center justify-between gap-y-2">
               <div className="flex items-center gap-3">
                 <Link href="/" className="font-extrabold tracking-tight text-base sm:text-lg text-slate-50 flex items-center gap-2 shrink-0">
                   <span className="w-2.5 h-2.5 rounded-full bg-slate-50"></span>

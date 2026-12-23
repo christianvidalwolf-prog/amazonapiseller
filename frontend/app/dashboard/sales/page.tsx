@@ -8,17 +8,33 @@ import {
   Legend,
   Line,
   LineChart,
+  ReferenceDot,
   ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
+import { DeltaBadge } from "@/components/sales/DeltaBadge";
 import { PeriodSalesDetail, type PeriodSalesDetailResult } from "@/components/sales/PeriodSalesDetail";
 import { ReturnReasonDetailModal } from "@/components/sales/ReturnReasonDetailModal";
-import { calcPctChange, DeltaBadge, YoYComparisonPanel } from "@/components/sales/YoYComparisonPanel";
+import { RevenueBreakdown } from "@/components/sales/RevenueBreakdown";
+import { SalesFilterBar } from "@/components/sales/SalesFilterBar";
+import { SalesKpis } from "@/components/sales/SalesKpis";
+import { SegmentedControl } from "@/components/sales/SegmentedControl";
+import { YoYComparisonPanel } from "@/components/sales/YoYComparisonPanel";
 import { API_ORIGIN } from "@/lib/apiBase";
 import { usePrivacy } from "@/lib/PrivacyContext";
 import { formatSelectedMonthsLabel, sliceSalesReportByDates } from "@/lib/salesFilter";
+import {
+  formatEur as currency,
+  formatEurFull as currencyFull,
+  formatPct,
+  formatPctSigned,
+  formatInt as number,
+  formatEurSigned as signedEur,
+  formatIntSigned as signedInt,
+} from "@/lib/salesFormat";
+import { calcPctChange, lacksPrevYearReturns, salesTotals } from "@/lib/salesMetrics";
 
 const API_URL = API_ORIGIN;
 
@@ -206,6 +222,7 @@ interface ChannelDailyRow {
   [key: string]: number | string;
 }
 
+const GRANULARITY_OPTIONS = [["month", "Mensual"], ["week", "Semanal"], ["day", "Diario"]] as const;
 const DEFAULT_DAY_WINDOW = 15;
 const DAY_WINDOW_PRESETS = [7, 15, 30, 60, 90] as const;
 
@@ -222,91 +239,16 @@ const CHANNEL_DEFS: ChannelDailyDef[] = [
   { summaryKey: "Temu", label: "Temu", field: "temu", color: "#f97316" },
 ];
 
-const currency = (value: number) =>
-  value.toLocaleString("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
-const currencyFull = (value: number) =>
-  value.toLocaleString("es-ES", { style: "currency", currency: "EUR" });
-const number = (value: number) => value.toLocaleString("es-ES");
-
 const shortDate = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("es-ES", { day: "2-digit", month: "short", timeZone: "UTC" });
 
 const fullDisplayDate = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("es-ES", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
 
-function StatCard({
-  label,
-  value,
-  subtitle,
-  comparison,
-  accent: _accent,
-}: {
-  label: string;
-  value: string;
-  subtitle?: string;
-  comparison?: {
-    pct?: number | null;
-    deltaText?: string;
-    prevText?: string;
-    invertColors?: boolean;
-    text?: string;
-    positive?: boolean | null;
-  };
-  accent: "emerald" | "blue" | "indigo" | "amber" | "rose" | "slate";
-}) {
-  return (
-    <div className="relative overflow-hidden rounded-xl border border-slate-800/80 bg-[#0a0a0a] p-5 text-white">
-      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#a3a3a3]">{label}</p>
-      <p className="mt-2 text-2xl font-bold tracking-tight tabular-nums text-white">{value}</p>
-      {subtitle && <p className="mt-1 text-xs text-[#a3a3a3]">{subtitle}</p>}
-      {comparison && (comparison.pct !== undefined || comparison.text) && (
-        <div className="mt-2.5 pt-2 border-t border-slate-800/80 space-y-1 text-xs">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {comparison.pct !== undefined ? (
-              <DeltaBadge pct={comparison.pct} invertColors={comparison.invertColors} compact />
-            ) : comparison.text ? (
-              <span
-                className={`font-semibold flex items-center gap-0.5 ${
-                  comparison.positive === true
-                    ? "text-[#34d399]"
-                    : comparison.positive === false
-                    ? "text-[#f87171]"
-                    : "text-[#a3a3a3]"
-                }`}
-              >
-                {comparison.positive === true ? "▲ " : comparison.positive === false ? "▼ " : ""}
-                {comparison.text}
-              </span>
-            ) : null}
-            {comparison.deltaText && (
-              <span
-                className={`font-mono text-[11px] font-semibold ${
-                  comparison.pct !== undefined && comparison.pct !== null
-                    ? (comparison.invertColors ? comparison.pct < 0 : comparison.pct > 0)
-                      ? "text-emerald-400"
-                      : (comparison.invertColors ? comparison.pct > 0 : comparison.pct < 0)
-                      ? "text-rose-400"
-                      : "text-slate-400"
-                    : "text-slate-400"
-                }`}
-              >
-                {comparison.deltaText}
-              </span>
-            )}
-          </div>
-          {comparison.prevText && (
-            <p className="text-[11px] text-slate-500 font-mono">{comparison.prevText}</p>
-          )}
-        </div>
-      )}
-    </div>
-  );
-}
-
 function SectionCard({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-6 shadow-sm">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-300">{title}</h2>
+    <div className="rounded-xl border border-slate-800 bg-slate-900 p-5 sm:p-6">
+      <h2 className="text-base font-semibold text-slate-50">{title}</h2>
       {subtitle && <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>}
       <div className="mt-4">{children}</div>
     </div>
@@ -383,7 +325,7 @@ function ChartTooltip({
                 </span>
                 <span className="font-mono text-slate-200">
                   {currencyFull(value)}
-                  <span className="ml-1.5 text-slate-500">{share.toFixed(0)}%</span>
+                  <span className="ml-1.5 text-slate-500">{formatPct(share, 0)}</span>
                 </span>
               </div>
             );
@@ -424,10 +366,7 @@ function ChartTooltip({
                     : "text-slate-400"
                 }
               >
-                {row.revenueGrowthPct > 0 ? "+" : ""}
-                {row.revenueGrowthPct.toFixed(1)}% (
-                {row.revenueDiff && row.revenueDiff > 0 ? "+" : ""}
-                {currencyFull(row.revenueDiff ?? 0)})
+                {formatPctSigned(row.revenueGrowthPct)} ({signedEur(row.revenueDiff ?? 0)})
               </span>
             </div>
           )}
@@ -1044,12 +983,11 @@ export default function SalesPage() {
   };
 
   const netRevenue = summary ? (summary.netRevenue ?? (summary.totalRevenue - (summary.returnedRevenue || 0))) : 0;
-  const globalNetRevenue = useMemo(() => {
-    const g = report?.summaries[GLOBAL_CHANNEL];
-    return g ? (g.netRevenue ?? (g.totalRevenue - (g.returnedRevenue || 0))) : 0;
-  }, [report]);
+  const metricRevenue = summary ? salesTotals(summary, chartMetric).revenue : 0;
+  const globalSummary = report?.summaries[GLOBAL_CHANNEL];
+  const globalRevenue = globalSummary ? salesTotals(globalSummary, chartMetric).revenue : 0;
   const selectedChannelWeightPct =
-    channel !== GLOBAL_CHANNEL && globalNetRevenue > 0 ? (netRevenue / globalNetRevenue) * 100 : null;
+    channel !== GLOBAL_CHANNEL && globalRevenue > 0 ? (metricRevenue / globalRevenue) * 100 : null;
   const visibleNetRevenueTotal = useMemo(
     () => visibleChartData.reduce((acc, row) => acc + row.netRevenue, 0),
     [visibleChartData]
@@ -1069,11 +1007,27 @@ export default function SalesPage() {
     const currentYear = new Date().getUTCFullYear();
     const records = yearDailyRecords.filter((row) => row.date.startsWith(String(currentYear)));
     if (!records.length) return { best: null, lowest: null };
+    const revenueOf = (row: DailySalesRecord) =>
+      chartMetric === "net" ? row.netRevenue ?? row.revenue - (row.returnedRevenue || 0) : row.revenue;
+    const toDay = (row: DailySalesRecord) => ({ date: row.date, revenue: revenueOf(row) });
     return {
-      best: records.reduce((a, b) => b.revenue > a.revenue ? b : a),
-      lowest: records.reduce((a, b) => b.revenue < a.revenue ? b : a),
+      best: toDay(records.reduce((a, b) => (revenueOf(b) > revenueOf(a) ? b : a))),
+      lowest: toDay(records.reduce((a, b) => (revenueOf(b) < revenueOf(a) ? b : a))),
     };
-  }, [yearDailyRecords]);
+  }, [yearDailyRecords, chartMetric]);
+  const dayMarks = [
+    { label: "Mejor día", day: bestAndLowestDay.best, color: "#059669" },
+    { label: "Día más flojo", day: bestAndLowestDay.lowest, color: "#e11d48" },
+  ].flatMap(({ day, ...mark }) => (day ? [{ ...mark, ...day }] : []));
+
+  /** Daily view centred on one date, so its marker is visible among its neighbours. */
+  const showDayInChart = (date: string) => {
+    setGranularity("day");
+    setSelectedPeriod(null);
+    setDayPreset(null);
+    setDayFrom(shiftIsoDate(date, -7));
+    setDayTo(shiftIsoDate(date, 7));
+  };
 
   const totalFulfillmentUnits = useMemo(
     () => (summary?.byFulfillment ?? []).reduce((acc, row) => acc + row.units, 0),
@@ -1089,95 +1043,31 @@ export default function SalesPage() {
   }, [summary, netRevenue]);
   const returnedRevenue = summary?.returnedRevenue || 0;
   const returnedUnits = summary?.returnedUnits || 0;
-  const netUnits = summary ? (summary.netUnits ?? (summary.totalUnits - returnedUnits)) : 0;
-  const prevNetRevenue = summary
-    ? (summary.prevYearNetRevenue ?? ((summary.prevYearTotalRevenue ?? 0) - (summary.prevYearReturnedRevenue || 0)))
-    : 0;
-  const prevGrossRevenue = summary?.prevYearTotalRevenue ?? 0;
-  const prevReturnedRevenue = summary?.prevYearReturnedRevenue ?? 0;
-  const prevNetUnits = summary
-    ? (summary.prevYearNetUnits ?? ((summary.prevYearTotalUnits ?? 0) - (summary.prevYearReturnedUnits || 0)))
-    : 0;
-  const netRevDiff = netRevenue - prevNetRevenue;
-  const netRevPct = summary?.revenueGrowthYoY ?? calcPctChange(netRevenue, prevNetRevenue);
-  const grossRevDiff = (summary?.totalRevenue ?? 0) - prevGrossRevenue;
-  const grossRevPct = calcPctChange(summary?.totalRevenue ?? 0, prevGrossRevenue);
-  const returnedRevDiff = returnedRevenue - prevReturnedRevenue;
-  const returnedRevPct = calcPctChange(returnedRevenue, prevReturnedRevenue);
-  const netUnitsDiff = netUnits - prevNetUnits;
-  const netUnitsPct = summary?.unitsGrowthYoY ?? calcPctChange(netUnits, prevNetUnits);
-  const signedEur = (v: number) => `${v > 0 ? "+" : ""}${currency(v)}`;
-  const signedInt = (v: number) => `${v > 0 ? "+" : ""}${number(v)}`;
+  const missingPrevReturns = lacksPrevYearReturns((yearReport ?? report)?.summaries[AMAZON_GLOBAL_CHANNEL], channel);
 
   return (
-    <main className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <main className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* Header */}
-      <div className="flex flex-col gap-4 pb-6 border-b border-slate-800">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="flex items-center gap-3">
-              <h1 className="text-2xl font-bold text-slate-100 flex items-center gap-2">
-                <span className="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-lg">
-                  📈
-                </span>
-                Ventas y Rendimiento Multicanal
-              </h1>
-              <span className="text-xs px-2.5 py-1 rounded-full font-medium border bg-indigo-500/10 text-indigo-400 border-indigo-500/30 flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
-                Comparativa YoY + Devoluciones
-              </span>
-            </div>
-            <p className="mt-1 text-sm text-slate-400">
-              {channel === GLOBAL_CHANNEL
-                ? "Métricas consolidadas de facturación global (Amazon, PrestaShop, Cdiscount y Temu) comparadas con 2025."
-                : `Métricas de facturación para ${channelLabel(channel)} comparadas con el año anterior (2025).`}
-            </p>
-          </div>
+      <div>
+        <h1 className="text-2xl font-bold text-slate-50">Ventas</h1>
+        <p className="mt-1 text-sm text-slate-400">
+          {channelLabel(channel)}, {currentPeriodLabel.charAt(0).toLowerCase() + currentPeriodLabel.slice(1)}, comparado con 2025
+        </p>
+      </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-slate-400">Periodo:</span>
-            <select
-              value={period}
-              onChange={(e) => handlePeriodChange(e.target.value)}
-              className="rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs text-slate-200 focus:border-indigo-500 focus:outline-none"
-            >
-              <option value="2026">Todo el año 2026</option>
-              <option value="this_month">Mes actual ({MONTH_NAMES[new Date().getUTCMonth()]})</option>
-              <option value="last_30d">Últimos 30 días</option>
-              <option value="custom_range">📅 Rango personalizado (Desde – Hasta)</option>
-              <option value="multi_month">🗓️ Seleccionar varios meses</option>
-              <optgroup label="Un mes concreto">
-                {monthOptions().map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </optgroup>
-            </select>
-            <button
-              type="button"
-              onClick={() => handlePeriodChange("custom_range")}
-              className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                period === "custom_range"
-                  ? "bg-indigo-600 text-white border-indigo-500"
-                  : "bg-slate-900 text-slate-300 border-slate-800 hover:bg-slate-800"
-              }`}
-            >
-              📅 Rango custom
-            </button>
-            <button
-              type="button"
-              onClick={() => handlePeriodChange("multi_month")}
-              className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                period === "multi_month"
-                  ? "bg-indigo-600 text-white border-indigo-500"
-                  : "bg-slate-900 text-slate-300 border-slate-800 hover:bg-slate-800"
-              }`}
-            >
-              🗓️ Varios meses
-            </button>
-          </div>
-        </div>
+      <SalesFilterBar
+        summaries={report?.summaries}
+        availableChannels={report?.availableChannels ?? []}
+        channel={channel}
+        onChannelChange={setChannel}
+        channelLabel={channelLabel}
+        metric={chartMetric}
+        onMetricChange={setChartMetric}
+        period={period}
+        onPeriodChange={handlePeriodChange}
+        currentMonthName={MONTH_NAMES[new Date().getUTCMonth()]}
+        months={monthOptions()}
+      />
 
         {/* Custom Date Range Picker Bar */}
         {period === "custom_range" && (
@@ -1304,158 +1194,6 @@ export default function SalesPage() {
           </div>
         )}
 
-        {/* Marketplace Switcher Tabs */}
-        <div className="flex flex-wrap items-center gap-2 pt-2">
-          <button
-            type="button"
-            onClick={() => setChannel(GLOBAL_CHANNEL)}
-            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all border ${
-              channel === GLOBAL_CHANNEL
-                ? "bg-indigo-600 text-white border-indigo-500 shadow-sm shadow-indigo-500/20"
-                : "bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-slate-50"
-            }`}
-          >
-            <span>🌐 Total Global</span>
-            {report?.summaries[GLOBAL_CHANNEL] && (
-              <>
-                <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${channel === GLOBAL_CHANNEL ? "bg-indigo-700 text-white" : "bg-slate-800 text-slate-400"}`}>
-                  {currency(report.summaries[GLOBAL_CHANNEL].totalRevenue)}
-                </span>
-                {report.summaries[GLOBAL_CHANNEL].revenueGrowthYoY !== undefined && report.summaries[GLOBAL_CHANNEL].revenueGrowthYoY !== null && (
-                  <DeltaBadge pct={report.summaries[GLOBAL_CHANNEL].revenueGrowthYoY} compact />
-                )}
-              </>
-            )}
-          </button>
-
-          {/* Amazon Master Button & Country Selector */}
-          <div className="flex items-center gap-1 bg-slate-900/60 p-1 rounded-lg border border-slate-800">
-            <button
-              type="button"
-              onClick={() => setChannel(AMAZON_GLOBAL_CHANNEL)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold transition-all ${
-                channel === AMAZON_GLOBAL_CHANNEL
-                  ? "bg-amber-500 text-slate-950 font-bold shadow-sm shadow-amber-500/20"
-                  : channel.startsWith("Amazon") || channel === "Non-Amazon"
-                  ? "bg-amber-500/20 text-amber-300 hover:bg-amber-500/30"
-                  : "text-slate-300 hover:bg-slate-800 hover:text-slate-50"
-              }`}
-            >
-              <span>🛒 Amazon (Todos los Países)</span>
-              {report?.summaries[AMAZON_GLOBAL_CHANNEL] && (
-                <>
-                  <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${channel === AMAZON_GLOBAL_CHANNEL ? "bg-amber-600 text-white" : "bg-slate-800 text-slate-400"}`}>
-                    {currency(report.summaries[AMAZON_GLOBAL_CHANNEL].totalRevenue)}
-                  </span>
-                  {report.summaries[AMAZON_GLOBAL_CHANNEL].revenueGrowthYoY !== undefined && report.summaries[AMAZON_GLOBAL_CHANNEL].revenueGrowthYoY !== null && (
-                    <DeltaBadge pct={report.summaries[AMAZON_GLOBAL_CHANNEL].revenueGrowthYoY} compact />
-                  )}
-                </>
-              )}
-            </button>
-
-            <select
-              value={channel.startsWith("Amazon") || channel === "Non-Amazon" || channel === AMAZON_GLOBAL_CHANNEL ? channel : ""}
-              onChange={(e) => {
-                if (e.target.value) setChannel(e.target.value);
-              }}
-              disabled={!report}
-              aria-label="Seleccionar país de Amazon"
-              className={`rounded-md border px-2.5 py-1 text-xs focus:outline-none transition-all ${
-                channel !== GLOBAL_CHANNEL && (channel.startsWith("Amazon") || channel === "Non-Amazon" || channel === AMAZON_GLOBAL_CHANNEL)
-                  ? "bg-amber-500/15 border-amber-500/40 text-amber-200 font-semibold"
-                  : "bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700"
-              }`}
-            >
-              <option value={AMAZON_GLOBAL_CHANNEL}>🌍 Todos los países de Amazon</option>
-              {report?.availableChannels.filter((c) => c.startsWith("Amazon") || c === "Non-Amazon").map((ch) => {
-                const chSum = report.summaries[ch];
-                const yoy = chSum?.revenueGrowthYoY;
-                const yoyTxt = yoy !== undefined && yoy !== null ? ` · ${yoy > 0 ? "+" : ""}${yoy.toFixed(1)}%` : "";
-                return (
-                  <option key={ch} value={ch}>
-                    {channelLabel(ch)} {chSum ? `(${currency(chSum.totalRevenue)}${yoyTxt})` : ""}
-                  </option>
-                );
-              })}
-            </select>
-          </div>
-
-          {/* PrestaShop */}
-          {report?.availableChannels.includes("PrestaShop") && (
-            <button
-              type="button"
-              onClick={() => setChannel("PrestaShop")}
-              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all border ${
-                channel === "PrestaShop"
-                  ? "bg-emerald-600 text-white border-emerald-500 shadow-sm shadow-emerald-500/20"
-                  : "bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-slate-50"
-              }`}
-            >
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span>PrestaShop</span>
-              {report?.summaries["PrestaShop"] && (
-                <>
-                  <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${channel === "PrestaShop" ? "bg-emerald-700 text-white" : "bg-slate-800 text-slate-400"}`}>
-                    {currency(report.summaries["PrestaShop"].totalRevenue)}
-                  </span>
-                  {report.summaries["PrestaShop"].revenueGrowthYoY !== undefined && report.summaries["PrestaShop"].revenueGrowthYoY !== null && (
-                    <DeltaBadge pct={report.summaries["PrestaShop"].revenueGrowthYoY} compact />
-                  )}
-                </>
-              )}
-            </button>
-          )}
-
-          {/* Cdiscount */}
-          {report?.availableChannels.includes("Cdiscount") && (
-            <button
-              type="button"
-              onClick={() => setChannel("Cdiscount")}
-              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all border ${
-                channel === "Cdiscount"
-                  ? "bg-rose-600 text-white border-rose-500 shadow-sm shadow-rose-500/20"
-                  : "bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-slate-50"
-              }`}
-            >
-              <span className="w-2 h-2 rounded-full bg-rose-400" />
-              <span>Cdiscount</span>
-              {report?.summaries["Cdiscount"] && (
-                <>
-                  <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${channel === "Cdiscount" ? "bg-rose-700 text-white" : "bg-slate-800 text-slate-400"}`}>
-                    {currency(report.summaries["Cdiscount"].totalRevenue)}
-                  </span>
-                  {report.summaries["Cdiscount"].revenueGrowthYoY !== undefined && report.summaries["Cdiscount"].revenueGrowthYoY !== null && (
-                    <DeltaBadge pct={report.summaries["Cdiscount"].revenueGrowthYoY} compact />
-                  )}
-                </>
-              )}
-            </button>
-          )}
-
-          {/* Temu */}
-          {report?.availableChannels.includes("Temu") && (
-            <button
-              type="button"
-              onClick={() => setChannel("Temu")}
-              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all border ${
-                channel === "Temu"
-                  ? "bg-orange-600 text-white border-orange-500 shadow-sm shadow-orange-500/20"
-                  : "bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-white"
-              }`}
-            >
-              <span className="w-2 h-2 rounded-full bg-orange-400" />
-              <span>Temu</span>
-              {report?.summaries["Temu"] && (
-                <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${channel === "Temu" ? "bg-orange-700 text-white" : "bg-slate-800 text-slate-400"}`}>
-                  {currency(report.summaries["Temu"].totalRevenue)}
-                </span>
-              )}
-            </button>
-          )}
-        </div>
-      </div>
-
       {loading && (
         <div className="mt-10 flex items-center gap-3 text-slate-400 py-12 justify-center">
           <span className="h-5 w-5 animate-spin rounded-full border-2 border-slate-700 border-t-indigo-400" />
@@ -1471,219 +1209,20 @@ export default function SalesPage() {
 
       {summary && !loading && (
         <>
-          {/* Main KPI StatCards Grid (6 Cards) */}
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-6">
-            <StatCard
-              label="Facturación Neta"
-              value={currencyFull(netRevenue)}
-              subtitle={
-                selectedChannelWeightPct !== null
-                  ? `Peso global: ${selectedChannelWeightPct.toFixed(1)}% del total`
-                  : "Bruta - Devoluciones"
-              }
-              comparison={
-                prevNetRevenue > 0
-                  ? {
-                      pct: netRevPct,
-                      deltaText: signedEur(netRevDiff),
-                      prevText: `2025: ${currency(prevNetRevenue)}`,
-                    }
-                  : undefined
-              }
-              accent="emerald"
-            />
-            <StatCard
-              label="Facturación Bruta"
-              value={currencyFull(summary.totalRevenue)}
-              subtitle={
-                isCustomFilter
-                  ? `${summary.byDay.length} días en selección`
-                  : `${number(summary.uniqueOrders)} pedidos`
-              }
-              comparison={
-                prevGrossRevenue > 0
-                  ? {
-                      pct: grossRevPct,
-                      deltaText: signedEur(grossRevDiff),
-                      prevText: `2025: ${currency(prevGrossRevenue)}`,
-                    }
-                  : undefined
-              }
-              accent="indigo"
-            />
-            <StatCard
-              label="Devoluciones"
-              value={`-${currencyFull(returnedRevenue)}`}
-              subtitle={`${number(returnedUnits)} uds devueltas (${summary.returnRateUnits?.toFixed(1) ?? "0"}%)`}
-              comparison={
-                prevReturnedRevenue > 0
-                  ? {
-                      pct: returnedRevPct,
-                      deltaText: signedEur(returnedRevDiff),
-                      prevText: `2025: -${currency(prevReturnedRevenue)}`,
-                      invertColors: true,
-                    }
-                  : undefined
-              }
-              accent="rose"
-            />
-            <StatCard
-              label="Unidades Netas"
-              value={number(netUnits)}
-              subtitle={`${number(summary.totalUnits)} uds brutas`}
-              comparison={
-                prevNetUnits > 0
-                  ? {
-                      pct: netUnitsPct,
-                      deltaText: `${signedInt(netUnitsDiff)} uds`,
-                      prevText: `2025: ${number(prevNetUnits)} uds`,
-                    }
-                  : undefined
-              }
-              accent="blue"
-            />
-            <StatCard
-              label="Facturación 2025 (Neta)"
-              value={currencyFull(prevNetRevenue)}
-              subtitle={`${number(prevNetUnits)} uds netas · ${number(summary.prevYearTotalUnits ?? 0)} brutas`}
-              comparison={{
-                text: `Bruta 2025: ${currency(prevGrossRevenue)}`,
-                positive: null,
-              }}
-              accent="slate"
-            />
-            <StatCard
-              label={isCustomFilter ? "Precio medio / ud (Neto)" : "Ticket medio (Neto)"}
-              value={
-                isCustomFilter
-                  ? netUnits > 0
-                    ? currencyFull(netRevenue / netUnits)
-                    : "-"
-                  : summary.uniqueOrders
-                  ? currencyFull(netRevenue / summary.uniqueOrders)
-                  : "-"
-              }
-              subtitle={
-                isCustomFilter
-                  ? summary.totalUnits > 0
-                    ? `Bruto: ${currencyFull(summary.totalRevenue / summary.totalUnits)}/ud`
-                    : undefined
-                  : summary.uniqueOrders
-                  ? `Bruto: ${currencyFull(summary.totalRevenue / summary.uniqueOrders)}`
-                  : undefined
-              }
-              comparison={
-                netUnits > 0 && prevNetUnits > 0
-                  ? {
-                      pct: calcPctChange(netRevenue / netUnits, prevNetRevenue / prevNetUnits),
-                      deltaText: `${currencyFull(netRevenue / netUnits)}/ud`,
-                      prevText: `2025: ${currencyFull(prevNetRevenue / prevNetUnits)}/ud`,
-                    }
-                  : undefined
-              }
-              accent="amber"
-            />
-          </div>
-
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {([
-              { label: "Mejor día del año", row: bestAndLowestDay.best, color: "text-emerald-300", icon: "🏆" },
-              { label: "Día con menos ventas", row: bestAndLowestDay.lowest, color: "text-rose-300", icon: "📉" },
-            ] as const).map(({ label, row, color, icon }) => (
-              <div key={label} className="rounded-xl border border-slate-800 bg-slate-900/50 px-4 py-3">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">{icon} {label}</p>
-                {row ? (
-                  <div className="mt-1 flex flex-wrap items-baseline justify-between gap-2">
-                    <span className={"text-lg font-bold "+color}>{currencyFull(row.revenue)}</span>
-                    <time className="text-sm text-slate-300">{fullDisplayDate(row.date)}</time>
-                  </div>
-                ) : <p className="mt-1 text-sm text-slate-500">Sin datos diarios del año.</p>}
-              </div>
-            ))}
-          </div>
-
-          {/* Breakdown Pills (hidden on client-side custom slices where per-day tax/promo breakdown isn't stored) */}
-          {!isCustomFilter ? (
-            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
-              {[
-                ["Producto", summary.productRevenue, "text-slate-200"],
-                ["Envíos", summary.shippingRevenue, "text-slate-200"],
-                ["IVA producto", summary.productTax, "text-slate-200"],
-                ["IVA envío", summary.shippingTax, "text-slate-200"],
-                ["Promociones", summary.promotions, "text-amber-400"],
-                ["Devoluciones", -returnedRevenue, "text-rose-400 font-semibold"],
-                ["Otros", summary.customerReimbursements, "text-slate-200"],
-              ].map(([label, value, colorClass]) => {
-                const numVal = Number(value || 0);
-                const weightPct =
-                  summary.totalRevenue > 0 ? (Math.abs(numVal) / summary.totalRevenue) * 100 : 0;
-                return (
-                  <div
-                    key={String(label)}
-                    className={`rounded-lg border p-3 ${
-                      label === "Devoluciones"
-                        ? "border-rose-900/50 bg-rose-950/20"
-                        : "border-slate-800 bg-slate-900/40"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-1">
-                      <p className="text-[11px] text-slate-400">{label}</p>
-                      <span className="text-[10px] font-mono text-slate-400">
-                        {numVal < 0 ? "-" : ""}
-                        {weightPct.toFixed(1)}%
-                      </span>
-                    </div>
-                    <p className={`mt-1 text-sm font-mono ${colorClass}`}>
-                      {currencyFull(numVal)}
-                    </p>
-                    <div className="mt-2 h-1 w-full rounded-full bg-slate-800 overflow-hidden">
-                      <div
-                        className={`h-full rounded-full ${
-                          label === "Devoluciones"
-                            ? "bg-rose-500"
-                            : label === "Promociones"
-                            ? "bg-amber-400"
-                            : "bg-indigo-400"
-                        }`}
-                        style={{ width: `${Math.min(100, Math.max(0, weightPct))}%` }}
-                      />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="rounded-lg border border-slate-800 bg-slate-900/40 px-4 py-2.5 text-xs text-slate-400">
-              Filtro personalizado activo (<strong className="text-slate-200">{currentPeriodLabel}</strong> · {summary.byDay.length} días): KPIs, comparativa 2026 vs 2025 (Global, Canales y Países), gráfico y tablas reflejan exactamente las fechas seleccionadas. Haz clic en cualquier día, semana o mes del desglose para ver sus pedidos y productos.
-            </div>
-          )}
-
-          {/* Dedicated YoY 2026 vs 2025 Panel: Global, by Channel, and by Country */}
-          {report && (
-            <YoYComparisonPanel
-              summaries={report.summaries}
-              availableChannels={report.availableChannels}
-              selectedChannel={channel}
-              onSelectChannel={setChannel}
-              metric={chartMetric}
-              onMetricChange={setChartMetric}
-              periodLabel={currentPeriodLabel}
-            />
-          )}
+          <SalesKpis
+            summary={summary}
+            metric={chartMetric}
+            onMetricChange={setChartMetric}
+            weightPct={selectedChannelWeightPct}
+            missingPrevReturns={missingPrevReturns}
+          />
 
           {/* Trend & Chart Card */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-6 shadow-sm">
+          <div className="rounded-xl border border-slate-800 bg-slate-900 p-5 sm:p-6">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-300 flex items-center gap-2">
-                  <span>Tendencia de Facturación</span>
-                  <span className={`text-[11px] px-2 py-0.5 rounded font-mono ${
-                    chartMetric === "net"
-                      ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
-                      : "bg-indigo-500/10 text-indigo-400 border border-indigo-500/20"
-                  }`}>
-                    {chartMetric === "net" ? "Facturación Neta" : "Facturación Bruta"}
-                  </span>
+                <h2 className="text-base font-semibold text-slate-50">
+                  Evolución de la facturación {chartMetric === "net" ? "neta" : "bruta"}
                 </h2>
                 <p className="mt-0.5 text-xs text-slate-400">
                   {granularity === "month"
@@ -1695,32 +1234,6 @@ export default function SalesPage() {
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                {/* Metric Selector: Net vs Gross */}
-                <div className="inline-flex rounded-lg border border-slate-800 bg-slate-950 p-1 text-xs">
-                  <button
-                    type="button"
-                    onClick={() => setChartMetric("net")}
-                    className={`rounded-md px-2.5 py-1 transition-colors font-medium ${
-                      chartMetric === "net"
-                        ? "bg-emerald-600 text-white shadow-sm"
-                        : "text-slate-400 hover:text-slate-200"
-                    }`}
-                  >
-                    Neta
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setChartMetric("gross")}
-                    className={`rounded-md px-2.5 py-1 transition-colors font-medium ${
-                      chartMetric === "gross"
-                        ? "bg-indigo-600 text-white shadow-sm"
-                        : "text-slate-400 hover:text-slate-200"
-                    }`}
-                  >
-                    Bruta
-                  </button>
-                </div>
-
                 {/* YoY Toggle */}
                 <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer bg-slate-950 px-3 py-1.5 rounded-lg border border-slate-800 hover:border-slate-700 transition-colors">
                   <input
@@ -1732,40 +1245,11 @@ export default function SalesPage() {
                   <span>Comparar 2025</span>
                 </label>
 
-                {/* Month / Week / Day Switch */}
-                <div className="inline-flex rounded-lg border border-slate-800 bg-slate-950 p-1 text-xs">
-                  <button
-                    type="button"
-                    onClick={() => setGranularity("month")}
-                    className={`rounded-md px-3 py-1 transition-colors font-medium ${
-                      granularity === "month" ? "bg-indigo-600 text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
-                    }`}
-                  >
-                    Mensual
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setGranularity("week")}
-                    className={`rounded-md px-3 py-1 transition-colors font-medium ${
-                      granularity === "week" ? "bg-indigo-600 text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
-                    }`}
-                  >
-                    Semanal
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setGranularity("day")}
-                    className={`rounded-md px-3 py-1 transition-colors font-medium ${
-                      granularity === "day" ? "bg-indigo-600 text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
-                    }`}
-                  >
-                    Diario
-                  </button>
-                </div>
+                <SegmentedControl label="Agrupar por" options={GRANULARITY_OPTIONS} value={granularity} onChange={setGranularity} />
               </div>
             </div>
 
-            {granularity === "day" && (
+            {granularity === "day" && !isCustomFilter && (
               <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
                 <span className="text-slate-500 font-medium">Rango:</span>
                 <div className="flex items-center rounded-lg border border-slate-800 bg-slate-950 p-0.5">
@@ -1775,7 +1259,7 @@ export default function SalesPage() {
                       type="button"
                       onClick={() => applyDayPreset(days)}
                       className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
-                        dayPreset === days ? "bg-slate-50 text-slate-900" : "text-slate-400 hover:text-slate-200"
+                        dayPreset === days ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-slate-200"
                       }`}
                     >
                       {days} días
@@ -1785,7 +1269,7 @@ export default function SalesPage() {
                     type="button"
                     onClick={() => applyDayPreset(null)}
                     className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
-                      dayPreset === null && !dayFrom && !dayTo ? "bg-slate-50 text-slate-900" : "text-slate-400 hover:text-slate-200"
+                      dayPreset === null && !dayFrom && !dayTo ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-slate-200"
                     }`}
                   >
                     Todo
@@ -1844,7 +1328,8 @@ export default function SalesPage() {
                     tick={{ fill: "#64748b", fontSize: 11 }}
                     axisLine={{ stroke: "#d4d4d4" }}
                     tickLine={false}
-                    interval={granularity === "day" ? Math.max(0, Math.ceil(visibleChartData.length / 31) - 1) : 0}
+                    interval={granularity === "month" ? 0 : "preserveStartEnd"}
+                    minTickGap={12}
                   />
                   <YAxis
                     tick={{ fill: "#64748b", fontSize: 11 }}
@@ -1892,13 +1377,65 @@ export default function SalesPage() {
                       activeDot={{ r: 4, cursor: "pointer" }}
                     />
                   )}
+                  {granularity === "day" &&
+                    dayMarks
+                      .filter((mark) => visibleChartData.some((row) => row.key === mark.date))
+                      .map((mark) => (
+                        <ReferenceDot
+                          key={mark.label}
+                          x={shortDate(mark.date)}
+                          y={mark.revenue}
+                          r={5}
+                          fill={mark.color}
+                          stroke="#ffffff"
+                          strokeWidth={2}
+                        />
+                      ))}
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
+            <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-xs text-slate-400">
+              {dayMarks.map((mark) => (
+                <button
+                  key={mark.label}
+                  type="button"
+                  onClick={() => showDayInChart(mark.date)}
+                  title="Ver en el gráfico diario"
+                  className="inline-flex items-center gap-1.5 rounded hover:text-slate-50"
+                >
+                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: mark.color }} />
+                  {mark.label}: <span className="font-semibold tabular-nums text-slate-100">{currencyFull(mark.revenue)}</span>
+                  <time dateTime={mark.date}>{fullDisplayDate(mark.date)}</time>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Dedicated YoY 2026 vs 2025 Panel: Global, by Channel, and by Country */}
+          {report && (
+            <YoYComparisonPanel
+              summaries={report.summaries}
+              availableChannels={report.availableChannels}
+              selectedChannel={channel}
+              onSelectChannel={setChannel}
+              metric={chartMetric}
+              periodLabel={currentPeriodLabel}
+            />
+          )}
+
+          {isCustomFilter ? (
+            <p className="text-xs text-slate-400">
+              Con un filtro de fechas a medida no hay desglose de IVA, envíos ni pedidos. Haz clic en un día, semana o mes de la tabla para ver sus pedidos y productos.
+            </p>
+          ) : (
+            <RevenueBreakdown summary={summary} />
+          )}
+
+          <div className="rounded-xl border border-slate-800 bg-slate-900 p-5 sm:p-6">
 
             {/* Interactive Selected Period Detail Dropdown/Panel */}
             {selectedPeriod && (
-              <div id="sales-period-detail" className="mt-6 pt-6 border-t border-slate-800/80">
+              <div id="sales-period-detail" className="mb-6 scroll-mt-48 border-b border-slate-800 pb-6">
                 <PeriodSalesDetail
                   title={selectedPeriod.label}
                   data={periodDetail}
@@ -1910,18 +1447,18 @@ export default function SalesPage() {
             )}
 
             {/* Scrollable Compact Breakdown Table with Sticky Header */}
-            <div className="mt-8 border-t border-slate-800/80 pt-6">
+            <div>
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
-                  Tabla de Desglose {granularity === "month" ? "Mensual" : granularity === "week" ? "Semanal" : "Día a Día"} ({visibleChartData.length} registros)
-                </h3>
+                <h2 className="text-base font-semibold text-slate-50">
+                  Desglose {granularity === "month" ? "mensual" : granularity === "week" ? "semanal" : "día a día"}
+                </h2>
                 <span className="text-[11px] text-slate-500">
                   Haz clic en cualquier fila o en &quot;Ver detalle&quot; para desplegar sus pedidos y devoluciones
                 </span>
               </div>
               <div className="overflow-x-auto overflow-y-auto max-h-80 rounded-lg border border-slate-800 bg-slate-950/40">
                 <table className="w-full text-left text-xs">
-                  <thead className="sticky top-0 bg-slate-950 text-slate-400 font-semibold uppercase tracking-wider border-b border-slate-800 z-10">
+                  <thead className="sticky top-0 bg-slate-950 text-slate-400 font-semibold border-b border-slate-800 z-10">
                     <tr>
                       <th className="py-2.5 px-4">{granularity === "month" ? "Mes" : granularity === "week" ? "Semana" : "Fecha"}</th>
                       <th className="py-2.5 px-4 text-right">Fact. Bruta 2026</th>
@@ -1995,7 +1532,7 @@ export default function SalesPage() {
                                   />
                                 </div>
                                 <span className="text-slate-300 text-[11px]">
-                                  {((row.netRevenue / visibleNetRevenueTotal) * 100).toFixed(1)}%
+                                  {formatPct((row.netRevenue / visibleNetRevenueTotal) * 100)}
                                 </span>
                               </div>
                             ) : (
@@ -2074,34 +1611,28 @@ export default function SalesPage() {
 
           {/* Channels & Logistics Grid */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <SectionCard title="Ventas por marketplace / canal" subtitle="Comparativa 2026 vs 2025 en facturación neta y unidades">
+            <SectionCard title="Ventas por marketplace / canal" subtitle={`Facturación ${chartMetric === "net" ? "neta" : "bruta"} y unidades, 2026 frente a 2025`}>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-slate-800 text-slate-400 uppercase font-semibold">
+                  <thead className="border-b border-slate-800 text-slate-400 font-semibold">
                     <tr>
                       <th className="py-2">Canal / Marketplace</th>
-                      <th className="py-2 text-right">Fact. Neta 2026</th>
+                      <th className="py-2 text-right">Ventas 2026</th>
                       <th className="py-2 text-right">Peso %</th>
-                      <th className="py-2 text-right">Fact. Neta 2025</th>
+                      <th className="py-2 text-right">Ventas 2025</th>
                       <th className="py-2 text-right">Var. %</th>
-                      <th className="py-2 text-right">Uds Netas (YoY)</th>
+                      <th className="py-2 text-right">Unidades</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-800/60">
                     {summary.byChannel.map((row) => {
-                      const chReturned = row.returnedRevenue || 0;
-                      const chNet = row.netRevenue ?? (row.revenue - chReturned);
-                      const chWeightPct = netRevenue > 0 ? (chNet / netRevenue) * 100 : 0;
                       const chSummary = report?.summaries[row.channel];
-                      const chPrevNet = chSummary
-                        ? (chSummary.prevYearNetRevenue ?? ((chSummary.prevYearTotalRevenue ?? 0) - (chSummary.prevYearReturnedRevenue || 0)))
-                        : 0;
-                      const chRevPct = chSummary?.revenueGrowthYoY ?? calcPctChange(chNet, chPrevNet);
-                      const chNetUnits = chSummary ? (chSummary.netUnits ?? (chSummary.totalUnits - (chSummary.returnedUnits || 0))) : null;
-                      const chPrevUnits = chSummary
-                        ? (chSummary.prevYearNetUnits ?? ((chSummary.prevYearTotalUnits ?? 0) - (chSummary.prevYearReturnedUnits || 0)))
-                        : 0;
-                      const chUnitsPct = chNetUnits !== null ? (chSummary?.unitsGrowthYoY ?? calcPctChange(chNetUnits, chPrevUnits)) : null;
+                      const chTotals = chSummary ? salesTotals(chSummary, chartMetric) : null;
+                      const chRevenue =
+                        chTotals?.revenue ??
+                        (chartMetric === "net" ? row.netRevenue ?? row.revenue - (row.returnedRevenue || 0) : row.revenue);
+                      const chWeightPct = metricRevenue > 0 ? (chRevenue / metricRevenue) * 100 : 0;
+                      const chPrevRevenue = chTotals?.prevRevenue ?? 0;
 
                       return (
                         <tr
@@ -2113,29 +1644,23 @@ export default function SalesPage() {
                             <span className={`w-2 h-2 rounded-full ${row.channel === "PrestaShop" ? "bg-emerald-400" : row.channel === "Cdiscount" ? "bg-rose-400" : row.channel === "Temu" ? "bg-orange-400" : "bg-amber-400"}`} />
                             {channelLabel(row.channel)}
                           </td>
-                          <td className="py-2 text-right font-mono font-semibold text-emerald-400">{currencyFull(chNet)}</td>
+                          <td className="py-2 text-right font-mono font-semibold text-emerald-400">{currencyFull(chRevenue)}</td>
                           <td className="py-2 text-right font-mono whitespace-nowrap">
                             <div className="flex items-center justify-end gap-1.5">
-                              <div className="hidden sm:block w-12 h-1.5 rounded-full bg-slate-800 overflow-hidden">
-                                <div
-                                  className="h-full rounded-full bg-indigo-400"
-                                  style={{ width: `${Math.min(100, Math.max(2, chWeightPct))}%` }}
-                                />
-                              </div>
-                              <span className="text-slate-200 font-semibold">{chWeightPct.toFixed(1)}%</span>
+                              <span className="text-slate-200 font-semibold">{formatPct(chWeightPct)}</span>
                             </div>
                           </td>
                           <td className="py-2 text-right font-mono text-slate-400">
-                            {chPrevNet > 0 ? currencyFull(chPrevNet) : "—"}
+                            {chPrevRevenue > 0 ? currencyFull(chPrevRevenue) : "—"}
                           </td>
                           <td className="py-2 text-right">
-                            <DeltaBadge pct={chRevPct} compact />
+                            <DeltaBadge pct={chTotals?.revenuePct ?? null} compact />
                           </td>
                           <td className="py-2 text-right font-mono">
-                            {chNetUnits !== null ? (
+                            {chTotals ? (
                               <span className="inline-flex items-center gap-1.5">
-                                <span className="text-blue-300 font-semibold">{number(chNetUnits)}</span>
-                                <DeltaBadge pct={chUnitsPct} compact />
+                                <span className="text-blue-300 font-semibold">{number(chTotals.units)}</span>
+                                <DeltaBadge pct={chTotals.unitsPct} compact />
                               </span>
                             ) : (
                               <span className="text-slate-600">—</span>
@@ -2175,7 +1700,7 @@ export default function SalesPage() {
                         <div className="text-right shrink-0">
                           <div className="font-semibold text-blue-400 font-mono">{number(row.units)} uds</div>
                           <div className="text-xs font-mono font-semibold text-slate-300">
-                            {pctUnits.toFixed(1)}% del total
+                            {formatPct(pctUnits)} del total
                           </div>
                         </div>
                       </div>
@@ -2200,7 +1725,7 @@ export default function SalesPage() {
             >
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                 {summary.returnsByReason.map((item) => {
-                  const pct = returnedUnits > 0 ? ((item.units / returnedUnits) * 100).toFixed(1) : "0";
+                  const pct = returnedUnits > 0 ? formatPct((item.units / returnedUnits) * 100) : formatPct(0);
 
                   return (
                     <button
@@ -2228,7 +1753,7 @@ export default function SalesPage() {
 
                       <div className="mt-3 pt-2 border-t border-slate-800/60 flex items-center justify-between text-xs w-full">
                         <span className="text-slate-400 font-mono text-[11px]">
-                          {pct}% del total
+                          {pct} del total
                         </span>
                         <span className="font-semibold text-rose-400 font-mono">
                           -{currencyFull(item.revenue)}
@@ -2258,11 +1783,11 @@ export default function SalesPage() {
           {summary.topProducts && summary.topProducts.length > 0 && (
             <SectionCard
               title="Top 10 productos más vendidos"
-              subtitle={`Por facturación en el periodo seleccionado · El Top 10 representa el ${topProductsNetSharePct.toFixed(1)}% de la facturación neta total`}
+              subtitle={`Por facturación en el periodo seleccionado · El Top 10 representa el ${formatPct(topProductsNetSharePct)} de la facturación neta total`}
             >
               <div className="overflow-x-auto rounded-lg border border-slate-800">
                 <table className="w-full text-left text-xs sm:text-sm">
-                  <thead className="border-b border-slate-800 bg-slate-950/80 text-slate-400 uppercase font-semibold">
+                  <thead className="border-b border-slate-800 bg-slate-950/80 text-slate-400 font-semibold">
                     <tr>
                       <th className="py-2.5 px-4 font-medium">Producto / SKU</th>
                       <th className="py-2.5 px-4 font-medium text-right">Uds Brutas</th>
@@ -2334,14 +1859,14 @@ export default function SalesPage() {
                                 />
                               </div>
                               <span className="text-slate-200 font-semibold text-xs">
-                                {pWeightPct.toFixed(1)}%
+                                {formatPct(pWeightPct)}
                               </span>
                             </div>
                           </td>
                           <td className="py-2.5 px-4 text-center">
                             {pReturnedUnits > 0 ? (
                               <span className="inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20 font-mono">
-                                {pRate.toFixed(1)}%
+                                {formatPct(pRate)}
                               </span>
                             ) : (
                               <span className="text-slate-600 text-[10px]">0%</span>

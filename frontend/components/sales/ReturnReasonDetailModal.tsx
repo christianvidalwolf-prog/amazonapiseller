@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { usePrivacy } from "@/lib/PrivacyContext";
+import { formatEurFull, formatInt } from "@/lib/salesFormat";
 import type { PeriodReturnDetail } from "./PeriodSalesDetail";
 
 export interface ReturnReasonSummary {
@@ -22,9 +23,8 @@ interface Props {
   onClose: () => void;
 }
 
-const currencyFull = (value: number) =>
-  value.toLocaleString("es-ES", { style: "currency", currency: "EUR" });
-const number = (value: number) => value.toLocaleString("es-ES");
+const currencyFull = formatEurFull;
+const number = formatInt;
 
 const formatFullDate = (iso: string) => {
   try {
