@@ -1,0 +1,556 @@
+{
+  "parent": "PARENT-BANDEJAS-MELAMINA",
+  "theme": "COLOR/SIZE",
+  "attribute": "color",
+  "children": [
+    {
+      "sku": "2297104DCI",
+      "value": "Floral verde 38x24 cm",
+      "values": {
+        "ES": "Floral verde 38x24 cm",
+        "DE": "Blumen grün 38x24 cm",
+        "FR": "Floral vert 38x24 cm",
+        "IT": "Floreale verde 38x24 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2297110DCI",
+      "value": "Zahara leopardo 40,5x28,7 cm",
+      "values": {
+        "ES": "Zahara leopardo 40,5x28,7 cm",
+        "DE": "Zahara Leopard 40,5x28,7 cm",
+        "FR": "Zahara léopard 40,5x28,7 cm",
+        "IT": "Zahara leopardo 40,5x28,7 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2297116DCI",
+      "value": "Vichy azul 40,5x28,7 cm",
+      "values": {
+        "ES": "Vichy azul 40,5x28,7 cm",
+        "DE": "Vichy blau 40,5x28,7 cm",
+        "FR": "Vichy bleu 40,5x28,7 cm",
+        "IT": "Vichy blu 40,5x28,7 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2297122DCI",
+      "value": "Malva pavos reales 40,5x28,7 cm",
+      "values": {
+        "ES": "Malva pavos reales 40,5x28,7 cm",
+        "DE": "Malve Pfauen 40,5x28,7 cm",
+        "FR": "Mauve paons 40,5x28,7 cm",
+        "IT": "Malva pavoni 40,5x28,7 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2297123DCI",
+      "value": "Hojas verde 40,5x28,7 cm",
+      "values": {
+        "ES": "Hojas verde 40,5x28,7 cm",
+        "DE": "Blätter grün 40,5x28,7 cm",
+        "FR": "Feuilles vert 40,5x28,7 cm",
+        "IT": "Foglie verde 40,5x28,7 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2297124DCI",
+      "value": "Óvalo puntos negros 38x17 cm",
+      "values": {
+        "ES": "Óvalo puntos negros 38x17 cm",
+        "DE": "Oval schwarze Punkte 38x17 cm",
+        "FR": "Ovale points noirs 38x17 cm",
+        "IT": "Ovale pois neri 38x17 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2297126DCI",
+      "value": "Óvalo rayas 38x17 cm",
+      "values": {
+        "ES": "Óvalo rayas 38x17 cm",
+        "DE": "Oval Streifen 38x17 cm",
+        "FR": "Ovale rayures 38x17 cm",
+        "IT": "Ovale righe 38x17 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2297127DCI",
+      "value": "Rayas blanco y negro 38x24 cm",
+      "values": {
+        "ES": "Rayas blanco y negro 38x24 cm",
+        "DE": "Streifen schwarz-weiß 38x24 cm",
+        "FR": "Rayures noir et blanc 38x24 cm",
+        "IT": "Righe bianco e nero 38x24 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2297133DCI",
+      "value": "Rectangular Reyes Magos 40,5x28,7 cm",
+      "values": {
+        "ES": "Rectangular Reyes Magos 40,5x28,7 cm",
+        "DE": "Rechteckig Heilige Drei Könige 40,5x28,7 cm",
+        "FR": "Rectangulaire Rois Mages 40,5x28,7 cm",
+        "IT": "Rettangolare Re Magi 40,5x28,7 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2297134DCI",
+      "value": "Reyes Magos Noche de Reyes 40,5x28,7 cm",
+      "values": {
+        "ES": "Reyes Magos Noche de Reyes 40,5x28,7 cm",
+        "DE": "Heilige Drei Könige Nacht 40,5x28,7 cm",
+        "FR": "Rois Mages nuit des Rois 40,5x28,7 cm",
+        "IT": "Re Magi notte dei Re 40,5x28,7 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2297140DCI",
+      "value": "Papá Noel 40,5x28,7 cm",
+      "values": {
+        "ES": "Papá Noel 40,5x28,7 cm",
+        "DE": "Weihnachtsmann 40,5x28,7 cm",
+        "FR": "Père Noël 40,5x28,7 cm",
+        "IT": "Babbo Natale 40,5x28,7 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2297147DCI",
+      "value": "Navidad 40,5x28,7 cm",
+      "values": {
+        "ES": "Navidad 40,5x28,7 cm",
+        "DE": "Weihnachten 40,5x28,7 cm",
+        "FR": "Noël 40,5x28,7 cm",
+        "IT": "Natale 40,5x28,7 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2297148DCI",
+      "value": "Frase motivadora 40,5x28,7 cm",
+      "values": {
+        "ES": "Frase motivadora 40,5x28,7 cm",
+        "DE": "Motivationsspruch 40,5x28,7 cm",
+        "FR": "Phrase motivante 40,5x28,7 cm",
+        "IT": "Frase motivazionale 40,5x28,7 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2297149DCI",
+      "value": "Vichy beige 40,5x28,7 cm",
+      "values": {
+        "ES": "Vichy beige 40,5x28,7 cm",
+        "DE": "Vichy beige 40,5x28,7 cm",
+        "FR": "Vichy beige 40,5x28,7 cm",
+        "IT": "Vichy beige 40,5x28,7 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2297150DCI",
+      "value": "Croissant 40,5x28,7 cm",
+      "values": {
+        "ES": "Croissant 40,5x28,7 cm",
+        "DE": "Croissant 40,5x28,7 cm",
+        "FR": "Croissant 40,5x28,7 cm",
+        "IT": "Croissant 40,5x28,7 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2297151DCI",
+      "value": "Floral azul 41x29 cm",
+      "values": {
+        "ES": "Floral azul 41x29 cm",
+        "DE": "Blumen blau 41x29 cm",
+        "FR": "Floral bleu 41x29 cm",
+        "IT": "Floreale blu 41x29 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      },
+      "note": "ASIN B0HKGT7FF9"
+    },
+    {
+      "sku": "2297152DCI",
+      "value": "Flores multicolor 40,5x28,7 cm",
+      "values": {
+        "ES": "Flores multicolor 40,5x28,7 cm",
+        "DE": "Blumen mehrfarbig 40,5x28,7 cm",
+        "FR": "Fleurs multicolore 40,5x28,7 cm",
+        "IT": "Fiori multicolore 40,5x28,7 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2297153DCI",
+      "value": "Rayas florales 40,5x28,7 cm",
+      "values": {
+        "ES": "Rayas florales 40,5x28,7 cm",
+        "DE": "Blumenstreifen 40,5x28,7 cm",
+        "FR": "Rayures florales 40,5x28,7 cm",
+        "IT": "Righe floreali 40,5x28,7 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2297154DCI",
+      "value": "Rayas rojas salsa 40,5x28,7 cm",
+      "values": {
+        "ES": "Rayas rojas salsa 40,5x28,7 cm",
+        "DE": "Rote Streifen Salsa 40,5x28,7 cm",
+        "FR": "Rayures rouges sauce 40,5x28,7 cm",
+        "IT": "Righe rosse salsa 40,5x28,7 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2297155DCI",
+      "value": "Pizza 40,5x28,7 cm",
+      "values": {
+        "ES": "Pizza 40,5x28,7 cm",
+        "DE": "Pizza 40,5x28,7 cm",
+        "FR": "Pizza 40,5x28,7 cm",
+        "IT": "Pizza 40,5x28,7 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2297156DCI",
+      "value": "Burger 40,5x28,7 cm",
+      "values": {
+        "ES": "Burger 40,5x28,7 cm",
+        "DE": "Burger 40,5x28,7 cm",
+        "FR": "Burger 40,5x28,7 cm",
+        "IT": "Burger 40,5x28,7 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2297157DCI",
+      "value": "Palomitas 40,5x28,7 cm",
+      "values": {
+        "ES": "Palomitas 40,5x28,7 cm",
+        "DE": "Popcorn 40,5x28,7 cm",
+        "FR": "Pop-corn 40,5x28,7 cm",
+        "IT": "Popcorn 40,5x28,7 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2297158DCI",
+      "value": "Café 40,5x28,7 cm",
+      "values": {
+        "ES": "Café 40,5x28,7 cm",
+        "DE": "Kaffee 40,5x28,7 cm",
+        "FR": "Café 40,5x28,7 cm",
+        "IT": "Caffè 40,5x28,7 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "2297159DCI",
+      "value": "Teckel 40,5x28,7 cm",
+      "values": {
+        "ES": "Teckel 40,5x28,7 cm",
+        "DE": "Dackel 40,5x28,7 cm",
+        "FR": "Teckel 40,5x28,7 cm",
+        "IT": "Bassotto 40,5x28,7 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "41686SGI",
+      "value": "Pescado x4 28 cm",
+      "values": {
+        "ES": "Pescado x4 28 cm",
+        "DE": "Fisch x4 28 cm",
+        "FR": "Poisson x4 28 cm",
+        "IT": "Pesce x4 28 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "2297103DCI",
+      "value": "Aperitivo floral verde 38x17,5 cm",
+      "values": {
+        "ES": "Aperitivo floral verde 38x17,5 cm",
+        "DE": "Vorspeise Blumen grün 38x17,5 cm",
+        "FR": "Apéritif floral vert 38x17,5 cm",
+        "IT": "Antipasto floreale verde 38x17,5 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    }
+  ]
+}
