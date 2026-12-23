@@ -1,0 +1,17 @@
+{
+  "parent": "PARENT-TAZA-REY-MAGO-470",
+  "theme": "COLOR",
+  "attribute": "color",
+  "children": [
+    {
+      "sku": "312038DCI",
+      "value": "Baltasar 450 ml Relieve",
+      "values": {
+        "ES": "Baltasar 450 ml Relieve",
+        "FR": "Baltasar 450 ml Relieve"
+      },
+      "note": "ASIN B0HKNL82ZS",
+      "countries": ["ES", "FR"]
+    }
+  ]
+}
