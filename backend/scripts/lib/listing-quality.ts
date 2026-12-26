@@ -453,6 +453,80 @@ export function hashContent(parts: string[]): string {
   return createHash("sha256").update(parts.join("\u0001")).digest("hex").slice(0, 16);
 }
 
+/* ---------------- fase 2: cola de arreglos aprobados ---------------- */
+
+/** Números de un texto (coma decimal → punto), ordenados. Para invarianza al traducir. */
+export function extractNumbers(text: string): number[] {
+  return (text.match(/\d+(?:[.,]\d+)?/g) ?? [])
+    .map((m) => Math.round(parseFloat(m.replace(",", ".")) * 100) / 100)
+    .sort((a, b) => a - b);
+}
+
+/** ¿El texto traducido conserva los mismos números que el origen? */
+export function numbersMatch(source: string, translated: string): boolean {
+  const a = extractNumbers(source);
+  const b = extractNumbers(translated);
+  return a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) <= 0.01);
+}
+
+/** Códigos que el agente puede corregir solo (traduciendo desde ES). El resto es manual u otro agente. */
+const AUTO_FIXABLE = new Set([
+  "LANG_IDENTICAL_ES",
+  "LANG_MISMATCH",
+  "LANG_TAG_MISMATCH",
+  "NO_BULLETS",
+  "FEW_BULLETS",
+  "NO_DESCRIPTION",
+  "SHORT_DESCRIPTION",
+]);
+
+export function isAutoFixable(codigo: string): boolean {
+  return AUTO_FIXABLE.has(codigo);
+}
+
+export function fixQueueKey(sku: string, pais: string, codigo: string): string {
+  return `rules:quality-fix:${sku}:${pais}:${codigo}`;
+}
+
+export function parseFixQueueKey(key: string): { sku: string; pais: string; codigo: string } | null {
+  const prefix = "rules:quality-fix:";
+  if (!key.startsWith(prefix)) return null;
+  const parts = key.slice(prefix.length).split(":");
+  if (parts.length !== 3 || parts.some((p) => !p)) return null;
+  return { sku: parts[0], pais: parts[1], codigo: parts[2] };
+}
+
+export interface ApprovedFixGroup {
+  sku: string;
+  pais: string;
+  codigos: string[];
+}
+
+/** Agrupa las aprobaciones vigentes (status=approved) por SKU×país. */
+export function groupApprovedFixes(
+  entries: Array<{ key: string; value: { status?: unknown } | null | undefined }>,
+): ApprovedFixGroup[] {
+  const byGroup = new Map<string, ApprovedFixGroup>();
+  for (const e of entries) {
+    if (e.value?.status !== "approved") continue;
+    const parsed = parseFixQueueKey(e.key);
+    if (!parsed) continue;
+    const gk = `${parsed.sku}|${parsed.pais}`;
+    const group = byGroup.get(gk) ?? { sku: parsed.sku, pais: parsed.pais, codigos: [] };
+    if (!group.codigos.includes(parsed.codigo)) group.codigos.push(parsed.codigo);
+    byGroup.set(gk, group);
+  }
+  return [...byGroup.values()];
+}
+
+/**
+ * Entradas de un atributo tras sustituir solo las del marketplace destino:
+ * conserva las de otros marketplaces y añade la nueva al final.
+ */
+export function patchedEntries<T extends { marketplace_id?: string }>(current: T[], target: T): T[] {
+  return [...current.filter((e) => e.marketplace_id && e.marketplace_id !== target.marketplace_id), target];
+}
+
 /* ---------------- email ---------------- */
 
 const escapeHtml = (s: string): string =>
