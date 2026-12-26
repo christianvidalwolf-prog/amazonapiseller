@@ -40,6 +40,7 @@ Ingesta, normalización y análisis de pedidos (Orders API y Reports API). Segui
 
 ### 2.3 Presentación del panel de Ventas
 - **Neta / Bruta:** un único selector gobierna chips de canal, indicadores, gráfico y comparativa. El importe y su variación interanual se calculan siempre con la misma métrica (`frontend/lib/salesMetrics.ts`). Las tablas que muestran ambas columnas indican en la cabecera cuál es cada una.
+- **YTD y MTD:** con «Todo el año» en curso, junto a la facturación del año (YTD) aparece la del mes en curso (MTD), del snapshot `sales:this_month`, comparada con los mismos días del año anterior. Sigue el canal y Neta/Bruta; en los demás periodos no se muestra.
 - **Ticket medio:** el informe no trae pedidos de 2025, así que la variación interanual es la del precio por unidad y se rotula «Por unidad».
 - **Devoluciones de 2025 ausentes:** si Amazon tiene ventas en 2025 y devoluciones en 2026, pero 0 € devueltos en 2025, los datos no se cargaron (falta `devoluciones_2025.csv`). El panel no muestra variación de devoluciones y avisa de que la neta de 2025 está sobrevalorada.
 - **Composición:** producto + envíos = bruta. El IVA se muestra como incluido; promociones y otros, como informativos.

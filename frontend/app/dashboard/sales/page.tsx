@@ -36,7 +36,7 @@ import {
   formatEurSigned as signedEur,
   formatIntSigned as signedInt,
 } from "@/lib/salesFormat";
-import { calcPctChange, lacksPrevYearReturns, salesTotals } from "@/lib/salesMetrics";
+import { calcPctChange, lacksPrevYearReturns, type SalesTotalsLike, salesTotals } from "@/lib/salesMetrics";
 import { YEAR_PERIOD, currentYear, monthOptions, moveToYear, panelYears, yearLabels, yearMonths } from "@/lib/salesYears";
 
 const API_URL = API_ORIGIN;
@@ -419,6 +419,24 @@ function ChannelDailyTooltip({
   );
 }
 
+/** Report of the running month, loaded only while the year to date is on screen. The page works without it. */
+function useMonthToDate(enabled: boolean): SalesReport | null {
+  const [report, setReport] = useState<SalesReport | null>(null);
+  useEffect(() => {
+    if (!enabled || report) return;
+    const controller = new AbortController();
+    const start = `${new Date().toISOString().slice(0, 7)}-01T00:00:00.000Z`;
+    fetch(`${API_URL}/api/sales/summary?start=${encodeURIComponent(start)}&period=this_month`, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: SalesReport | null) => setReport(data))
+      .catch(() => {
+        // Aborted or offline: the card stays hidden.
+      });
+    return () => controller.abort();
+  }, [enabled, report]);
+  return report;
+}
+
 export default function SalesPage() {
   const { maskProductName, maskSku } = usePrivacy();
   const [rawReport, setRawReport] = useState<SalesReport | null>(null);
@@ -449,6 +467,8 @@ export default function SalesPage() {
   const [dayTo, setDayTo] = useState("");
   const [compareYoY, setCompareYoY] = useState(true);
   const [chartMetric, setChartMetric] = useState<"net" | "gross">("net");
+  const isYearToDate = period === String(currentYear());
+  const monthReport = useMonthToDate(isYearToDate);
   const isCustomFilter = period === "custom_range" || period === "multi_month";
 
   // Selected period detail state
@@ -735,6 +755,14 @@ export default function SalesPage() {
   }, [selectedReason, currentPeriodRange, channel, periodDetail]);
 
   const summary = report?.summaries[channel] ?? null;
+  const monthToDate = useMemo(() => {
+    // The month in the data, not in the calendar: on the 1st the last sync may still be from the month before.
+    const day = monthReport?.summaries[GLOBAL_CHANNEL]?.byDay[0]?.date;
+    if (!isYearToDate || !monthReport || !day?.startsWith(String(currentYear()))) return null;
+    // A channel without sales this month is not in the report.
+    const monthSummary: SalesTotalsLike = monthReport.summaries[channel] ?? { totalRevenue: 0, totalUnits: 0 };
+    return { summary: monthSummary, monthName: MONTH_NAMES[Number(day.slice(5, 7)) - 1] };
+  }, [monthReport, isYearToDate, channel]);
 
 
   const [channelDailyMetric, setChannelDailyMetric] = useState<"revenue" | "units">("revenue");
@@ -1237,6 +1265,7 @@ export default function SalesPage() {
             weightPct={selectedChannelWeightPct}
             missingPrevReturns={missingPrevReturns}
             years={years}
+            monthToDate={monthToDate}
           />
 
           {/* The forecast is about the running month, so it is out of place next to a past one */}

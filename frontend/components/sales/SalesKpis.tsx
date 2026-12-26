@@ -13,6 +13,8 @@ interface SalesKpisProps {
   /** Last year's returns are missing for Amazon, so net and returns are not comparable. */
   missingPrevReturns: boolean;
   years: YearLabels;
+  /** Running month, shown next to the year to date. Null in any other period. */
+  monthToDate: { summary: SalesTotalsLike; monthName: string } | null;
 }
 
 function Kpi({ label, value, detail, children, primary = false }: {
@@ -25,7 +27,7 @@ function Kpi({ label, value, detail, children, primary = false }: {
   return (
     <div className="flex flex-col bg-slate-900 p-5">
       <p className="text-xs font-medium text-slate-400">{label}</p>
-      <p className={`mt-1.5 font-bold tracking-tight tabular-nums text-slate-50 ${primary ? "text-3xl xl:text-4xl" : "text-2xl"}`}>
+      <p className={`mt-1.5 font-bold tracking-tight tabular-nums text-slate-50 ${primary ? "text-3xl 2xl:text-4xl" : "text-2xl"}`}>
         {value}
       </p>
       <p className="mt-1 text-xs text-slate-400">{detail}</p>
@@ -34,11 +36,29 @@ function Kpi({ label, value, detail, children, primary = false }: {
   );
 }
 
+function RevenueChange({ revenue, prevRevenue, pct, inPrevious }: {
+  revenue: number;
+  prevRevenue: number;
+  pct: number | null;
+  inPrevious: string;
+}) {
+  if (prevRevenue <= 0) return <NoComparison />;
+  return (
+    <>
+      <DeltaBadge pct={pct} />
+      <span className="tabular-nums">
+        {formatEurSigned(revenue - prevRevenue)} frente a {formatEur(prevRevenue)} {inPrevious}
+      </span>
+    </>
+  );
+}
+
 const NoComparison = () => <span>Sin datos comparables del año anterior</span>;
 
-export function SalesKpis({ summary, metric, onMetricChange, weightPct, missingPrevReturns, years }: SalesKpisProps) {
+export function SalesKpis({ summary, metric, onMetricChange, weightPct, missingPrevReturns, years, monthToDate }: SalesKpisProps) {
   const totals = salesTotals(summary, metric);
   const previous = `${years.previous[0].toUpperCase()}${years.previous.slice(1)}`;
+  const month = monthToDate ? salesTotals(monthToDate.summary, metric) : null;
   const metricName = metric === "net" ? "neta" : "bruta";
   const returned = summary.returnedRevenue ?? 0;
   const prevReturned = summary.prevYearReturnedRevenue ?? 0;
@@ -54,22 +74,29 @@ export function SalesKpis({ summary, metric, onMetricChange, weightPct, missingP
 
   return (
     <section aria-label="Indicadores principales">
-      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-slate-800 bg-slate-800 sm:grid-cols-2 xl:grid-cols-[1.6fr_1fr_1fr_1fr]">
+      <div
+        className={`grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-slate-800 bg-slate-800 ${
+          month ? "sm:grid-cols-6 xl:grid-cols-[1.4fr_1.4fr_1fr_1fr_1fr] sm:max-xl:[&>*]:col-span-2 sm:max-xl:[&>*:nth-child(-n+2)]:col-span-3" : "sm:grid-cols-2 xl:grid-cols-[1.6fr_1fr_1fr_1fr]"
+        }`}
+      >
         <Kpi
           primary
-          label={`Facturación ${metricName}`}
+          label={`Facturación ${metricName}${month ? " YTD" : ""}`}
           value={formatEurFull(totals.revenue)}
           detail={weightPct !== null ? `${other}. ${formatPct(weightPct)} del total global` : other}
         >
-          {totals.prevRevenue > 0 ? (
-            <>
-              <DeltaBadge pct={totals.revenuePct} />
-              <span className="tabular-nums">
-                {formatEurSigned(totals.revenue - totals.prevRevenue)} frente a {formatEur(totals.prevRevenue)} {years.inPrevious}
-              </span>
-            </>
-          ) : <NoComparison />}
+          <RevenueChange revenue={totals.revenue} prevRevenue={totals.prevRevenue} pct={totals.revenuePct} inPrevious={years.inPrevious} />
         </Kpi>
+        {month && monthToDate && (
+          <Kpi
+            primary
+            label={`Facturación ${metricName} MTD`}
+            value={formatEurFull(month.revenue)}
+            detail={`${monthToDate.monthName}, hasta hoy`}
+          >
+            <RevenueChange revenue={month.revenue} prevRevenue={month.prevRevenue} pct={month.revenuePct} inPrevious={years.inPrevious} />
+          </Kpi>
+        )}
         <Kpi
           label={`Unidades ${metric === "net" ? "netas" : "brutas"}`}
           value={formatInt(totals.units)}
