@@ -13,6 +13,7 @@ interface QualityFinding {
   detalle: string;
   confianza: string;
   comprable?: boolean;
+  propuesta?: { tituloNuevo: string; highlightNuevo: string | null };
 }
 
 interface QualityReport {
@@ -44,6 +45,7 @@ const AUTO_FIXABLE = new Set([
   "FEW_BULLETS",
   "NO_DESCRIPTION",
   "SHORT_DESCRIPTION",
+  "TITLE_TOO_LONG",
 ]);
 const SEV_STYLE: Record<string, string> = {
   P0: "bg-red-500/20 text-red-300 ring-red-500/40",
@@ -256,9 +258,22 @@ export default function ListingQualityPage() {
                 </td>
                 <td className="px-3 py-2 font-mono text-xs">{f.codigo}</td>
                 <td className="px-3 py-2 text-xs text-slate-400">{f.campo ?? "—"}</td>
-                <td className="max-w-xl px-3 py-2 text-xs text-slate-300">{f.detalle}</td>
+                <td className="max-w-xl px-3 py-2 text-xs text-slate-300">
+                  {f.detalle}
+                  {f.propuesta && (
+                    <span className="mt-1 block text-slate-400">
+                      Propuesta: «{f.propuesta.tituloNuevo}»
+                      {f.propuesta.highlightNuevo && (
+                        <>
+                          <br />
+                          Highlight nuevo: «{f.propuesta.highlightNuevo}»
+                        </>
+                      )}
+                    </span>
+                  )}
+                </td>
                 <td className="px-3 py-2">
-                  {AUTO_FIXABLE.has(f.codigo) ? (
+                  {AUTO_FIXABLE.has(f.codigo) && (f.codigo !== "TITLE_TOO_LONG" || f.propuesta) ? (
                     <button
                       type="button"
                       onClick={() => void toggleApprove(f)}
