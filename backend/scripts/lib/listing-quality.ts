@@ -322,7 +322,16 @@ export function evaluateListing(input: ListingEvaluationInput): Finding[] {
 
   for (const f of fields) {
     let identical = false;
-    if (input.pais !== "ES" && f.esTexto && textsIdentical(f.texto, f.esTexto)) {
+    // En títulos, una copia truncada (DE corta a 75 caracteres) también es copia:
+    // el texto corto es prefijo del largo (≥30 caracteres normalizados).
+    const normTexto = normalizeForCompare(f.texto);
+    const normEs = f.esTexto ? normalizeForCompare(f.esTexto) : "";
+    const truncatedCopy =
+      f.campo === "titulo" &&
+      normEs.length > normTexto.length &&
+      normTexto.length >= 30 &&
+      normEs.startsWith(normTexto);
+    if (input.pais !== "ES" && f.esTexto && (textsIdentical(f.texto, f.esTexto) || truncatedCopy)) {
       add(
         "LANG_IDENTICAL_ES",
         f.campo,
@@ -401,8 +410,12 @@ export function evaluateListing(input: ListingEvaluationInput): Finding[] {
   else if (descChars < 150) add("SHORT_DESCRIPTION", "descripcion", `${descChars} caracteres`, "CONFIRMADO");
   if (!input.imagenPrincipal) add("NO_MAIN_IMAGE", "imagenes", "sin imagen principal", "CONFIRMADO");
 
-  // Issues de Amazon.
+  // Issues de Amazon (la API a veces los repite: deduplicar por código+mensaje).
+  const seenIssues = new Set<string>();
   for (const issue of input.issues) {
+    const issueKey = `${issue.code}|${issue.message}`;
+    if (seenIssues.has(issueKey)) continue;
+    seenIssues.add(issueKey);
     add(
       issue.severity === "ERROR" ? "ISSUE_ERROR" : "ISSUE_WARNING",
       null,
@@ -410,7 +423,9 @@ export function evaluateListing(input: ListingEvaluationInput): Finding[] {
       "CONFIRMADO",
     );
   }
-  return findings;
+  return findings.filter(
+    (f, i, arr) => arr.findIndex((g) => g.codigo === f.codigo && g.campo === f.campo && g.detalle === f.detalle) === i,
+  );
 }
 
 /* ---------------- estado / diff ---------------- */

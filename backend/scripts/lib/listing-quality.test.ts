@@ -66,6 +66,17 @@ test("título idéntico al ES en DE comprable = LANG_IDENTICAL_ES P0 CONFIRMADO"
   assert.ok(findings.some((x) => x.codigo === "LANG_TAG_MISMATCH"));
 });
 
+test("título DE truncado que es prefijo del ES también es copia sin traducir", () => {
+  const esTitulo = "Figura decorativa de resina para decorar tu hogar con un acabado artesanal único";
+  const findings = evaluateListing(
+    baseInput({
+      titulo: esTitulo.slice(0, 60),
+      es: { titulo: esTitulo, bulletsJoined: "", descripcion: "" },
+    }),
+  );
+  assert.ok(findings.some((f) => f.codigo === "LANG_IDENTICAL_ES" && f.campo === "titulo"), JSON.stringify(findings));
+});
+
 test("bullets en francés dentro de DE = LANG_MISMATCH en campo bullets", () => {
   const findings = evaluateListing(
     baseInput({
@@ -158,6 +169,18 @@ test("issues de Amazon se convierten en hallazgos con su código", () => {
   assert.ok(f);
   assert.match(f.detalle, /^90220:/);
   assert.equal(f.severidad, "P0");
+});
+
+test("issues duplicados de la API se reportan una sola vez", () => {
+  const findings = evaluateListing(
+    baseInput({
+      issues: [
+        { code: "90225", message: "Titel zu lang", severity: "ERROR" },
+        { code: "90225", message: "Titel zu lang", severity: "ERROR" },
+      ],
+    }),
+  );
+  assert.equal(findings.filter((f) => f.codigo === "ISSUE_ERROR").length, 1);
 });
 
 test("severityFor: idéntico-a-ES es P0 solo si es comprable", () => {
