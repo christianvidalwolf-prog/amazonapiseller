@@ -1,3 +1,7 @@
 # SKUs FBM cuyo stock se consume por ventas y no debe sobrescribirse desde STOCK AMZ
 2540448CLM
 7370VC0
+294750CLMSOB
+245906DCSOB
+245910DCSOB
+21821148CLMSOB

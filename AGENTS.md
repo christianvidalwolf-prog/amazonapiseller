@@ -6,6 +6,14 @@ Instructions for AI coding agents (Codex, Cursor, Kiro, Junie, OpenClaw, ...). P
 
 Problems with live Amazon listings (inactive/suppressed listings, Amazon issue codes, the daily FBA watcher email) are handled with `docs/runbooks/listings-inactivos.md` (skill `.claude/skills/listings-inactivos`). Read it before acting; after resolving a case, add a row to its case log, add any new issue code to its table, and automate a fix that has been repeated by hand. Reusable tools: `npm run listing:status -- <SKU>`, templates in `backend/scripts/ops/`. Commit the runbook together with the code.
 
+## Regla obligatoria: guardar todos los cambios de precio
+
+Cada vez que se cambie en Amazon el precio normal de un SKU, registra **cada par SKU-país afectado** en `fixed_prices.csv` (`sku;pais;precio`), incluidos siempre los marketplaces fuera de España. Actualiza la fila existente si ya está; no crees duplicados. Esto es obligatorio para todos los agentes y conversaciones: el feed diario STOCK AMZ aplica esos precios y, si no se guardan, puede revertirlos.
+
+Antes de dar el cambio por terminado, publica el fichero con `python3 price_overrides.py publish-fixed`, elimina con `python3 price_overrides.py clear-manual --sku=SKU --pais=CC` cualquier precio manual del panel que contradiga la fila, y comprueba que el precio efectivo publicado coincide con el solicitado. Haz estos pasos en la misma tarea que el cambio en Amazon. Para descuentos temporales usa el flujo de ofertas (`set_sale_price.py`), no los registres como precio normal fijo.
+
+**Eliminar descuentos al cambiar precios:** cada vez que se cambie el precio normal de un SKU, revisa todos los marketplaces afectados y elimina cualquier `discounted_price` existente (incluidos descuentos caducados) en la misma actualización. El cambio solo se da por terminado cuando se verifica que no queda `discounted_price` y que el precio normal solicitado sigue publicado. Los descuentos temporales nuevos siguen usando exclusivamente `set_sale_price.py`.
+
 ## Working in parallel (worktrees + AGENTS_STATUS.md)
 
 Several agents (Claude sessions, Codex, Gemini) work on this repo at the same time, and `main` is production (Vercel deploys every push; scheduled workflows write to Amazon). To avoid stepping on each other:
@@ -47,3 +55,7 @@ Este proyecto opera bajo **SDD (Spec-Driven Development)**:
    - : Cuotas y rate limits de Amazon.
    - : Cumplimiento Amazon DPP y no persistencia de datos PII.
 4. **Al crear nuevas funcionalidades**: Añade siempre su especificación en  para que cualquier desarrollador o agente de IA en otro ordenador mantenga la coherencia total del sistema.
+## Cambios de precios: integración obligatoria en `main`
+
+Cuando el usuario solicite cambiar precios en Amazon, el trabajo puede prepararse en un worktree para aislarlo, pero nunca se considera terminado mientras quede solo en esa rama. Antes de cerrar la tarea hay que integrar el commit en `main`, verificar el precio efectivo en Amazon, publicar `fixed_prices.csv` en Supabase y confirmar que el workflow diario usará esos precios. Si `main` tiene cambios ajenos sin confirmar, coordinar la integración sin sobrescribirlos.
+

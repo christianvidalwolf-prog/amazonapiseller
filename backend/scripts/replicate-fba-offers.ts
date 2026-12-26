@@ -14,7 +14,7 @@ import { env } from "../src/config/env";
 import { EU_MARKETPLACES } from "../src/modules/account-health/account-health.service";
 import { SpApiClient } from "../src/spapi/client";
 import { manualPriceKeys } from "../src/lib/manualPrices";
-import { offerWithNewPrice, priceBoundsFix, readOfferPrices } from "../src/lib/priceBounds";
+import { offerWithNewPrice, parseFixedPrices, priceBoundsFix, readOfferPrices } from "../src/lib/priceBounds";
 import { getListingsItem } from "../src/spapi/endpoints/listingsItems";
 import {
   copyAttributesFor,
@@ -34,7 +34,12 @@ const MARKETPLACE_FILTER = new Set((process.env.FBA_REPLICATION_MARKETPLACES ?? 
 const STATE_KEY = "rules:fba-replication:state";
 const REPORT_KEY = "rules:fba-replication:last-run";
 const LOCAL_STATE = path.resolve(process.cwd(), "data", "fba-replication-state.json");
+const FIXED_CSV = process.env.FIXED_PRICES_CSV ?? path.resolve(process.cwd(), "..", "fixed_prices.csv");
 const ES = EU_MARKETPLACES.ES.id;
+/** Excepciones de precio (`sku;pais;precio`): prevalecen sobre DE = ES / FR-IT = ES + 2. */
+const fixedPrices = fs.existsSync(FIXED_CSV) ? parseFixedPrices(fs.readFileSync(FIXED_CSV, "utf-8")) : new Map<string, number>();
+const targetFor = (sku: string, code: TargetCode, esPrice: number) =>
+  fixedPrices.get(`${sku}|${code}`) ?? targetPriceForSku(esPrice, sku, code);
 
 const supabaseUrl = (() => {
   const raw = (process.env.SUPABASE_URL ?? "").trim();
@@ -118,7 +123,7 @@ async function createOffer(sku: string, asin: string, code: TargetCode, esListin
   return r.status === "ACCEPTED" ? { result: "creada", submissionId: r.submissionId } : { result: "rechazada", detail: JSON.stringify(r.issues ?? r.status) };
 }
 
-async function syncPrice(sku: string, code: TargetCode, existing: any, target: number) {
+async function syncPrice(sku: string, code: TargetCode, existing: any, target: number, productType: string) {
   const mid = EU_MARKETPLACES[code].id;
   const current = ourPrice(existing, mid);
   if (current === target) return { result: "ok" };
@@ -131,7 +136,7 @@ async function syncPrice(sku: string, code: TargetCode, existing: any, target: n
     method: "PATCH",
     path: `/listings/2021-08-01/items/${env.sellerId}/${encodeURIComponent(sku)}`,
     query: { marketplaceIds: mid },
-    body: { productType: "PRODUCT", patches: [{ op: "replace", path: "/attributes/purchasable_offer", value }] },
+    body: { productType, patches: [{ op: "replace", path: "/attributes/purchasable_offer", value }] },
     rateLimitKey: "listingsItems.patchListingsItem",
   });
   return r.status === "ACCEPTED" ? { result: "precio ajustado", from: current, to: target, ...fix } : { result: "rechazada", detail: JSON.stringify(r.issues ?? r.status) };
@@ -156,18 +161,23 @@ async function main() {
         if (item.manage.length) report.push({ sku: item.sku, result: "sin precio en ES" });
         continue;
       }
-      // Un FBA de la línea base que no se vende en ES no se replica.
-      const createOnly = (es.summaries?.[0]?.status ?? []).includes("BUYABLE") ? item.createOnly : [];
+      // Un FBA de la línea base que no se vende en ES no se replica, salvo con
+      // FBA_REPLICATION_CREATE_DISCOVERABLE=1: replica también los DISCOVERABLE para que
+      // el catálogo tenga el mismo estado en DE/FR/IT (p. ej. SKU con stock Pan-EU).
+      const esStatus: string[] = es.summaries?.[0]?.status ?? [];
+      const replicable = esStatus.includes("BUYABLE") ||
+        (process.env.FBA_REPLICATION_CREATE_DISCOVERABLE === "1" && esStatus.includes("DISCOVERABLE"));
+      const createOnly = replicable ? item.createOnly : [];
       for (const code of [...item.manage, ...createOnly].filter((code) => MARKETPLACE_FILTER.has(code))) {
         const mid = EU_MARKETPLACES[code].id;
-        const target = targetPriceForSku(esPrice, item.sku, code);
+        const target = targetFor(item.sku, code, esPrice);
         const existing = await getListing(item.sku, mid);
         const managed = item.manage.includes(code);
         const outcome = !existing
           ? await createOffer(item.sku, item.asin, code, es, target)
           : !managed ? { result: "existe (no gestionada)" }
           : manual.has(`${item.sku}|${code}`) ? { result: "ok" }
-          : await syncPrice(item.sku, code, existing, target);
+          : await syncPrice(item.sku, code, existing, target, existing.summaries?.[0]?.productType ?? "PRODUCT");
         if (outcome.result === "creada") state.managed[managedKey(item.sku, code)] = { origin: "created", since: now };
         if (outcome.result !== "ok" && outcome.result !== "existe (no gestionada)") report.push({ sku: item.sku, pais: code, precio_es: esPrice, objetivo: target, ...outcome });
       }

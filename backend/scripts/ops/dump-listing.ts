@@ -53,6 +53,10 @@ const pick = [
   "bullet_point",
   "item_name",
   "power_plug_type",
+  "purchasable_offer",
+  "style",
+  "size",
+  "list_price",
   "parentage_level",
 ];
 console.log("\nCLAVE:");
