@@ -271,3 +271,21 @@ pequeñas de las que más venden.
 | 2026-10-30 | 328 fichas saltadas al aplicar borradores | No tienen título propio (`item_name`): el bullet habría sido el SKU | Marcadas `sin_titulo`; necesitan crear ficha (`LISTING`), no rellenar atributos |
 | 2026-10-30 | `listing:audit-report` fallaba al cruzar la medianoche | Buscaba la carpeta de "hoy", que no existe | Pasar `AUDIT_DIR` explícito (pendiente: aplicar el mismo fallback que en `fix-content`) |
 | 2026-10-29 | `VALIDATION_PREVIEW` daba `INVALID` en 3 de 20 SKU | Problemas previos del anuncio, no de la descripción: `merchant_suggested_asin` incoherente, "Regalos de Navidad" en `item_name`, conflicto con el catálogo | El PATCH real se acepta igual; esos anuncios hay que arreglarlos aparte (título/ASIN) |
+| 2026-12-26 | Traducción gratuita por bloques: GTX 429 a ~2.000 fichas y MyMemory anónimo (5k chars/día) agotaban la corrida | Sin `de=` MyMemory contaba por IP anónima; reintentar tras un 429 solo alarga el bloqueo; la caché en disco se perdía en runners efímeros | `de=` (MYMEMORY_EMAIL/GMAIL_USER → 50k chars/día con reset diario), circuit-breaker por proveedor en `lib/translate.ts` y caché de segmentos persistente en Supabase (`rules:translation-cache:*`) para reanudar tras cada reset sin retransducir |
+
+## 8. Traducción gratuita por bloques (2026-12-26)
+
+Dos carriles con relojes distintos; la cola se quema por bloques y cada reset continúa donde quedó:
+
+- **Google GTX** (endpoint no oficial, sin clave): sin cuota ni reset publicados. Dato empírico 2026-10-29/30: ~2.000 fichas y luego 429. El reset real (minutos/horas, por IP) está **sin calibrar** — ver tarea de calibración abajo.
+- **MyMemory**: reset **diario** documentado. 5.000 caracteres/día anónimo por IP; **50.000/día** pasando el email de contacto en `de=`. El código ya lo pasa (`MYMEMORY_EMAIL` o, en su defecto, `GMAIL_USER`; ver `backend/.env.example`).
+
+Mecánica en `backend/scripts/lib/translate.ts` (la usa `fix-listing-content.ts`):
+
+- Circuit-breaker por proveedor: tras 3 fallos de cuota (429/403 o WARNING de MyMemory) seguidos, deja de llamarlo durante `TRANSLATE_QUOTA_COOLDOWN_MS` (def. 15 min) y luego prueba una llamada (half-open). Con ambos breakers abiertos, `translate()` devuelve `null` sin tocar la red: la ficha queda pendiente y **nunca** se publica texto en español.
+- Caché de segmentos (`destino::texto`): disco en `data/listing-content-audit/_cache/translations.json` y, si hay `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY`, también en `snapshots` troceada (`rules:translation-cache:meta` + `:NNNN`, 500 segmentos/trozo). `fix-listing-content` la lee al arrancar y la guarda al final; en runners efímeros sin esto se retraduce todo en cada corrida.
+- Volumen de referencia: ficha completa ≈ 3,1k caracteres (título+bullets+descripción, piloto) menos ~18 % por segmentos repetidos entre fichas. Los títulos solos cuestan ~120 caracteres: corregir los títulos sin traducir es viable solo con MyMemory+email en ~1 semana de cupo; el contenido completo del backlog grande depende de GTX o de una clave de pago.
+
+Orden de consumo del cupo escaso: novedades detectadas por el agente diario → títulos de los que más venden → bullets/descripciones top ventas → resto. Componer la descripción desde bullets ya traducidos ahorra una pasada por ficha.
+
+**Calibración pendiente (primer bloque real):** correr un bloque acotado (~500 fichas top ventas) en horario tranquilo y anotar en la tabla de casos: nº de fichas hasta el primer 429 sostenido, si el cupo GTX está entero al día siguiente, y qué proveedor respondió más. No subir el tope por corrida sin ese dato. Nunca rotar IPs ni cuentas para multiplicar cupos: el tier con email es el uso previsto por MyMemory y presionar el endpoint no oficial puede acabar en bloqueo largo de la IP.
