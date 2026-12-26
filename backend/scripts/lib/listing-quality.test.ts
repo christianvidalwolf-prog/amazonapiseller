@@ -288,6 +288,18 @@ test("proposeTitle: ALL CAPS pasa a sentence case; con término prohibido devuel
   assert.equal(banned, null);
 });
 
+test("proposeTitle: highlight con claims de eficacia se descarta (Amazon lo rechaza, error 99300)", () => {
+  const p = proposeTitle({
+    titulo: "DEKORATIVE SCHALE AUS KUNSTHARZ MIT FLORALEM MUSTER IDEAL FÜR IHR ZUHAUSE 23 x 18 x 6 cm",
+    pais: "DE",
+    sku: "999VC",
+    bullets: ["Jadestein - strafft, reduziert dunkle Augenringe und sorgt für Schönheit"],
+    highlightActual: null,
+  });
+  assert.ok(p);
+  assert.equal(p.highlightNuevo, null, JSON.stringify(p));
+});
+
 test("evaluateListing: TITLE_TOO_LONG trae propuesta y el highlight en español se detecta", () => {
   const findings = evaluateListing(
     baseInput({
