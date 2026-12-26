@@ -11,6 +11,7 @@ from __future__ import annotations
 import json, re, requests
 from pathlib import Path
 from temu_api import TemuApi, load_env
+from sync_temu_handling_time import supplier_and_days_for_sku
 from auth import get_access_token, get_base_url
 
 ROOT=Path(__file__).resolve().parent
@@ -128,7 +129,9 @@ def main():
             hosted=[u for u in hosted if u]
             if len(hosted)<3: print(ref,'SKIP <3 images'); continue
             price=round(float(p['price']),2); qty=int(stock[0]['quantity'])
-            payload={'goodsBasic':{'catId':cat,'goodsName':name},'goodsServicePromise':{'shipmentLimitDay':1,'costTemplateId':freight},'goodsProperty':selected_props,'skuList':[{'quantity':qty,'images':hosted,'price':{'basePrice':{'amount':str(price),'currency':'EUR'},'listPrice':{'amount':str(price),'currency':'EUR'}},'packageInfo':{'weight':'1','length':'10','width':'10','height':'10'}}]}
+            # Temu EU caps shipmentLimitDay at 2 (error 150011067 rejects 3 for Trediser).
+            handling_days=min(supplier_and_days_for_sku(ref)[1] or 2, 2)
+            payload={'goodsBasic':{'catId':cat,'goodsName':name},'goodsServicePromise':{'shipmentLimitDay':handling_days,'costTemplateId':freight},'goodsProperty':selected_props,'skuList':[{'quantity':qty,'images':hosted,'price':{'basePrice':{'amount':str(price),'currency':'EUR'},'listPrice':{'amount':str(price),'currency':'EUR'}},'packageInfo':{'weight':'1','length':'10','width':'10','height':'10'}}]}
             z=temu.call('temu.local.goods.v2.add',**payload).get('result',{}); gid=z.get('goodsId'); sid=(z.get('skuInfoList') or [{}])[0].get('skuId')
             if not gid or not sid: print(ref,'FAIL no IDs',z); continue
             gsn=temu.call('bg.local.goods.out.sn.set',modifyList=[{'goodsId':gid,'outGoodsSn':ref}])
