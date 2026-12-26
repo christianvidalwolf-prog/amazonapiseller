@@ -62,6 +62,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <NavLink href="/dashboard/account-health" className={NAV_TAB} activeClassName={ACTIVE_TAB}>
                   Salud Cuenta
                 </NavLink>
+                <NavLink href="/dashboard/listing-quality" className={NAV_TAB} activeClassName={ACTIVE_TAB}>
+                  Calidad listings
+                </NavLink>
                 <NavLink
                   href="/dashboard/sync"
                   className="hover:text-emerald-300 hover:bg-emerald-950/40 transition-colors px-2 py-1 rounded-md flex items-center gap-1 text-emerald-400 font-medium shrink-0"
