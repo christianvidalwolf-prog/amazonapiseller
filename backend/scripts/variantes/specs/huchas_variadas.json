@@ -1,0 +1,607 @@
+{
+  "parent": "huchasinfantiles",
+  "theme": "COLOR",
+  "attribute": "color",
+  "children": [
+    {
+      "sku": "314902DCI",
+      "value": "Cerdito cerámica rosa",
+      "values": {
+        "ES": "Cerdito cerámica rosa",
+        "DE": "Sparschwein Keramik Rosa",
+        "FR": "Cochon céramique rose",
+        "IT": "Maialino ceramica rosa"
+      },
+      "note": "B0HRSLL57K"
+    },
+    {
+      "sku": "314901DCI",
+      "value": "Perro cerámica gris",
+      "values": {
+        "ES": "Perro cerámica gris",
+        "DE": "Hund Keramik Grau",
+        "FR": "Chien céramique gris",
+        "IT": "Cane ceramica grigio"
+      },
+      "note": "B0HRS7PT2R"
+    },
+    {
+      "sku": "314903DCI",
+      "value": "Gato cerámica beige",
+      "values": {
+        "ES": "Gato cerámica beige",
+        "DE": "Katze Keramik Beige",
+        "FR": "Chat céramique beige",
+        "IT": "Gatto ceramica beige"
+      },
+      "note": "B0HRSJCY6X"
+    },
+    {
+      "sku": "314904DCI",
+      "value": "Panda cerámica blanco",
+      "values": {
+        "ES": "Panda cerámica blanco",
+        "DE": "Panda Keramik Weiß",
+        "FR": "Panda céramique blanc",
+        "IT": "Panda ceramica bianco"
+      },
+      "note": "B0HRSJX4JW"
+    },
+    {
+      "sku": "314905DCI",
+      "value": "Koala cerámica gris",
+      "values": {
+        "ES": "Koala cerámica gris",
+        "DE": "Koala Keramik Grau",
+        "FR": "Koala céramique gris",
+        "IT": "Koala ceramica grigio"
+      },
+      "note": "B0HRS73F13"
+    },
+    {
+      "sku": "314906DCI",
+      "value": "Oso cerámica beige",
+      "values": {
+        "ES": "Oso cerámica beige",
+        "DE": "Bär Keramik Beige",
+        "FR": "Ours céramique beige",
+        "IT": "Orso ceramica beige"
+      },
+      "note": "B0HRSNL2S4"
+    },
+    {
+      "sku": "314907DCI",
+      "value": "Ajolote cerámica rosa",
+      "values": {
+        "ES": "Ajolote cerámica rosa",
+        "DE": "Axolotl Keramik Rosa",
+        "FR": "Axolotl céramique rose",
+        "IT": "Axolotl ceramica rosa"
+      },
+      "note": "B0HRSNB32M"
+    },
+    {
+      "sku": "314908DCI",
+      "value": "Consola retro beige",
+      "values": {
+        "ES": "Consola retro beige",
+        "DE": "Retro-Konsole Beige",
+        "FR": "Console rétro beige",
+        "IT": "Console retrò beige"
+      },
+      "note": "B0HRSJQTW8"
+    },
+    {
+      "sku": "314909DCI",
+      "value": "Casete retro azul",
+      "values": {
+        "ES": "Casete retro azul",
+        "DE": "Retro-Kassette Blau",
+        "FR": "Cassette rétro bleue",
+        "IT": "Cassetta retrò blu"
+      },
+      "note": "B0HRS4V1GR"
+    },
+    {
+      "sku": "314910DCI",
+      "value": "Cámara fotos blanca",
+      "values": {
+        "ES": "Cámara fotos blanca",
+        "DE": "Kamera Keramik Weiß",
+        "FR": "Appareil photo blanc",
+        "IT": "Fotocamera bianca"
+      },
+      "note": "B0HRS71L9X"
+    },
+    {
+      "sku": "314911DCI",
+      "value": "Teléfono vintage rojo",
+      "values": {
+        "ES": "Teléfono vintage rojo",
+        "DE": "Vintage-Telefon Rot",
+        "FR": "Téléphone vintage rouge",
+        "IT": "Telefono vintage rosso"
+      },
+      "note": "B0HRSJS7RK"
+    },
+    {
+      "sku": "314914DCI",
+      "value": "Monstruo azul",
+      "values": {
+        "ES": "Monstruo azul",
+        "DE": "Blaues Monster",
+        "FR": "Monstre bleu",
+        "IT": "Mostro blu"
+      },
+      "note": "B0HRSNJ26R"
+    },
+    {
+      "sku": "312058DCI",
+      "value": "Hamburguesa cerámica",
+      "values": {
+        "ES": "Hamburguesa cerámica",
+        "DE": "Burger Keramik",
+        "FR": "Burger céramique",
+        "IT": "Hamburger ceramica"
+      },
+      "note": "B0HRSLXMTV"
+    },
+    {
+      "sku": "2526136DCI",
+      "value": "Pan de molde cerámica",
+      "values": {
+        "ES": "Pan de molde cerámica",
+        "DE": "Toastbrot Keramik",
+        "FR": "Pain de mie céramique",
+        "IT": "Pancarré ceramica"
+      },
+      "note": "B0HRSRBJCS"
+    },
+    {
+      "sku": "2526138DCI",
+      "value": "Croissant cerámica",
+      "values": {
+        "ES": "Croissant cerámica",
+        "DE": "Croissant Keramik",
+        "FR": "Croissant céramique",
+        "IT": "Croissant ceramica"
+      },
+      "note": "B0HRSFZ8W9"
+    },
+    {
+      "sku": "2526141DCI",
+      "value": "Capibara con naranja",
+      "values": {
+        "ES": "Capibara con naranja",
+        "DE": "Capybara mit Orange",
+        "FR": "Capybara avec orange",
+        "IT": "Capibara con arancia"
+      },
+      "note": "B0HRSLLYDS"
+    },
+    {
+      "sku": "288466DCI",
+      "value": "Unicornio x3 modelos",
+      "values": {
+        "ES": "Unicornio x3 modelos",
+        "DE": "Einhorn 3 Modelle",
+        "FR": "Licorne 3 modèles",
+        "IT": "Unicorno 3 modelli"
+      },
+      "note": "B0HRSMT52V"
+    },
+    {
+      "sku": "2597677DCI",
+      "value": "Madera independizarme grande",
+      "values": {
+        "ES": "Madera independizarme grande",
+        "DE": "Holz Ausziehen Groß",
+        "FR": "Bois indépendance grand",
+        "IT": "Legno indipendenza grande"
+      },
+      "note": "B0HRSKGDH5"
+    },
+    {
+      "sku": "2597683DCI",
+      "value": "Madera doble mar y montaña",
+      "values": {
+        "ES": "Madera doble mar y montaña",
+        "DE": "Holz Doppel Meer und Berge",
+        "FR": "Bois double mer et montagne",
+        "IT": "Legno doppia mare e montagna"
+      },
+      "note": "B0HRSNBFY3"
+    },
+    {
+      "sku": "2597733DCI",
+      "value": "Madera amor roja",
+      "values": {
+        "ES": "Madera amor roja",
+        "DE": "Holz Liebe Rot",
+        "FR": "Bois amour rouge",
+        "IT": "Legno amore rossa"
+      },
+      "note": "B0HRSLPTZR"
+    },
+    {
+      "sku": "2597734DCI",
+      "value": "Madera perro salchicha roja",
+      "values": {
+        "ES": "Madera perro salchicha roja",
+        "DE": "Holz Dackel Rot",
+        "FR": "Bois teckel rouge",
+        "IT": "Legno bassotto rossa"
+      },
+      "note": "B0HRSMCX5D"
+    },
+    {
+      "sku": "308535DCI",
+      "value": "Perro terrier multicolor",
+      "values": {
+        "ES": "Perro terrier multicolor",
+        "DE": "Terrier Hund Bunt",
+        "FR": "Chien terrier multicolore",
+        "IT": "Cane terrier multicolore"
+      },
+      "note": "B0HKNKXLNW"
+    },
+    {
+      "sku": "308539DCI",
+      "value": "Helado cerámica",
+      "values": {
+        "ES": "Helado cerámica",
+        "DE": "Eiscreme Keramik",
+        "FR": "Glace céramique",
+        "IT": "Gelato ceramica"
+      },
+      "note": "B0HKNMGGGN"
+    },
+    {
+      "sku": "308542DCI",
+      "value": "Billete 200 euros",
+      "values": {
+        "ES": "Billete 200 euros",
+        "DE": "200-Euro-Schein",
+        "FR": "Billet 200 euros",
+        "IT": "Banconota 200 euro"
+      },
+      "note": "B0HKNFH8YT"
+    },
+    {
+      "sku": "2597677CLM",
+      "value": "Madera independizarme 15 cm",
+      "values": {
+        "ES": "Madera independizarme 15 cm",
+        "DE": "Holz Ausziehen 15 cm",
+        "FR": "Bois indépendance 15 cm",
+        "IT": "Legno indipendenza 15 cm"
+      },
+      "note": "B0F1TFLY84"
+    },
+    {
+      "sku": "2597684CLM",
+      "value": "Madera doble facturas o viajes",
+      "values": {
+        "ES": "Madera doble facturas o viajes",
+        "DE": "Holz Doppel Rechnungen Reisen",
+        "FR": "Bois double factures voyages",
+        "IT": "Legno doppia bollette viaggi"
+      },
+      "note": "B0F1TDM7GX"
+    },
+    {
+      "sku": "2139520CLM",
+      "value": "Cristal viaje 13 cm",
+      "values": {
+        "ES": "Cristal viaje 13 cm",
+        "DE": "Glas Reise 13 cm",
+        "FR": "Verre voyage 13 cm",
+        "IT": "Vetro viaggio 13 cm"
+      },
+      "note": "B0F1TFW6FC"
+    },
+    {
+      "sku": "21821052CLM",
+      "value": "Cerámica Panot 12 cm",
+      "values": {
+        "ES": "Cerámica Panot 12 cm",
+        "DE": "Keramik Panot 12 cm",
+        "FR": "Céramique Panot 12 cm",
+        "IT": "Ceramica Panot 12 cm"
+      },
+      "note": "B0F1TGHZJQ"
+    },
+    {
+      "sku": "21821074CLM",
+      "value": "Madera vacaciones 15 cm",
+      "values": {
+        "ES": "Madera vacaciones 15 cm",
+        "DE": "Holz Urlaub 15 cm",
+        "FR": "Bois vacances 15 cm",
+        "IT": "Legno vacanze 15 cm"
+      },
+      "note": "B0F1TG19Y9"
+    },
+    {
+      "sku": "2597566CLM",
+      "value": "Madera ahorra o nunca",
+      "values": {
+        "ES": "Madera ahorra o nunca",
+        "DE": "Holz Sparen oder nie",
+        "FR": "Bois épargner ou jamais",
+        "IT": "Legno risparmia o mai"
+      },
+      "note": "B0F1TJQYHC"
+    },
+    {
+      "sku": "2597567CLM",
+      "value": "Madera viaje 15 cm",
+      "values": {
+        "ES": "Madera viaje 15 cm",
+        "DE": "Holz Reise 15 cm",
+        "FR": "Bois voyage 15 cm",
+        "IT": "Legno viaggio 15 cm"
+      },
+      "note": "B0F1TFPJVC"
+    },
+    {
+      "sku": "2597675CLM",
+      "value": "Madera emergencia 15 cm",
+      "values": {
+        "ES": "Madera emergencia 15 cm",
+        "DE": "Holz Notfall 15 cm",
+        "FR": "Bois urgence 15 cm",
+        "IT": "Legno emergenza 15 cm"
+      },
+      "note": "B0F1TGTC73"
+    },
+    {
+      "sku": "2597676CLM",
+      "value": "Madera capricho 15 cm",
+      "values": {
+        "ES": "Madera capricho 15 cm",
+        "DE": "Holz Wunsch 15 cm",
+        "FR": "Bois plaisir 15 cm",
+        "IT": "Legno sfizio 15 cm"
+      },
+      "note": "B0G2JLZGX8",
+      "extra": { "power_plug_type": "no_plug" }
+    },
+    {
+      "sku": "2597678CLM",
+      "value": "Madera ex fumador",
+      "values": {
+        "ES": "Madera ex fumador",
+        "DE": "Holz Ex-Raucher",
+        "FR": "Bois ex-fumeur",
+        "IT": "Legno ex fumatore"
+      },
+      "note": "B0F1TCWB15"
+    },
+    {
+      "sku": "2597679CLM",
+      "value": "Madera autónomo",
+      "values": {
+        "ES": "Madera autónomo",
+        "DE": "Holz Selbstständig",
+        "FR": "Bois indépendant",
+        "IT": "Legno autonomo"
+      },
+      "note": "B0F1TCDYL7"
+    },
+    {
+      "sku": "2597681CLM",
+      "value": "Madera palabrotas",
+      "values": {
+        "ES": "Madera palabrotas",
+        "DE": "Holz Schimpfwörter",
+        "FR": "Bois gros mots",
+        "IT": "Legno parolacce"
+      },
+      "note": "B0F1TCLKTG"
+    },
+    {
+      "sku": "2597685DCI",
+      "value": "Madera triple 39,5 cm",
+      "values": {
+        "ES": "Madera triple 39,5 cm",
+        "DE": "Holz Dreifach 39,5 cm",
+        "FR": "Bois triple 39,5 cm",
+        "IT": "Legno tripla 39,5 cm"
+      },
+      "note": "B0HKJDFLWS"
+    },
+    {
+      "sku": "2597686CLM",
+      "value": "Madera triple ahorro",
+      "values": {
+        "ES": "Madera triple ahorro",
+        "DE": "Holz Dreifach Sparen",
+        "FR": "Bois triple épargne",
+        "IT": "Legno tripla risparmio"
+      },
+      "note": "B0G2JN1H99",
+      "extra": { "power_plug_type": "no_plug" }
+    },
+    {
+      "sku": "2597687CLM",
+      "value": "Madera viajes 20 cm",
+      "values": {
+        "ES": "Madera viajes 20 cm",
+        "DE": "Holz Reisen 20 cm",
+        "FR": "Bois voyages 20 cm",
+        "IT": "Legno viaggi 20 cm"
+      },
+      "note": "B0G2JND5KZ",
+      "extra": { "power_plug_type": "no_plug" }
+    },
+    {
+      "sku": "2597688CLM",
+      "value": "Madera maleta viaje 20 cm",
+      "values": {
+        "ES": "Madera maleta viaje 20 cm",
+        "DE": "Holz Reisekoffer 20 cm",
+        "FR": "Bois valise voyage 20 cm",
+        "IT": "Legno valigia viaggio 20 cm"
+      },
+      "note": "B0G2JNB5JH",
+      "extra": { "power_plug_type": "no_plug" }
+    },
+    {
+      "sku": "2597689CLM",
+      "value": "Madera normas convivencia",
+      "values": {
+        "ES": "Madera normas convivencia",
+        "DE": "Holz Hausregeln",
+        "FR": "Bois règles maison",
+        "IT": "Legno regole convivenza"
+      },
+      "note": "B0G2JN3PJR",
+      "extra": { "power_plug_type": "no_plug" }
+    },
+    {
+      "sku": "2597710DCI",
+      "value": "Madera hipoteca",
+      "values": {
+        "ES": "Madera hipoteca",
+        "DE": "Holz Hypothek",
+        "FR": "Bois hypothèque",
+        "IT": "Legno mutuo"
+      },
+      "note": "B0HKJ21GGY"
+    },
+    {
+      "sku": "2597723DCI",
+      "value": "Madera perro salchicha verde",
+      "values": {
+        "ES": "Madera perro salchicha verde",
+        "DE": "Holz Dackel Grün",
+        "FR": "Bois teckel vert",
+        "IT": "Legno bassotto verde"
+      },
+      "note": "B0HKJ34ZST"
+    },
+    {
+      "sku": "308516DCI",
+      "value": "Coche Beetle amarillo",
+      "values": {
+        "ES": "Coche Beetle amarillo",
+        "DE": "Beetle Auto Gelb",
+        "FR": "Voiture Coccinelle jaune",
+        "IT": "Auto Maggiolino gialla"
+      },
+      "note": "B0HKNMWDD5"
+    },
+    {
+      "sku": "308537DCI",
+      "value": "Maleta cerámica marrón",
+      "values": {
+        "ES": "Maleta cerámica marrón",
+        "DE": "Koffer Keramik Braun",
+        "FR": "Valise céramique marron",
+        "IT": "Valigia ceramica marrone"
+      },
+      "note": "B0HKNJY755"
+    },
+    {
+      "sku": "308538DCI",
+      "value": "Maletas apiladas cerámica",
+      "values": {
+        "ES": "Maletas apiladas cerámica",
+        "DE": "Gestapelte Koffer Keramik",
+        "FR": "Valises empilées céramique",
+        "IT": "Valigie impilate ceramica"
+      },
+      "note": "B0HKNHF11D"
+    },
+    {
+      "sku": "308540DCI",
+      "value": "Patatas fritas cerámica",
+      "values": {
+        "ES": "Patatas fritas cerámica",
+        "DE": "Pommes Keramik",
+        "FR": "Frites céramique",
+        "IT": "Patatine fritte ceramica"
+      },
+      "note": "B0HKNK7HMJ"
+    },
+    {
+      "sku": "308541DCI",
+      "value": "Billete dólar cerámica",
+      "values": {
+        "ES": "Billete dólar cerámica",
+        "DE": "Dollarschein Keramik",
+        "FR": "Billet dollar céramique",
+        "IT": "Banconota dollaro ceramica"
+      },
+      "note": "B0HKNNGDC1"
+    },
+    {
+      "sku": "312011DCI",
+      "value": "Furgoneta perro gris",
+      "values": {
+        "ES": "Furgoneta perro gris",
+        "DE": "Bus Hund Grau",
+        "FR": "Van chien gris",
+        "IT": "Furgone cane grigio"
+      },
+      "note": "B0HKNW5WS8"
+    },
+    {
+      "sku": "312012DCI",
+      "value": "Furgoneta panda blanca",
+      "values": {
+        "ES": "Furgoneta panda blanca",
+        "DE": "Bus Panda Weiß",
+        "FR": "Van panda blanc",
+        "IT": "Furgone panda bianco"
+      },
+      "note": "B0HKP45FSZ"
+    },
+    {
+      "sku": "312013DCI",
+      "value": "Furgoneta gato amarilla",
+      "values": {
+        "ES": "Furgoneta gato amarilla",
+        "DE": "Bus Katze Gelb",
+        "FR": "Van chat jaune",
+        "IT": "Furgone gatto giallo"
+      },
+      "note": "B0HKNY41F7"
+    },
+    {
+      "sku": "312014DCI",
+      "value": "Furgoneta cerdo rosa",
+      "values": {
+        "ES": "Furgoneta cerdo rosa",
+        "DE": "Bus Schwein Rosa",
+        "FR": "Van cochon rose",
+        "IT": "Furgone maiale rosa"
+      },
+      "note": "B0HKNR4P8Y"
+    },
+    {
+      "sku": "40494SGI",
+      "value": "Búho dolomita blanco",
+      "values": {
+        "ES": "Búho dolomita blanco",
+        "DE": "Eule Dolomit Weiß",
+        "FR": "Hibou dolomite blanc",
+        "IT": "Gufo dolomite bianco"
+      },
+      "note": "B0HJP7DNM6"
+    },
+    {
+      "sku": "42346MD",
+      "value": "Bulldog blanco y negro",
+      "values": {
+        "ES": "Bulldog blanco y negro",
+        "DE": "Bulldogge Schwarz-Weiß",
+        "FR": "Bouledogue noir et blanc",
+        "IT": "Bulldog bianco e nero"
+      },
+      "note": "B0FX2YX2JV",
+      "extra": { "power_plug_type": "no_plug" }
+    }
+  ]
+}

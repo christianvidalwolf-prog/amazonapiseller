@@ -65,7 +65,7 @@ const DROP = new Set([
   "externally_assigned_product_identifier", "purchasable_offer", "fulfillment_availability", "list_price",
   "color", "size", "model_number", "part_number", "item_depth_width_height", "item_weight", "item_dimensions",
   "item_package_dimensions", "number_of_items", "merchant_shipping_group", "child_parent_sku_relationship",
-  "parentage_level", "variation_theme", "title_differentiation", "item_name", "main_product_image_locator",
+  "parentage_level", "variation_theme", "title_differentiation", "item_name", "main_product_image_locator", "merchant_suggested_asin",
   "swatch_product_image_locator", ...Array.from({ length: 8 }, (_, i) => `other_product_image_locator_${i + 1}`),
 ]);
 
