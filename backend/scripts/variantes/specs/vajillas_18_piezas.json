@@ -1,0 +1,158 @@
+{
+  "parent": "juegosdevajilla",
+  "theme": "COLOR",
+  "attribute": "color",
+  "defaults": {
+    "extra": {
+      "power_plug_type": "no_plug"
+    }
+  },
+  "children": [
+    {
+      "sku": "309905CLM",
+      "value": "Flor azul porcelana",
+      "values": {
+        "ES": "Flor azul porcelana",
+        "DE": "Blaue Blume Porzellan",
+        "FR": "Fleur bleue porcelaine",
+        "IT": "Fiore blu porcellana"
+      },
+      "note": "B0GFDR6BLQ"
+    },
+    {
+      "sku": "309906CLM",
+      "value": "Hoja gris porcelana",
+      "values": {
+        "ES": "Hoja gris porcelana",
+        "DE": "Graues Blatt Porzellan",
+        "FR": "Feuille grise porcelaine",
+        "IT": "Foglia grigia porcellana"
+      },
+      "note": "B0GFDVNWW2"
+    },
+    {
+      "sku": "309907CLM",
+      "value": "Flor verde porcelana",
+      "values": {
+        "ES": "Flor verde porcelana",
+        "DE": "Grüne Blume Porzellan",
+        "FR": "Fleur verte porcelaine",
+        "IT": "Fiore verde porcellana"
+      },
+      "note": "B0GFDTG2P5"
+    },
+    {
+      "sku": "309908CLM",
+      "value": "Limones porcelana",
+      "values": {
+        "ES": "Limones porcelana",
+        "DE": "Zitronen Porzellan",
+        "FR": "Citrons porcelaine",
+        "IT": "Limoni porcellana"
+      },
+      "note": "B0GFDWTRW9"
+    },
+    {
+      "sku": "299618CLM",
+      "value": "Topos 18 piezas",
+      "values": {
+        "ES": "Topos 18 piezas",
+        "DE": "Punkte 18-teilig",
+        "FR": "Pois 18 pièces",
+        "IT": "Pois 18 pezzi"
+      },
+      "note": "B0CPJV5JZP"
+    },
+    {
+      "sku": "299619CLM",
+      "value": "Rayas 18 piezas",
+      "values": {
+        "ES": "Rayas 18 piezas",
+        "DE": "Streifen 18-teilig",
+        "FR": "Rayures 18 pièces",
+        "IT": "Righe 18 pezzi"
+      },
+      "note": "B0CPJT6Z4N"
+    },
+    {
+      "sku": "299621CLM",
+      "value": "Verde 18 piezas",
+      "values": {
+        "ES": "Verde 18 piezas",
+        "DE": "Grün 18-teilig",
+        "FR": "Vert 18 pièces",
+        "IT": "Verde 18 pezzi"
+      },
+      "note": "B0CPJTKXQL"
+    },
+    {
+      "sku": "307601CLM",
+      "value": "Azul liso",
+      "values": {
+        "ES": "Azul liso",
+        "DE": "Blau Uni",
+        "FR": "Bleu uni",
+        "IT": "Blu tinta unita"
+      },
+      "allowParentChange": true,
+      "note": "B0CPJV4YRF (movida desde PARENT-VAJILLA / B0HP23JQ7K)"
+    },
+    {
+      "sku": "307602CLM",
+      "value": "Mostaza",
+      "values": {
+        "ES": "Mostaza",
+        "DE": "Senfgelb",
+        "FR": "Moutarde",
+        "IT": "Senape"
+      },
+      "allowParentChange": true,
+      "note": "B0CPJT74BK (movida desde PARENT-VAJILLA / B0HP23JQ7K)"
+    },
+    {
+      "sku": "307603CLM",
+      "value": "Verde agua",
+      "values": {
+        "ES": "Verde agua",
+        "DE": "Aquagrün",
+        "FR": "Vert d'eau",
+        "IT": "Verde acqua"
+      },
+      "note": "B0CPJT6YMH"
+    },
+    {
+      "sku": "307604CLM",
+      "value": "Gris liso",
+      "values": {
+        "ES": "Gris liso",
+        "DE": "Grau Uni",
+        "FR": "Gris uni",
+        "IT": "Grigio tinta unita"
+      },
+      "note": "B0CPJSTV86"
+    },
+    {
+      "sku": "307605CLM",
+      "value": "Azul marino",
+      "values": {
+        "ES": "Azul marino",
+        "DE": "Marineblau",
+        "FR": "Bleu marine",
+        "IT": "Blu scuro"
+      },
+      "note": "B0CPJTL76R"
+    },
+    {
+      "sku": "307606CLM",
+      "value": "Burdeos",
+      "values": {
+        "ES": "Burdeos",
+        "DE": "Bordeaux",
+        "FR": "Bordeaux",
+        "IT": "Bordeaux"
+      },
+      "allowParentChange": true,
+      "note": "B0CPJT255S (movida desde PARENT-VAJILLA / B0HP23JQ7K)"
+    }
+  ]
+}
