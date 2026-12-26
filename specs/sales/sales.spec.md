@@ -1,6 +1,6 @@
 # Especificación SDD: Sales (Ventas y Pedidos)
 **Módulo:** `sales`  
-**Versión:** 1.1.0  
+**Versión:** 1.2.0  
 **Estado:** Activo  
 
 ---
@@ -15,13 +15,14 @@ Ingesta, normalización y análisis de pedidos (Orders API y Reports API). Segui
    - `Canceled`: Excluir de métricas de facturación real.
 2. **Atribución de Ventas:** Separación transparente entre ventas orgánicas y ventas atribuidas a publicidad (PPC).
 3. **Consolidación Multidivisa:** Normalización a divisa base (`EUR`) utilizando tipos de cambio diarios si se opera en múltiples marketplaces europeos.
-4. **Facturación bruta compatible con Sellerboard:** Para cada línea de pedido, la facturación bruta es `item-price + shipping-price + item-promotion-discount + ship-promotion-discount + gift-wrap-price`. Los campos `item-tax`, `shipping-tax` y `gift-wrap-tax` se muestran como desglose fiscal, pero no se suman a la facturación bruta. Los pedidos cancelados quedan excluidos y las devoluciones se restan de la facturación neta.
+4. **Facturación bruta = columna «Ventas» de Sellerboard:** Para cada línea de pedido, la facturación bruta es `item-price + shipping-price` (ambos con IVA incluido, tal como los da el informe de Amazon). Las promociones (`item-promotion-discount`, `ship-promotion-discount`), el envoltorio de regalo y los impuestos (`item-tax`, `shipping-tax`) se muestran como desglose, pero no se suman. Los pedidos cancelados quedan excluidos y las devoluciones se restan de la facturación neta. Comprobado contra Sellerboard el 2026-12-10 (pedido de 2 × 19,95 € + 3,99 € de envío = 43,89 € de «Ventas»). Si faltan días en `ventas_2026.csv`, se rellenan lanzando el workflow `sync-snapshots.yml` a mano con `sales_days` mayor (p. ej. 90).
 
-5. **Mismas cifras en web (PrestaShop) y Cdiscount que en Amazon:** `sync_external_sales.py` escribe sus pedidos en el formato del informe de pedidos de Amazon y sus reembolsos en el de `devoluciones_<año>.csv`, de modo que la facturación bruta, devoluciones, neta, IVA, unidades, pedidos, ticket medio y comparativa con el año anterior se calculan igual en todos los canales.
-   - Precios con IVA en `item-price`/`shipping-price`; el IVA incluido va en `item-tax`/`shipping-tax` (Cdiscount: tipo de la línea, 20 % por defecto).
-   - Fechas en UTC (PrestaShop guarda hora de la tienda, `PS_TIMEZONE`, por defecto Europe/Madrid).
-   - Estados: cancelado/error de pago → `Cancelled`; pagado → `Shipped`; sin pagar → `Pending` y, pasados 15 días, `Cancelled` (no se cobró). Cdiscount: rechazado/cancelado → `Cancelled`, pendiente de aceptar/enviar → `Pending`.
-   - Reembolso (PrestaShop estado 7; línea Cdiscount reembolsada/devuelta): la venta se mantiene en su fecha y se escribe una devolución (`reason = REFUNDED`) en la fecha del reembolso en `devoluciones_prestashop_<año>.csv` / `devoluciones_cdiscount_<año>.csv`, que el backend lee junto a las de Amazon.
+5. **Mismas cifras en web (PrestaShop), Cdiscount y Temu que en Amazon:** `sync_external_sales.py` escribe sus pedidos en el formato del informe de pedidos de Amazon y sus reembolsos en el de `devoluciones_<año>.csv`, de modo que la facturación bruta, devoluciones, neta, IVA, unidades, pedidos, ticket medio y comparativa con el año anterior se calculan igual en todos los canales.
+   - Precios con IVA en `item-price`/`shipping-price`; el IVA incluido va en `item-tax`/`shipping-tax` (Cdiscount: tipo de la línea, 20 % por defecto; Temu: IVA ES 21 % por defecto cuando `bg.order.amount.query` no está autorizado en el token).
+   - Fechas en UTC (PrestaShop guarda hora de la tienda, `PS_TIMEZONE`, por defecto Europe/Madrid; Temu devuelve timestamps epoch UTC).
+   - Estados: cancelado/error de pago → `Cancelled`; pagado → `Shipped`; sin pagar → `Pending` y, pasados 15 días, `Cancelled` (no se cobró). Cdiscount: rechazado/cancelado → `Cancelled`, pendiente de aceptar/enviar → `Pending`. Temu (`parentOrderStatus` / `orderStatus`): `3` (cancelado) → `Cancelled`; `1`/`2` (pendiente/sin enviar) → `Pending`; `4`/`5`/`41`/`51` (enviado/recibido/parcial) → `Shipped`.
+   - Precios de Temu: se intenta primero `bg.order.amount.query` por `parentOrderSn` para obtener el importe exacto cobrado; si el `access_token` devuelve `3000032` (sin permiso), se recurre al precio de venta actual (`price.retailPrice`) de `bg.local.goods.detail.query` dejando aviso en logs, y se guarda sin envío ni descuentos históricos hasta que Seller Center autorice el permiso.
+   - Reembolso (PrestaShop estado 7; línea Cdiscount reembolsada/devuelta): la venta se mantiene en su fecha y se escribe una devolución (`reason = REFUNDED`) en la fecha del reembolso en `devoluciones_prestashop_<año>.csv` / `devoluciones_cdiscount_<año>.csv` / `devoluciones_temu_<año>.csv`, que el backend lee junto a las de Amazon.
    - Una devolución se valora siempre con el precio del producto de su línea de pedido (sin envío), buscando el pedido en todos los ficheros de ventas 2025/2026, igual en la tabla y en el desglose aunque el pedido sea de otro periodo.
 
 ## 3. Endpoints y Operaciones
@@ -34,4 +35,18 @@ Ingesta, normalización y análisis de pedidos (Orders API y Reports API). Segui
 - **Diferenciación con Inventario Físico:** Esta métrica NO refleja el stock físico disponible en tiempo real en los almacenes (el cual reside en el módulo de inventario y oscila actualmente en ~691 uds FBA disponibles).
 
 ### 2.2 Desglose Detallado de Ventas por Producto
-- **Columna Canal:** La vista de desglose por producto (`PeriodSalesDetailResult.products`) incluye los canales de venta (`channels: string[]`) donde se vendió cada referencia (p. ej. `Amazon.es`, `Amazon.de`, `PrestaShop`, `Cdiscount`). En la interfaz se presenta una columna "Canal" previa a "Producto / Referencia" mostrando badges identificativos con el marketplace/canal correspondiente.
+- **Columna Canal:** La vista de desglose por producto (`PeriodSalesDetailResult.products`) incluye los canales de venta (`channels: string[]`) donde se vendió cada referencia (p. ej. `Amazon.es`, `Amazon.de`, `PrestaShop`, `Cdiscount`, `Temu`). En la interfaz se presenta una columna "Canal" previa a "Producto / Referencia" mostrando badges identificativos con el marketplace/canal correspondiente.
+
+### 2.3 Presentación del panel de Ventas
+- **Neta / Bruta:** un único selector gobierna chips de canal, indicadores, gráfico y comparativa. El importe y su variación interanual se calculan siempre con la misma métrica (`frontend/lib/salesMetrics.ts`). Las tablas que muestran ambas columnas indican en la cabecera cuál es cada una.
+- **Ticket medio:** el informe no trae pedidos de 2025, así que la variación interanual es la del precio por unidad y se rotula «Por unidad».
+- **Devoluciones de 2025 ausentes:** si Amazon tiene ventas en 2025 y devoluciones en 2026, pero 0 € devueltos en 2025, los datos no se cargaron (falta `devoluciones_2025.csv`). El panel no muestra variación de devoluciones y avisa de que la neta de 2025 está sobrevalorada.
+- **Composición:** producto + envíos = bruta. El IVA se muestra como incluido; promociones y otros, como informativos.
+
+## Reposición FBA
+Agregar en servidor las unidades Shipped de pedidos FBA Amazon.* de los
+últimos 7, 30 y 60 días completos (Madrid), por SKU, sobre sales:details
+mensual de informes SP-API. Sin PII al cliente. Si faltan meses, están
+desactualizados o no hay coincidencias, indicar respaldo FbaStock.
+365 días permanece en FbaStock. Excluir devoluciones del cálculo de demanda
+bruta y excluir pedidos pendientes para no duplicar reservas.

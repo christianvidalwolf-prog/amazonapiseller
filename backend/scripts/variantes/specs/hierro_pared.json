@@ -1,0 +1,461 @@
+{
+  "parent": "PARENT-HIERRO-PARED",
+  "theme": "COLOR/SIZE",
+  "attribute": "color",
+  "children": [
+    {
+      "sku": "26936SGI",
+      "value": "Lagarto 17 cm",
+      "values": {
+        "ES": "Lagarto 17 cm",
+        "DE": "Eidechse 17 cm",
+        "FR": "Lézard 17 cm",
+        "IT": "Lucertola 17 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "27859SGI",
+      "value": "Campana puerta pájaro 24 cm",
+      "values": {
+        "ES": "Campana puerta pájaro 24 cm",
+        "DE": "Türglocke Vogel 24 cm",
+        "FR": "Cloche de porte oiseau 24 cm",
+        "IT": "Campanello da porta uccello 24 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "30347SGI",
+      "value": "Campana perro 18 cm",
+      "values": {
+        "ES": "Campana perro 18 cm",
+        "DE": "Hundeglocke 18 cm",
+        "FR": "Cloche chien 18 cm",
+        "IT": "Campana cane 18 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "33632SGI",
+      "value": "Campana con soporte 24,5 cm",
+      "values": {
+        "ES": "Campana con soporte 24,5 cm",
+        "DE": "Wandglocke mit Halterung 24,5 cm",
+        "FR": "Cloche avec support 24,5 cm",
+        "IT": "Campana con supporto 24,5 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "33638SGI",
+      "value": "Lagarto 18,5 cm",
+      "values": {
+        "ES": "Lagarto 18,5 cm",
+        "DE": "Eidechse 18,5 cm",
+        "FR": "Lézard 18,5 cm",
+        "IT": "Lucertola 18,5 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "33646SGI",
+      "value": "Campana gatos 21 cm",
+      "values": {
+        "ES": "Campana gatos 21 cm",
+        "DE": "Katzenglocke 21 cm",
+        "FR": "Cloche chats 21 cm",
+        "IT": "Campana gatti 21 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "35135SGI",
+      "value": "Campana gallo 22 cm",
+      "values": {
+        "ES": "Campana gallo 22 cm",
+        "DE": "Hahnenglocke 22 cm",
+        "FR": "Cloche coq 22 cm",
+        "IT": "Campana gallo 22 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "36724SGI",
+      "value": "Campana 16 cm",
+      "values": {
+        "ES": "Campana 16 cm",
+        "DE": "Glocke 16 cm",
+        "FR": "Cloche 16 cm",
+        "IT": "Campana 16 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "39099SGI",
+      "value": "Golondrina 17,5 cm",
+      "values": {
+        "ES": "Golondrina 17,5 cm",
+        "DE": "Schwalbe 17,5 cm",
+        "FR": "Hirondelle 17,5 cm",
+        "IT": "Rondine 17,5 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "39806SGI",
+      "value": "Campana búho 22 cm",
+      "values": {
+        "ES": "Campana búho 22 cm",
+        "DE": "Eulenglocke 22 cm",
+        "FR": "Cloche hibou 22 cm",
+        "IT": "Campana gufo 22 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "39808SGI",
+      "value": "Campana soporte búhos 19,5 cm",
+      "values": {
+        "ES": "Campana soporte búhos 19,5 cm",
+        "DE": "Wandglocke Eulen 19,5 cm",
+        "FR": "Cloche support hiboux 19,5 cm",
+        "IT": "Campana supporto gufi 19,5 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "39809SGI",
+      "value": "Campana perro gris 23,5 cm",
+      "values": {
+        "ES": "Campana perro gris 23,5 cm",
+        "DE": "Hundeglocke grau 23,5 cm",
+        "FR": "Cloche chien gris 23,5 cm",
+        "IT": "Campana cane grigio 23,5 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "39839SGI",
+      "value": "Campana con soporte 21 cm",
+      "values": {
+        "ES": "Campana con soporte 21 cm",
+        "DE": "Wandglocke mit Halterung 21 cm",
+        "FR": "Cloche avec support 21 cm",
+        "IT": "Campana con supporto 21 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "41553SGI",
+      "value": "Campana sol y luna 16,5 cm",
+      "values": {
+        "ES": "Campana sol y luna 16,5 cm",
+        "DE": "Glocke Sonne und Mond 16,5 cm",
+        "FR": "Cloche soleil et lune 16,5 cm",
+        "IT": "Campana sole e luna 16,5 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "41574SGI",
+      "value": "Cabeza de caballo herradura 25 cm",
+      "values": {
+        "ES": "Cabeza de caballo herradura 25 cm",
+        "DE": "Pferdekopf Hufeisen 25 cm",
+        "FR": "Tête de cheval fer à cheval 25 cm",
+        "IT": "Testa di cavallo ferro di cavallo 25 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "41578SGI",
+      "value": "Lagarto 27 cm",
+      "values": {
+        "ES": "Lagarto 27 cm",
+        "DE": "Eidechse 27 cm",
+        "FR": "Lézard 27 cm",
+        "IT": "Lucertola 27 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "43717SG",
+      "value": "Campana búhos 18 cm",
+      "values": {
+        "ES": "Campana búhos 18 cm",
+        "DE": "Eulenglocke 18 cm",
+        "FR": "Cloche hiboux 18 cm",
+        "IT": "Campana gufi 18 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "58306SG",
+      "value": "Lagarto 12 cm",
+      "values": {
+        "ES": "Lagarto 12 cm",
+        "DE": "Eidechse 12 cm",
+        "FR": "Lézard 12 cm",
+        "IT": "Lucertola 12 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "58326SG",
+      "value": "Lagarto 16 cm",
+      "values": {
+        "ES": "Lagarto 16 cm",
+        "DE": "Eidechse 16 cm",
+        "FR": "Lézard 16 cm",
+        "IT": "Lucertola 16 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "58336SGI",
+      "value": "Lagarto 23 cm",
+      "values": {
+        "ES": "Lagarto 23 cm",
+        "DE": "Eidechse 23 cm",
+        "FR": "Lézard 23 cm",
+        "IT": "Lucertola 23 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    },
+    {
+      "sku": "58356SG",
+      "value": "Lagarto 19 cm",
+      "values": {
+        "ES": "Lagarto 19 cm",
+        "DE": "Eidechse 19 cm",
+        "FR": "Lézard 19 cm",
+        "IT": "Lucertola 19 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": {
+          "text": {
+            "ES": "Único",
+            "DE": "Einheitsgröße",
+            "FR": "Taille unique",
+            "IT": "Taglia unica"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -41,7 +41,7 @@ for (const l of LINKS) {
   };
   const params = { sellerId: env.sellerId, sku: l.sku, marketplaceIds: [mp.id] };
 
-  const pv = await patchListingsItem(client, { ...params, mode: "VALIDATION_PREVIEW" }, payload);
+  const pv = await patchListingsItem(client, params, payload, { mode: "VALIDATION_PREVIEW" });
   const issues = (pv.issues ?? []) as any[];
   const errs = issues.filter((i) => i.severity === "ERROR");
   console.log(`${l.sku} → ${l.parent} (${l.color}): preview ${pv.status} · errores ${errs.length}`);

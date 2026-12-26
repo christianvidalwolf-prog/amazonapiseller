@@ -1,0 +1,72 @@
+{
+  "parent": "PARENT-C549-MESAPLEGABLE",
+  "theme": "COLOR/SIZE",
+  "attribute": "color",
+  "parentNames": {
+    "ES": "ROCKING GIFTS Mesas Plegables de Interior y Exterior - Varios Modelos",
+    "DE": "ROCKING GIFTS Klapptische für Innen und Außen - Verschiedene Modelle",
+    "FR": "ROCKING GIFTS Tables Pliantes d'Intérieur et d'Extérieur - Plusieurs Modèles",
+    "IT": "ROCKING GIFTS Tavoli Pieghevoli da Interno ed Esterno - Vari Modelli"
+  },
+  "children": [
+    {
+      "sku": "311938DCI",
+      "value": "Blanca 70x70x74 cm",
+      "values": {
+        "ES": "Blanca 70x70x74 cm",
+        "DE": "Weiß 70x70x74 cm",
+        "FR": "Blanche 70x70x74 cm",
+        "IT": "Bianca 70x70x74 cm"
+      },
+      "allowParentChange": true,
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } }
+    },
+    {
+      "sku": "311939DCI",
+      "value": "Negra 70x70x74 cm",
+      "values": {
+        "ES": "Negra 70x70x74 cm",
+        "DE": "Schwarz 70x70x74 cm",
+        "FR": "Noire 70x70x74 cm",
+        "IT": "Nera 70x70x74 cm"
+      },
+      "note": "ASIN B0HKNY66W9",
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } }
+    },
+    {
+      "sku": "313102DCI",
+      "value": "Madera oscura 70x110 cm",
+      "values": {
+        "ES": "Madera oscura 70x110 cm",
+        "DE": "Dunkles Holz 70x110 cm",
+        "FR": "Bois foncé 70x110 cm",
+        "IT": "Legno scuro 70x110 cm"
+      },
+      "allowParentChange": true,
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } }
+    },
+    {
+      "sku": "313103DCI",
+      "value": "Blanca 70x110 cm",
+      "values": {
+        "ES": "Blanca 70x110 cm",
+        "DE": "Weiß 70x110 cm",
+        "FR": "Blanche 70x110 cm",
+        "IT": "Bianca 70x110 cm"
+      },
+      "allowParentChange": true,
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } }
+    },
+    {
+      "sku": "313104DCI",
+      "value": "Ratán gris 70x110 cm",
+      "values": {
+        "ES": "Ratán gris 70x110 cm",
+        "DE": "Graues Rattan 70x110 cm",
+        "FR": "Rotin gris 70x110 cm",
+        "IT": "Rattan grigio 70x110 cm"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } }
+    }
+  ]
+}

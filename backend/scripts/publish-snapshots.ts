@@ -86,6 +86,7 @@ function adsCountryTargets(): Array<[string, string]> {
 
 const TARGETS: Array<[key: string, path: string]> = [
   ["inventory:snapshot", "/api/inventory/snapshot"],
+  ["fba-shipments:snapshot", "/api/fba-shipments?days=365&refresh=true"],
   ["listings:list", "/api/listings"],
   ["sales:year", `/api/sales/summary?start=${enc(isoStartOfYear())}`],
   ["sales:this_month", `/api/sales/summary?start=${enc(isoStartOfMonth())}`],

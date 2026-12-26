@@ -2,7 +2,12 @@
 requirements.txt
 *.py
 .venv/
-backend/
+# Reposición shares the typed SP-API client with the backend.
+backend/*
+!backend/src/
+backend/src/*
+!backend/src/spapi/
+!backend/src/spapi/**
 supabase/
 *.csv
 *.csv.bak

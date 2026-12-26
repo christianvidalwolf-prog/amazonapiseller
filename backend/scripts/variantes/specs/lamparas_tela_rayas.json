@@ -1,0 +1,68 @@
+{
+  "parent": "PARENT-LAMPARAS-TELA-RAYAS",
+  "theme": "COLOR/SIZE",
+  "attribute": "color",
+  "children": [
+    {
+      "sku": "314410DCI",
+      "value": "Rayas negro y blanco 61 cm",
+      "values": {
+        "ES": "Rayas negro y blanco 61 cm",
+        "DE": "Schwarz-weiße Streifen 61 cm",
+        "FR": "Rayures noir et blanc 61 cm",
+        "IT": "Righe bianco e nero 61 cm"
+      },
+      "note": "ASIN B0HRSMJF6P",
+      "allowParentChange": true,
+      "extra": {
+        "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "314425DCI",
+      "value": "Rayas negro y blanco 33 cm",
+      "values": {
+        "ES": "Rayas negro y blanco 33 cm",
+        "DE": "Schwarz-weiße Streifen 33 cm",
+        "FR": "Rayures noir et blanc 33 cm",
+        "IT": "Righe bianco e nero 33 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "314424DCI",
+      "value": "Rayas beige y blanco 33 cm",
+      "values": {
+        "ES": "Rayas beige y blanco 33 cm",
+        "DE": "Beige-weiße Streifen 33 cm",
+        "FR": "Rayures beige et blanc 33 cm",
+        "IT": "Righe beige e bianco 33 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } },
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "314423DCI",
+      "value": "Rayas mostaza 33 cm",
+      "values": {
+        "ES": "Rayas mostaza 33 cm",
+        "DE": "Senfgelbe Streifen 33 cm",
+        "FR": "Rayures moutarde 33 cm",
+        "IT": "Righe senape 33 cm"
+      },
+      "allowParentChange": true,
+      "extra": {
+        "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } },
+        "power_plug_type": "no_plug"
+      }
+    }
+  ]
+}

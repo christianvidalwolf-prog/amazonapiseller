@@ -22,3 +22,13 @@ Gobierna la integración y sincronización de stock físico procedente del siste
 
 ## 3. Manejo de Errores
 - Si el archivo CSV está corrupto, vacío o con menos columnas de las esperadas, abortar la sincronización sin alterar el inventario existente y generar alerta inmediata.
+- La subida local de las 09:00 mantiene intacto `purchasable_offer` en cada par SKU/país con precio manual o fijo publicado en Supabase. Continúa enviando stock y plazo de preparación. Así conserva precio normal, límites, promociones y B2B ya aceptados, aunque STOCK AMZ contenga importes anteriores.
+- Si faltan credenciales o falla la lectura completa de reglas, el feed pasa a solo stock para todos los SKU durante esa ejecución. Nunca usa el precio del fichero como sustituto de unas reglas que no ha podido consultar.
+- El paso posterior `sync_prices_stock.py --skip-manual` debe detenerse antes de enviar cambios si no puede cargar las reglas manuales. Nunca interpreta ese fallo como ausencia de precios manuales.
+
+### Promociones FBM
+En ES, DE, FR e IT solo incluir discounted_price para una promoción registrada
+vigente e inferior al PVP. Sin promoción se omite el atributo. Nunca fabricar
+descuentos a PVP con fechas del 1 al 2 de enero de 2026. La omisión en el
+feed parcial no garantiza la retirada de descuentos ya publicados. Comprobar
+por lectura posterior y preservar precios, límites y descuentos por cantidad.

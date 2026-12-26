@@ -5,9 +5,16 @@ import { usePrivacy } from "@/lib/PrivacyContext";
 
 const PANELS = [
   {
+    href: "/dashboard/replenishment",
+    title: "Reposición FBA",
+    description: "Consulta las ventas por periodo, el stock de proveedores y las cantidades recomendadas.",
+    badge: "Compras",
+    badgeColor: "text-teal-400 bg-teal-500/10 border-teal-500/20",
+  },
+  {
     href: "/dashboard/sales",
     title: "Ventas y Rendimiento Multicanal",
-    description: "Amazon, PrestaShop y Cdiscount unificados con comparativa interanual (YoY) y desglose por canal.",
+    description: "Amazon, PrestaShop, Cdiscount y Temu unificados con comparativa interanual (YoY) y desglose por canal.",
     badge: "Multicanal",
     badgeColor: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
   },
@@ -19,11 +26,11 @@ const PANELS = [
     badgeColor: "text-blue-400 bg-blue-500/10 border-blue-500/20",
   },
   {
-    href: "/listings",
-    title: "Catálogo de Productos",
-    description: "Gestión y búsqueda de productos, SKUs, ASINs y enlaces a Amazon.",
-    badge: "Activo",
-    badgeColor: "text-indigo-400 bg-indigo-500/10 border-indigo-500/20",
+    href: "/dashboard/fba-shipments",
+    title: "Envíos FBA y Discrepancias",
+    description: "Control de envíos a almacenes FBA, enviado vs. recibido, discrepancias, Claim Pack y seguimiento de casos.",
+    badge: "Inbound FBA",
+    badgeColor: "text-amber-400 bg-amber-500/10 border-amber-500/20",
   },
   {
     href: "/dashboard/pricing",

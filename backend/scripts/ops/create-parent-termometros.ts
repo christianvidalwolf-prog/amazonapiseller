@@ -12,7 +12,7 @@
 import { env } from "../../src/config/env";
 import { EU_MARKETPLACES } from "../../src/modules/account-health/account-health.service";
 import { SpApiClient } from "../../src/spapi/client";
-import { getListingsItem, putListingsItem } from "../../src/spapi/endpoints/listingsItems";
+import { getListingsItem, previewListingsItem, putListingsItem } from "../../src/spapi/endpoints/listingsItems";
 
 const APPLY = process.env.APPLY === "1";
 const PARENT = process.env.SKU_PADRE ?? "TERMOPARED-PARENT";
@@ -77,7 +77,7 @@ for (const [cc, info] of Object.entries(EU_MARKETPLACES)) {
 
   console.log(`\n=== ${cc} · ${PARENT} · theme=${THEME}`);
   console.log(`atributos enviados: ${Object.keys(attrs).length}`);
-  const preview = await putListingsItem(client, { ...params, mode: "VALIDATION_PREVIEW" }, payload);
+  const preview = await previewListingsItem(client, params, payload);
   const issues = (preview.issues ?? []) as any[];
   const errs = issues.filter((i) => i.severity === "ERROR");
   const warns = issues.filter((i) => i.severity === "WARNING");

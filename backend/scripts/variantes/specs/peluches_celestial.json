@@ -1,0 +1,29 @@
+{
+ "parent": "PARENT-PELUCHE-SOL-LUNA-DCI",
+ "theme": "COLOR",
+ "attribute": "color",
+ "children": [
+  {
+   "sku": "313217DCI",
+   "value": "Sol y Luna",
+   "values": {
+    "ES": "Sol y Luna",
+    "DE": "Sonne und Mond",
+    "FR": "Soleil et Lune",
+    "IT": "Sole e Luna"
+   },
+   "note": "B0HRSC64JD · Peluche Sol y Luna x2 Suave 31x8x40 cm"
+  },
+  {
+   "sku": "313216DCI",
+   "value": "Nube y Estrella",
+   "values": {
+    "ES": "Nube y Estrella",
+    "DE": "Wolke und Stern",
+    "FR": "Nuage et Étoile",
+    "IT": "Nuvola e Stella"
+   },
+   "note": "B0HRSGHBL8 · Peluche Nube y Estrella x2 Afelpado 63x45x57 cm"
+  }
+ ]
+}

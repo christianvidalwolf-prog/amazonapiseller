@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { reportWindow } from "../../ads/reportTypes";
-import { computeProfitability, type MarginInput, unitProfitBeforeAds } from "./profitability";
+import { breakEvenAcosOf, computeProfitability, type MarginInput, unitProfitBeforeAds } from "./profitability";
 
 // 12,10 € incl. 21 % VAT → 10 € net; fees 3 €, landed cost 2 € → 5 € profit per unit before ads.
 const margin = (sku: string, over: Partial<MarginInput> = {}): MarginInput => ({ sku, price: 12.1, feesTotal: 3, landedCost: 2, vatRate: 21, ...over });
@@ -30,7 +30,7 @@ describe("computeProfitability", () => {
   it("computes profit after ads, break-even ACoS and verdicts per SKU", () => {
     const { skus } = computeProfitability(rows, [margin("a"), margin("B")]);
     const bySku = Object.fromEntries(skus.map((s) => [s.sku, s]));
-    expect(bySku.A).toMatchObject({ spend: 12, sameSkuUnits: 4, profitAfterAds: 8, verdict: "profitable", breakEvenAcos: 41.32 });
+    expect(bySku.A).toMatchObject({ spend: 12, sameSkuUnits: 4, profitAfterAds: 8, verdict: "profitable", breakEvenAcos: 50 });
     expect(bySku.B).toMatchObject({ profitAfterAds: -9, verdict: "leak" });
     expect(bySku.C).toMatchObject({ verdict: "no_cost", profitAfterAds: null });
     expect(skus[0].sku).toBe("B"); // worst first
@@ -56,3 +56,13 @@ describe("reportWindow", () => {
   });
 });
 
+
+describe("breakEvenAcosOf", () => {
+  it("is measured on the price without VAT, as Amazon reports ad sales", () => {
+    expect(breakEvenAcosOf(5, 12.1, 21)).toBe(50);
+    expect(breakEvenAcosOf(5, 11.9, 19)).toBe(50);
+    expect(breakEvenAcosOf(-1, 12.1, 21)).toBe(0);
+    expect(breakEvenAcosOf(null, 12.1, 21)).toBeNull();
+    expect(breakEvenAcosOf(5, null, 21)).toBeNull();
+  });
+});

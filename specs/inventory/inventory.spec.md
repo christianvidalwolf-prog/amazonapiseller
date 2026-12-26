@@ -22,10 +22,15 @@ Control bidireccional de existencias en almacenes de Amazon (FBA) y almacén pro
 - `GET /api/inventory/alerts`: Productos en situación de rotura de stock inminente o sobrestock.
 - `POST /api/inventory/sync-local`: Sincronización con los ficheros CSV locales de stock del almacén.
 
+## 4. Envíos FBA entrantes y Discrepancias
+- Especificación dedicada en `specs/inventory/fba-shipments.spec.md` (módulo `fba-shipments`, endpoints `/api/fba-shipments*`, Claim Pack y tracker en `fba-shipments:claims`).
+
 ## Vigilante FBA (listings inactivos con stock)
-- Diario a las 7:00 (Europe/Madrid), `.github/workflows/watch-inactive-fba.yml` → `backend/scripts/watch-inactive-fba.ts`.
-- Países ES/DE/FR/IT (`FBA_WATCH_COUNTRIES`). Por país: FBA Inventory `getInventorySummaries` (granularidad marketplace), SKU con `fulfillableQuantity > 0`; Listings Items `getListingsItem` (`summaries,issues`, `issueLocale=es_ES`). Inactivo = estado sin `BUYABLE` o SKU inexistente en ese marketplace; motivo = issues `ERROR`. Los `amzn.gr.*` (Grade and Resell, creados por Amazon) no cuentan cuando no existen en un marketplace.
-- Solo lectura en Amazon. Si hay inactivos, email desde Gmail por SMTP (`smtp.gmail.com:465`, `nodemailer`, secretos `GMAIL_USER` y `GMAIL_APP_PASSWORD` = contraseña de aplicación) a `ALERT_EMAIL_TO` (por defecto christianvidalwolf@gmail.com); sin incidencias no envía. Resultado también en el log del run y en Supabase `snapshots` `alerts:fba-inactive:last-run`.
+- Diario a las 7:00 (Europe/Madrid), `.github/workflows/agents-inactive-listings.yml` → `backend/scripts/agents/inactive-listings.ts`: escanea, clasifica, corrige por API y verifica en ES/DE/FR/IT. Contrato y guardrails en `specs/inventory/inactive-listings-agents.spec.md`.
+- El vigilante anterior (`.github/workflows/watch-inactive-fba.yml`, solo lectura) queda para ejecución manual; escribe el mismo informe compatible en `alerts:fba-inactive:last-run`.
+- Países ES/DE/FR/IT (`INACTIVE_AGENTS_COUNTRIES`). Por país: FBA Inventory `getInventorySummaries` (granularidad marketplace), SKU con `fulfillableQuantity > 0`; Listings Items `getListingsItem` (`summaries,issues,attributes`, `issueLocale=es_ES`). Inactivo = estado sin `BUYABLE` o SKU inexistente en ese marketplace; motivo = issues `ERROR`. Los `amzn.gr.*` (Grade and Resell, creados por Amazon) no cuentan cuando no existen en un marketplace.
+- El correo diario sale del equipo de agentes (Gmail SMTP, `smtp.gmail.com:465`, `nodemailer`, secretos `GMAIL_USER` y `GMAIL_APP_PASSWORD`) a `ALERT_EMAIL_TO`; sin incidencias no envía. Informe completo en Supabase `rules:inactive-listings:last-run`, más el formato compatible `alerts:fba-inactive:last-run`.
+- Guardrails: simulación por defecto, tope `INACTIVE_AGENTS_MAX_FIXES` (60/día), 2 intentos por caso, `VALIDATION_PREVIEW` antes de crear ofertas/GPSR, y nunca toca `blocked_skus.txt` ni el precio B2B.
 
 ## SKU bloqueados (`blocked_skus.txt`)
 
@@ -35,3 +40,34 @@ SKU retirados para siempre. Se borran a mano de Amazon en todos los países (Lis
 - `create_listings_eu.py` no los da de alta.
 
 Para retirar un SKU: añadirlo al fichero (uno por línea) y borrarlo en Amazon. Para volver a venderlo: quitarlo del fichero.
+
+## Reposición FBA · /dashboard/replenishment
+
+El Mac lee cada hora ~/Stock/fba-replenishment/public/data.json y publica en
+snapshots (replenishment:v1) únicamente el resumen de fecha de Madrid y campos
+de producto validados. Conservar la última versión válida ante errores o datos
+anteriores. El panel autenticado lee desde servidor, avisa tras 30 horas y
+permite actualizar. Sin pedidos, feeds ni cambios en Amazon.
+Mostrar unidades por SKU en 7/30/60/365 días, proveedor, disponible Amazon,
+enviado, reservado, cobertura y sugerencia original de FbaStock. Separar
+reservas de envíos. Tratar cantidades negativas del proveedor como cero.
+Agrupar duplicados idénticos y señalar los SKU ambiguos para revisión manual.
+Excluir bloqueados de sugerencias. Filtrar por disponibilidad, proveedor,
+texto, roturas con demanda, retorno de stock y baja rotación. Ordenar por
+ventas del periodo elegido o urgencia. No sumar ventas entre filas ambiguas.
+
+### Stock directo en reposición (sustituye el stock y la sugerencia anteriores)
+El servidor consulta getInventorySummaries de España A1RKKUPIHCS9HS con
+detalles y todas las páginas. POST /api/replenishment protegido por sesión
+y mismo origen fuerza actualización. El Mac actualiza la copia de respaldo
+replenishment:fba:es:v1 cada 15 min. Al abrir o refrescar el panel consultar
+Amazon si la copia tiene más de 15 minutos. Identificar hora, fuente y errores.
+No sustituir datos ausentes por ceros. Validar SKU y ASIN. Sin coincidencia
+mostrar desconocido y omitir propuesta. Conservar bloqueos y ambigüedades.
+Demanda diaria = 50% ventas7/7 + 30% ventas30/30 + 20% ventas60/60.
+Objetivo 30 días redondeado hacia arriba. Restar disponible, enviado y en
+recepción. Mostrar reservas y preparación por separado sin sumarlas. Limitar
+por proveedor. Cobertura en días completos con el mismo stock proyectado.
+Conservar ventas y proveedores del informe hasta validar ventas por SKU.
+La demanda para los tres periodos procede del agregado descrito en
+specs/sales/sales.spec.md. FbaStock queda como respaldo de ventas.

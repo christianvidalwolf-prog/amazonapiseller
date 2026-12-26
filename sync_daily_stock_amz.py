@@ -196,19 +196,24 @@ def apply_fbm_floor(sku: str, marketplace_code: str, price: float, max_price: fl
 # publicados en Supabase (rules:fixed-prices / rules:sales); mandan sobre el precio del fichero.
 FIXED_PRICES: Dict[str, Dict[str, float]] = {}
 ACTIVE_SALES: Dict[str, Dict[str, dict]] = {}
+PRICE_OVERRIDES_LOADED = False
 
 
 def load_price_overrides() -> None:
-    """Carga precios fijos y ofertas vigentes; sin ellos se envían los precios del fichero."""
-    global FIXED_PRICES, ACTIVE_SALES
+    """Carga las reglas completas; ante un fallo esta ejecución solo actualiza stock."""
+    global FIXED_PRICES, ACTIVE_SALES, PRICE_OVERRIDES_LOADED
+    PRICE_OVERRIDES_LOADED = False
+    FIXED_PRICES, ACTIVE_SALES = {}, {}
     if not SUPABASE_URL or not SUPABASE_SERVICE_ROLE_KEY:
+        log("⚠️ Sin credenciales de reglas de precios; solo se actualizará stock.")
         return
     try:
         from price_overrides import load_overrides
         FIXED_PRICES, ACTIVE_SALES = load_overrides()
+        PRICE_OVERRIDES_LOADED = True
         log(f"📌 Precios fijos: {sum(len(v) for v in FIXED_PRICES.values())} SKU/país | Ofertas vigentes: {sum(len(v) for v in ACTIVE_SALES.values())} SKU/país.")
     except Exception as e:
-        log(f"⚠️ No se pudieron cargar los precios fijos y ofertas: {e}")
+        log(f"⚠️ No se pudieron cargar los precios fijos y ofertas; solo se actualizará stock: {e}")
 
 
 def apply_price_overrides(sku: str, marketplace_code: str, price: float, min_price: float, max_price: float) -> Tuple[float, float, float, Optional[dict]]:
@@ -508,7 +513,9 @@ def build_feed_payload(seller_id: str, items: List[Dict[str, Any]], marketplace_
             ]
         }
 
-        protected = ((item["sku"].strip(), marketplace_code.upper()) in fixed_pairs
+        protected = (not PRICE_OVERRIDES_LOADED
+                     or marketplace_code.upper() in FIXED_PRICES.get(item["sku"].strip(), {})
+                     or (item["sku"].strip(), marketplace_code.upper()) in fixed_pairs
                      or is_campaign_price_protected(item["sku"], marketplace_code))
         if item.get("price") is not None and not protected:
             # Precio base (España) + incremento específico por marketplace FBM:
@@ -555,19 +562,13 @@ def build_feed_payload(seller_id: str, items: List[Dict[str, Any]], marketplace_
                         ]
                     }
                 ],
-                # Sin oferta registrada se envía una caducada, que anula las ofertas sueltas.
-                "discounted_price": [
-                    {
-                        "schedule": [
-                            {
-                                "start_at": sale["start"] if sale else "2026-01-01",
-                                "end_at": sale["end"] if sale else "2026-01-02",
-                                "value_with_tax": float(sale["price"]) if sale else p,
-                            }
-                        ]
-                    }
-                ],
             }
+            if sale is not None:
+                offer["discounted_price"] = [{"schedule": [{
+                    "start_at": sale["start"],
+                    "end_at": sale["end"],
+                    "value_with_tax": float(sale["price"]),
+                }]}]
 
             attributes["purchasable_offer"] = [offer]
 

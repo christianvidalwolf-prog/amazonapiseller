@@ -208,7 +208,7 @@ export function ExcelColumnHeader({
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="text-slate-400 hover:text-white text-sm leading-none p-0.5"
+              className="text-slate-400 hover:text-slate-50 text-sm leading-none p-0.5"
             >
               ✕
             </button>
@@ -224,7 +224,7 @@ export function ExcelColumnHeader({
               className={`px-2 py-1.5 rounded flex items-center justify-center gap-1 border transition-colors ${
                 sortDirection === "asc"
                   ? "bg-indigo-600 border-indigo-500 text-white font-medium"
-                  : "bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white"
+                  : "bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-slate-50"
               }`}
             >
               <span>{isNumeric ? "1 → 9" : "A → Z"}</span>
@@ -238,7 +238,7 @@ export function ExcelColumnHeader({
               className={`px-2 py-1.5 rounded flex items-center justify-center gap-1 border transition-colors ${
                 sortDirection === "desc"
                   ? "bg-indigo-600 border-indigo-500 text-white font-medium"
-                  : "bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white"
+                  : "bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-slate-50"
               }`}
             >
               <span>{isNumeric ? "9 → 1" : "Z → A"}</span>
@@ -286,7 +286,7 @@ export function ExcelColumnHeader({
               <button
                 type="button"
                 onClick={() => setSearchTerm("")}
-                className="absolute right-2 top-1.5 text-slate-400 hover:text-white"
+                className="absolute right-2 top-1.5 text-slate-400 hover:text-slate-50"
               >
                 ✕
               </button>

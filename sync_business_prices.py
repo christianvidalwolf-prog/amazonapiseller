@@ -17,7 +17,7 @@ import requests
 from auth import get_access_token, get_base_url
 
 ROOT = Path(__file__).resolve().parent
-STATE = ROOT / 'business_price_sync_state.json'
+STATE = ROOT / 'data' / 'business_price_sync_state.json'
 MARKETS = {'ES': ('A1RKKUPIHCS9HS', 'EUR'), 'DE': ('A1PA6795UKMFR9', 'EUR'),
            'FR': ('A13V1IB3VIYZZH', 'EUR'), 'IT': ('APJ6JRA9NG5V4', 'EUR'),
            'GB': ('A1F83G8C2ARO7P', 'GBP')}

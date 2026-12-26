@@ -15,7 +15,6 @@ function normalizeUrl(value: string | undefined): string {
 export const env = {
   port: Number(process.env.PORT ?? 4000),
   databaseUrl: required("DATABASE_URL"),
-  redisUrl: process.env.REDIS_URL?.trim() ?? "redis://localhost:6379",
   spApi: {
     lwaClientId: required("LWA_CLIENT_ID"),
     lwaClientSecret: required("LWA_CLIENT_SECRET"),

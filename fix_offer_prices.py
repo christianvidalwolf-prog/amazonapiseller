@@ -4,8 +4,8 @@ Herramienta de Auditoría y Corrección Masiva de Precios en Oferta para Amazon 
 Soporta múltiples marketplaces: España (ES), Alemania (DE), Francia (FR) e Italia (IT).
 
 Detecta listings con 'discounted_price' (precio de oferta temporal) o precios anómalos
-derivados de ofertas erróneas y los neutraliza de inmediato expirando la oferta
-y restableciendo el PVP oficial del catálogo maestro.
+derivados de ofertas erróneas y restablece el PVP oficial del catálogo maestro.
+La omisión del descuento no garantiza que Amazon lo retire.
 
 Uso:
     # 1. Corregir un SKU concreto en TODOS los marketplaces (ES, DE, FR, IT):
@@ -220,7 +220,7 @@ def fix_sku_offer(sku: str, base_price: float, min_price: Optional[float], max_p
     """
     Neutraliza la oferta fijando en el marketplace correspondiente:
       - our_price = PVP base (España) + offset por país (DE +5€, FR +6€, IT +7€)
-      - discounted_price expirado (valor = PVP con offset, fin en el pasado)
+      - sin descuento sintético (verificar después en Amazon)
       - min/max precios de seguridad ajustados con el offset
     """
     mkt = MARKETPLACES.get(marketplace_code, MARKETPLACES["ES"])
@@ -232,7 +232,7 @@ def fix_sku_offer(sku: str, base_price: float, min_price: Optional[float], max_p
     max_p = round((max_price if max_price is not None else (base_price * 2.0)) + offset, 2)
 
     if dry_run:
-        log(f"   [DRY-RUN] Simulado fix para SKU {sku} en {mkt['flag']} {mkt['name']}: Precio={final_price} EUR (offset +{offset}€) (expirando oferta)")
+        log(f"   [DRY-RUN] Simulado fix para SKU {sku} en {mkt['flag']} {mkt['name']}: Precio={final_price} EUR (offset +{offset}€) (sin descuento sintético)")
         return {"success": True, "sku": sku, "marketplace": marketplace_code, "dry_run": True}
 
     token = get_access_token()
@@ -254,17 +254,6 @@ def fix_sku_offer(sku: str, base_price: float, min_price: Optional[float], max_p
                         "our_price": [{"schedule": [{"value_with_tax": final_price}]}],
                         "minimum_seller_allowed_price": [{"schedule": [{"value_with_tax": min_p}]}],
                         "maximum_seller_allowed_price": [{"schedule": [{"value_with_tax": max_p}]}],
-                        "discounted_price": [
-                            {
-                                "schedule": [
-                                    {
-                                        "start_at": "2026-01-01",
-                                        "end_at": "2026-01-02",
-                                        "value_with_tax": final_price,
-                                    }
-                                ]
-                            }
-                        ],
                     }
                 ],
             }

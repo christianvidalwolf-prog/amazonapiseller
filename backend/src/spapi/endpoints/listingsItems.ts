@@ -24,7 +24,11 @@ export interface ListingsItemParams {
   sellerId: string;
   sku: string;
   marketplaceIds: string[];
-  /** VALIDATION_PREVIEW valida contra el esquema del product type sin publicar. */
+  /**
+   * Compatibilidad con llamadores antiguos que pasan el modo dentro de params
+   * (`putListingsItem(client, {...params, mode: "VALIDATION_PREVIEW"}, payload)`).
+   * Preferir previewListingsItem() o el `options.mode` de patchListingsItem().
+   */
   mode?: "VALIDATION_PREVIEW";
 }
 
@@ -42,6 +46,7 @@ export async function previewListingsItem(
     method: "PUT",
     path: `/listings/2021-08-01/items/${params.sellerId}/${encodeURIComponent(params.sku)}`,
     query: { marketplaceIds: params.marketplaceIds.join(","), mode: "VALIDATION_PREVIEW" },
+    // (previewListingsItem: el modo va fijo; params.mode se ignora aquí)
     body: payload,
     rateLimitKey: "listingsItems.previewListingsItem",
   });
@@ -59,7 +64,10 @@ export async function putListingsItem(
   return client.request<ListingsItemSubmissionResponse>({
     method: "PUT",
     path: `/listings/2021-08-01/items/${params.sellerId}/${encodeURIComponent(params.sku)}`,
-    query: { marketplaceIds: params.marketplaceIds.join(","), mode: params.mode },
+    query: {
+      marketplaceIds: params.marketplaceIds.join(","),
+      ...(params.mode ? { mode: params.mode } : {}),
+    },
     body: payload,
     rateLimitKey: "listingsItems.putListingsItem",
   });
@@ -82,12 +90,16 @@ export interface ListingsItemPatch {
 export async function patchListingsItem(
   client: SpApiClient,
   params: ListingsItemParams,
-  payload: ListingsItemPatch
+  payload: ListingsItemPatch,
+  options: { mode?: "VALIDATION_PREVIEW" } = {}
 ): Promise<ListingsItemSubmissionResponse> {
   return client.request<ListingsItemSubmissionResponse>({
     method: "PATCH",
     path: `/listings/2021-08-01/items/${params.sellerId}/${encodeURIComponent(params.sku)}`,
-    query: { marketplaceIds: params.marketplaceIds.join(","), mode: params.mode },
+    query: {
+      marketplaceIds: params.marketplaceIds.join(","),
+      ...((options.mode ?? params.mode) ? { mode: options.mode ?? params.mode } : {}),
+    },
     body: payload,
     rateLimitKey: "listingsItems.patchListingsItem",
   });
@@ -163,34 +175,19 @@ export interface ListingsSearchPage {
 /**
  * GET .../listings/2021-08-01/items/{sellerId}
  * One page of the seller's listings in a marketplace; withIssueSeverity filters to listings with issues.
- * pageSize is capped at 20 by Amazon's Listings Items API.
  */
 export async function searchListingsItems(
   client: SpApiClient,
-  params: {
-    sellerId: string;
-    marketplaceId: string;
-    includedData?: string[];
-    withIssueSeverity?: string;
-    pageToken?: string;
-    pageSize?: number;
-    /** Filtra por una lista de SKUs/ASINs/EANs. Amazon acepta como máximo 20 identificadores. */
-    identifiers?: string[];
-    identifiersType?: "SKU" | "ASIN" | "UPC" | "EAN";
-  }
+  params: { sellerId: string; marketplaceId: string; includedData?: string[]; withIssueSeverity?: string; pageToken?: string }
 ): Promise<ListingsSearchPage> {
-  const pageSize = Math.min(Math.max(params.pageSize ?? 20, 1), 20);
   return client.request<ListingsSearchPage>({
     method: "GET",
     path: `/listings/2021-08-01/items/${params.sellerId}`,
     query: {
       marketplaceIds: params.marketplaceId,
       includedData: (params.includedData ?? ["summaries"]).join(","),
-      pageSize: String(pageSize),
+      pageSize: "20",
       ...(params.withIssueSeverity ? { withIssueSeverity: params.withIssueSeverity } : {}),
-      ...(params.identifiers?.length
-        ? { identifiers: params.identifiers.join(","), identifiersType: params.identifiersType ?? "SKU" }
-        : {}),
       ...(params.pageToken ? { pageToken: params.pageToken } : {}),
     },
     rateLimitKey: "listingsItems.searchListingsItems",

@@ -24,7 +24,11 @@ EXIT_CODE=$?
 # Aplicar reglas de precios fijos si existe fixed_prices.csv
 if [ -f "$BASE_DIR/fixed_prices.csv" ]; then
     echo "[$(date)] 🔄 Aplicando precios fijos desde fixed_prices.csv..." >> "$LOG_FILE"
-    "$PYTHON" "$BASE_DIR/sync_prices_stock.py" --csv="$BASE_DIR/fixed_prices.csv" --skip-manual >> "$LOG_FILE" 2>&1
+    if "$PYTHON" "$BASE_DIR/price_overrides.py" check-fixed --csv="$BASE_DIR/fixed_prices.csv" >> "$LOG_FILE" 2>&1; then
+        "$PYTHON" "$BASE_DIR/sync_prices_stock.py" --csv="$BASE_DIR/fixed_prices.csv" --skip-manual >> "$LOG_FILE" 2>&1
+    else
+        echo "[$(date)] ⚠️ CSV de precios fijo no coincide con Supabase; se omite la actualización de precios para evitar una reversión." >> "$LOG_FILE"
+    fi
 fi
 
 # ==============================================================================
@@ -37,8 +41,13 @@ CDISC_EXIT_CODE=$?
 echo "[$(date)] 📦 Enviando cupo diario de nuevas fichas de producto a Cdiscount..." >> "$LOG_FILE"
 "$PYTHON" "$BASE_DIR/push_all_product_sheets.py" --batch-limit 25 >> "$LOG_FILE" 2>&1
 
-echo "[$(date)] 🔄 Sincronizando ventas de PrestaShop y Cdiscount..." >> "$LOG_FILE"
+echo "[$(date)] 🔄 Sincronizando ventas de PrestaShop, Cdiscount y Temu..." >> "$LOG_FILE"
 "$PYTHON" "$BASE_DIR/sync_external_sales.py" >> "$LOG_FILE" 2>&1
+
+# Verificar en Amazon que el stock FBM se aplicó y corregir SKU a SKU lo descuadrado
+# (los feeds se aceptan pero Amazon no aplica parte de las cantidades; ver reconcile_amz_stock.py)
+echo "[$(date)] 🔍 Conciliando stock Amazon vs STOCK AMZ (ES, DE, FR, IT)..." >> "$LOG_FILE"
+"$PYTHON" "$BASE_DIR/reconcile_amz_stock.py" --wait-minutes 20 >> "$LOG_FILE" 2>&1
 
 if [ $CDISC_EXIT_CODE -eq 0 ]; then
     echo "[$(date)] ✅ Subida a Cdiscount completada con éxito." >> "$LOG_FILE"

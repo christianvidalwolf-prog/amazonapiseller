@@ -1,0 +1,304 @@
+{
+  "parent": "topesdepuertadecorativos",
+  "theme": "COLOR",
+  "attribute": "color",
+  "parentNames": {
+    "ES": "ROCKING GIFTS Topes de Puerta Decorativos - Varios Modelos",
+    "DE": "ROCKING GIFTS Dekorative Türstopper - Verschiedene Modelle",
+    "FR": "ROCKING GIFTS Butoirs de Porte Décoratifs - Plusieurs Modèles",
+    "IT": "ROCKING GIFTS Fermaporta Decorativi - Vari Modelli"
+  },
+  "children": [
+    {
+      "sku": "22211792CLM",
+      "value": "Gato de peluche 20 cm",
+      "values": {
+        "ES": "Gato de peluche 20 cm",
+        "DE": "Plüschkatze 20 cm",
+        "FR": "Chat en peluche 20 cm",
+        "IT": "Gatto in peluche 20 cm"
+      },
+      "allowParentChange": true
+    },
+    {
+      "sku": "22212080CLM",
+      "value": "Perro de peluche 25 cm",
+      "values": {
+        "ES": "Perro de peluche 25 cm",
+        "DE": "Plüschhund 25 cm",
+        "FR": "Chien en peluche 25 cm",
+        "IT": "Cane in peluche 25 cm"
+      }
+    },
+    {
+      "sku": "22212300DCI",
+      "value": "Bulldog de peluche 45 cm",
+      "values": {
+        "ES": "Bulldog de peluche 45 cm",
+        "DE": "Bulldogge Plüsch 45 cm",
+        "FR": "Bouledogue en peluche 45 cm",
+        "IT": "Bulldog in peluche 45 cm"
+      },
+      "allowParentChange": true,
+      "note": "venía de PARENT-PELUCHE-PELUCHE_PERRO",
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "22212889CLM",
+      "value": "Bulldog divertido",
+      "values": {
+        "ES": "Bulldog divertido",
+        "DE": "Lustige Bulldogge",
+        "FR": "Bouledogue amusant",
+        "IT": "Bulldog divertente"
+      },
+      "allowParentChange": true
+    },
+    {
+      "sku": "22212890DCI",
+      "value": "Perro de tela marrón 25 cm",
+      "values": {
+        "ES": "Perro de tela marrón 25 cm",
+        "DE": "Stoffhund braun 25 cm",
+        "FR": "Chien en tissu marron 25 cm",
+        "IT": "Cane in tessuto marrone 25 cm"
+      },
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "22212891CLM",
+      "value": "Teckel de peluche 20 cm",
+      "values": {
+        "ES": "Teckel de peluche 20 cm",
+        "DE": "Dackel Plüsch 20 cm",
+        "FR": "Teckel en peluche 20 cm",
+        "IT": "Bassotto in peluche 20 cm"
+      },
+      "allowParentChange": true
+    },
+    {
+      "sku": "22212892DCI",
+      "value": "Bulldog gris 24 cm",
+      "values": {
+        "ES": "Bulldog gris 24 cm",
+        "DE": "Bulldogge grau 24 cm",
+        "FR": "Bouledogue gris 24 cm",
+        "IT": "Bulldog grigio 24 cm"
+      },
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "22212893DCI",
+      "value": "Teckel gris 45 cm",
+      "values": {
+        "ES": "Teckel gris 45 cm",
+        "DE": "Dackel grau 45 cm",
+        "FR": "Teckel gris 45 cm",
+        "IT": "Bassotto grigio 45 cm"
+      },
+      "note": "ASIN B0HRSN1JHC",
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "22212908DCI",
+      "value": "Cuerda gris 15 cm",
+      "values": {
+        "ES": "Cuerda gris 15 cm",
+        "DE": "Seilknoten grau 15 cm",
+        "FR": "Nœud de corde gris 15 cm",
+        "IT": "Nodo di corda grigio 15 cm"
+      },
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "22212909DCI",
+      "value": "Cuerda natural 15 cm",
+      "values": {
+        "ES": "Cuerda natural 15 cm",
+        "DE": "Seilknoten natur 15 cm",
+        "FR": "Nœud de corde naturel 15 cm",
+        "IT": "Nodo di corda naturale 15 cm"
+      },
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "22212926DCI",
+      "value": "Home beige 34 cm",
+      "values": {
+        "ES": "Home beige 34 cm",
+        "DE": "Home beige 34 cm",
+        "FR": "Home beige 34 cm",
+        "IT": "Home beige 34 cm"
+      },
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "22213006CLM",
+      "value": "Perro divertido 20 cm",
+      "values": {
+        "ES": "Perro divertido 20 cm",
+        "DE": "Lustiger Hund 20 cm",
+        "FR": "Chien amusant 20 cm",
+        "IT": "Cane divertente 20 cm"
+      },
+      "allowParentChange": true
+    },
+    {
+      "sku": "22213007CLM",
+      "value": "Salchicha cuadros 35 cm",
+      "values": {
+        "ES": "Salchicha cuadros 35 cm",
+        "DE": "Dackel Karo 35 cm",
+        "FR": "Teckel à carreaux 35 cm",
+        "IT": "Bassotto a quadri 35 cm"
+      },
+      "allowParentChange": true
+    },
+    {
+      "sku": "22213028CLM",
+      "value": "Perro poliéster 35 cm",
+      "values": {
+        "ES": "Perro poliéster 35 cm",
+        "DE": "Hund Polyester 35 cm",
+        "FR": "Chien polyester 35 cm",
+        "IT": "Cane poliestere 35 cm"
+      },
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "22213052CLM",
+      "value": "Erizo 25 cm",
+      "values": {
+        "ES": "Erizo 25 cm",
+        "DE": "Igel 25 cm",
+        "FR": "Hérisson 25 cm",
+        "IT": "Riccio 25 cm"
+      },
+      "allowParentChange": true
+    },
+    {
+      "sku": "22213053CLM",
+      "value": "Perro poliéster 27 cm",
+      "values": {
+        "ES": "Perro poliéster 27 cm",
+        "DE": "Hund Polyester 27 cm",
+        "FR": "Chien polyester 27 cm",
+        "IT": "Cane poliestere 27 cm"
+      },
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "22213055DCI",
+      "value": "Salchicha de tela 105 cm",
+      "values": {
+        "ES": "Salchicha de tela 105 cm",
+        "DE": "Dackel Stoff 105 cm",
+        "FR": "Teckel en tissu 105 cm",
+        "IT": "Bassotto in tessuto 105 cm"
+      },
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "22213110DCI",
+      "value": "Gato de tela beige 45 cm",
+      "values": {
+        "ES": "Gato de tela beige 45 cm",
+        "DE": "Stoffkatze beige 45 cm",
+        "FR": "Chat en tissu beige 45 cm",
+        "IT": "Gatto in tessuto beige 45 cm"
+      },
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "22213111DCI",
+      "value": "Gato de tela marrón 38 cm",
+      "values": {
+        "ES": "Gato de tela marrón 38 cm",
+        "DE": "Stoffkatze braun 38 cm",
+        "FR": "Chat en tissu marron 38 cm",
+        "IT": "Gatto in tessuto marrone 38 cm"
+      },
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "41552SGI",
+      "value": "Pato hierro colado 14 cm",
+      "values": {
+        "ES": "Pato hierro colado 14 cm",
+        "DE": "Ente Gusseisen 14 cm",
+        "FR": "Canard en fonte 14 cm",
+        "IT": "Anatra in ghisa 14 cm"
+      },
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "46736SG",
+      "value": "Perro de metal 17 cm",
+      "values": {
+        "ES": "Perro de metal 17 cm",
+        "DE": "Hund Metall 17 cm",
+        "FR": "Chien en métal 17 cm",
+        "IT": "Cane in metallo 17 cm"
+      }
+    },
+    {
+      "sku": "22211787CLM",
+      "value": "Perro deco 24 cm",
+      "values": {
+        "ES": "Perro deco 24 cm",
+        "DE": "Deko-Hund 24 cm",
+        "FR": "Chien déco 24 cm",
+        "IT": "Cane deco 24 cm"
+      }
+    },
+    {
+      "sku": "22212163DCI",
+      "value": "Perro de tela 24x20 cm",
+      "values": {
+        "ES": "Perro de tela 24x20 cm",
+        "DE": "Stoffhund 24x20 cm",
+        "FR": "Chien en tissu 24x20 cm",
+        "IT": "Cane in tessuto 24x20 cm"
+      },
+      "extra": {
+        "power_plug_type": "no_plug"
+      }
+    },
+    {
+      "sku": "22212928CLM",
+      "value": "Rayas gris",
+      "values": {
+        "ES": "Rayas gris",
+        "DE": "Streifen grau",
+        "FR": "Rayures grises",
+        "IT": "Righe grigie"
+      }
+    }
+  ]
+}

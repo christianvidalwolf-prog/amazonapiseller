@@ -16,7 +16,7 @@ Both talk to the same Amazon account; the Python scripts' refresh token/client i
 Everything below is run from `backend/` or `frontend/` respectively — there is no root-level package.json.
 
 ```bash
-# infra (Postgres + Redis + ClickHouse)
+# infra (Postgres, local dev only)
 docker compose up -d          # from repo root
 
 # backend (Node/TS API, port 4000)
@@ -63,15 +63,15 @@ Current state per module:
   - **Views:** `period=WEEK|MONTH|LAST_3_MONTHS|LAST_12_MONTHS` (the last two add up stored months with `mergePeriods`), `marketplace=ES|DE|FR|IT`. The response carries `rows` (per term) and `asinRows` (`aggregateByAsin`, every term of an ASIN added up); both are classified on read by `searchFunnel.classifier.ts`.
   - **ASINs:** `SQP_ASINS`, or the top `SQP_MAX_ASINS` sellers of `SQP_BRAND` in that marketplace's sales channel of `ventas_2026.csv`.
   - **Endpoints:** `GET /api/brand-analytics/search-funnel` (`refresh=true` waits for a sync; used only by `publish-snapshots.ts`, which publishes one snapshot per marketplace in `SQP_MARKETPLACES` and view) and `POST|GET /api/brand-analytics/search-funnel/sync`. `frontend/lib/searchFunnel.ts` mirrors the types and `summarizeFunnel`; the Next route serves the snapshot when the backend is absent or empty.
-- **`pricing/`, `finance/`, `account-health/`** — structure only. Each has a `README.md` describing which `spapi/endpoints/*` wrapper it should use and which Prisma model it should write to; no service/controller/routes exist yet.
+- **`pricing/`, `finance/`, `account-health/`, `advertising/`, `bsr/`, `listing-copy/`, `sync/`** — implemented; read each module's service and its spec under `specs/` before changing it.
 
 ### Persistence (`backend/src/db/`)
 
 `schema.prisma` models one table per monitoring panel (`SalesTrafficDaily`, `InventorySnapshot`, `PriceHistory`/`PricingAlert`, `FinancialEvent`/`UnitEconomics`, `AccountHealthSnapshot`) plus `ListingSubmission` and `SellingPartnerAccount`. In practice only `ListingSubmission` is actually written to today (via `listings.repository.ts`) — `inventory` and `sales` currently return live API data straight through without persisting a snapshot, so the other models are schema-only until their module's service is built out.
 
-### Async work (`backend/src/workers/`)
+### Async work
 
-`queues.ts` declares three BullMQ queues (`report-ingestion`, `feed-processing`, `pricing-poll`) against Redis. No `Worker` consumers exist yet — `workers/jobs/README.md` describes the intended one-job-per-file layout. Right now report-backed endpoints (`sales`) run synchronously inline in the HTTP request instead of going through a queue; moving them to a worker is the natural next step if request-time latency (currently up to ~2 min) becomes a problem.
+There is no queue. Report-backed endpoints (`sales`) run inline in the HTTP request, and recurring jobs run as scheduled scripts (GitHub workflow, launchd via the `-runner` worktree). Redis, BullMQ and ClickHouse were removed on 2026-12-03 because nothing used them.
 
 ### Frontend (`frontend/app/`)
 
@@ -92,7 +92,7 @@ The frontend also serves the **public chatbot of www.vidalregals.com** (PrestaSh
 
 The same workflow (scheduled runs only) refreshes `catalogo_completo.csv` and runs `npm run replicate:fba` (`backend/scripts/replicate-fba-offers.ts`): every FBA listing sold in ES gets an offer in DE/FR/IT at DE = ES price, FR/IT = ES + 2 €, and the prices of offers the rule manages (ones it created, and every offer of SKUs added after the baseline) follow ES. Offers that already existed at the baseline are never repriced. State and the last-run report live in Supabase `snapshots` (`rules:fba-replication:*`). It only writes to Amazon when the repo variable `FBA_REPLICATION_APPLY` is `1`; it never uses `delete` patches, since deleting a sub-attribute of `purchasable_offer` removes the whole offer.
 
-Before that, scheduled runs execute `npm run enforce:fbm-floor` (`backend/scripts/enforce-fbm-floor.ts`, logic in `scripts/lib/fbm-floor.ts`): in ES/DE/FR/IT every FBM offer must be at least 1.05 × the price of the FBA offer (not `amzn.gr.`) of the same ASIN (the most expensive one if there are several; sale price if one is active). FBM offers below are raised (skipping SKU/country pairs in `fixed_prices.csv` and FBM offers with an active sale below the floor), and the floors of every FBM are published to Supabase `rules:fbm-floor:prices`. `sync_daily_stock_amz.py` (the 9:00 FBM feed from STOCK AMZ, run on the Mac) loads those floors and sends `max(file price + country offset, floor)`, so the morning feed no longer reverts the rule. It also loads, through `price_overrides.py`, the fixed prices (`rules:fixed-prices`, published from `fixed_prices.csv` by the workflow's fixed-prices step) and the active sales (`rules:sales`, recorded by `set_sale_price.py --apply`): a fixed price replaces the file price for that SKU/country, and a registered sale is sent as `discounted_price` instead of the expired one the feed otherwise sends to cancel stray sales. A new sale on an FBM SKU must go through `set_sale_price.py`, or the next 9:00 feed cancels it.
+Before that, scheduled runs execute `npm run enforce:fbm-floor` (`backend/scripts/enforce-fbm-floor.ts`, logic in `scripts/lib/fbm-floor.ts`): in ES/DE/FR/IT every FBM offer must be at least 1.05 × the price of the FBA offer (not `amzn.gr.`) of the same ASIN (the most expensive one if there are several; sale price if one is active). FBM offers below are raised (skipping SKU/country pairs in `fixed_prices.csv` and FBM offers with an active sale below the floor), and the floors of every FBM are published to Supabase `rules:fbm-floor:prices`. `sync_daily_stock_amz.py` (the 9:00 FBM feed from STOCK AMZ, run on the Mac) loads those floors and sends `max(file price + country offset, floor)`, so the morning feed no longer reverts the rule. It also loads, through `price_overrides.py`, the fixed prices (`rules:fixed-prices`, published from `fixed_prices.csv` by the workflow's fixed-prices step) and the active sales (`rules:sales`, recorded by `set_sale_price.py --apply`): a fixed price replaces the file price for that SKU/country, and a registered sale is sent as `discounted_price` only for a valid registered promotion, omitting it otherwise. A new sale on an FBM SKU must go through `set_sale_price.py`, or the next 9:00 feed cancels it.
 
 SKUs in `blocked_skus.txt` (root) are retired for good: the 9:00 feed sends them with quantity 0 and no price (so `stock:latest` also shows 0), `listings:reactivate` never recreates them (not even with `SKUS=`), and `create_listings_eu.py` skips them. Delete them from Amazon by hand in every marketplace when adding them; remove a line to sell that SKU again.
 
@@ -107,6 +107,8 @@ To make `fixed_prices.csv` win again for a SKU/country, delete the panel entry w
 **Obligatorio al cambiar precios:** registra en `fixed_prices.csv` cada precio normal que hayas cambiado en Amazon, para todos los SKU y países afectados (también DE/FR/IT, no solo ES). Actualiza las filas existentes, publica con `python3 price_overrides.py publish-fixed`, borra cualquier override manual del panel que contradiga esos precios y verifica el precio efectivo publicado. Completa el registro/publicación en la misma tarea; el feed diario STOCK AMZ puede revertir cualquier precio que no esté guardado. Los descuentos temporales se registran mediante `set_sale_price.py`.
 
 Al cambiar cualquier precio normal, elimina también cualquier `discounted_price` del SKU en cada marketplace afectado, aunque el descuento esté caducado. Verifica en Listings Items que el atributo queda ausente y que permanece el `our_price` solicitado. Solo se crean descuentos nuevos mediante `set_sale_price.py`.
+
+**A fixed-price change is not complete until `fixed_prices.csv` is integrated into `main`.** The scheduled GitHub workflow and the Mac 9:00 stock sync both apply fixed prices to Amazon. A worktree-only commit or a Supabase-only update can therefore be overwritten by a stale local CSV. Both sync paths now run `price_overrides.py check-fixed` before applying prices and stop that price update if the CSV differs from `rules:fixed-prices`; fix the mismatch instead of allowing stale values to reach Amazon.
 
 Scheduled runs then execute `npm run enforce:price-bounds` (`backend/scripts/enforce-price-bounds.ts`) over every ES FBA SKU in ES/DE/FR/IT, plus every SKU (FBA or FBM) Amazon has suppressed in any EU marketplace with issue 18155 (price below the minimum threshold; one with no minimum of its own gets an explicit one at half its lowest price, which clears Amazon's hidden threshold; those it cannot fix are reported as `suprimido sin ajuste`), applying the rule in `backend/src/lib/priceBounds.ts`: with a non-expired `discounted_price`, `minimum_seller_allowed_price` = half the sale price; if `our_price` is above `maximum_seller_allowed_price`, the max becomes twice the price (and a min left above the price drops to half of it); a min above the B2B (`audience: B2B`, Amazon Business) price of the same marketplace drops to half the B2B price, since Amazon suppresses the offer otherwise. It writes by default; set repo variable `PRICE_BOUNDS_APPLY=0` to only report (`rules:price-bounds:last-run` in `snapshots`). Every code path that changes a price (panel PATCH in backend and `frontend/app/api/listings/items/[sku]`, replication `syncPrice`, `sync_prices_stock.py`, and `set_sale_price.py`, which sets a `discounted_price` sale on a SKU per marketplace) applies the same rule before patching; `frontend/lib/priceBounds.ts` is a copy of the backend module and must stay in sync.
 
@@ -126,6 +128,7 @@ Several agents (Claude sessions, Codex, Gemini) work on this repo at the same ti
 - Never commit, stash, revert or reformat changes you did not make. If the main checkout has someone else's uncommitted work, leave it and use a worktree.
 - Before starting, add a row to `AGENTS_STATUS.md` (who, branch, task, files/area); check it for overlap first, and move your row to "Terminado" when finished.
 - Worktrees isolate code only: Amazon, Supabase, `~/Stock` and Docker are shared, so a script with `*_APPLY=1` hits production from any worktree. Use `PORT=4001` / `npm run dev -- -p 3001` if another dev server is already running.
+- The daily Ads control (launchd `com.christianvidalwolf.adsdaily`, 9:00) runs `scripts/run-from-main.sh run_ads_daily.sh` from `../AMAZON AWS SP-API-runner`, a detached worktree that follows `origin/main` (created by `scripts/setup-runner.sh`; its `backend/data`, `informes-ads`, `.env` files and root CSVs are symlinks to the main checkout). Only what is merged to `main` runs there; if `main` fails the backend typecheck it stays on the last commit that passed and shows a notification. Don't work in the runner.
 - Claude sessions on this machine can message each other directly (ListAgents / SendMessage); other agents coordinate through `AGENTS_STATUS.md` and git.
 
 ## Code exploration: codebase-memory-mcp (mandatory)
@@ -139,12 +142,6 @@ This project is indexed in the `codebase-memory-mcp` knowledge graph. Use its to
 
 Plain grep/read is still fine for configs, CSVs and non-code files, and always read a file before editing it.
 
-## Persistent Memory: Mem0 (permanently active)
-
-This project has Mem0 integrated as a persistent memory layer (`mem0ai`, repository in `./mem0`).
-- Use Mem0 to persist, recall, and retrieve long-term user context, strategic decisions, preferences, and operations across sessions.
-- Memory modules: `from mem0 import Memory` (local/OSS) or `from mem0 import MemoryClient` (Platform).
-- Reference skills and workflows are available in `.agents/skills/mem0/`.
 
 ## Listing cleanup (archive → delete → reactivate)
 

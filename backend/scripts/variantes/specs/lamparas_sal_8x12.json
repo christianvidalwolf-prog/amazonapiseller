@@ -1,0 +1,48 @@
+{
+  "parent": "PARENT-MIN-LAMPARA-MINERAL",
+  "theme": "COLOR/SIZE",
+  "attribute": "color",
+  "children": [
+    {
+      "sku": "18406VCI",
+      "value": "Sal Árbol de la Vida con Enchufe",
+      "values": {
+        "ES": "Sal Árbol de la Vida con Enchufe",
+        "DE": "Salzbaum des Lebens mit Stecker",
+        "FR": "Arbre de vie en sel avec bouchon",
+        "IT": "Albero della vita in sale con tappo"
+      },
+      "extra": { "size": { "text": { "ES": "8x12 cm", "DE": "8x12 cm", "FR": "8x12 cm", "IT": "8x12 cm" } } },
+      "note": "Lámpara de sal 8x12 con enchufe; estaba suelta en los 4 países"
+    },
+    {
+      "sku": "18411VCI",
+      "value": "Sal Chakras con Enchufe y Madera",
+      "values": {
+        "ES": "Sal Chakras con Enchufe y Madera",
+        "DE": "Salz-Chakren mit Stecker und Holz",
+        "FR": "Sel chakras avec bouchon et bois",
+        "IT": "Sale chakra con tappo e legno"
+      },
+      "extra": { "size": { "text": { "ES": "8x12 cm", "DE": "8x12 cm", "FR": "8x12 cm", "IT": "8x12 cm" } } },
+      "note": "Lámpara de sal 8x12 con enchufe y base de paulownia; estaba suelta en los 4 países"
+    },
+    {
+      "sku": "18408VCI",
+      "value": "Sal Flor de la Vida con Enchufe",
+      "values": {
+        "ES": "Sal Flor de la Vida con Enchufe",
+        "DE": "Salzblume des Lebens mit Stecker",
+        "FR": "Fleur de Vie en Sel avec Bouchon",
+        "IT": "Fiore di sale della vita con tappo"
+      },
+      "extra": { "size": { "text": { "ES": "8x12 cm", "DE": "8x12 cm", "FR": "8x12 cm", "IT": "8x12 cm" } } },
+      "note": "ASIN B0HSS3HXYG; en DE estaba suelto, aquí se adjunta"
+    }
+  ],
+  "defaults": {
+    "extra": {
+      "power_plug_type": "no_plug"
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import type { AdCampaign, AdvertisingSummary } from "../../ads/types";
+import type { Recommendation } from "../brand-analytics/funnelInsights";
 import type { AdvertisingProfitabilityResponse } from "./advertising.service";
 import { addDays, REVIEW_AFTER_DAYS } from "./changelog";
 import type { KeywordHarvestResponse } from "./negatives.service";
@@ -9,12 +10,20 @@ import type { KeywordHarvestResponse } from "./negatives.service";
  * Proposals only: the Change Log rows are what to record once a person approves them.
  */
 
+export interface CountrySqpAuditInsights {
+  generatedAt?: string;
+  weeks?: string[];
+  recommendations: Recommendation[];
+  cuts: Recommendation[];
+}
+
 export interface CountryAuditInput {
   country: string;
   summary: AdvertisingSummary;
   campaigns: AdCampaign[];
   profitability: AdvertisingProfitabilityResponse;
   keywords: KeywordHarvestResponse;
+  sqpInsights?: CountrySqpAuditInsights | null;
 }
 
 const eur = (n: number | null | undefined) => (n === null || n === undefined ? "—" : `${n.toFixed(2)} €`);
@@ -32,7 +41,7 @@ interface ChangeRow {
 }
 
 export function buildCountryAudit(input: CountryAuditInput, today: string): { markdown: string; changes: ChangeRow[] } {
-  const { country, summary, campaigns, profitability: p, keywords: k } = input;
+  const { country, summary, campaigns, profitability: p, keywords: k, sqpInsights } = input;
   const m = summary.metrics;
   const skus = p.skus ?? [];
   const changes: ChangeRow[] = [];
@@ -96,6 +105,19 @@ export function buildCountryAudit(input: CountryAuditInput, today: string): { ma
     changes.push({ sku: s.sku, entity: "SKU (anuncio)", action: s.bidAction === "bajar" ? "Bajar CPC" : s.bidAction === "pausar" ? "Pausar anuncio" : "Retirar del grupo", oldValue: eur(s.cpc), newValue: s.bidAction === "bajar" ? eur(s.suggestedCpc) : "pausado", baseline: `gasto ${eur(s.spend)}, ACoS ${pct(s.acos)}, tras Ads ${eur(s.profitAfterAds)}` });
   }
   for (const n of negs) changes.push({ sku: "—", entity: `Grupo ${n.adGroupId}`, action: n.type, oldValue: "—", newValue: n.text, baseline: `${n.clicks} clics, ${eur(n.spend)}, 0 ventas` });
+  const sqpCuts = (sqpInsights?.cuts ?? []).slice(0, 15);
+  if (sqpCuts.length) {
+    out.push("#### Fugas confirmadas por SQP (Brand Analytics)");
+    out.push(
+      table(
+        ["ASIN", "Término", "Acción", "Motivo"],
+        sqpCuts.map((c) => [c.asin, c.term, c.action, c.why])
+      )
+    );
+    for (const c of sqpCuts) {
+      changes.push({ sku: c.asin, entity: "SQP × Ads", action: "Negativa confirmada SQP", oldValue: "—", newValue: c.term, baseline: c.why });
+    }
+  }
 
   out.push("### 4. Acciones para escalar ventas (crecimiento rentable)");
   const harvest = (k.harvest ?? []).filter((h) => h.rule === "harvest");
@@ -109,6 +131,30 @@ export function buildCountryAudit(input: CountryAuditInput, today: string): { ma
   out.push(table(["SKU", "CPC actual", "CPC propuesto (máx. +20 %)", "Tras Ads"], raises.map((s) => [s.sku, eur(s.cpc), eur(s.suggestedCpc), eur(s.profitAfterAds)])));
   for (const h of harvest) changes.push({ sku: "—", entity: `Grupo ${h.adGroupId}`, action: `Graduar a ${h.type === "HARVEST_EXACT" ? "Exacta" : "producto"}`, oldValue: "descubrimiento", newValue: `${h.text} @ ${eur(h.suggestedBid)}`, baseline: `${h.orders} pedidos, ACoS ${pct(h.acos)}` });
   for (const s of raises) changes.push({ sku: s.sku, entity: "SKU (anuncio)", action: "Subir CPC", oldValue: eur(s.cpc), newValue: eur(s.suggestedCpc), baseline: `tras Ads ${eur(s.profitAfterAds)}` });
+  const sqpOpps = (sqpInsights?.recommendations ?? [])
+    .filter((r) => r.kind === "scale" || r.kind === "opportunity")
+    .slice(0, 15);
+  if (sqpOpps.length) {
+    out.push("#### Oportunidades SQP × Ads (Brand Analytics)");
+    out.push(
+      table(
+        ["Tipo", "ASIN", "Término", "Acción", "Motivo"],
+        sqpOpps.map((r) => [r.kind === "scale" ? (r.to === "phrase" ? "Escalar (Frase)" : "Escalar (Exacta)") : "Oportunidad", r.asin, r.term, r.action, r.why])
+      )
+    );
+    for (const r of sqpOpps) {
+      if (r.kind === "scale") {
+        changes.push({
+          sku: r.asin,
+          entity: "SQP × Ads",
+          action: r.to === "phrase" ? "Escalar SQP a Frase" : "Escalar SQP a Exacta",
+          oldValue: "SQP",
+          newValue: r.term,
+          baseline: r.why,
+        });
+      }
+    }
+  }
 
   out.push("### 5. Registro para el Change Log");
   const review = addDays(`${today}T00:00:00Z`, REVIEW_AFTER_DAYS);

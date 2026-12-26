@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { usePrivacy } from "@/lib/PrivacyContext";
+import { formatEurFull, formatInt, formatPct } from "@/lib/salesFormat";
 
 export interface PeriodProductDetail {
   sku: string;
@@ -95,9 +96,8 @@ interface Props {
   onClose?: () => void;
 }
 
-const currencyFull = (value: number) =>
-  value.toLocaleString("es-ES", { style: "currency", currency: "EUR" });
-const number = (value: number) => value.toLocaleString("es-ES");
+const currencyFull = formatEurFull;
+const number = formatInt;
 
 const getChannelBadge = (channel: string) => {
   const c = (channel || "").trim();
@@ -122,6 +122,9 @@ const getChannelBadge = (channel: string) => {
   }
   if (lower === "cdiscount") {
     return { label: "Cdiscount", detail: channel, cls: "bg-rose-500/10 text-rose-400 border border-rose-500/20" };
+  }
+  if (lower === "temu") {
+    return { label: "Temu", detail: channel, cls: "bg-orange-500/10 text-orange-400 border border-orange-500/20" };
   }
   return {
     label: channel || "Desconocido",
@@ -243,7 +246,7 @@ export function PeriodSalesDetail({ title, data, loading, error, onClose }: Prop
             <button
               type="button"
               onClick={onClose}
-              className="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white text-xs font-medium transition-colors flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-slate-50 text-xs font-medium transition-colors flex items-center gap-1.5"
             >
               <span>✕</span> Cerrar Desglose
             </button>
@@ -399,7 +402,7 @@ export function PeriodSalesDetail({ title, data, loading, error, onClose }: Prop
                 <button
                   type="button"
                   onClick={() => setSearchTerm("")}
-                  className="absolute right-2.5 top-2 text-slate-400 hover:text-white text-xs"
+                  className="absolute right-2.5 top-2 text-slate-400 hover:text-slate-50 text-xs"
                 >
                   ✕
                 </button>
@@ -525,7 +528,7 @@ export function PeriodSalesDetail({ title, data, loading, error, onClose }: Prop
                           <td className="py-2.5 px-3 text-center">
                             {pReturnedUnits > 0 ? (
                               <span className="inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20 font-mono">
-                                {pRate.toFixed(1)}%
+                                {formatPct(pRate)}
                               </span>
                             ) : (
                               <span className="text-slate-500 text-[10px]">0%</span>

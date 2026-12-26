@@ -1,0 +1,44 @@
+{
+  "parent": "PARENT-FILTROS-9MM-MD",
+  "theme": "COLOR",
+  "attribute": "color",
+  "children": [
+    {
+      "sku": "31263MD",
+      "value": "150 Filtros Aktiv 9 mm White Elephant",
+      "values": {
+        "ES": "150 Filtros Aktiv 9 mm White Elephant",
+        "DE": "150 Aktiv-Filter 9 mm White Elephant",
+        "FR": "150 Filtres Aktiv 9 mm White Elephant",
+        "IT": "150 Filtri Aktiv 9 mm White Elephant"
+      },
+      "note": "B0FX38C9JS · Caja 150 Filtros 9mm Aktiv White Elephant",
+      "extra": { "power_plug_type": "no_plug" }
+    },
+    {
+      "sku": "30925MD",
+      "value": "250 Filtros Aktiv 9 mm Jumbo",
+      "values": {
+        "ES": "250 Filtros Aktiv 9 mm Jumbo",
+        "DE": "250 Aktiv-Filter 9 mm Jumbo",
+        "FR": "250 Filtres Aktiv 9 mm Jumbo",
+        "IT": "250 Filtri Aktiv 9 mm Jumbo"
+      },
+      "allowParentChange": true,
+      "note": "B0FX3389S5 · Caja Jumbo 250 Filtros Aktiv 9mm (incluye oferta FBA 30925MDFBA en el mismo ASIN)",
+      "extra": { "power_plug_type": "no_plug" }
+    },
+    {
+      "sku": "31179MD",
+      "value": "200 Filtros Blitz 9 mm Carbón Activo",
+      "values": {
+        "ES": "200 Filtros Blitz 9 mm Carbón Activo",
+        "DE": "200 Blitz-Filter 9 mm Aktivkohle",
+        "FR": "200 Filtres Blitz 9 mm Charbon Actif",
+        "IT": "200 Filtri Blitz 9 mm Carboni Attivi"
+      },
+      "note": "B0FX3CVDFP · Caja de 200 Filtros Blitz 9mm Carbón Activado",
+      "extra": { "power_plug_type": "no_plug" }
+    }
+  ]
+}

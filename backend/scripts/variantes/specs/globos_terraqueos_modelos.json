@@ -1,0 +1,223 @@
+{
+  "parent": "globoterraqueo",
+  "theme": "COLOR/SIZE",
+  "attribute": "color",
+  "children": [
+    {
+      "sku": "33692SGI",
+      "value": "Arco dorado, PVC y metal 17,5 cm",
+      "values": {
+        "ES": "Arco dorado, PVC y metal 17,5 cm",
+        "DE": "Goldener Bogen, PVC und Metall 17,5 cm",
+        "FR": "Arc doré, PVC et métal 17,5 cm",
+        "IT": "Arco dorato, PVC e metallo 17,5 cm"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } }
+    },
+    {
+      "sku": "41020MD",
+      "value": "Azul con luz LED, modelo I 14 cm",
+      "values": {
+        "ES": "Azul con luz LED, modelo I 14 cm",
+        "DE": "Blau mit LED-Licht, Modell I 14 cm",
+        "FR": "Bleu lumineux LED, modèle I 14 cm",
+        "IT": "Blu con luce LED, modello I 14 cm"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } }
+    },
+    {
+      "sku": "41288MD",
+      "value": "Azul con luz LED, modelo II 14 cm",
+      "values": {
+        "ES": "Azul con luz LED, modelo II 14 cm",
+        "DE": "Blau mit LED-Licht, Modell II 14 cm",
+        "FR": "Bleu lumineux LED, modèle II 14 cm",
+        "IT": "Blu con luce LED, modello II 14 cm"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } }
+    },
+    {
+      "sku": "3147SG",
+      "value": "Base de madera, modelo I 20 cm",
+      "values": {
+        "ES": "Base de madera, modelo I 20 cm",
+        "DE": "Holzsockel, Modell I 20 cm",
+        "FR": "Socle en bois, modèle I 20 cm",
+        "IT": "Base in legno, modello I 20 cm"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } }
+    },
+    {
+      "sku": "3149SG",
+      "value": "Base de madera, modelo II 20 cm",
+      "values": {
+        "ES": "Base de madera, modelo II 20 cm",
+        "DE": "Holzsockel, Modell II 20 cm",
+        "FR": "Socle en bois, modèle II 20 cm",
+        "IT": "Base in legno, modello II 20 cm"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } }
+    },
+    {
+      "sku": "40053MDRG",
+      "value": "Beige con luz, a pilas 14 cm",
+      "values": {
+        "ES": "Beige con luz, a pilas 14 cm",
+        "DE": "Beige mit Licht, batteriebetrieben 14 cm",
+        "FR": "Beige lumineux, à piles 14 cm",
+        "IT": "Beige con luce, a batteria 14 cm"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } }
+    },
+    {
+      "sku": "42575MD",
+      "value": "Beige con soporte negro 14 cm",
+      "values": {
+        "ES": "Beige con soporte negro 14 cm",
+        "DE": "Beige mit schwarzem Ständer 14 cm",
+        "FR": "Beige avec support noir 14 cm",
+        "IT": "Beige con supporto nero 14 cm"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } }
+    },
+    {
+      "sku": "3145SG",
+      "value": "Clásico 25 cm",
+      "values": {
+        "ES": "Clásico 25 cm",
+        "DE": "Klassisch 25 cm",
+        "FR": "Classique 25 cm",
+        "IT": "Classico 25 cm"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } }
+    },
+    {
+      "sku": "42637MD",
+      "value": "Negro con soporte cromado 14 cm",
+      "values": {
+        "ES": "Negro con soporte cromado 14 cm",
+        "DE": "Schwarz mit verchromtem Ständer 14 cm",
+        "FR": "Noir avec support chromé 14 cm",
+        "IT": "Nero con supporto cromato 14 cm"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } }
+    },
+    {
+      "sku": "255015RGCLM",
+      "value": "Pie de metal dorado, modelo I 20 cm",
+      "values": {
+        "ES": "Pie de metal dorado, modelo I 20 cm",
+        "DE": "Goldener Metallfuß, Modell I 20 cm",
+        "FR": "Pied en métal doré, modèle I 20 cm",
+        "IT": "Piede in metallo dorato, modello I 20 cm"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } }
+    },
+    {
+      "sku": "42574MD",
+      "value": "Político azul con soporte negro 14 cm",
+      "values": {
+        "ES": "Político azul con soporte negro 14 cm",
+        "DE": "Politisch blau mit schwarzem Ständer 14 cm",
+        "FR": "Politique bleu avec support noir 14 cm",
+        "IT": "Politico blu con supporto nero 14 cm"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } }
+    },
+    {
+      "sku": "255011DCI",
+      "value": "Set de 3 vintage en tonos pastel 10,8 cm",
+      "values": {
+        "ES": "Set de 3 vintage en tonos pastel 10,8 cm",
+        "DE": "3er-Set Vintage in Pastelltönen 10,8 cm",
+        "FR": "Lot de 3 vintage tons pastel 10,8 cm",
+        "IT": "Set da 3 vintage in tonalità pastello 10,8 cm"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } }
+    },
+    {
+      "sku": "255012DCI",
+      "value": "Vintage con base de madera de mango 25 cm",
+      "values": {
+        "ES": "Vintage con base de madera de mango 25 cm",
+        "DE": "Vintage mit Mangoholzsockel 25 cm",
+        "FR": "Vintage avec socle en bois de manguier 25 cm",
+        "IT": "Vintage con base in legno di mango 25 cm"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } }
+    },
+    {
+      "sku": "255019DCI",
+      "value": "Vintage con pie alto de metal 36,8 cm",
+      "values": {
+        "ES": "Vintage con pie alto de metal 36,8 cm",
+        "DE": "Vintage mit hohem Metallfuß 36,8 cm",
+        "FR": "Vintage avec haut pied en métal 36,8 cm",
+        "IT": "Vintage con piede alto in metallo 36,8 cm"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } }
+    },
+    {
+      "sku": "255017DCI",
+      "value": "Vintage de metal beige 20 cm",
+      "values": {
+        "ES": "Vintage de metal beige 20 cm",
+        "DE": "Vintage aus Metall, beige 20 cm",
+        "FR": "Vintage en métal beige 20 cm",
+        "IT": "Vintage in metallo beige 20 cm"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } }
+    },
+    {
+      "sku": "255018DCI",
+      "value": "Vintage mini de metal 11 cm",
+      "values": {
+        "ES": "Vintage mini de metal 11 cm",
+        "DE": "Vintage Mini aus Metall 11 cm",
+        "FR": "Vintage mini en métal 11 cm",
+        "IT": "Vintage mini in metallo 11 cm"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } }
+    },
+    {
+      "sku": "33700SGI",
+      "value": "Vintage sepia con base de madera 20 cm",
+      "values": {
+        "ES": "Vintage sepia con base de madera 20 cm",
+        "DE": "Vintage Sepia mit Holzsockel 20 cm",
+        "FR": "Vintage sépia avec socle en bois 20 cm",
+        "IT": "Vintage seppia con base in legno 20 cm"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } }
+    },
+    {
+      "sku": "255013CLMFBA",
+      "value": "Vintage con base de madera 12,5 cm, modelo I",
+      "values": {
+        "ES": "Vintage con base de madera 12,5 cm, modelo I",
+        "DE": "Vintage mit Holzsockel 12,5 cm, Modell I",
+        "FR": "Vintage avec socle en bois 12,5 cm, modèle I",
+        "IT": "Vintage con base in legno 12,5 cm, modello I"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } },
+      "note": "FBA 12,5 cm que estaba suelto; entra en la familia"
+    },
+    {
+      "sku": "255014CLMFBA",
+      "value": "Vintage con base de madera 12,5 cm, modelo II",
+      "values": {
+        "ES": "Vintage con base de madera 12,5 cm, modelo II",
+        "DE": "Vintage mit Holzsockel 12,5 cm, Modell II",
+        "FR": "Vintage avec socle en bois 12,5 cm, modèle II",
+        "IT": "Vintage con base in legno 12,5 cm, modello II"
+      },
+      "extra": { "size": { "text": { "ES": "Único", "DE": "Einheitsgröße", "FR": "Taille unique", "IT": "Taglia unica" } } },
+      "note": "FBA 12,5 cm que estaba suelto; entra en la familia"
+    }
+  ],
+  "defaults": {
+    "extra": {
+      "power_plug_type": "no_plug"
+    }
+  }
+}

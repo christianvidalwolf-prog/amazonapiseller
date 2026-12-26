@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "prestashop": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--quiet", "/Users/christianvidalwolf/AMAZON AWS SP-API/prestashop/mcp_server.py"]
+    }
+  }
+}

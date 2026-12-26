@@ -33,7 +33,10 @@ export interface PlanCandidate {
   asin: string;
   family: string;
   brand: string | null;
+  /** Consumer price, VAT included. */
   price: number | null;
+  /** Price without VAT (basis of Amazon's attributed sales); without it, `price` is used. */
+  priceNet?: number | null;
   unitProfit: number | null;
   breakEvenAcos: number | null;
   /** Stock/Buy Box factor (spec §9); 0 = not advertisable. */
@@ -70,7 +73,8 @@ export interface PlannedAdGroup {
   defaultBid: number;
   skus: string[];
   keywords: Array<{ text: string; matchType: "EXACT" | "PHRASE"; bid: number }>;
-  targets: Array<{ asin: string; bid: number }>;
+  /** Product targets; `asin` holds a category id when `type` is ASIN_CATEGORY_SAME_AS (default ASIN_SAME_AS). */
+  targets: Array<{ asin: string; bid: number; type?: "ASIN_SAME_AS" | "ASIN_CATEGORY_SAME_AS" }>;
   /** AUTO only: bid per auto targeting group (0 = paused). */
   autoBids?: AutoTargetingBids;
 }
@@ -83,6 +87,8 @@ export interface PlannedCampaign {
   /** Campaign-level negatives that isolate harvested terms from discovery. */
   negativeKeywords: string[];
   negativeAsins: string[];
+  /** Last serving day (YYYY-MM-DD), set only when the campaign is created. */
+  endDate?: string;
 }
 
 export interface CampaignPlan {
@@ -124,7 +130,7 @@ const median = (xs: number[]) => {
 /** Sustainable CPC: smoothed revenue per click × target ACoS × alpha. */
 export function sustainableCpc(c: PlanCandidate, accountCvr: number): number | null {
   if (c.price === null || c.breakEvenAcos === null) return null;
-  const revenuePerClick = (c.sameSkuSales + PRIOR_CLICKS * c.price * accountCvr) / (c.clicks + PRIOR_CLICKS);
+  const revenuePerClick = (c.sameSkuSales + PRIOR_CLICKS * (c.priceNet ?? c.price) * accountCvr) / (c.clicks + PRIOR_CLICKS);
   return round2(revenuePerClick * (c.breakEvenAcos / 100) * TARGET_ACOS_SHARE * c.alpha);
 }
 

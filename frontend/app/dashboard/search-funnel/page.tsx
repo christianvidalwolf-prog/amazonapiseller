@@ -193,7 +193,7 @@ export default function SearchFunnelPage() {
   const columns = showAsinColumn ? 9 : 8;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-6 space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-800 pb-5">
         <div>
           <h1 className="text-xl sm:text-2xl font-bold text-slate-100">Funnels de Búsqueda</h1>

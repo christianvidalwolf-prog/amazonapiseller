@@ -15,6 +15,7 @@ Capa base de comunicación HTTP con la Selling Partner API de Amazon y Login wit
 | **Orders API** | 20 req | 0.5 rps | Backoff exponencial con jitter |
 | **Product Pricing API** | 10 req | 0.5 rps | Cola de prioridad |
 | **Listings Items API** | 5 req | 5.0 rps | Lotes de ejecución secuencial |
+| **Fulfillment Inbound API v0** (`getShipments`, `getShipmentItems`, `getShipmentItemsByShipmentId`) | 30 req | 2.0 rps | Backoff exponencial con jitter respetando `Retry-After` |
 
 ## 3. Contrato de Autenticación LWA (Login with Amazon)
 - El `access_token` tiene un TTL de 3600 segundos (1 hora).

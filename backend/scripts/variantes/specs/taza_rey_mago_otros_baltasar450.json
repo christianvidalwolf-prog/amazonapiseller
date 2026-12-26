@@ -1,0 +1,20 @@
+{
+  "parent": "PARENT-OTROS-OTROS_TAZA_REY_MAGO",
+  "theme": "COLOR/SIZE",
+  "attribute": "color",
+  "children": [
+    {
+      "sku": "312038DCI",
+      "value": "Baltasar 450 ml Relieve",
+      "values": {
+        "DE": "Baltasar 450 ml Relieve",
+        "IT": "Baltasar 450 ml Relieve"
+      },
+      "note": "ASIN B0HKNL82ZS",
+      "countries": ["DE", "IT"],
+      "extra": {
+        "size": { "text": { "ES": "1x1x1 cm", "DE": "1x1x1 cm", "FR": "1x1x1 cm", "IT": "1x1x1 cm" } }
+      }
+    }
+  ]
+}

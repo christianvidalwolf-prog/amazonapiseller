@@ -2,12 +2,13 @@
 """
 sync_external_sales.py
 
-Descarga y sincroniza las ventas de PrestaShop y Cdiscount (2025 y 2026).
+Descarga y sincroniza las ventas de PrestaShop, Cdiscount y Temu (2025 y 2026).
 Genera archivos CSV compatibles con la estructura unificada de ventas:
   - ventas_prestashop_2025.csv / ventas_prestashop_2026.csv
   - ventas_cdiscount_2025.csv / ventas_cdiscount_2026.csv
+  - ventas_temu_2025.csv / ventas_temu_2026.csv
 y, con el mismo formato que devoluciones_<año>.csv de Amazon, los reembolsos:
-  - devoluciones_prestashop_<año>.csv / devoluciones_cdiscount_<año>.csv
+  - devoluciones_prestashop_<año>.csv / devoluciones_cdiscount_<año>.csv / devoluciones_temu_<año>.csv
 
 Mismas cifras que Amazon (specs/sales §2.4): precios con IVA, IVA en item-tax,
 fechas en UTC, pedidos sin pagar como Pending y reembolsos como devoluciones
@@ -578,7 +579,363 @@ def sync_cdiscount():
     for year in ("2025", "2026"):
         write_returns(f"devoluciones_cdiscount_{year}.csv", returns_by_year.get(year, []))
 
+# -------------------------------------------------------------
+# Temu
+# -------------------------------------------------------------
+TEMU_DEFAULT_VAT = 0.21
+TEMU_PENDING_STATUSES = {1, 2}
+TEMU_CANCELLED_STATUSES = {3}
+TEMU_SITE_COUNTRIES = {
+    109: "ES",
+    105: "DE",
+    106: "FR",
+    107: "IT",
+    104: "GB",
+}
+
+
+def temu_ts_to_utc(value) -> str:
+    if not value:
+        return ""
+    try:
+        ts = float(value)
+        if ts > 1e12:  # milisegundos
+            ts /= 1000.0
+        return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00")
+    except Exception:
+        return ""
+
+
+def temu_status(raw_status, is_cancelled_pending: bool = False, qty: int = 1, canceled_qty: int = 0) -> str:
+    if is_cancelled_pending or (qty == 0 and canceled_qty > 0):
+        return "Cancelled"
+    try:
+        code = int(raw_status)
+    except Exception:
+        return "Shipped"
+    if code in TEMU_CANCELLED_STATUSES:
+        return "Cancelled"
+    if code in TEMU_PENDING_STATUSES:
+        return "Pending"
+    return "Shipped"
+
+
+def _temu_parse_amount_response(result: dict) -> tuple[dict[str, float], float, float, str]:
+    """Extrae (precio_linea_por_orderSn, shipping, tax_total, currency) de bg.order.amount.query."""
+    currency = str(result.get("currency") or "EUR")
+    by_order_sn: dict[str, float] = {}
+    for detail in result.get("orderAmountDetailList") or []:
+        osn = str(detail.get("orderSn") or "")
+        if not osn:
+            continue
+        raw_val = detail.get("goodsAmount")
+        if raw_val is None:
+            raw_val = detail.get("supplyPrice")
+        try:
+            by_order_sn[osn] = float(raw_val or 0)
+        except Exception:
+            pass
+    try:
+        shipping = float(result.get("totalShippingAmount") or 0)
+    except Exception:
+        shipping = 0.0
+    try:
+        tax = float(result.get("totalTaxAmount") or 0)
+    except Exception:
+        tax = 0.0
+    return by_order_sn, shipping, tax, currency
+
+
+from typing import Optional
+
+def _temu_supabase_headers() -> Optional[tuple[str, dict]]:
+    sb_url = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
+    sb_key = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+    if not sb_url or not sb_key:
+        return None
+    return sb_url, {
+        "apikey": sb_key,
+        "Authorization": f"Bearer {sb_key}",
+        "Content-Type": "application/json",
+    }
+
+
+def _save_temu_rows_supabase(year: str, rows: list[dict]) -> None:
+    cfg = _temu_supabase_headers()
+    if not cfg:
+        return
+    sb_url, headers = cfg
+    key = f"external:sales:temu:{year}"
+    payload = {
+        "key": key,
+        "data": {"rows": rows, "count": len(rows)},
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+    }
+    try:
+        r = requests.post(
+            f"{sb_url}/rest/v1/snapshots",
+            params={"on_conflict": "key"},
+            headers={**headers, "Prefer": "resolution=merge-duplicates"},
+            json=payload,
+            timeout=20,
+        )
+        if r.status_code in (200, 201, 204):
+            print(f"☁️ Respaldo Supabase actualizado: {key} ({len(rows)} filas).")
+        else:
+            print(f"⚠️ No se pudo guardar {key} en Supabase: HTTP {r.status_code}")
+    except Exception as err:
+        print(f"⚠️ Error guardando respaldo Temu en Supabase ({key}): {err}")
+
+
+def _restore_temu_from_supabase(year: str) -> bool:
+    """Restaura ventas_temu_<year>.csv desde Supabase cuando la API bloquea la IP."""
+    cfg = _temu_supabase_headers()
+    if not cfg:
+        return False
+    sb_url, headers = cfg
+    key = f"external:sales:temu:{year}"
+    try:
+        r = requests.get(
+            f"{sb_url}/rest/v1/snapshots",
+            params={"key": f"eq.{key}", "select": "data"},
+            headers=headers,
+            timeout=20,
+        )
+        if r.status_code != 200:
+            return False
+        items = r.json() or []
+        rows = (items[0].get("data") or {}).get("rows") if items else None
+        if not rows:
+            return False
+        write_csv(f"ventas_temu_{year}.csv", rows)
+        print(f"☁️ Restaurado ventas_temu_{year}.csv desde respaldo Supabase ({key}).")
+        return True
+    except Exception as err:
+        print(f"⚠️ Error restaurando respaldo Temu desde Supabase ({key}): {err}")
+        return False
+
+
+def sync_temu():
+    print("\n--- Sincronizando Temu ---")
+    required_keys = ("TEMU_API_BASE_URL", "TEMU_APP_KEY", "TEMU_APP_SECRET", "TEMU_ACCESS_TOKEN")
+    temu_env = {k: os.getenv(k, "").strip() for k in required_keys}
+    missing = [k for k, v in temu_env.items() if not v]
+    if missing:
+        print(f"⚠️ Faltan variables Temu en el entorno ({', '.join(missing)}); se intenta respaldo Supabase.")
+        for year in ("2025", "2026"):
+            _restore_temu_from_supabase(year)
+        return
+
+    try:
+        from temu_api import TemuApi
+    except ImportError:
+        print("❌ No se pudo importar TemuApi.")
+        return
+
+    api = TemuApi(temu_env)
+
+    rows_2025 = []
+    rows_2026 = []
+    returns_by_year = {"2025": [], "2026": []}
+
+    goods_cache: dict[int, dict[int, dict]] = {}
+    amount_api_denied = False
+    api_failed = False
+
+    def get_sku_catalog_info(goods_id: int, sku_id: int) -> dict:
+        if goods_id not in goods_cache:
+            sku_map: dict[int, dict] = {}
+            try:
+                detail = api.call("bg.local.goods.detail.query", goodsId=goods_id).get("result") or {}
+                for s in detail.get("skuList") or []:
+                    sid = int(s.get("skuId") or 0)
+                    price_obj = (s.get("price") or {}).get("retailPrice") or {}
+                    amount = price_obj.get("amount")
+                    currency = price_obj.get("currency") or "EUR"
+                    if amount is None:
+                        rp = s.get("retailPrice") or {}
+                        if rp.get("amount") is not None:
+                            try:
+                                amount = float(rp["amount"]) / 100.0
+                            except Exception:
+                                amount = 0.0
+                            currency = rp.get("currency") or currency
+                    barcodes = s.get("barCodeList") or []
+                    ean = ""
+                    if barcodes:
+                        first = barcodes[0]
+                        raw_ean = first.get("barCode") if isinstance(first, dict) else first
+                        ean = str(raw_ean or "")
+                    sku_map[sid] = {
+                        "unit_price": float(amount or 0),
+                        "currency": str(currency),
+                        "out_sku_sn": str(s.get("outSkuSn") or ""),
+                        "ean": ean,
+                    }
+            except Exception as err:
+                print(f"⚠️ Temu goods detail error ({goods_id}): {err}")
+            goods_cache[goods_id] = sku_map
+        return goods_cache[goods_id].get(sku_id, {})
+
+    page = 1
+    page_size = 100
+    total_orders = 0
+    seen_parent_sns = set()
+
+    print("Descargando pedidos de Temu...")
+    while True:
+        try:
+            res = api.call("bg.order.list.v2.get", pageNumber=page, pageSize=page_size)
+        except Exception as err:
+            print(f"❌ Error al consultar pedidos Temu (página {page}): {err}")
+            api_failed = True
+            break
+
+        result = res.get("result") or {}
+        items = result.get("pageItems") or result.get("dataList") or []
+        if not items:
+            break
+
+        for entry in items:
+            parent = entry.get("parentOrderMap") or entry
+            order_lines = entry.get("orderList") or []
+            parent_sn = str(parent.get("parentOrderSn") or "")
+            if not parent_sn or parent_sn in seen_parent_sns:
+                continue
+            seen_parent_sns.add(parent_sn)
+
+            purchase_date = temu_ts_to_utc(parent.get("parentOrderTime"))
+            if not purchase_date or len(purchase_date) < 4:
+                continue
+            year = purchase_date[:4]
+            if year not in ("2025", "2026"):
+                continue
+
+            total_orders += 1
+            updated_date = temu_ts_to_utc(parent.get("updateTime") or parent.get("parentOrderTime"))
+            parent_status = parent.get("parentOrderStatus")
+            site_id = int(parent.get("siteId") or 0)
+            country = TEMU_SITE_COUNTRIES.get(site_id, "ES")
+
+            amount_by_line: dict[str, float] = {}
+            order_shipping = 0.0
+            order_currency = "EUR"
+            if not amount_api_denied:
+                try:
+                    amt_res = api.call("bg.order.amount.query", parentOrderSn=parent_sn).get("result") or {}
+                    amount_by_line, order_shipping, _order_tax, order_currency = _temu_parse_amount_response(amt_res)
+                except RuntimeError as err:
+                    if "3000032" in str(err):
+                        amount_api_denied = True
+                        print(
+                            "⚠️ Temu bg.order.amount.query no autorizado en el token (3000032). "
+                            "Usando precio retail actual de bg.local.goods.detail.query como respaldo."
+                        )
+                    else:
+                        print(f"⚠️ Temu bg.order.amount.query error ({parent_sn}): {err}")
+
+            for idx, line in enumerate(order_lines):
+                order_sn = str(line.get("orderSn") or f"{idx + 1}")
+                qty_raw = int(line.get("quantity") or 0)
+                orig_qty = int(line.get("originalOrderQuantity") or qty_raw or 1)
+                canceled_qty = int(line.get("canceledQuantityBeforeShipment") or 0)
+                status = temu_status(
+                    line.get("orderStatus", parent_status),
+                    bool(line.get("isCancelledDuringPending")),
+                    qty_raw,
+                    canceled_qty,
+                )
+                qty = qty_raw if qty_raw > 0 else orig_qty
+
+                goods_id = int(line.get("goodsId") or 0)
+                sku_id = int(line.get("skuId") or 0)
+                product_list = line.get("productList") or []
+                ext_code = ""
+                if product_list and isinstance(product_list[0], dict):
+                    ext_code = str(product_list[0].get("extCode") or "")
+
+                cat_info = get_sku_catalog_info(goods_id, sku_id) if goods_id else {}
+                sku = ext_code or cat_info.get("out_sku_sn") or str(sku_id or goods_id or "Sin SKU")
+                ean = cat_info.get("ean") or ""
+                p_name = str(line.get("goodsName") or line.get("originalGoodsName") or sku)
+
+                if order_sn in amount_by_line:
+                    item_price = amount_by_line[order_sn]
+                else:
+                    unit_price = float(cat_info.get("unit_price") or 0)
+                    item_price = unit_price * qty
+
+                currency = order_currency if order_sn in amount_by_line else (cat_info.get("currency") or "EUR")
+                item_tax = vat_included(item_price, TEMU_DEFAULT_VAT)
+                ship_share = order_shipping if idx == 0 else 0.0
+                ship_tax_share = vat_included(ship_share, TEMU_DEFAULT_VAT)
+
+                row_data = {
+                    "amazon-order-id": f"TM-{parent_sn}",
+                    "merchant-order-id": parent_sn,
+                    "purchase-date": purchase_date,
+                    "last-updated-date": updated_date,
+                    "order-status": status,
+                    "fulfillment-channel": "Merchant",
+                    "sales-channel": "Temu",
+                    "order-channel": "Temu.com",
+                    "ship-service-level": "Standard",
+                    "product-name": p_name,
+                    "sku": sku,
+                    "asin": ean,
+                    "item-status": status,
+                    "quantity": str(qty),
+                    "currency": currency,
+                    "item-price": format_num(item_price),
+                    "item-tax": format_num(item_tax),
+                    "shipping-price": format_num(ship_share),
+                    "shipping-tax": format_num(ship_tax_share),
+                    "gift-wrap-price": "0",
+                    "gift-wrap-tax": "0",
+                    "item-promotion-discount": "0",
+                    "ship-promotion-discount": "0",
+                    "ship-city": "",
+                    "ship-state": "",
+                    "ship-postal-code": "",
+                    "ship-country": country,
+                    "promotion-ids": "",
+                    "is-business-order": "false",
+                    "purchase-order-number": "",
+                    "price-designation": "",
+                    "fulfilled-by": "Temu",
+                    "buyer-tax-registration-country": "",
+                    "buyer-tax-registration-type": "",
+                    "is-iba": "false",
+                    "order-invoice-type": "",
+                    "order-item-id": f"TM-{order_sn}",
+                    "is-prime": "false",
+                }
+                if year == "2025":
+                    rows_2025.append(row_data)
+                else:
+                    rows_2026.append(row_data)
+
+        total_num = int(result.get("totalItemNum") or result.get("totalCount") or 0)
+        if len(items) < page_size or (total_num and page * page_size >= total_num):
+            break
+        page += 1
+
+    print(f"Total pedidos Temu procesados: {total_orders}")
+    if api_failed and total_orders == 0:
+        print("⚠️ No se sobrescriben los CSV de Temu tras el error de API; buscando respaldo en Supabase...")
+        for year in ("2025", "2026"):
+            _restore_temu_from_supabase(year)
+        return
+    write_csv("ventas_temu_2025.csv", rows_2025)
+    write_csv("ventas_temu_2026.csv", rows_2026)
+    _save_temu_rows_supabase("2025", rows_2025)
+    _save_temu_rows_supabase("2026", rows_2026)
+    for year in ("2025", "2026"):
+        write_returns(f"devoluciones_temu_{year}.csv", returns_by_year.get(year, []))
+
+
 if __name__ == "__main__":
     sync_prestashop()
     sync_cdiscount()
-    print("\n🎉 Sincronización de ventas de PrestaShop y Cdiscount completada con éxito.")
+    sync_temu()
+    print("\n🎉 Sincronización de ventas de PrestaShop, Cdiscount y Temu completada con éxito.")

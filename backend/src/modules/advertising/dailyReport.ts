@@ -1,3 +1,4 @@
+import type { StarRow } from "./accelerator";
 import { LIMIT_ACOS, LOW_BAND_ACOS, TARGET_ACOS } from "./regulator";
 
 /**
@@ -34,6 +35,10 @@ export interface CountryDaily {
   regulator: { status: "learning" | "waiting" | "ran"; until?: string; countryAcos?: number | null; mode?: string; changes: Array<{ label: string; oldBid: number; newBid: number; reason: string }> };
   profit?: { profitAfterAds: number; leakSkus: number; leakLoss: number; winners: Array<{ sku: string; profit: number }>; leaks: Array<{ sku: string; profit: number }> };
   deadCampaigns: string[];
+  /** Structure / coverage actions of the day (isolation negatives, pruned substitutes, new coverage ads). */
+  structure?: Array<{ type: "Negativa" | "Pausa" | "Nuevo anuncio" | "Quitar negativa" | "Acelerador"; what: string; why: string }>;
+  /** What works exceptionally well (ACoS < 10 %) and what the accelerator does with it today. */
+  stars?: StarRow[];
   decisions: Array<{ code: string; verdict: "approved" | "rejected"; result: string }>;
   pending: PendingProposal[];
   errors: string[];
@@ -161,6 +166,13 @@ function kpi(label: string, value: string, sub = ""): string {
   return `<div class="kpi"><div class="kpi-l">${label}</div><div class="kpi-v">${value}</div>${sub ? `<div class="kpi-s">${sub}</div>` : ""}</div>`;
 }
 
+function starsTable(stars: StarRow[] | undefined): string {
+  if (!stars) return "";
+  if (!stars.length) return `<h3>Lo que funciona muy bien (ACoS &lt; 10 %)</h3><p class="note">Hoy nada baja del 10 % con al menos 2 pedidos.</p>`;
+  const rows = stars.map((s) => `<tr><td>${esc(s.label)}</td><td>${s.orders}</td><td>${eur(s.sales)}</td><td>${pct(s.acos)}</td><td>${eur(s.bid)}</td><td>${esc(s.status)}</td></tr>`).join("");
+  return `<h3>Lo que funciona muy bien (ACoS &lt; 10 %)</h3><table><thead><tr><th>Segmentación</th><th>Pedidos</th><th>Ventas</th><th>ACoS</th><th>Puja</th><th>Hoy</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
 function countrySection(c: CountryDaily): string {
   const acos = judgedAcos(c);
   const detected: string[] = [];
@@ -178,6 +190,8 @@ function countrySection(c: CountryDaily): string {
   for (const r of c.guard.resumed) actions.push({ type: "Reactivación", cls: "t-resume", what: `Anuncio de <b>${esc(r)}</b>`, why: "Vuelve a tener stock y Buy Box." });
   for (const ch of c.regulator.changes)
     actions.push({ type: ch.newBid < ch.oldBid ? "Puja ↓" : "Puja ↑", cls: ch.newBid < ch.oldBid ? "t-down" : "t-up", what: `${esc(ch.label)}: ${eur(ch.oldBid)} → <b>${eur(ch.newBid)}</b>`, why: esc(ch.reason) });
+  for (const st of c.structure ?? [])
+    actions.push({ type: st.type, cls: st.type === "Nuevo anuncio" || st.type === "Acelerador" || st.type === "Quitar negativa" ? "t-up" : st.type === "Pausa" ? "t-pause" : "t-down", what: esc(st.what), why: esc(st.why) });
   for (const d of c.decisions)
     actions.push({ type: d.verdict === "approved" ? "Tu SÍ" : "Tu NO", cls: d.verdict === "approved" ? "t-up" : "t-pause", what: `<code>${d.code}</code>`, why: esc(d.result) });
   const regulatorNote =
@@ -199,6 +213,7 @@ function countrySection(c: CountryDaily): string {
       ${kpi("Presupuesto activo", `${eur(c.budget)}/día`)}
     </div>
     ${c.profit && (c.profit.winners.length || c.profit.leaks.length) ? `<h3>Beneficio tras publicidad por producto</h3>${profitChart(c.profit)}` : ""}
+    ${starsTable(c.stars)}
     <h3>Qué he detectado</h3>
     <ul>${(detected.length ? detected : ["Nada relevante hoy."]).map((d) => `<li>${d}</li>`).join("")}</ul>
     <h3>Qué he hecho y por qué</h3>

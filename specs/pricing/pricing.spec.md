@@ -52,3 +52,9 @@ Monitorización de ofertas competitivas y Buy Box en tiempo real a través de SP
 
 ### Precio para el margen unitario (`getUnitMargin`, snapshot `margins:products`)
 `getPricing` (Product Pricing v0) a menudo responde sin `Offers`. En ese caso el precio es el de la oferta al consumidor del listing (Listings Items API, `purchasable_offer` con `audience` ALL): precio de oferta activo si lo hay, si no `our_price`. Ese precio incluye IVA; el campo `margin` del snapshot **no** descuenta IVA (el puente de rentabilidad de Ads sí lo hace, ver `specs/advertising` §6).
+
+## Auditoría de descuentos sintéticos
+Consultar por lotes de 20 SKU en ES/DE/FR/IT. Identificar por audiencia
+la coincidencia exacta del 1 al 2 de enero de 2026 con el precio habitual.
+Separar descuentos diferentes y fallos de lectura. No hacer borrados de
+purchasable_offer. La aceptación de una solicitud no confirma su aplicación.

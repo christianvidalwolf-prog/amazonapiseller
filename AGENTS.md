@@ -4,7 +4,11 @@ Instructions for AI coding agents (Codex, Cursor, Kiro, Junie, OpenClaw, ...). P
 
 ## Autoaprendizaje: runbooks de operaciones con Amazon
 
-Problems with live Amazon listings (inactive/suppressed listings, Amazon issue codes, the daily FBA watcher email) are handled with `docs/runbooks/listings-inactivos.md` (skill `.claude/skills/listings-inactivos`). Read it before acting; after resolving a case, add a row to its case log, add any new issue code to its table, and automate a fix that has been repeated by hand. Reusable tools: `npm run listing:status -- <SKU>`, templates in `backend/scripts/ops/`. Commit the runbook together with the code.
+Problems with live Amazon listings (inactive/suppressed listings, Amazon issue codes, the daily FBA watcher email) are handled with `docs/runbooks/listings-inactivos.md` (skill `.claude/skills/listings-inactivos`). Since 2026-11-05 the daily cycle is automated by the agent team in `backend/scripts/agents/inactive-listings.ts` (`npm run agents:inactive` = simulation, `npm run agents:inactive:apply` = with caps; workflow `agents-inactive-listings.yml`, spec `specs/inventory/inactive-listings-agents.spec.md`). Read the runbook before acting; after resolving a case, add a row to its case log, add any new issue code to its table **and** to the triage in `backend/src/lib/inactive-case.ts` (with a test), and automate a fix that has been repeated by hand. Reusable tools: `npm run listing:status -- <SKU>`, templates in `backend/scripts/ops/`. Commit the runbook together with the code.
+
+## Regla obligatoria: precios fijos deben llegar a main
+
+Cada cambio del precio normal debe quedar en `fixed_prices.csv`, publicarse y verificarse en Supabase en la misma tarea. Como los sincronizadores programados vuelven a aplicar `fixed_prices.csv`, **el cambio no está protegido hasta que esa fila esté integrada en `main`**. Integra el CSV junto con el cambio; nunca cierres la tarea diciendo que está resuelta si solo quedó en un worktree o en Supabase. Si la integración no puede completarse, informa claramente que sigue pendiente. El workflow de GitHub y el sincronizador Mac de las 9:00 deben comprobar el CSV contra `rules:fixed-prices` y omitir la actualización de precios cuando no coincidan.
 
 ## Regla obligatoria: guardar todos los cambios de precio
 
@@ -18,7 +22,7 @@ Antes de dar el cambio por terminado, publica el fichero con `python3 price_over
 
 Several agents (Claude sessions, Codex, Gemini) work on this repo at the same time, and `main` is production (Vercel deploys every push; scheduled workflows write to Amazon). To avoid stepping on each other:
 
-- For any non-trivial task, or anything touching prices/Amazon writes, work in your own worktree: `scripts/new-worktree.sh <name>` creates `../amazonapiseller-<name>` on branch `wt/<name>` from `origin/main`, copies the `.env` files, symlinks the root CSVs and `.venv`, and installs deps. Merge back to `main` when done, then `git worktree remove --force <dir>`.
+- For any non-trivial task, or anything touching prices/Amazon writes, work in your own worktree: `scripts/new-worktree.sh <name>` creates `../amazonapiseller-<name>` on branch `wt/<name>` from `origin/main`, copies the `.env` files, symlinks the root CSVs and `.venv`, and installs deps. Merge back to `main` when done, then `git worktree remove --force <dir>`. For price changes, integration into `main` is required for the price to survive scheduled runs.
 - Never commit, stash, revert or reformat changes you did not make. If the main checkout has someone else's uncommitted work, leave it and use a worktree.
 - Before starting, add a row to `AGENTS_STATUS.md` (who, branch, task, files/area); check it for overlap first, and move your row to "Terminado" when finished.
 - Worktrees isolate code only: Amazon, Supabase, `~/Stock` and Docker are shared, so a script with `*_APPLY=1` hits production from any worktree. Use `PORT=4001` / `npm run dev -- -p 3001` if another dev server is already running.
@@ -35,12 +39,6 @@ This project is indexed in the `codebase-memory-mcp` knowledge graph. Use its to
 
 Plain grep/read is still fine for configs, CSVs and non-code files, and always read a file before editing it.
 
-## Persistent Memory: Mem0 (permanently active)
-
-This project has Mem0 integrated as a persistent memory layer (`mem0ai`, repository in `./mem0`).
-- Use Mem0 to persist, recall, and retrieve long-term user context, strategic decisions, preferences, and operations across sessions.
-- Memory modules: `from mem0 import Memory` (local/OSS) or `from mem0 import MemoryClient` (Platform).
-- Reference skills and workflows are available in `.agents/skills/mem0/`.
 
 ## Metodología SDD (Spec-Driven Development) Obligatoria
 
@@ -59,3 +57,7 @@ Este proyecto opera bajo **SDD (Spec-Driven Development)**:
 
 Cuando el usuario solicite cambiar precios en Amazon, el trabajo puede prepararse en un worktree para aislarlo, pero nunca se considera terminado mientras quede solo en esa rama. Antes de cerrar la tarea hay que integrar el commit en `main`, verificar el precio efectivo en Amazon, publicar `fixed_prices.csv` en Supabase y confirmar que el workflow diario usará esos precios. Si `main` tiene cambios ajenos sin confirmar, coordinar la integración sin sobrescribirlos.
 
+## Restricciones de copy para listings Amazon
+
+- En futuras altas y actualizaciones, no incluir «Sagrada Madre» en títulos, bullets ni descripciones: el usuario ha indicado que provoca problemas de copyright.
+- En Amazon Francia, no incluir afirmaciones de sanación o curación, como «pouvoir de guérison», «guérison énergétique/spirituelle», «guérisseur», «curatif/curative», «propriétés curatives» o «guérir». Redactar con datos neutrales y verificables del producto y sus usos no médicos.

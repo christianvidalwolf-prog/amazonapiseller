@@ -13,6 +13,7 @@ Al añadir un precio fijo a un SKU/país con precio del panel hay que borrar est
 
 Uso:
     python3 price_overrides.py publish-fixed [--csv=fixed_prices.csv]
+    python3 price_overrides.py check-fixed [--csv=fixed_prices.csv]
     python3 price_overrides.py show
     python3 price_overrides.py clear-manual --sku=SKU --pais=DE
 """
@@ -84,10 +85,60 @@ def read_fixed_prices_csv(path: str) -> Dict[str, Dict[str, float]]:
     return prices
 
 
-def publish_fixed_prices(path: str = "fixed_prices.csv") -> int:
-    prices = read_fixed_prices_csv(path)
+def publish_fixed_prices(path: str = "fixed_prices.csv", replace: bool = False) -> int:
+    local = read_fixed_prices_csv(path)
+    if replace:
+        prices = local
+    else:
+        remote_data = _read(FIXED_KEY)
+        if remote_data and remote_data.get("prices"):
+            merged = {sku: dict(by_c) for sku, by_c in remote_data.get("prices", {}).items()}
+            preserved = sum(1 for sku, by_c in merged.items() for c in by_c if c not in local.get(sku, {}))
+            for sku, by_c in local.items():
+                merged.setdefault(sku, {}).update(by_c)
+            if preserved > 0:
+                print(
+                    f"⚠️ Supabase tenía {preserved} precio(s) fijo(s) ausente(s) en {path}; "
+                    f"se conservan en {FIXED_KEY} para no perderlos (usa --replace para reemplazar por completo)."
+                )
+            prices = merged
+        else:
+            prices = local
     _write(FIXED_KEY, {"updatedAt": _now(), "source": os.path.basename(path), "prices": prices})
     return sum(len(v) for v in prices.values())
+
+
+def check_fixed_prices(path: str = "fixed_prices.csv", allow_additions: bool = False) -> int:
+    """Fail closed when the tracked CSV differs from the fixed prices already in Supabase.
+
+    With allow_additions, SKU/country pairs present only in the CSV (new fixed prices) are accepted;
+    a pair missing from the CSV or with a different price still fails.
+    """
+    local = read_fixed_prices_csv(path)
+    remote_data = _read(FIXED_KEY)
+    if remote_data is None:
+        raise RuntimeError(f"No existe {FIXED_KEY} en Supabase; no se publican precios desde un CSV sin comparar.")
+    remote = remote_data.get("prices", {})
+    mismatches = []
+    for sku in sorted(set(local) | set(remote)):
+        for country in sorted(set(local.get(sku, {})) | set(remote.get(sku, {}))):
+            local_price = local.get(sku, {}).get(country)
+            remote_price = remote.get(sku, {}).get(country)
+            if allow_additions and remote_price is None and local_price is not None:
+                continue
+            if local_price is None or remote_price is None or round(float(local_price), 2) != round(float(remote_price), 2):
+                mismatches.append((sku, country, local_price, remote_price))
+    if mismatches:
+        preview = "; ".join(
+            f"{sku}/{country}: CSV={csv_price if csv_price is not None else '∅'}, Supabase={db_price if db_price is not None else '∅'}"
+            for sku, country, csv_price, db_price in mismatches[:20]
+        )
+        more = f" (y {len(mismatches) - 20} más)" if len(mismatches) > 20 else ""
+        raise RuntimeError(
+            f"{len(mismatches)} diferencias entre {path} y {FIXED_KEY}: {preview}{more}. "
+            "Se detiene para no revertir precios; concilia y publica el CSV primero."
+        )
+    return sum(len(v) for v in local.values())
 
 
 def record_sale(sku: str, country: str, price: float, start: str, end: str) -> None:
@@ -146,10 +197,14 @@ def load_overrides() -> Tuple[Dict[str, Dict[str, float]], Dict[str, Dict[str, d
 
 def main():
     parser = argparse.ArgumentParser(description="Precios fijos y ofertas compartidos con el feed diario de stock.")
-    parser.add_argument("command", choices=["publish-fixed", "show", "clear-manual"])
+    parser.add_argument("command", choices=["publish-fixed", "check-fixed", "show", "clear-manual"])
     parser.add_argument("--csv", default="fixed_prices.csv")
     parser.add_argument("--sku")
     parser.add_argument("--pais")
+    parser.add_argument("--allow-additions", action="store_true",
+                        help="check-fixed: acepta filas nuevas del CSV que aún no están en Supabase")
+    parser.add_argument("--replace", action="store_true",
+                        help="publish-fixed: reemplaza por completo rules:fixed-prices con el CSV (por defecto fusiona para no perder filas de otras ramas)")
     args = parser.parse_args()
     if args.command == "clear-manual":
         if not args.sku or not args.pais:
@@ -157,8 +212,11 @@ def main():
         clear_manual_price(args.sku, args.pais.upper())
         print(f"🗑️ Precio del panel de {args.sku} ({args.pais.upper()}) borrado.")
     elif args.command == "publish-fixed":
-        n = publish_fixed_prices(args.csv)
+        n = publish_fixed_prices(args.csv, replace=args.replace)
         print(f"☁️ {n} precios fijos publicados en Supabase ({FIXED_KEY}).")
+    elif args.command == "check-fixed":
+        n = check_fixed_prices(args.csv, allow_additions=args.allow_additions)
+        print(f"✅ Los {n} precios fijos de {args.csv} coinciden con Supabase ({FIXED_KEY}).")
     else:
         fixed, sales = load_overrides()
         print(json.dumps({"fixed": fixed, "activeSales": sales}, indent=2, ensure_ascii=False))

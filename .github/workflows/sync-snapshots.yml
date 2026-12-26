@@ -6,12 +6,16 @@ on:
     paths:
       - '.github/workflows/**'
       - 'sync_external_sales.py'
+      - 'get_sales_2025.py'
+      - 'get_sales_2026.py'
       - 'cdiscount_client.py'
+      - 'temu_api.py'
       - 'backend/scripts/**'
       - 'backend/src/modules/bsr/**'
       - 'backend/src/modules/pricing/**'
       - 'backend/src/modules/sales/**'
       - 'backend/src/modules/finance/**'
+      - 'backend/src/modules/fba-shipments/**'
       - 'frontend/app/api/pricing/**'
       - 'frontend/app/api/bsr/**'
       - 'frontend/app/dashboard/bsr/**'
@@ -20,6 +24,8 @@ on:
       - 'frontend/components/sales/**'
       - 'frontend/app/api/finance/**'
       - 'frontend/app/dashboard/reimbursements/**'
+      - 'frontend/app/api/fba-shipments/**'
+      - 'frontend/app/dashboard/fba-shipments/**'
   schedule:
     # 4 ejecuciones repartidas por la noche (hora España) en vez de una sola
     # ráfaga, para no agotar de golpe los lotes/límites de tasa de Amazon.
@@ -28,7 +34,12 @@ on:
     # horario de verano (CEST, UTC+2); en horario de invierno (CET, UTC+1)
     # se adelantan una hora (0, 2, 4, 6 de la madrugada).
     - cron: "0 23,1,3,5 * * *"
-  workflow_dispatch: {}       # botón "Run workflow" manual
+  workflow_dispatch:          # botón "Run workflow" manual
+    inputs:
+      sales_days:
+        description: "Días de ventas/devoluciones a re-sincronizar (más para rellenar huecos)"
+        required: false
+        default: "15"
 
 concurrency:
   group: sync-snapshots
@@ -37,10 +48,10 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 240
     env:
       # Publish new BSR/order/sales/finance payloads immediately when their code reaches production.
-      ONLY: ${{ github.event_name == 'push' && 'bsr,sales,pricing,finance' || '' }}
+      ONLY: ${{ github.event_name == 'push' && 'bsr,sales,pricing,finance,fba-shipments' || '' }}
       # SP-API (secretos del repo: Settings → Secrets and variables → Actions)
       LWA_CLIENT_ID: ${{ secrets.LWA_CLIENT_ID }}
       LWA_CLIENT_SECRET: ${{ secrets.LWA_CLIENT_SECRET }}
@@ -56,23 +67,27 @@ jobs:
       # Destino
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-      # Canales externos (PrestaShop y Cdiscount)
+      # Canales externos (PrestaShop, Cdiscount y Temu)
       PS_URL: ${{ secrets.PS_URL }}
       PS_API_KEY: ${{ secrets.PS_API_KEY }}
       CDISCOUNT_CLIENT_ID: ${{ secrets.CDISCOUNT_CLIENT_ID }}
       CDISCOUNT_CLIENT_SECRET: ${{ secrets.CDISCOUNT_CLIENT_SECRET }}
+      TEMU_API_BASE_URL: ${{ secrets.TEMU_API_BASE_URL }}
+      TEMU_APP_KEY: ${{ secrets.TEMU_APP_KEY }}
+      TEMU_APP_SECRET: ${{ secrets.TEMU_APP_SECRET }}
+      TEMU_ACCESS_TOKEN: ${{ secrets.TEMU_ACCESS_TOKEN }}
       # El backend exige estas al arrancar aunque este job no use BD ni Redis
       DATABASE_URL: postgresql://unused:unused@localhost:5432/unused
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install requests python-dotenv
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
@@ -81,7 +96,7 @@ jobs:
       # Los CSV (ventas 2025/2026, devoluciones, inventario, catálogo) no están en git: se conservan entre ejecuciones con la caché.
       - name: Restore CSV cache
         id: csv-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             ventas_2025.csv
@@ -92,10 +107,14 @@ jobs:
             ventas_prestashop_2026.csv
             ventas_cdiscount_2025.csv
             ventas_cdiscount_2026.csv
+            ventas_temu_2025.csv
+            ventas_temu_2026.csv
             devoluciones_prestashop_2025.csv
             devoluciones_prestashop_2026.csv
             devoluciones_cdiscount_2025.csv
             devoluciones_cdiscount_2026.csv
+            devoluciones_temu_2025.csv
+            devoluciones_temu_2026.csv
             inventario_fba.csv
             catalogo_completo.csv
           key: csv-never-matches
@@ -111,26 +130,27 @@ jobs:
         if: github.event_name != 'push'
         run: python get_full_catalog.py || echo "No se pudo refrescar el catálogo; se usa la copia en caché"
 
-      - name: Bootstrap ventas 2025 (solo la primera vez)
+      - name: Bootstrap / completar meses faltantes ventas 2025
         run: |
-          if [ ! -f ventas_2025.csv ]; then python get_sales_2025.py; fi
+          python get_sales_2025.py || echo "Aviso: no se pudieron completar todos los meses de 2025"
 
-      - name: Bootstrap ventas 2026 (solo la primera vez)
+      - name: Bootstrap / completar meses faltantes ventas 2026
         run: |
-          if [ ! -f ventas_2026.csv ]; then python get_sales_2026.py; echo "BOOTSTRAPPED=1" >> "$GITHUB_ENV"; fi
+          if [ ! -f ventas_2026.csv ]; then echo "BOOTSTRAPPED=1" >> "$GITHUB_ENV"; fi
+          python get_sales_2026.py || echo "Aviso: no se pudieron completar todos los meses de 2026"
 
       - name: Bootstrap devoluciones 2026 (solo la primera vez)
         run: |
           if [ ! -f devoluciones_2026.csv ]; then python sync_recent_data.py --mode returns --days 180; fi
 
-      - name: Sincronizar ventas PrestaShop y Cdiscount
+      - name: Sincronizar ventas PrestaShop, Cdiscount y Temu
         run: |
           python sync_external_sales.py || echo "Aviso: Sincronización externa falló, usando caché si existe"
 
       - name: Sync incremental (inventario + ventas + devoluciones recientes)
         if: github.event_name != 'push'
         run: |
-          DAYS=15
+          DAYS="${{ github.event.inputs.sales_days || 15 }}"
           if [ "${BOOTSTRAPPED:-0}" = "1" ]; then DAYS=120; fi
           python sync_recent_data.py --mode all --days "$DAYS"
 
@@ -138,12 +158,17 @@ jobs:
         run: |
           if [ -f fixed_prices.csv ]; then
             echo "Aplicando precios fijos obligatorios..."
-            python price_overrides.py publish-fixed --csv=fixed_prices.csv || echo "Aviso: no se pudieron publicar los precios fijos en Supabase"
-            python sync_prices_stock.py --csv=fixed_prices.csv --skip-manual
+            if python price_overrides.py check-fixed --csv=fixed_prices.csv --allow-additions; then
+              python price_overrides.py publish-fixed --csv=fixed_prices.csv
+              python price_overrides.py check-fixed --csv=fixed_prices.csv
+              python sync_prices_stock.py --csv=fixed_prices.csv --skip-manual
+            else
+              echo "::warning::fixed_prices.csv no coincide con Supabase (rules:fixed-prices); se omite la actualización de precios fijos para no revertir cambios recientes y el resto del workflow continúa."
+            fi
           fi
 
       - name: Save CSV cache
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             ventas_2025.csv
@@ -154,10 +179,14 @@ jobs:
             ventas_prestashop_2026.csv
             ventas_cdiscount_2025.csv
             ventas_cdiscount_2026.csv
+            ventas_temu_2025.csv
+            ventas_temu_2026.csv
             devoluciones_prestashop_2025.csv
             devoluciones_prestashop_2026.csv
             devoluciones_cdiscount_2025.csv
             devoluciones_cdiscount_2026.csv
+            devoluciones_temu_2025.csv
+            devoluciones_temu_2026.csv
             inventario_fba.csv
             catalogo_completo.csv
           key: csv-${{ github.run_id }}

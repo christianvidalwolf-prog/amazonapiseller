@@ -80,6 +80,17 @@ const num = (v: unknown) => {
   return Number.isFinite(n) ? n : 0;
 };
 
+/** Price without VAT: the basis Amazon Ads uses for attributed sales in ES/DE/FR/IT. */
+export function netPrice(price: number, vatRate: number | null | undefined): number {
+  return price / (1 + (vatRate ?? DEFAULT_VAT_RATE) / 100);
+}
+
+/** Break-even ACoS (%) on net sales, comparable with the ACoS Amazon reports; never negative. */
+export function breakEvenAcosOf(unitProfit: number | null, price: number | null | undefined, vatRate: number | null | undefined): number | null {
+  if (unitProfit === null || !price || price <= 0) return null;
+  return round2((Math.max(0, unitProfit) / netPrice(price, vatRate)) * 100);
+}
+
 /** Profit of one unit before advertising: net-of-VAT price − Amazon fees − landed cost. */
 export function unitProfitBeforeAds(m: MarginInput | undefined): number | null {
   if (!m || m.price === null || m.feesTotal === null || m.landedCost === null || m.price <= 0) return null;
@@ -155,7 +166,7 @@ function evaluateSku(sku: string, acc: SkuAccumulator, margin: MarginInput | und
     };
   }
   const profitAfterAds = round2(acc.sameSkuUnits * unitProfit - acc.spend);
-  const breakEvenAcos = margin?.price ? round2((Math.max(0, unitProfit) / margin.price) * 100) : null;
+  const breakEvenAcos = breakEvenAcosOf(unitProfit, margin?.price, margin?.vatRate);
   return {
     ...base,
     ...advice(breakEvenAcos),

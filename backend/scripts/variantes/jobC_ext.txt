@@ -1,0 +1,9 @@
+batch2.json v032
+batch2.json v036
+batchB.json b106
+batch2.json v011
+batch3.json esferico
+batchB.json b008
+batchB.json b369
+batchB.json b087
+batchB.json b096
