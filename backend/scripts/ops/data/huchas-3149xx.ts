@@ -204,8 +204,47 @@ export const HUCHAS: Record<string, Hucha> = {
       keywords: "salvadanaio orso ceramica orsetto peluche figura monete risparmio regalo nascita neonato compleanno ricordo decorazione cameretta mensola scrivania collezione bambino bambina beige",
     },
   },
-  // DE/FR/IT de 314907DCI son solo oferta (sin item_name ni contenido): solo se corrige ES.
-  "314907DCI": { dims: [12.1, 11.1, 15.1], esFixes: [] },
+  // DE/FR/IT de 314907DCI eran solo oferta (sin item_name ni contenido): se crea el contenido traducido.
+  "314907DCI": {
+    dims: [12.1, 11.1, 15.1],
+    esFixes: [],
+    DE: {
+      title: "Spardose Axolotl aus Keramik, Rosa, 12,1 x 11,1 x 15,1 cm",
+      bullets: [
+        "Spardose in Form eines rosa Axolotls mit weißem Bauch, ideal, um Münzen und kleine Scheine ordentlich aufzubewahren.",
+        "Mit Einwurfschlitz oben, um Münzen bequem einzuwerfen und das Ersparte im Zimmer immer griffbereit zu haben.",
+        "Glänzende Oberfläche und glatte Haptik für ein gepflegtes Aussehen; leicht mit einem weichen Tuch zu reinigen.",
+        "Dekorative Figur, die die Funktion einer Spardose mit einem originellen Design für Regale, Schreibtische oder Nachttische verbindet.",
+        "In einer Verpackungsschachtel geliefert – eine praktische Geschenkidee zum Geburtstag oder für Sammler.",
+      ],
+      description: "Spardose in Form eines rosa Axolotls mit weißem Bauch, gedacht zum Aufbewahren von Münzen und kleinen Ersparnissen. Durch den Schlitz oben lassen sich Münzen leicht einwerfen, und die glänzende, glatte Oberfläche verleiht ihr ein gepflegtes, angenehmes Aussehen. Neben ihrer Funktion als Spardose setzt die dekorative Figur einen originellen Akzent in Zimmern, auf Schreibtischen, Regalen oder Nachttischen. Sie wird in einer Verpackungsschachtel geliefert und ist daher auch ein praktisches Geschenk zum Geburtstag oder für alle, die Tierfiguren sammeln. Maße: 12,1 x 11,1 x 15,1 cm, Gewicht: 0,39 kg.",
+      keywords: "sparschwein axolotl keramik spardose rosa schwanzlurch mexiko wassertier figur muenzen sparen geschenk geburtstag kinder deko kinderzimmer schreibtisch regal sammlung lustig niedlich",
+    },
+    FR: {
+      title: "Tirelire Axolotl en Céramique Rose 12,1 x 11,1 x 15,1 cm",
+      bullets: [
+        "Tirelire en forme d'axolotl rose au ventre blanc, idéale pour ranger pièces et petits billets de façon ordonnée.",
+        "Fente sur le dessus pour glisser facilement les pièces et garder ses économies toujours à portée de main dans la chambre.",
+        "Fini brillant et surface lisse pour un aspect soigné, faciles à nettoyer avec un chiffon doux.",
+        "Figurine décorative qui associe la fonction de tirelire à un design original pour étagères, bureaux ou tables de chevet.",
+        "Livrée dans une boîte, c'est une idée cadeau pratique pour un anniversaire ou pour les collectionneurs.",
+      ],
+      description: "Tirelire en forme d'axolotl rose au ventre blanc, conçue pour garder les pièces et les petites économies. Sa fente sur le dessus permet de glisser les pièces facilement, tandis que son fini brillant et sa surface lisse lui donnent un aspect soigné et agréable. En plus de sa fonction de tirelire, cette figurine décorative apporte une touche originale aux chambres, bureaux, étagères ou tables de chevet. Livrée dans une boîte, elle constitue aussi un cadeau pratique pour un anniversaire ou pour ceux qui aiment collectionner les figurines d'animaux. Dimensions : 12,1 x 11,1 x 15,1 cm ; poids : 0,39 kg.",
+      keywords: "tirelire axolotl ceramique rose salamandre mexique animal aquatique figurine pieces epargne cadeau anniversaire enfant decoration chambre bureau etagere collection mignon drole",
+    },
+    IT: {
+      title: "Salvadanaio Axolotl in Ceramica Rosa 12,1 x 11,1 x 15,1 cm",
+      bullets: [
+        "Salvadanaio a forma di axolotl rosa con pancia bianca, ideale per conservare in ordine monete e piccole banconote.",
+        "Dotato di fessura superiore per inserire le monete con facilità e tenere i risparmi sempre a portata di mano in camera.",
+        "Finitura lucida e superficie liscia per un aspetto curato, facili da pulire con un panno morbido.",
+        "Figura decorativa che unisce la funzione di salvadanaio a un design originale per mensole, scrivanie o comodini.",
+        "Presentato in una scatola, è un'idea regalo pratica per compleanni o per i collezionisti.",
+      ],
+      description: "Salvadanaio a forma di axolotl rosa con pancia bianca, pensato per conservare monete e piccoli risparmi. La fessura superiore permette di inserire le monete con facilità, mentre la finitura lucida e la superficie liscia gli conferiscono un aspetto curato e piacevole. Oltre alla funzione di salvadanaio, questa figura decorativa aggiunge un tocco originale a camere, scrivanie, mensole o comodini. Viene fornito in una scatola, quindi è anche un regalo pratico per compleanni o per chi ama collezionare figure di animali. Misure: 12,1 x 11,1 x 15,1 cm; peso: 0,39 kg.",
+      keywords: "salvadanaio axolotl ceramica rosa salamandra messico animale acquatico figura monete risparmio regalo compleanno bambini decorazione cameretta scrivania mensola collezione carino",
+    },
+  },
   "314914DCI": {
     dims: [11.2, 10.6, 15.2],
     esFixes: [["Formato de figura grande de", "Figura compacta de"], ["es una figura de buen tamaño que", "es una figura compacta que"]],

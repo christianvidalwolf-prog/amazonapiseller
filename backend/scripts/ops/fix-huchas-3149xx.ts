@@ -1,6 +1,7 @@
 // Caso 2026-12-26: huchas de cerámica 3149xxDCI anunciaban 45x24x46 cm (o "45 cm") en vez de sus medidas reales,
 // y DE/FR/IT tenían el contenido en español. ES: corrige medidas y frases de tamaño; DE/FR/IT: traducción completa
 // (scripts/ops/data/huchas-3149xx.ts). En todos: size e item_length_width_height (MONEY_BANK ignora item_depth_width_height).
+// SCULPTURE (314907DCI) lleva las medidas en item_depth_width_height.
 // Uso (desde backend/): npx tsx scripts/ops/fix-huchas-3149xx.ts [SKU…] (valida) · APPLY=1 … (envía)
 import { env } from "../../src/config/env";
 import { EU_MARKETPLACES } from "../../src/modules/account-health/account-health.service";
@@ -21,13 +22,13 @@ function fixEs(text: string, h: Hucha): string {
   return fixed.replace(/45\s*x\s*24\s*x\s*46\s*cm/g, dimsText(h)).replace(/\b45 cm\b/g, dimsText(h));
 }
 
-function patchesFor(cc: string, mid: string, a: any, h: Hucha): any[] {
+function patchesFor(cc: string, mid: string, a: any, h: Hucha, productType: string): any[] {
   const [length, width, height] = h.dims;
   const tag = a.item_name?.[0]?.language_tag ?? `${cc.toLowerCase()}_${cc}`;
   const text = (value: string) => ({ value, language_tag: tag, marketplace_id: mid });
   const dims = [
     { op: "replace", path: "/attributes/item_length_width_height", value: [{ length: cm(length), width: cm(width), height: cm(height), marketplace_id: mid }] },
-    ...(a.item_depth_width_height ? [{ op: "replace", path: "/attributes/item_depth_width_height", value: [{ depth: cm(length), width: cm(width), height: cm(height), marketplace_id: mid }] }] : []),
+    ...(a.item_depth_width_height || productType === "SCULPTURE" ? [{ op: "replace", path: "/attributes/item_depth_width_height", value: [{ depth: cm(length), width: cm(width), height: cm(height), marketplace_id: mid }] }] : []),
     { op: "replace", path: "/attributes/size", value: [text(dimsText(h))] },
   ];
   if (cc === "ES") {
@@ -51,7 +52,7 @@ for (const [sku, h] of Object.entries(HUCHAS)) {
   for (const cc of ["ES", "DE", "FR", "IT"]) {
     const mid = EU_MARKETPLACES[cc].id;
     const r: any = await getListingsItem(client, { sellerId: env.sellerId, sku, marketplaceIds: [mid], includedData: ["attributes", "summaries"] });
-    const patches = patchesFor(cc, mid, r.attributes ?? {}, h);
+    const patches = patchesFor(cc, mid, r.attributes ?? {}, h, r.summaries?.[0]?.productType ?? "");
     if (!patches.length) { console.log(sku, cc, "sin contenido: no se toca"); continue; }
     if (cc === "ES") console.log(sku, "ES título →", patches[0].value[0].value);
     const call = (preview: boolean) => client.request<any>({
