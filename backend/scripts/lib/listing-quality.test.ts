@@ -3,9 +3,16 @@ import test from "node:test";
 import {
   classifyLanguage,
   evaluateListing,
+  extractNumbers,
   findingKey,
+  fixQueueKey,
+  groupApprovedFixes,
+  isAutoFixable,
   newFindings,
+  numbersMatch,
+  parseFixQueueKey,
   parseTextMeasures,
+  patchedEntries,
   scanBannedTerms,
   severityFor,
   type Finding,
@@ -199,4 +206,52 @@ test("diff de estado: findingKey estable y newFindings filtra lo ya visto", () =
   assert.deepEqual(nuevos.map((x) => x.codigo), ["MEASURE_MISMATCH"]);
   assert.equal(findingKey(f("LANG_MISMATCH")), "1|DE|LANG_MISMATCH|titulo");
   assert.ok(codes(baseInput({ bullets: ["uno"] })).includes("FEW_BULLETS"));
+});
+
+test("extractNumbers/numbersMatch: invarianza numérica para traducciones", () => {
+  assert.deepEqual(extractNumbers("Mide 20 cm y pesa 1,5 kg, pack de 3"), [1.5, 3, 20]);
+  assert.equal(numbersMatch("Figur 20 cm, 1.5 kg", "Mide 20 cm y pesa 1,5 kg"), true);
+  assert.equal(numbersMatch("Mide 25 cm", "Mide 20 cm"), false);
+  assert.equal(numbersMatch("Sin números", "También sin"), true);
+});
+
+test("isAutoFixable: idioma y huecos sí; medidas, prohibidos e issues no (manual/otros agentes)", () => {
+  assert.equal(isAutoFixable("LANG_IDENTICAL_ES"), true);
+  assert.equal(isAutoFixable("LANG_MISMATCH"), true);
+  assert.equal(isAutoFixable("NO_BULLETS"), true);
+  assert.equal(isAutoFixable("SHORT_DESCRIPTION"), true);
+  assert.equal(isAutoFixable("MEASURE_MISMATCH"), false);
+  assert.equal(isAutoFixable("BANNED_TERM"), false);
+  assert.equal(isAutoFixable("ISSUE_ERROR"), false);
+});
+
+test("cola de arreglos: clave estable, parseo y agrupación solo de aprobados", () => {
+  assert.equal(fixQueueKey("123VC", "DE", "LANG_IDENTICAL_ES"), "rules:quality-fix:123VC:DE:LANG_IDENTICAL_ES");
+  assert.deepEqual(parseFixQueueKey("rules:quality-fix:123VC:DE:LANG_IDENTICAL_ES"), {
+    sku: "123VC",
+    pais: "DE",
+    codigo: "LANG_IDENTICAL_ES",
+  });
+  assert.equal(parseFixQueueKey("rules:otra-cosa:123VC:DE:X"), null);
+  const groups = groupApprovedFixes([
+    { key: fixQueueKey("1", "DE", "LANG_IDENTICAL_ES"), value: { status: "approved" } },
+    { key: fixQueueKey("1", "DE", "NO_BULLETS"), value: { status: "approved" } },
+    { key: fixQueueKey("2", "FR", "LANG_MISMATCH"), value: { status: "applied" } },
+    { key: fixQueueKey("3", "IT", "NO_DESCRIPTION"), value: { status: "cancelled" } },
+  ]);
+  assert.equal(groups.length, 1);
+  assert.deepEqual(groups[0], { sku: "1", pais: "DE", codigos: ["LANG_IDENTICAL_ES", "NO_BULLETS"] });
+});
+
+test("patchedEntries: conserva otros marketplaces y sustituye solo el del país", () => {
+  const current = [
+    { value: "Titulo ES", language_tag: "es_ES", marketplace_id: "MID-ES" },
+    { value: "Titulo DE viejo", language_tag: "de_DE", marketplace_id: "MID-DE" },
+    { value: "Titulo FR", language_tag: "fr_FR", marketplace_id: "MID-FR" },
+  ];
+  const out = patchedEntries(current, { value: "Neuer Titel", language_tag: "de_DE", marketplace_id: "MID-DE" });
+  assert.deepEqual(
+    out.map((e) => e.value),
+    ["Titulo ES", "Titulo FR", "Neuer Titel"],
+  );
 });
