@@ -399,17 +399,33 @@ export function proposeTitle(input: {
 
   let highlightNuevo: string | null = null;
   if (!input.highlightActual?.trim()) {
-    let candidate = removedWords.reverse().join(" ");
-    if (candidate.length < 15) candidate = (input.bullets[0] ?? "").trim();
-    for (const measure of uniqueMeasures) {
-      if (result.includes(measure)) candidate = candidate.split(measure).join(" ");
+    // Amazon rechaza highlights con claims de eficacia (error 99300 en el piloto
+    // real: «strafft, reduziert dunkle Augenringe»). Esas fuentes se descartan.
+    const CLAIM_TERMS = [
+      "strafft", "reduziert", "dunkle augenringe", "anti-aging", "Anti-Aging",
+      "reafirma", "reduce las", "reduce la", "antiarrugas", "flacidez", "arrugas",
+      "raffermit", "réduit", "anti-âge", "rides", "rassodanti",
+    ];
+    const hasClaim = (s: string): boolean => {
+      const n = normalizeForCompare(s);
+      return CLAIM_TERMS.some((t) => n.includes(normalizeForCompare(t)));
+    };
+    const sources = [removedWords.reverse().join(" "), input.bullets[0] ?? "", input.bullets[1] ?? ""];
+    for (const raw of sources) {
+      let candidate = raw;
+      for (const measure of uniqueMeasures) {
+        if (result.includes(measure)) candidate = candidate.split(measure).join(" ");
+      }
+      candidate = candidate.replace(/\s+/g, " ").trim().replace(/^[([{¿¡"\s]+/, "").replace(/[\s,;]+$/u, "");
+      while (candidate.length > 125) {
+        const lastSpace = candidate.lastIndexOf(" ", 125);
+        candidate = candidate.slice(0, lastSpace > 40 ? lastSpace : 125).trim();
+      }
+      if (candidate.length >= 10 && !hasClaim(candidate)) {
+        highlightNuevo = candidate;
+        break;
+      }
     }
-    candidate = candidate.replace(/\s+/g, " ").trim().replace(/^[([{¿¡"\s]+/, "").replace(/[\s,;]+$/u, "");
-    while (candidate.length > 125) {
-      const lastSpace = candidate.lastIndexOf(" ", 125);
-      candidate = candidate.slice(0, lastSpace > 40 ? lastSpace : 125).trim();
-    }
-    if (candidate.length >= 10) highlightNuevo = candidate;
   }
   return { tituloNuevo: result, highlightNuevo };
 }

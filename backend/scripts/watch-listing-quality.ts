@@ -238,7 +238,7 @@ interface CountryResult {
 async function crawlCountry(
   cc: QualityCountry,
   universe: string[],
-  esTexts: Map<string, { titulo: string; bulletsJoined: string; descripcion: string }>,
+  esTexts: Map<string, { titulo: string; bulletsJoined: string; descripcion: string; highlight: string | null }>,
   ignoreRules: ReturnType<typeof parseIgnoreRules>,
 ): Promise<CountryResult> {
   const mid = EU_MARKETPLACES[cc].id;
@@ -277,12 +277,13 @@ async function crawlCountry(
         const descF = fieldTexts(item, "product_description", mid);
         const kwF = fieldTexts(item, "generic_keyword", mid);
         const sizeF = fieldTexts(item, "size", mid);
+        const hlF = fieldTexts(item, "title_differentiation", mid);
         const titulo = tituloF.texts[0] ?? summary.itemName ?? "";
         const descripcion = descF.texts.join("\n");
         const bulletsJoined = bulletsF.texts.join(" ");
 
         if (cc === "ES") {
-          esTexts.set(sku, { titulo, bulletsJoined, descripcion });
+          esTexts.set(sku, { titulo, bulletsJoined, descripcion, highlight: hlF.texts[0] ?? null });
         }
 
         const imagenPrincipal = hasMainImage(item, mid);
@@ -300,6 +301,9 @@ async function crawlCountry(
           keywords: kwF.texts,
           sizeTexts: sizeF.texts,
           tags: { titulo: tituloF.tags, bullets: bulletsF.tags, descripcion: descF.tags },
+          highlight: hlF.texts[0] ?? null,
+          highlightEs: cc === "ES" ? null : (esTexts.get(sku)?.highlight ?? null),
+          highlightTags: hlF.tags,
           es: cc === "ES" ? null : (esTexts.get(sku) ?? null),
           estructuradas,
           imagenPrincipal,
@@ -321,6 +325,7 @@ async function crawlCountry(
           titulo,
           bulletsJoined,
           descripcion,
+          hlF.texts[0] ?? "",
           kwF.texts.join(" "),
           JSON.stringify(estructuradas),
           imagenPrincipal ? "img" : "noimg",
@@ -353,7 +358,7 @@ async function main() {
   }
   const prevKeys = new Set(Object.values(prevState).flatMap((e) => e.k));
 
-  const esTexts = new Map<string, { titulo: string; bulletsJoined: string; descripcion: string }>();
+  const esTexts = new Map<string, { titulo: string; bulletsJoined: string; descripcion: string; highlight: string | null }>();
   const allFindings: Finding[] = [];
   const mergedState: QualityState = { ...prevState };
   const countryErrors: Array<{ pais: string; error: string }> = [];

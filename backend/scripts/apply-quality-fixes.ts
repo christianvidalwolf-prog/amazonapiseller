@@ -41,6 +41,7 @@ import {
   isAutoFixable,
   numbersMatch,
   patchedEntries,
+  proposeTitle,
   textsIdentical,
   type QualityCountry,
 } from "./lib/listing-quality";
@@ -150,6 +151,7 @@ interface SourceTexts {
   titulo: string;
   bullets: string[];
   descripcion: string;
+  highlight: string | null;
 }
 
 function sourceTexts(item: ListingsSearchItem, mid: string): SourceTexts {
@@ -159,6 +161,7 @@ function sourceTexts(item: ListingsSearchItem, mid: string): SourceTexts {
     titulo: tituloF.texts[0] ?? summary?.itemName ?? "",
     bullets: fieldTexts(item, "bullet_point", mid).texts,
     descripcion: fieldTexts(item, "product_description", mid).texts.join("\n"),
+    highlight: fieldTexts(item, "title_differentiation", mid).texts[0] ?? null,
   };
 }
 
@@ -276,7 +279,9 @@ async function main() {
       textsIdentical(curText, esText) ||
       (() => { const cls = classifyLanguage(curText); return cls.determinate && cls.lang !== expected.lang; })();
 
-    const needTitle = hasLang && src.titulo.trim() !== "" && (!cur.titulo.trim() || fieldWrong(cur.titulo, src.titulo));
+    const needTitle =
+      (hasLang && src.titulo.trim() !== "" && (!cur.titulo.trim() || fieldWrong(cur.titulo, src.titulo))) ||
+      (autoCodigos.includes("TITLE_TOO_LONG") && cur.titulo.trim() !== "");
     const needBullets =
       (autoCodigos.includes("NO_BULLETS") || autoCodigos.includes("FEW_BULLETS") ||
         (hasLang && src.bullets.length > 0 && fieldWrong(cur.bullets.join(" "), src.bullets.join(" "))));
@@ -290,7 +295,7 @@ async function main() {
       if (APPLY) for (const c of autoCodigos) await setQueueStatus(group.sku, cc, c, "applied", detalle).catch(() => {});
       continue;
     }
-    if ((needBullets && !src.bullets.length) || (needDesc && !src.descripcion.trim()) || (needTitle && !src.titulo.trim())) {
+    if ((needBullets && !src.bullets.length) || (needDesc && !src.descripcion.trim())) {
       const detalle = "failed:no-es-source";
       failed.push({ sku: group.sku, pais: cc, detalle });
       if (APPLY) for (const c of autoCodigos) await setQueueStatus(group.sku, cc, c, detalle).catch(() => {});
@@ -298,17 +303,43 @@ async function main() {
     }
 
     // Traducir campos necesarios con invarianza numérica y control de idioma.
-    const patches: ListingsItemPatch["patches"] = [];
+    let patches: ListingsItemPatch["patches"] = [];
     let outcome: Outcome | null = null;
     const rawEntries = (name: string): AttrEntry[] =>
       ((targetItem.attributes as Record<string, unknown> | undefined)?.[name] as AttrEntry[] | undefined) ?? [];
 
+    let propuestaHighlight: string | null = null;
     if (needTitle) {
-      const t = await translate(src.titulo, cache, expected.lang);
-      if (t === null) outcome = { kind: "quota", detalle: "sin cupo de traducción" };
-      else if (!numbersMatch(src.titulo, t)) outcome = { kind: "failed", detalle: "failed:numeric-mismatch:titulo" };
-      else if (classifyLanguage(t).determinate && classifyLanguage(t).lang !== expected.lang) outcome = { kind: "failed", detalle: "failed:still-wrong-lang:titulo" };
-      else patches.push({ op: "replace", path: "/attributes/item_name", value: patchedEntries(rawEntries("item_name"), { value: t, language_tag: tag, marketplace_id: mid }) });
+      // Base del título: traducido desde ES si está en idioma equivocado; si no, el actual.
+      let rawTitle = cur.titulo;
+      let numbersSource = cur.titulo;
+      if (hasLang && fieldWrong(cur.titulo, src.titulo)) {
+        const t = await translate(src.titulo, cache, expected.lang);
+        if (t === null) outcome = { kind: "quota", detalle: "sin cupo de traducción" };
+        else if (!numbersMatch(src.titulo, t)) outcome = { kind: "failed", detalle: "failed:numeric-mismatch:titulo" };
+        else if (classifyLanguage(t).determinate && classifyLanguage(t).lang !== expected.lang) outcome = { kind: "failed", detalle: "failed:still-wrong-lang:titulo" };
+        else {
+          rawTitle = t;
+          numbersSource = src.titulo;
+        }
+      }
+      if (!outcome && autoCodigos.includes("TITLE_TOO_LONG")) {
+        const propuesta = proposeTitle({
+          titulo: rawTitle,
+          pais: cc,
+          sku: group.sku,
+          bullets: cur.bullets,
+          highlightActual: cur.highlight,
+        });
+        if (!propuesta) outcome = { kind: "failed", detalle: "failed:proposal-null:titulo" };
+        else if (!numbersMatch(numbersSource, propuesta.tituloNuevo)) outcome = { kind: "failed", detalle: "failed:numeric-mismatch:titulo" };
+        else {
+          propuestaHighlight = propuesta.highlightNuevo;
+          patches.push({ op: "replace", path: "/attributes/item_name", value: patchedEntries(rawEntries("item_name"), { value: propuesta.tituloNuevo, language_tag: tag, marketplace_id: mid }) });
+        }
+      } else if (!outcome && rawTitle !== cur.titulo) {
+        patches.push({ op: "replace", path: "/attributes/item_name", value: patchedEntries(rawEntries("item_name"), { value: rawTitle, language_tag: tag, marketplace_id: mid }) });
+      }
     }
     if (!outcome && needBullets) {
       const ts = await translateBullets(src.bullets, cache, expected.lang);
@@ -330,6 +361,53 @@ async function main() {
       else patches.push({ op: "replace", path: "/attributes/product_description", value: patchedEntries(rawEntries("product_description"), { value: t, language_tag: tag, marketplace_id: mid }) });
     }
 
+    // Highlight (title_differentiation): crear si falta (propuesta o traducción
+    // del de ES) o traducirlo si está en idioma equivocado y el grupo aprobó idioma.
+    if (!outcome) {
+      let highlightText = propuestaHighlight;
+      if (
+        highlightText &&
+        classifyLanguage(highlightText).determinate &&
+        classifyLanguage(highlightText).lang !== expected.lang
+      ) {
+        highlightText = null; // venía de bullets en otro idioma: se omite, no bloquea el título
+      }
+      if (
+        !highlightText &&
+        src.highlight &&
+        (hasLang || autoCodigos.includes("TITLE_TOO_LONG")) &&
+        (!cur.highlight || (hasLang && fieldWrong(cur.highlight, src.highlight)))
+      ) {
+        const th = await translateLong(src.highlight, cache, expected.lang);
+        if (th === null) outcome = { kind: "quota", detalle: "sin cupo de traducción" };
+        else {
+          let candidate = th.trim();
+          while (candidate.length > 125) {
+            const sp = candidate.lastIndexOf(" ", 125);
+            candidate = candidate.slice(0, sp > 40 ? sp : 125).trim();
+          }
+          if (numbersMatch(src.highlight, candidate) &&
+              !(classifyLanguage(candidate).determinate && classifyLanguage(candidate).lang !== expected.lang)) {
+            highlightText = candidate;
+          }
+        }
+      }
+      if (!outcome && highlightText) {
+        patches.push({
+          op: "replace",
+          path: "/attributes/title_differentiation",
+          value: patchedEntries(rawEntries("title_differentiation"), { value: highlightText, language_tag: tag, marketplace_id: mid }),
+        });
+      }
+    }
+
+    if (!outcome && !patches.length) {
+      const detalle = "ya-ok: nada que parchear";
+      applied.push(`${group.sku}|${cc}|${detalle}`);
+      if (APPLY) for (const c of autoCodigos) await setQueueStatus(group.sku, cc, c, "applied", detalle).catch(() => {});
+      continue;
+    }
+
     if (outcome?.kind === "quota") {
       quotaStop = true;
       log(`[quality-fix] ${group.sku} ${cc}: cupo de traducción agotado; paro aquí y sigo en el siguiente bloque`);
@@ -346,7 +424,14 @@ async function main() {
     const payload: ListingsItemPatch = { productType, patches };
     const params = { sellerId: env.sellerId, sku: group.sku, marketplaceIds: [mid] };
 
-    const preview = await patchListingsItem(client, params, payload, { mode: "VALIDATION_PREVIEW" });
+    let preview = await patchListingsItem(client, params, payload, { mode: "VALIDATION_PREVIEW" });
+    if (preview.status === "INVALID" && patches.some((p) => p.path === "/attributes/title_differentiation")) {
+      // El highlight puede ser rechazado (p. ej. claims, error 99300): se reintenta solo el título.
+      patches = patches.filter((p) => p.path !== "/attributes/title_differentiation");
+      payload.patches = patches;
+      log(`[quality-fix] ${group.sku} ${cc}: highlight rechazado en preview; reintento sin highlight`);
+      preview = await patchListingsItem(client, params, payload, { mode: "VALIDATION_PREVIEW" });
+    }
     if (preview.status === "INVALID") {
       const detalle = `failed:preview-invalid:${preview.issues?.[0]?.code ?? ""} ${preview.issues?.[0]?.message ?? ""}`.trim();
       failed.push({ sku: group.sku, pais: cc, detalle });
