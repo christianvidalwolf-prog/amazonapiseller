@@ -9,6 +9,11 @@ export type QualityCountry = "ES" | "DE" | "FR" | "IT";
 export type Severity = "P0" | "P1" | "P2";
 export type Confidence = "CONFIRMADO" | "PROBABLE" | "DETECTADO";
 
+export interface TitleProposal {
+  tituloNuevo: string;
+  highlightNuevo: string | null;
+}
+
 export interface Finding {
   sku: string;
   pais: string;
@@ -19,6 +24,7 @@ export interface Finding {
   detalle: string;
   confianza: Confidence;
   comprable?: boolean;
+  propuesta?: TitleProposal;
 }
 
 export const EXPECTED_LANG: Record<QualityCountry, { lang: string; tagPrefix: string }> = {
@@ -253,6 +259,161 @@ export function scanBannedTerms(text: string, pais: string): string[] {
   return found;
 }
 
+/* ---------------- propuesta de título conforme + highlight ---------------- */
+
+const TITLE_FILLERS = [
+  "ideal para", "perfecto para", "para decorar", "para regalar", "regalo ideal",
+  "ideal für", "perfekt für", "für ihr zuhause", "geschenkidee",
+  "idéal pour", "parfait pour", "pour décorer",
+  "ideale per", "perfetto per", "per decorare",
+  "perfect for", "ideal gift",
+];
+
+const escapeRegExp = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const byteLen = (s: string): number => new TextEncoder().encode(s).length;
+
+/**
+ * Propone un título que cumple las normas (DE ≤75 caracteres; resto ≤200 bytes),
+ * sin SKU, sin perder medidas ni números, y un highlight (`title_differentiation`,
+ * ≤125) si no hay uno: sale de lo retirado del título o del primer bullet.
+ * Devuelve null si no puede cumplir sin perder información (entonces es manual).
+ */
+export function proposeTitle(input: {
+  titulo: string;
+  pais: QualityCountry;
+  sku: string;
+  bullets: string[];
+  highlightActual: string | null;
+}): TitleProposal | null {
+  if (scanBannedTerms(input.titulo, input.pais).length) return null;
+  let text = input.titulo.replace(/\s+/g, " ").trim();
+  if (input.sku) {
+    text = text.replace(new RegExp(escapeRegExp(input.sku), "gi"), " ").replace(/\s+/g, " ").trim();
+  }
+  const letters = text.match(/[A-Za-zÀ-ÿ]/g) ?? [];
+  const upper = text.match(/[A-ZÀ-Ý]/g) ?? [];
+  if (letters.length >= 10 && upper.length / letters.length > 0.8) {
+    text = text.toLowerCase().replace(/(^\w|[.!?]\s+\w)/u, (m) => m.toUpperCase());
+  }
+  const isDE = input.pais === "DE";
+  const fits = (s: string): boolean => (!isDE || s.length <= 75) && byteLen(s) <= 200;
+
+  if (!fits(text)) {
+    for (const filler of TITLE_FILLERS) {
+      text = text.replace(new RegExp(escapeRegExp(filler), "gi"), " ");
+    }
+    text = text.replace(/\s+/g, " ").trim();
+  }
+
+  const measureStrs: string[] = [];
+  const multiRe = new RegExp(`(${NUM})\\s*(?:x|×)\\s*(${NUM})(?:\\s*(?:x|×)\\s*(${NUM}))?\\s*(cm|mm|inches|inch|in|zoll|pollici|pouces)?\\b`, "gi");
+  for (const m of text.matchAll(multiRe)) {
+    if (!m[4] && !m[3]) continue;
+    measureStrs.push(m[0].replace(/\s+/g, " "));
+  }
+  for (const words of Object.values(CONTEXT_WORDS)) {
+    const re = new RegExp(`(${words.join("|")})[^0-9\\n]{0,15}?(${NUM})\\s*(cm|mm|inches|inch|in|zoll|pollici|pouces)\\b`, "i");
+    const m = text.match(re);
+    if (m) measureStrs.push(m[0].replace(/\s+/g, " "));
+  }
+  const uniqueMeasures = [...new Set(measureStrs)];
+
+  interface Word { w: string; start: number; end: number }
+  const wordSpans = (s: string): Word[] => {
+    const out: Word[] = [];
+    for (const m of s.matchAll(/\S+/g)) out.push({ w: m[0], start: m.index, end: m.index + m[0].length });
+    return out;
+  };
+  const protectedIndexes = (s: string): Set<number> => {
+    const spans: Array<[number, number]> = [];
+    const multi = new RegExp(`(${NUM})\\s*(?:x|×)\\s*(${NUM})(?:\\s*(?:x|×)\\s*(${NUM}))?\\s*(cm|mm|inches|inch|in|zoll|pollici|pouces)?\\b`, "gi");
+    for (const m of s.matchAll(multi)) { if (m[4] || m[3]) spans.push([m.index, m.index + m[0].length]); }
+    for (const words of Object.values(CONTEXT_WORDS)) {
+      const re = new RegExp(`(${words.join("|")})[^0-9\\n]{0,15}?(${NUM})\\s*(cm|mm|inches|inch|in|zoll|pollici|pouces)\\b`, "i");
+      const m = s.match(re);
+      if (m && m.index !== undefined) spans.push([m.index, m.index + m[0].length]);
+    }
+    const prot = new Set<number>();
+    wordSpans(s).forEach((wd, i) => {
+      if (spans.some(([a, b]) => wd.start < b && wd.end > a)) prot.add(i);
+    });
+    return prot;
+  };
+
+  const removedWords: string[] = [];
+  const popRemovable = (s: string): string | null => {
+    const words = wordSpans(s);
+    const prot = protectedIndexes(s);
+    for (let i = words.length - 1; i >= 0; i -= 1) {
+      if (!prot.has(i) && !/\d/.test(words[i].w)) {
+        const next = `${s.slice(0, words[i].start)} ${s.slice(words[i].end)}`.replace(/\s+/g, " ").trim();
+        if (next === s) return null;
+        removedWords.push(words[i].w);
+        return next;
+      }
+    }
+    return null;
+  };
+
+  let result = text;
+  while (!fits(result)) {
+    const next = popRemovable(result);
+    if (next === null) break;
+    result = next;
+  }
+  for (const measure of uniqueMeasures) {
+    if (result.includes(measure)) continue;
+    let candidate = `${result} ${measure}`.trim();
+    while (!fits(candidate)) {
+      const next = popRemovable(candidate.replace(` ${measure}`, ""));
+      if (next === null) return null;
+      candidate = `${next} ${measure}`;
+    }
+    result = candidate;
+  }
+  if (!fits(result)) return null;
+
+  const missingNumbers = [...extractNumbers(text)];
+  for (const n of extractNumbers(result)) {
+    const idx = missingNumbers.indexOf(n);
+    if (idx >= 0) missingNumbers.splice(idx, 1);
+  }
+  if (missingNumbers.length) {
+    const origWords = wordSpans(text);
+    for (const n of missingNumbers) {
+      const tok = origWords.find((w) => extractNumbers(w.w).includes(n));
+      if (!tok) return null;
+      let candidate = `${result} ${tok.w}`.trim();
+      while (!fits(candidate)) {
+        const shortened = popRemovable(result);
+        if (shortened === null) return null;
+        result = shortened;
+        candidate = `${result} ${tok.w}`.trim();
+      }
+      result = candidate;
+    }
+  }
+  result = result.replace(/[\s,;\-–|]+$/u, "").replace(/\s+/g, " ").trim();
+  if (!result || !fits(result)) return null;
+
+  let highlightNuevo: string | null = null;
+  if (!input.highlightActual?.trim()) {
+    let candidate = removedWords.reverse().join(" ");
+    if (candidate.length < 15) candidate = (input.bullets[0] ?? "").trim();
+    for (const measure of uniqueMeasures) {
+      if (result.includes(measure)) candidate = candidate.split(measure).join(" ");
+    }
+    candidate = candidate.replace(/\s+/g, " ").trim().replace(/^[([{¿¡"\s]+/, "").replace(/[\s,;]+$/u, "");
+    while (candidate.length > 125) {
+      const lastSpace = candidate.lastIndexOf(" ", 125);
+      candidate = candidate.slice(0, lastSpace > 40 ? lastSpace : 125).trim();
+    }
+    if (candidate.length >= 10) highlightNuevo = candidate;
+  }
+  return { tituloNuevo: result, highlightNuevo };
+}
+
 /* ---------------- severidad y orden ---------------- */
 
 export function severityFor(codigo: string, comprable: boolean): Severity {
@@ -288,6 +449,9 @@ export interface ListingEvaluationInput {
   keywords: string[];
   sizeTexts: string[];
   tags: { titulo: string[]; bullets: string[]; descripcion: string[] };
+  highlight?: string | null;
+  highlightEs?: string | null;
+  highlightTags?: string[];
   es: { titulo: string; bulletsJoined: string; descripcion: string } | null;
   estructuradas: StructuredMeasures;
   imagenPrincipal: boolean;
@@ -298,7 +462,7 @@ const AI_ARTIFACTS = ["gemini ha dicho", "aqui tienes", "como modelo de lenguaje
 
 export function evaluateListing(input: ListingEvaluationInput): Finding[] {
   const findings: Finding[] = [];
-  const add = (codigo: string, campo: string | null, detalle: string, confianza: Confidence) => {
+  const add = (codigo: string, campo: string | null, detalle: string, confianza: Confidence, propuesta?: TitleProposal) => {
     findings.push({
       sku: input.sku,
       pais: input.pais,
@@ -309,6 +473,7 @@ export function evaluateListing(input: ListingEvaluationInput): Finding[] {
       detalle,
       confianza,
       comprable: input.comprable,
+      ...(propuesta ? { propuesta } : {}),
     });
   };
 
@@ -318,6 +483,7 @@ export function evaluateListing(input: ListingEvaluationInput): Finding[] {
     { campo: "titulo", texto: input.titulo, tags: input.tags.titulo, esTexto: input.es?.titulo },
     { campo: "bullets", texto: bulletsJoined, tags: input.tags.bullets, esTexto: input.es?.bulletsJoined },
     { campo: "descripcion", texto: input.descripcion, tags: input.tags.descripcion, esTexto: input.es?.descripcion },
+    { campo: "highlight", texto: input.highlight ?? "", tags: input.highlightTags ?? [], esTexto: input.highlightEs ?? undefined },
   ];
 
   for (const f of fields) {
@@ -389,7 +555,15 @@ export function evaluateListing(input: ListingEvaluationInput): Finding[] {
   if (titulo) {
     const bytes = new TextEncoder().encode(titulo).length;
     if ((input.pais === "DE" && titulo.length > 75) || bytes > 200) {
-      add("TITLE_TOO_LONG", "titulo", `${titulo.length} caracteres · ${bytes} bytes`, "CONFIRMADO");
+      const propuesta =
+        proposeTitle({
+          titulo,
+          pais: input.pais,
+          sku: input.sku,
+          bullets: input.bullets,
+          highlightActual: input.highlight ?? null,
+        }) ?? undefined;
+      add("TITLE_TOO_LONG", "titulo", `${titulo.length} caracteres · ${bytes} bytes`, "CONFIRMADO", propuesta);
     }
     if (input.sku && normalizeForCompare(titulo).includes(normalizeForCompare(input.sku))) {
       add("SKU_IN_TITLE", "titulo", "el título contiene el SKU", "CONFIRMADO");
@@ -478,6 +652,7 @@ const AUTO_FIXABLE = new Set([
   "FEW_BULLETS",
   "NO_DESCRIPTION",
   "SHORT_DESCRIPTION",
+  "TITLE_TOO_LONG",
 ]);
 
 export function isAutoFixable(codigo: string): boolean {
