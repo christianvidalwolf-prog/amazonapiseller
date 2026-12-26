@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atención al cliente con agentes de IA · Informe de implementación</title>
+<style>
+  :root{
+    --paper:#F7F5F1;
+    --card:#FFFFFF;
+    --ink:#14140F;
+    --muted:#6B6A63;
+    --faint:#8E8C84;
+    --line:#DFDBD2;
+    --line-soft:#EBE8E1;
+    --accent:#D9432A;
+    --accent-soft:#FBEAE6;
+    --green:#0E7C4A;
+    --green-soft:#E6F4EC;
+    --amber:#A86400;
+    --amber-soft:#FBF0DC;
+    --blue:#1B4F9C;
+    --blue-soft:#E8EEF9;
+    --dark:#131311;
+    --dark-2:#1C1C19;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px 96px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+
+  /* ---------- tipografía ---------- */
+  h1,h2,h3,h4{margin:0;font-weight:620;letter-spacing:-.028em;line-height:1.1}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .lead{font-size:19px;line-height:1.5;color:#3A3933;letter-spacing:-.01em}
+  p{margin:0 0 14px}
+  strong{font-weight:620}
+  .small{font-size:13.5px;color:var(--muted)}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+  /* ---------- portada ---------- */
+  .cover{padding:88px 0 56px;border-bottom:1px solid var(--line)}
+  .cover h1{font-size:clamp(38px,6vw,64px);letter-spacing:-.04em;margin:18px 0 0;max-width:15ch}
+  .cover .sub{margin-top:20px;max-width:56ch;font-size:18px;color:#403F39}
+  .cover-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+  .chip{font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#4A4943}
+  .chip.hot{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* ---------- secciones ---------- */
+  section{margin-top:76px;scroll-margin-top:24px}
+  .shead{display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:32px}
+  .shead .num{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.08em}
+  .shead h2{font-size:clamp(26px,3.4vw,36px)}
+  .shead .hint{margin-left:auto;font-size:13px;color:var(--faint);max-width:34ch;text-align:right}
+
+  /* ---------- KPI ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .kpi{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);padding:20px 18px}
+  .kpi .v{font-size:34px;font-weight:640;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .kpi .u{font-size:13px;color:var(--muted);margin-top:2px}
+  .kpi .l{font-size:12px;color:var(--faint);margin-top:12px;padding-top:10px;border-top:1px solid var(--line-soft);line-height:1.35}
+  .kpi.alert .v{color:var(--accent)}
+
+  /* ---------- tarjetas genéricas ---------- */
+  .card{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);padding:24px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+
+  /* ---------- barras ---------- */
+  .bars{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+  .bar{display:grid;grid-template-columns:150px 1fr 46px;gap:12px;align-items:center;font-size:13px}
+  .bar .t{color:#3E3D37;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar .track{display:block;height:9px;background:var(--line-soft);border-radius:99px;overflow:hidden}
+  .bar .fill{display:block;height:100%;border-radius:99px;background:var(--ink)}
+  .bar .n{text-align:right;font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+  /* ---------- canales ---------- */
+  .channels{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .ch{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px;position:relative;overflow:hidden}
+  .ch::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line)}
+  .ch.a::before{background:var(--green)}
+  .ch.b::before{background:var(--amber)}
+  .ch.c::before{background:#9A9890}
+  .ch-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .ch h4{font-size:15.5px;letter-spacing:-.02em}
+  .ch .pct{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .ch p{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.4}
+  .meter{height:4px;background:var(--line-soft);border-radius:99px;margin-top:12px;overflow:hidden}
+  .meter i{display:block;height:100%;border-radius:99px}
+  .ch.a .meter i{background:var(--green)}
+  .ch.b .meter i{background:var(--amber)}
+  .ch.c .meter i{background:#B4B2AA}
+
+  .legend{display:flex;flex-wrap:wrap;gap:18px;margin:22px 0 0;font-size:12.5px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .dot.g{background:var(--green)} .dot.a{background:var(--amber)} .dot.n{background:#B4B2AA}
+
+  /* ---------- carriles ---------- */
+  .lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .lane{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);padding:22px 20px;display:flex;flex-direction:column}
+  .lane .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:6px;align-self:flex-start}
+  .lane.a .tag{background:var(--green-soft);color:var(--green)}
+  .lane.b .tag{background:var(--amber-soft);color:var(--amber)}
+  .lane.c .tag{background:#EFEEE9;color:#6B6A63}
+  .lane h4{margin:14px 0 4px;font-size:17px}
+  .lane .who{font-size:12px;color:var(--faint);font-family:var(--mono);margin-bottom:10px}
+  .lane ul{margin:8px 0 0;padding-left:16px;font-size:13.5px;color:#43423C;line-height:1.5}
+  .lane li{margin-bottom:6px}
+
+  /* ---------- pipeline ---------- */
+  .pipeline{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);padding:26px 24px 20px}
+  .connectors{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .con{font-family:var(--mono);font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--line);color:#4A4943;background:#FBFAF7}
+  .con.k{background:var(--dark);color:#F2F0EA;border-color:var(--dark)}
+  .steps{position:relative;padding-left:34px}
+  .steps::before{content:"";position:absolute;left:11px;top:6px;bottom:14px;width:1px;background:var(--line)}
+  .step{position:relative;padding:0 0 20px}
+  .step:last-child{padding-bottom:0}
+  .step::before{content:"";position:absolute;left:-28px;top:4px;width:9px;height:9px;border-radius:50%;background:#fff;border:1.5px solid #B7B4AB}
+  .step.det::before{border-color:var(--green);background:var(--green)}
+  .step.llm::before{border-color:var(--amber);background:#fff}
+  .step.hum::before{border-color:var(--accent);background:var(--accent)}
+  .st-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .st-top b{font-size:14.5px;font-weight:620;letter-spacing:-.01em}
+  .st-top .kind{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:5px}
+  .k-det{background:var(--green-soft);color:var(--green)}
+  .k-llm{background:var(--amber-soft);color:var(--amber)}
+  .k-hum{background:var(--accent-soft);color:var(--accent)}
+  .step p{margin:4px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
+
+  /* ---------- timeline del ticket ---------- */
+  .journey{border-left:1px solid var(--line);margin-left:8px;padding-left:26px}
+  .ev{position:relative;padding-bottom:24px}
+  .ev:last-child{padding-bottom:0}
+  .ev::before{content:"";position:absolute;left:-31px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1.5px solid #B7B4AB}
+  .ev.hi::before{background:var(--accent);border-color:var(--accent)}
+  .ev .when{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.04em}
+  .ev h4{font-size:15px;margin:2px 0 4px}
+  .ev p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}
+  .quote{margin-top:8px;padding:10px 14px;background:#fff;border:1px solid var(--line-soft);border-left:2px solid var(--ink);border-radius:0 8px 8px 0;font-size:12.5px;color:#43423C;font-family:var(--mono);line-height:1.5}
+
+  /* ---------- mockup panel ---------- */
+  .mock{background:var(--dark);border-radius:16px;padding:0;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 60px -24px rgba(20,20,15,.35)}
+  .mock-bar{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid #2A2A26;background:var(--dark-2)}
+  .mock-bar i{width:9px;height:9px;border-radius:50%;background:#3A3A34;display:block}
+  .mock-bar .file{margin-left:8px;font-family:var(--mono);font-size:11px;color:#8B897F}
+  .mock-body{display:grid;grid-template-columns:1.55fr 1fr;gap:0}
+  .mock-main{padding:22px 22px 24px;border-right:1px solid #2A2A26}
+  .mock-side{padding:22px 20px 24px;background:#171714}
+  .mrow{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+  .pill{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:5px}
+  .pill.tk{background:#25352B;color:#7FD3A5}
+  .pill.sla{background:#3A2A1A;color:#E8B272}
+  .mock h3{color:#F4F2EC;font-size:21px;letter-spacing:-.02em;line-height:1.25;margin:0 0 6px}
+  .mock .sub2{color:#8B897F;font-size:12.5px;margin-bottom:18px}
+  .evrow{display:flex;gap:12px;padding:11px 0;border-top:1px solid #262622}
+  .evrow .ic{width:18px;color:#6E6C64;font-family:var(--mono);font-size:11px;padding-top:1px}
+  .evrow .k{color:#B9B6AC;font-size:12px;min-width:92px}
+  .evrow .v{color:#F4F2EC;font-size:12.5px;line-height:1.45}
+  .evrow .v em{color:#8B897F;font-style:normal;font-family:var(--mono);font-size:11px}
+  .verdict{margin-top:16px;padding:12px 14px;border-radius:9px;background:#1E2620;border:1px solid #2C3A30}
+  .verdict .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#7FD3A5;margin-bottom:4px}
+  .verdict p{color:#D9E6DD;font-size:12.5px;margin:0;line-height:1.45}
+  .side-t{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#6E6C64;margin-bottom:10px}
+  .srow{display:flex;justify-content:space-between;font-size:12px;color:#B9B6AC;padding:7px 0;border-bottom:1px solid #242420}
+  .srow b{color:#F4F2EC;font-weight:560}
+  .srow .neg{color:#E8846F}
+  .srow .pos{color:#7FD3A5}
+  .btns{display:flex;gap:8px;margin-top:16px}
+  .btn{flex:1;text-align:center;font-size:12px;font-weight:600;padding:9px 10px;border-radius:8px;border:1px solid transparent}
+  .btn.go{background:#7FD3A5;color:#0D2417}
+  .btn.no{background:transparent;color:#B9B6AC;border-color:#33332D}
+  .btn.alt{background:#2A2A26;color:#E8E5DC}
+  .keys{margin-top:12px;font-family:var(--mono);font-size:10.5px;color:#5F5D56;text-align:center}
+
+  /* ---------- roadmap ---------- */
+  .road{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);padding:24px 22px}
+  .weekhead{display:grid;grid-template-columns:200px 1fr;gap:10px;margin-bottom:10px}
+  .weeks{display:grid;grid-template-columns:repeat(13,1fr);font-family:var(--mono);font-size:10px;color:var(--faint);text-align:center}
+  .rrow{display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line-soft)}
+  .rrow .lbl{font-size:13px;color:#3E3D37}
+  .rrow .lbl em{display:block;font-family:var(--mono);font-size:10.5px;color:var(--faint);font-style:normal;letter-spacing:.03em}
+  .track13{display:grid;grid-template-columns:repeat(13,1fr);height:26px;align-items:center;position:relative}
+  .track13 .b{height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;color:#fff;letter-spacing:.02em}
+  .b1{background:#2E6F4E}.b2{background:#3F7F5C}.b3{background:#A86400}.b4{background:#C0533C}.b5{background:#6E6C64}
+
+  /* ---------- tabla economía ---------- */
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);font-weight:500;padding:0 12px 9px;border-bottom:1px solid var(--line)}
+  td{padding:11px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .ok{color:var(--green);font-weight:600}
+  .no{color:var(--accent);font-weight:600}
+
+  .ctrl{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:16px}
+  .ctrl .n{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--accent)}
+  .ctrl h4{font-size:14px;margin:7px 0 5px;letter-spacing:-.02em}
+  .ctrl p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.45}
+
+  /* ---------- riesgos ---------- */
+  .risk{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:18px}
+  .risk .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+  .risk h4{font-size:14.5px;line-height:1.3}
+  .sev{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:5px;white-space:nowrap}
+  .sev.hi{background:var(--accent-soft);color:var(--accent)}
+  .sev.md{background:var(--amber-soft);color:var(--amber)}
+  .sev.lo{background:var(--green-soft);color:var(--green)}
+  .risk p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.45}
+
+  /* ---------- decisión final ---------- */
+  .decide{background:var(--ink);color:#F4F2EC;border-radius:18px;padding:38px 34px;margin-top:64px}
+  .decide .kicker{color:#8B897F}
+  .decide h2{font-size:clamp(24px,3.2vw,32px);margin:10px 0 8px;color:#fff}
+  .decide p{color:#B9B6AC;max-width:60ch}
+  .decide ol{margin:20px 0 0;padding-left:20px;color:#D6D3C9;font-size:14px;line-height:1.7}
+  .decide li{margin-bottom:10px}
+  .decide b{color:#fff}
+
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--faint);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media (max-width:860px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .grid2,.grid3,.lanes,.channels{grid-template-columns:1fr}
+    .mock-body{grid-template-columns:1fr}
+    .mock-main{border-right:none;border-bottom:1px solid #2A2A26}
+    .shead .hint{display:none}
+    .bar{grid-template-columns:110px 1fr 40px}
+    .rrow,.weekhead{grid-template-columns:120px 1fr}
+    .cover{padding-top:56px}
+  }
+  @media print{
+    @page{size:A4;margin:14mm}
+    body{background:#fff;font-size:10.5pt}
+    .wrap{max-width:none;padding:0}
+    section{margin-top:22mm;break-inside:auto}
+    .cover{padding-top:0;border-bottom:none}
+    .cover h1{font-size:30pt}
+    .card,.kpi,.ch,.lane,.risk,.mock,.road{break-inside:avoid}
+    .decide{break-before:page;background:#14140F !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .pagebreak{break-before:page}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= PORTADA ================= -->
+  <header class="cover">
+    <div class="kicker">Informe de implementación · Confidencial</div>
+    <h1>Atención al cliente con agentes de IA</h1>
+    <p class="sub">Cómo montar un equipo de agentes que gestione los tickets post-venta de siete canales, con un panel único y una persona aprobando el reembolso.</p>
+    <div class="cover-meta">
+      <span class="chip hot">Factible en 7 de 8 canales</span>
+      <span class="chip">12 semanas hasta MVP</span>
+      <span class="chip">28 nov 2026</span>
+      <span class="chip">Datos reales sep–nov 2026</span>
+    </div>
+  </header>
+
+  <!-- ================= 01 EL PROBLEMA ================= -->
+  <section>
+    <div class="shead">
+      <span class="num">01</span>
+      <h2>El punto de partida</h2>
+      <div class="hint">Cifras extraídas de tus exports de Amazon (16-sep → 17-nov-2026).</div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="v">2.205</div>
+        <div class="u">pedidos en 2 meses</div>
+        <div class="l">≈ 1.100/mes solo en Amazon · 62% FBM, 38% FBA</div>
+      </div>
+      <div class="kpi">
+        <div class="v">107</div>
+        <div class="u">devoluciones en 11 semanas</div>
+        <div class="l">≈ 42/mes · tasa FBA cercana al 9,5%</div>
+      </div>
+      <div class="kpi alert">
+        <div class="v">68%</div>
+        <div class="u">sin comentario del cliente</div>
+        <div class="l">Se tramitan sin saber qué pasó ni si era reclamable</div>
+      </div>
+      <div class="kpi">
+        <div class="v">8</div>
+        <div class="u">canales que atender</div>
+        <div class="l">Amazon · Vendor · Temu · Kaufland · TikTok · Allegro · Bol · Walmart</div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:16px;align-items:start">
+      <div class="card">
+        <div class="kicker" style="margin-bottom:14px">Pedidos por mes</div>
+        <div class="bars">
+          <div class="bar"><span class="t">Septiembre</span><span class="track"><i class="fill" style="width:59%"></i></span><span class="n">530</span></div>
+          <div class="bar"><span class="t">Octubre</span><span class="track"><i class="fill" style="width:100%"></i></span><span class="n">898</span></div>
+          <div class="bar"><span class="t">Noviembre</span><span class="track"><i class="fill" style="width:92%"></i></span><span class="n">826</span></div>
+        </div>
+        <p class="small" style="margin:16px 0 0">Noviembre está cortado a día 17: el ritmo real es mayor. La tendencia es al alza, y cada canal nuevo añade su propia cola de incidencias.</p>
+      </div>
+      <div class="card">
+        <div class="kicker" style="margin-bottom:14px">Por qué se devuelve</div>
+        <div class="bars">
+          <div class="bar"><span class="t">Dañado en almacén</span><span class="track"><i class="fill" style="width:100%;background:#D9432A"></i></span><span class="n">24</span></div>
+          <div class="bar"><span class="t">Defectuoso</span><span class="track"><i class="fill" style="width:46%"></i></span><span class="n">11</span></div>
+          <div class="bar"><span class="t">Calidad no aceptable</span><span class="track"><i class="fill" style="width:46%"></i></span><span class="n">11</span></div>
+          <div class="bar"><span class="t">No entregable</span><span class="track"><i class="fill" style="width:46%"></i></span><span class="n">11</span></div>
+          <div class="bar"><span class="t">No compatible</span><span class="track"><i class="fill" style="width:42%"></i></span><span class="n">10</span></div>
+          <div class="bar"><span class="t">No deseado</span><span class="track"><i class="fill" style="width:33%"></i></span><span class="n">8</span></div>
+        </div>
+        <p class="small" style="margin:16px 0 0">El 22% son “dañado en almacén”: reclamables a Amazon. Hoy se pierden porque nadie monta el expediente.</p>
+      </div>
+    </div>
+
+    <p class="lead" style="margin-top:34px;max-width:70ch">El problema no es el volumen. Es que <strong>cada canal es un portal distinto</strong>, y la persona que atiende dedica la mayor parte del tiempo a <strong>buscar información</strong> —pedido, tracking, devolución, política— antes de escribir una sola línea.</p>
+  </section>
+
+  <!-- ================= 02 REALIDAD ================= -->
+  <section>
+    <div class="shead">
+      <span class="num">02</span>
+      <h2>Qué permite cada canal</h2>
+      <div class="hint">Verificado contra documentación oficial: 695 fuentes.</div>
+    </div>
+
+    <p class="lead" style="max-width:72ch;margin-bottom:26px">Tener API de pedidos no es tener API de conversación. Solo <strong>3 canales</strong> permiten chatear de forma nativa; los demás se abren por email o solo admiten trabajo de back-office.</p>
+
+    <div class="channels">
+      <div class="ch a">
+        <div class="ch-top"><h4>Kaufland</h4><span class="pct">90–95%</span></div>
+        <p>API de tickets completa: leer, responder, adjuntos, reembolso parcial libre. Sin webhook: polling.</p>
+        <div class="meter"><i style="width:93%"></i></div>
+      </div>
+      <div class="ch a">
+        <div class="ch-top"><h4>Allegro</h4><span class="pct">80–90%</span></div>
+        <p>Message Center bidireccional, refunds idempotentes y API de disputas. Polling de 60 s.</p>
+        <div class="meter"><i style="width:85%"></i></div>
+      </div>
+      <div class="ch a">
+        <div class="ch-top"><h4>TikTok Shop</h4><span class="pct">70–85%</span></div>
+        <p>Chat 1:1 con imágenes y vídeo, webhook de mensaje nuevo, devoluciones y reembolsos por API.</p>
+        <div class="meter"><i style="width:78%"></i></div>
+      </div>
+      <div class="ch a">
+        <div class="ch-top"><h4>Amazon Seller</h4><span class="pct">60–70%</span></div>
+        <p>Sin API de lectura de mensajes; se resuelve con el email relay (IMAP). El 66% de tus ventas.</p>
+        <div class="meter"><i style="width:65%"></i></div>
+      </div>
+      <div class="ch b">
+        <div class="ch-top"><h4>Temu <span class="small">(semi-local)</span></h4><span class="pct">35–45%</span></div>
+        <p>Pedidos, envío y devoluciones por API, pero sin chat: el mensaje se pega a mano en el portal.</p>
+        <div class="meter"><i style="width:40%"></i></div>
+      </div>
+      <div class="ch b">
+        <div class="ch-top"><h4>Bol.com</h4><span class="pct">30–40%</span></div>
+        <p>Sin API de mensajería y con auto-respuesta prohibida. El agente redacta; la persona envía.</p>
+        <div class="meter"><i style="width:35%"></i></div>
+      </div>
+      <div class="ch b">
+        <div class="ch-top"><h4>Walmart US</h4><span class="pct">30–40%</span></div>
+        <p>Sin API de mensajes; SLA de 48 h y SRR &gt; 95%. Back-office y borrador únicamente.</p>
+        <div class="meter"><i style="width:35%"></i></div>
+      </div>
+      <div class="ch c">
+        <div class="ch-top"><h4>Amazon Vendor</h4><span class="pct">fuera</span></div>
+        <p>Modelo 1P: no hay cliente final al que atender. Sin API de mensajería ni de disputas.</p>
+        <div class="meter"><i style="width:5%"></i></div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><i class="dot g"></i> Conversación completa por API</span>
+      <span><i class="dot a"></i> Back-office + borrador manual</span>
+      <span><i class="dot n"></i> Fuera de alcance</span>
+    </div>
+  </section>
+
+  <!-- ================= 03 CARRILES ================= -->
+  <section class="pagebreak">
+    <div class="shead">
+      <span class="num">03</span>
+      <h2>Qué se automatiza y qué no</h2>
+      <div class="hint">El 70% del tiempo es investigar, no escribir.</div>
+    </div>
+
+    <div class="lanes">
+      <div class="lane a">
+        <span class="tag">Carril A · sin IA</span>
+        <h4>Investigación</h4>
+        <div class="who">determinista · 0 riesgo</div>
+        <ul>
+          <li>Buscar pedido, pago y devoluciones</li>
+          <li>Tracking normalizado y prueba de entrega</li>
+          <li>Motor de plazos y de política por canal</li>
+          <li>Expediente de reclamación al transportista</li>
+          <li>Petición de fotos al comprador</li>
+        </ul>
+      </div>
+      <div class="lane b">
+        <span class="tag">Carril B · con IA</span>
+        <h4>Comprensión y redacción</h4>
+        <div class="who">LLM + humano en el bucle</div>
+        <ul>
+          <li>Clasificar el ticket y detectar urgencia</li>
+          <li>Resumen de una línea para el panel</li>
+          <li>Borrador en el idioma del comprador</li>
+          <li>Verificar que no promete nada falso</li>
+          <li>Recomendar reembolso sí / no / parcial</li>
+        </ul>
+      </div>
+      <div class="lane c">
+        <span class="tag">Carril C · humano</span>
+        <h4>Lo que no se puede tocar</h4>
+        <div class="who">portal cerrado · 10% del volumen</div>
+        <ul>
+          <li>Chat de Temu y email de Bol</li>
+          <li>Inbox de Walmart y de Amazon si falla el relay</li>
+          <li>Disputas y arbitrajes del marketplace</li>
+          <li>Fraude o reembolso por encima del tope</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <p style="margin:0"><strong>La clave del ahorro:</strong> el carril A no lleva inteligencia artificial, solo código. Es lo que convierte 12 minutos de búsqueda en 5 segundos, no puede alucinar y no incumple ninguna política. Se puede poner en producción <em>sin</em> decidir nada sobre autonomía.</p>
+    </div>
+  </section>
+
+  <!-- ================= 04 ARQUITECTURA ================= -->
+  <section>
+    <div class="shead">
+      <span class="num">04</span>
+      <h2>Cómo se monta</h2>
+      <div class="hint">Una máquina de estados, no un enjambre de agentes.</div>
+    </div>
+
+    <div class="pipeline">
+      <div class="kicker" style="margin-bottom:12px">Conectores · uno por canal, aislados</div>
+      <div class="connectors">
+        <span class="con">Amazon SP-API</span>
+        <span class="con k">Outlook · Graph</span>
+        <span class="con">Kaufland</span>
+        <span class="con">TikTok Shop</span>
+        <span class="con">Allegro</span>
+        <span class="con">Temu</span>
+        <span class="con">Bol</span>
+        <span class="con">Walmart</span>
+        <span class="con">Tracking</span>
+      </div>
+
+      <div class="kicker" style="margin-bottom:16px">Máquina de casos · BullMQ + Postgres</div>
+      <div class="steps">
+        <div class="step det">
+          <div class="st-top"><b>1 · Ingesta y normalización</b><span class="kind k-det">código</span></div>
+          <p>Todo ticket entra a un modelo único, venga de API, de email o de importación. Deduplicado por identificador de mensaje.</p>
+        </div>
+        <div class="step llm">
+          <div class="st-top"><b>2 · Triage</b><span class="kind k-llm">modelo pequeño</span></div>
+          <p>Intención, idioma, urgencia y riesgo. Decide si el caso es informativo, económico o de disputa.</p>
+        </div>
+        <div class="step det">
+          <div class="st-top"><b>3 · Evidencia</b><span class="kind k-det">código</span></div>
+          <p>Pedido, importes, margen, tracking, prueba de entrega, devoluciones y reembolsos de los últimos 90 días.</p>
+        </div>
+        <div class="step det">
+          <div class="st-top"><b>4 · Política</b><span class="kind k-det">código</span></div>
+          <p>Aplica la regla nombrada del canal: importe máximo, evidencia exigida, plazo y quién paga el retorno.</p>
+        </div>
+        <div class="step llm">
+          <div class="st-top"><b>5 · Resolutor</b><span class="kind k-llm">modelo grande</span></div>
+          <p>Redacta el borrador en el idioma del comprador y propone la decisión. Solo recibe hechos, nunca el texto libre del cliente.</p>
+        </div>
+        <div class="step llm">
+          <div class="st-top"><b>6 · Verificador</b><span class="kind k-llm">modelo pequeño</span></div>
+          <p>Cada frase factual debe apoyarse en una evidencia. Prohíbe prometer plazos o condiciones no verificadas.</p>
+        </div>
+        <div class="step hum">
+          <div class="st-top"><b>7 · Aprobación humana</b><span class="kind k-hum">persona</span></div>
+          <p>Una pantalla, un clic. La pausa vive en base de datos: sobrevive a reinicios y a despliegues.</p>
+        </div>
+        <div class="step det">
+          <div class="st-top"><b>8 · Ejecución</b><span class="kind k-det">código</span></div>
+          <p>Reembolso, respuesta o expediente. Con clave de idempotencia única: el doble reembolso es imposible.</p>
+        </div>
+        <div class="step det">
+          <div class="st-top"><b>9 · Auditoría</b><span class="kind k-det">código</span></div>
+          <p>Quién decidió qué, con qué evidencia, con qué modelo y con qué versión de la regla. Todo append-only.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin-top:16px">
+      <div class="card"><div class="kicker">Por qué así</div><p class="small" style="margin:10px 0 0">El orquestador es código versionado. Un modelo decidiendo qué hace otro modelo no es auditable ni testeable.</p></div>
+      <div class="card"><div class="kicker">Qué se reutiliza</div><p class="small" style="margin:10px 0 0">El backend ya tiene BullMQ, Prisma, Postgres y la capa SP-API con rate limiting. No hace falta infraestructura nueva.</p></div>
+      <div class="card"><div class="kicker">Qué no se usa</div><p class="small" style="margin:10px 0 0">Temporal, LangGraph o CrewAI no se justifican a esta escala: añaden complejidad sin resolver nada que no resuelva ya la cola.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= 05 EMAIL BUS ================= -->
+  <section class="pagebreak">
+    <div class="shead">
+      <span class="num">05</span>
+      <h2>El email como bus universal</h2>
+      <div class="hint">Cuatro canales sin API, resueltos con un conector.</div>
+    </div>
+
+    <p class="lead" style="max-width:74ch;margin-bottom:26px">No escribes al comprador: respondes a la <strong>dirección anonimizada del marketplace</strong>. Eso te mantiene dentro de su canal oficial sin necesitar su API — y es exactamente para lo que existe el relay de Amazon.</p>
+
+    <div class="grid2" style="align-items:start">
+      <div class="card" style="padding:0;overflow:hidden">
+        <table>
+          <thead><tr><th>Canal</th><th>Email sirve para</th><th>Límite</th></tr></thead>
+          <tbody>
+            <tr><td><b>Amazon</b></td><td>Leer y responder el hilo completo</td><td class="small">Amazon puede filtrar; adjuntos restringidos</td></tr>
+            <tr><td><b>Bol</b></td><td>Leer y responder</td><td class="small">Auto-respuesta prohibida</td></tr>
+            <tr><td><b>Walmart</b></td><td>Detectar y preparar</td><td class="small">Responder no actualiza el SRR</td></tr>
+            <tr><td><b>Temu</b></td><td>Detectar avisos</td><td class="small">La respuesta va en el portal</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="kicker">El atajo que ahorra medio proyecto</div>
+        <p style="margin:12px 0 0;font-size:15px;line-height:1.5"><strong>El agente no envía: crea el borrador.</strong> La persona lo abre en su Outlook de siempre, lo corrige y pulsa Enviar.</p>
+        <p class="small" style="margin:12px 0 0">Eso te da la pantalla de aprobación gratis en los canales sin API: sin construir interfaz, sin formar a nadie y sin cambiar hábitos. Al crear el borrador se añade una cabecera propia (<span class="mono">X-Case-Id</span>) que viaja con el correo y deja la auditoría cerrada.</p>
+      </div>
+    </div>
+
+    <div class="kicker" style="margin:26px 0 12px">Los cuatro controles que lo hacen seguro</div>
+    <div class="kpis" style="grid-template-columns:repeat(4,1fr)">
+      <div class="ctrl"><div class="n">01</div><h4>Buzón dedicado</h4><p><span class="mono">soporte@</span> compartido, nunca el Outlook de una persona. Si se va, el sistema sigue.</p></div>
+      <div class="ctrl"><div class="n">02</div><h4>Permiso acotado</h4><p>La app solo puede leer y enviar desde ese buzón, no desde todo el tenant.</p></div>
+      <div class="ctrl"><div class="n">03</div><h4>Lista blanca</h4><p>Solo dominios de relay de marketplace. Nunca un email personal ni un CC.</p></div>
+      <div class="ctrl"><div class="n">04</div><h4>Sanear antes de leer</h4><p>HTML a texto plano, sin contenido oculto, adjuntos escaneados antes del modelo.</p></div>
+    </div>
+
+    <div class="pipeline" style="margin-top:16px;padding:22px">
+      <div class="kicker" style="margin-bottom:12px">Un solo conector, cuatro operaciones</div>
+      <div class="connectors" style="margin-bottom:0">
+        <span class="con">Suscripción · webhook de mensaje nuevo</span>
+        <span class="con k">Mail.Read · normaliza</span>
+        <span class="con">Mail.ReadWrite · crea borrador</span>
+        <span class="con">Mail.Send · solo si se autoriza</span>
+        <span class="con">Reglas · dedupe por Message-ID y enlace por nº de pedido</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;background:var(--accent-soft);border-color:#F0CFC7">
+      <p style="margin:0"><strong>El riesgo que hay que respetar:</strong> un email es el vector de inyección de instrucciones más fácil que vas a tener. El agente nunca debe obedecer texto que venga del cuerpo del mensaje: extrae campos, los valida y solo esos hechos llegan al redactor.</p>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <p style="margin:0"><strong>Por qué empezar por aquí.</strong> No dependes de nadie para arrancar: ni scope que aprobar, ni sandbox, ni revisión de partnership. En dos semanas tienes Amazon entrando solo al panel y el borrador listo en Outlook. Kaufland, TikTok y Allegro se añaden después como conectores nativos, sin rehacer nada, porque el modelo de caso es el mismo.</p>
+    </div>
+  </section>
+
+  <!-- ================= 06 VIAJE ================= -->
+  <section class="pagebreak">
+    <div class="shead">
+      <span class="num">06</span>
+      <h2>El viaje de un ticket real</h2>
+      <div class="hint">“No me ha llegado el pedido.”</div>
+    </div>
+
+    <div class="journey">
+      <div class="ev">
+        <div class="when">00:00</div>
+        <h4>Llega el mensaje</h4>
+        <p>El comprador escribe por Kaufland. El conector lo normaliza y extrae el número de pedido. Se crea el caso con su SLA.</p>
+      </div>
+      <div class="ev">
+        <div class="when">00:02</div>
+        <h4>Se clasifica</h4>
+        <p>Triage: intención <span class="mono">NO_ENTREGADO</span>, idioma alemán, urgencia alta (9 días desde el envío), riesgo económico medio.</p>
+      </div>
+      <div class="ev">
+        <div class="when">00:04</div>
+        <h4>Se investiga solo</h4>
+        <p>Pedido, pago y margen. Tracking: entregado hace 3 días, con prueba de entrega <em>“entregado a vecino, portal 2”</em>. Plazo de reclamación al transportista: quedan 4 días.</p>
+        <div class="quote">tracking: delivered · pod: neighbour · days_since_delivery: 3 · claim_window_left: 4d</div>
+      </div>
+      <div class="ev">
+        <div class="when">00:05</div>
+        <h4>Se aplica la política</h4>
+        <p>Kaufland exige responder en 48 h. La regla del canal permite reembolso parcial con foto. El margen del pedido es de 6,40 €, así que el tope automático queda por debajo.</p>
+      </div>
+      <div class="ev">
+        <div class="when">00:06</div>
+        <h4>Se redacta y se verifica</h4>
+        <p>Borrador en alemán pidiendo foto del lugar de entrega y ofreciendo dos opciones. El verificador comprueba que las tres afirmaciones factuales están respaldadas y que no se promete ningún plazo.</p>
+      </div>
+      <div class="ev hi">
+        <div class="when">00:07</div>
+        <h4>Decide la persona · 45 segundos</h4>
+        <p>El panel muestra el resumen, la prueba de entrega, la regla aplicada y el impacto en margen. Un clic: se envía la respuesta y se abre el expediente al transportista.</p>
+      </div>
+      <div class="ev">
+        <div class="when">00:08</div>
+        <h4>Se ejecuta y se audita</h4>
+        <p>Mensaje enviado por la API de Kaufland. Expediente generado con la prueba de entrega. Todo queda registrado y el caso cierra con su SLA cumplido.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:22px">
+      <p style="margin:0"><strong>De 12 minutos a 45 segundos de revisión.</strong> No porque el agente escriba más rápido, sino porque cuando la persona abre el caso <em>ya está todo investigado</em>.</p>
+    </div>
+  </section>
+
+  <!-- ================= 07 PANEL ================= -->
+  <section>
+    <div class="shead">
+      <span class="num">07</span>
+      <h2>El panel</h2>
+      <div class="hint">Una pantalla, una decisión, sin scroll.</div>
+    </div>
+
+    <div class="mock">
+      <div class="mock-bar"><i></i><i></i><i></i><span class="file">casos / KL-8842 · “No me ha llegado”</span></div>
+      <div class="mock-body">
+        <div class="mock-main">
+          <div class="mrow"><span class="pill tk">Kaufland · DE</span><span class="pill sla">SLA 41 h</span><span class="pill sla">9 días desde envío</span></div>
+          <h3>Dice que no le ha llegado. El tracking dice que sí, entregado a un vecino.</h3>
+          <div class="sub2">Pedido 302-8842110-2291 · 34,90 € · margen 6,40 € · sin reembolsos previos</div>
+
+          <div class="evrow"><span class="ic">01</span><span class="k">Tracking</span><span class="v">Entregado 25-nov 11:42 · <em>GLS · prueba de entrega disponible</em></span></div>
+          <div class="evrow"><span class="ic">02</span><span class="k">Prueba</span><span class="v">Firma + foto: “entregado a vecino, portal 2” <em>· verificado</em></span></div>
+          <div class="evrow"><span class="ic">03</span><span class="k">Plazos</span><span class="v">Reclamación al transportista: <b style="color:#E8B272">quedan 4 días</b></span></div>
+          <div class="evrow"><span class="ic">04</span><span class="k">Historial</span><span class="v">2 pedidos en 12 meses · 0 incidencias anteriores</span></div>
+          <div class="evrow"><span class="ic">05</span><span class="k">Evidencia</span><span class="v">Falta foto del cliente · solicitud enviada hace 0 min</span></div>
+
+          <div class="verdict">
+            <div class="k">Política aplicada · KL-R14</div>
+            <p>Reembolso parcial permitido hasta 12,00 € con foto. Sin foto, corresponde ofrecer reclamación al transportista. El margen del pedido (6,40 €) queda por debajo del tope.</p>
+          </div>
+        </div>
+
+        <div class="mock-side">
+          <div class="side-t">Decisión</div>
+          <div class="srow"><span>Reembolso</span><b class="neg">0,00 €</b></div>
+          <div class="srow"><span>Impacto margen</span><b>0,00 €</b></div>
+          <div class="srow"><span>Recuperable</span><b class="pos">~34,90 €</b></div>
+          <div class="srow"><span>Confianza</span><b>94%</b></div>
+          <div class="srow" style="border-bottom:none"><span>Claims verificados</span><b class="pos">3 / 3</b></div>
+          <div class="btns">
+            <button class="btn go">Enviar y reclamar</button>
+            <button class="btn no">Rechazar</button>
+          </div>
+          <div class="btns" style="margin-top:8px">
+            <button class="btn alt">Pedir foto primero</button>
+          </div>
+          <div class="keys">⏎ aprobar · ⌫ rechazar · E editar</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin-top:16px">
+      <div class="card"><div class="kicker">Fuente y hora</div><p class="small" style="margin:10px 0 0">Cada dato dice de dónde viene y cuándo se consultó. El agente nunca “cree”: lee.</p></div>
+      <div class="card"><div class="kicker">La regla, con nombre</div><p class="small" style="margin:10px 0 0">No “la IA decidió”. Se muestra la regla exacta y su versión, para que la persona pueda discutirla.</p></div>
+      <div class="card"><div class="kicker">Cada rechazo, un dato</div><p class="small" style="margin:10px 0 0">Los motivos están predefinidos: sirven para entrenar y para detectar qué producto devuelve demasiado.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= 08 ROADMAP ================= -->
+  <section class="pagebreak">
+    <div class="shead">
+      <span class="num">08</span>
+      <h2>Cómo se implanta</h2>
+      <div class="hint">12 semanas hasta un MVP que ya ahorra trabajo.</div>
+    </div>
+
+    <div class="road">
+      <div class="weekhead">
+        <div></div>
+        <div class="weeks">
+          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+          <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
+        </div>
+      </div>
+
+      <div class="rrow">
+        <div class="lbl">Buzón + panel<em>Amazon, Bol, Walmart</em></div>
+        <div class="track13" style="grid-template-columns:repeat(13,1fr)">
+          <div class="b b1" style="grid-column:1/4">3 semanas</div>
+        </div>
+      </div>
+      <div class="rrow">
+        <div class="lbl">Evidencias, plazos y tracking<em>expedientes de reclamación</em></div>
+        <div class="track13" style="grid-template-columns:repeat(13,1fr)">
+          <div class="b b2" style="grid-column:4/8">4 semanas</div>
+        </div>
+      </div>
+      <div class="rrow">
+        <div class="lbl">IA en la sombra<em>borradores en Outlook</em></div>
+        <div class="track13" style="grid-template-columns:repeat(13,1fr)">
+          <div class="b b3" style="grid-column:8/11">3 semanas</div>
+        </div>
+      </div>
+      <div class="rrow">
+        <div class="lbl">Autonomía controlada<em>solo informativos</em></div>
+        <div class="track13" style="grid-template-columns:repeat(13,1fr)">
+          <div class="b b4" style="grid-column:11/13">2 sem</div>
+        </div>
+      </div>
+      <div class="rrow">
+        <div class="lbl">Kaufland · TikTok · Allegro<em>conectores nativos</em></div>
+        <div class="track13" style="grid-template-columns:repeat(13,1fr)">
+          <div class="b" style="grid-column:13/14;background:transparent;border:1px dashed #C9C5BB"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:16px">
+      <div class="card">
+        <div class="kicker">Al final de la semana 3</div>
+        <p class="small" style="margin:10px 0 0">Amazon, Bol y Walmart entran solos a un panel único. Sin depender de ninguna aprobación de marketplace, sin IA y sin riesgo. Es el mayor ahorro de tiempo del proyecto, y llega primero.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">Al final de la semana 7</div>
+        <p class="small" style="margin:10px 0 0">Se piden evidencias automáticamente, se vigilan los plazos y se generan los expedientes de reclamación. Aquí es donde se recupera dinero que hoy se pierde.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <p style="margin:0"><strong>El intercambio que estás aceptando:</strong> empezar por email no es empezar por lo más automatizable, es empezar por lo que ya tienes permiso para hacer. Kaufland y TikTok —los dos canales que más se automatizan— llegan al final. Si su volumen crece antes, se pueden adelantar en paralelo sin tocar el resto.</p>
+    </div>
+  </section>
+
+  <!-- ================= 09 ECONOMÍA ================= -->
+  <section>
+    <div class="shead">
+      <span class="num">09</span>
+      <h2>Qué cuesta y qué ahorra</h2>
+      <div class="hint">El coste del modelo es el 1% del coste humano.</div>
+    </div>
+
+    <div class="card" style="padding:0;overflow:hidden">
+      <table>
+        <thead>
+          <tr><th>Concepto</th><th>Coste</th><th>Comentario</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Modelos de IA</td><td class="num">≈ 40 $/mes</td><td>A 1.000 tickets/mes con enrutado por dificultad</td></tr>
+          <tr><td>Tracking y evidencias</td><td class="num">56–272 $/mes</td><td>Agregador primario + respaldo + prueba de entrega</td></tr>
+          <tr><td>Infraestructura</td><td class="num">50–150 €/mes</td><td>Se reutiliza el stack actual (Postgres, Redis, Vercel, Supabase)</td></tr>
+          <tr><td>Construcción</td><td class="num">40–60 k€</td><td>Un desarrollador sénior durante 12 semanas</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid3" style="margin-top:16px">
+      <div class="card">
+        <div class="kicker">300 tickets/mes</div>
+        <p style="margin:12px 0 0;font-size:22px;font-weight:620;letter-spacing:-.03em">6–12 k€/año</p>
+        <p class="small" style="margin:6px 0 0">Ahorro por tiempo. <span class="no">No se paga solo por salario.</span> Se justifica por SLA y por reclamaciones.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">1.000 tickets/mes</div>
+        <p style="margin:12px 0 0;font-size:22px;font-weight:620;letter-spacing:-.03em">20–30 k€/año</p>
+        <p class="small" style="margin:6px 0 0"><span class="ok">Se paga</span> en 18–30 meses, y antes si se cuenta el riesgo de SLA.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">3.000 tickets/mes</div>
+        <p style="margin:12px 0 0;font-size:22px;font-weight:620;letter-spacing:-.03em">60–90 k€/año</p>
+        <p class="small" style="margin:6px 0 0"><span class="ok">Retorno claro</span> en 9–12 meses. Es el escenario al abrir EE. UU.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <p style="margin:0"><strong>Pero el retorno real no es el salario, es el SLA.</strong> Allegro mueve ±285 puntos de 400 por responder en 24 h; Bol da strikes por debajo del 90%; Walmart exige 95%; Amazon vigila el ODR. Un solo strike o perder la Buy Box cuesta más que todo el proyecto.</p>
+    </div>
+  </section>
+
+  <!-- ================= 10 RIESGOS ================= -->
+  <section>
+    <div class="shead">
+      <span class="num">10</span>
+      <h2>Lo que puede salir mal</h2>
+      <div class="hint">Y cómo se evita desde el diseño.</div>
+    </div>
+
+    <div class="grid2">
+      <div class="risk">
+        <div class="top"><h4>El relay de Amazon se rompe</h4><span class="sev hi">Alto</span></div>
+        <p>Es la vía no oficial para el 66% del negocio. Mitigación: alerta si el volumen cae más del 50% en 7 días y cola de respaldo “Seller Central”.</p>
+      </div>
+      <div class="risk">
+        <div class="top"><h4>Un mensaje viola la política del canal</h4><span class="sev hi">Crítico</span></div>
+        <p>Contactar fuera del canal oficial o enviar enlaces no solicitados puede suspender la cuenta. Mitigación: un validador por canal, en código.</p>
+      </div>
+      <div class="risk">
+        <div class="top"><h4>Inyección de instrucciones por el texto del cliente</h4><span class="sev hi">Alto</span></div>
+        <p>El comprador escribe texto que el agente lee. Mitigación: el redactor solo recibe hechos tipados, nunca el texto libre; permisos en servidor.</p>
+      </div>
+      <div class="risk">
+        <div class="top"><h4>Doble reembolso por un reintento</h4><span class="sev md">Medio</span></div>
+        <p>Mitigación: clave de idempotencia única y relectura del pedido justo antes de ejecutar.</p>
+      </div>
+      <div class="risk">
+        <div class="top"><h4>El agente promete algo que no puede cumplir</h4><span class="sev hi">Alto</span></div>
+        <p>Mitigación: cada frase factual debe apoyarse en una evidencia; lista negra de promesas; prohibido inferir plazos.</p>
+      </div>
+      <div class="risk">
+        <div class="top"><h4>Expectativa inflada de automatización</h4><span class="sev md">Medio</span></div>
+        <p>Mitigación: planificar 30–50% de deflexión al año y 0% el primer mes. Medir recontacto a 7 días, no el panel.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DECISIÓN ================= -->
+  <div class="decide">
+    <div class="kicker">Para arrancar</div>
+    <h2>Tres decisiones y un responsable</h2>
+    <p>El diseño está cerrado. Lo que falta no es tecnología, son tres acuerdos de negocio.</p>
+    <ol>
+      <li><b>Quién aprueba.</b> Una persona con criterio escrito. Sin eso, el paso humano se convierte en el cuello de botella.</li>
+      <li><b>Tope de reembolso autónomo.</b> Recomendación: 0 € durante tres meses, después 10–15 € solo con foto y sin reembolsos previos.</li>
+      <li><b>Aceptar que tres canales siguen siendo manuales.</b> En Temu, Bol y Walmart el agente investiga y redacta, pero la persona pega el mensaje.</li>
+    </ol>
+    <p style="margin-top:24px;color:#8B897F;font-size:13px">Siguiente paso: especificación técnica de la fase 1 y arranque del modelo de datos.</p>
+  </div>
+
+  <footer>
+    <span>Estudio de viabilidad · Atención al cliente multi-marketplace</span>
+    <span>28 · 11 · 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>

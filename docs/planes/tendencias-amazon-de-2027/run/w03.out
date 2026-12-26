@@ -1,0 +1,2 @@
+dispatchId=ctx_721d183343d4 taskId=task_666c54a11dc1 runId=run_24f0c9af9d31 state=ready agent=claude mode=structured terminal=structworker_78026b47-a518-4a58-9f7f-959c2941c835 workspace=f07f53dd-72b6-49db-92fa-4291a2da6275::/Users/christianvidalwolf/orca/amazonapiseller
+Next: Orca wakes you when workers report; end your turn when you're done.

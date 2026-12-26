@@ -1,0 +1,5782 @@
+{
+ "count": 275,
+ "items": [
+  {
+   "sku": "10078SGFBA",
+   "asin": "B06XWPFYQR",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 24.97,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 14.84,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 98.95,
+   "title": "SIGNES GRIMALT Sigris - Figura Resina Torero 18 cm",
+   "margin": 59.14,
+   "currency": "EUR",
+   "marginPct": 59.8,
+   "landedCost": 24.97
+  },
+  {
+   "sku": "1007VCFBA",
+   "asin": "B010TMBDSG",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.49,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.85,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.9,
+   "title": "Mineral Import: Aragonito en Bruto Calidad Extra, Belleza energética, Meditación, Amuletos Espirituales - Colgante de Ocasión Boda - Rústico, Espiritual, Boho - Marrón",
+   "margin": 4.26,
+   "currency": "EUR",
+   "marginPct": 43,
+   "landedCost": 1.79
+  },
+  {
+   "sku": "1011VCFBA",
+   "asin": "B076N7V61Y",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.49,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 2.82,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 7.9,
+   "title": "Mineral Import - Pendulo Bronce Conico 1 Dorado - 1011VC",
+   "margin": 3.29,
+   "currency": "EUR",
+   "marginPct": 41.6,
+   "landedCost": 1.79
+  },
+  {
+   "sku": "10153SGFBA",
+   "asin": "B06XW9S2Q8",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 7.29,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 7.92,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 25.95,
+   "title": "Signes Grimalt Sigris - Pisapapeles Cristal Medusa Azul 10 cm",
+   "margin": 10.44,
+   "currency": "EUR",
+   "marginPct": 40.2,
+   "landedCost": 7.59
+  },
+  {
+   "sku": "1016VCFBA",
+   "asin": "B00K59VXNY",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.86,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 2.75,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 7,
+   "title": "Péndulo Metálico Vara Dorado",
+   "margin": 2.09,
+   "currency": "EUR",
+   "marginPct": 29.9,
+   "landedCost": 2.16
+  },
+  {
+   "sku": "10186VCFBA",
+   "asin": "B0BRYHKB36",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 4.19,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.99,
+   "title": "ROCKING GIFTS Colgante Punta de Cuarzo Verde en Baño de Plata",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "10632SGFBA",
+   "asin": "B075X2FXKD",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 7.96,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 7.72,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 27,
+   "title": "Iman Nevera X12 Fisch 13 cm, aus Ceramica hergestellt, ursprüngliche magnetische Kühlschrankmagnete, Kochen, mehrfarbige Dekoration",
+   "margin": 11.02,
+   "currency": "EUR",
+   "marginPct": 40.8,
+   "landedCost": 8.26
+  },
+  {
+   "sku": "10638VCFBA",
+   "asin": "B0BRYLBZ7M",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.07,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.39,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 10.99,
+   "title": "ROCKING GIFTS Pendolo Karnak piccolo in rame",
+   "margin": 4.23,
+   "currency": "EUR",
+   "marginPct": 38.5,
+   "landedCost": 2.37
+  },
+  {
+   "sku": "11135SGFBA",
+   "asin": "B06XWQRYDY",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 4.74,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.52,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 15.35,
+   "title": "SIGNES GRIMALT Figura Hormiga, Metal, 13 cm, Adorno Pared para Colgar, Decoración del Hogar y Jardín",
+   "margin": 5.79,
+   "currency": "EUR",
+   "marginPct": 37.7,
+   "landedCost": 5.04
+  },
+  {
+   "sku": "1154VCFBA",
+   "asin": "B076N25DKK",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 0.59,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.17,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.9,
+   "title": "ROCKING GIFTS Pulsera de Piedra Natural, Chips de Amatista, Pulsera de Protección, Elástica, Minerales y Cristales, Belleza energética, Meditacion, Amuletos Espirituales",
+   "margin": 4.84,
+   "currency": "EUR",
+   "marginPct": 48.9,
+   "landedCost": 0.89
+  },
+  {
+   "sku": "11558VCFBA",
+   "asin": "B0CL3BGX2C",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.49,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 2.99,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.95,
+   "title": "ROCKING GIFTS Péndulo de Cuarzo Verde Facetado | Piedra Natural | Chakra | Meditación | Reiki",
+   "margin": 5.17,
+   "currency": "EUR",
+   "marginPct": 52,
+   "landedCost": 1.79
+  },
+  {
+   "sku": "1160VCFBA",
+   "asin": "B076NC3T4W",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 0.59,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.49,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 6.5,
+   "title": "Rotes Jasper Chip-Armband, Mineralien und Kristalle, Energieschönheit, Meditation, spirituelle Amulette",
+   "margin": 2.12,
+   "currency": "EUR",
+   "marginPct": 32.6,
+   "landedCost": 0.89
+  },
+  {
+   "sku": "1162VCFBA",
+   "asin": "B076N89STY",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 0.59,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.67,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 7.39,
+   "title": "Pulsera Chip de Ojo de Tigre. Minerales y Cristales, Belleza energética, Meditacion, Amuletos Espirituales",
+   "margin": 2.83,
+   "currency": "EUR",
+   "marginPct": 38.3,
+   "landedCost": 0.89
+  },
+  {
+   "sku": "11943VCFBA",
+   "asin": "B0CL3BQNYK",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.49,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.39,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 10.99,
+   "title": "ROCKING GIFTS Colgante de Selenita Luna Natural - Piedra de Protección y Purificación - Tamaño Grande",
+   "margin": 4.81,
+   "currency": "EUR",
+   "marginPct": 43.8,
+   "landedCost": 1.79
+  },
+  {
+   "sku": "11945VCFBA",
+   "asin": "B0CL3BXDVZ",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.57,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.18,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.95,
+   "title": "ROCKING GIFTS Colgante de Selenita Hoja Natural - Piedras Naturales - Chakras - Meditación - Regalo",
+   "margin": 3.9,
+   "currency": "EUR",
+   "marginPct": 39.2,
+   "landedCost": 1.87
+  },
+  {
+   "sku": "12236VCFBA",
+   "asin": "B0CL3BYD4B",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.3,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 2.71,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.15,
+   "title": "ROCKING GIFTS Amethyst-Schlüsselanhänger - Natürlicher violetter Stein - Originelles und bedeutungsvolles Geschenk",
+   "margin": 4.84,
+   "currency": "EUR",
+   "marginPct": 52.9,
+   "landedCost": 1.6
+  },
+  {
+   "sku": "1256VCFBA",
+   "asin": "B00KAJ201S",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.67,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 2.99,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.99,
+   "title": "Colgante Forma Geometrica Hexagonal Cuarzo Blanco Minerales y Cristales para Curación, Belleza Energética, Meditacion, Medicina Alternativa, Amuletos Espirituales",
+   "margin": 5.03,
+   "currency": "EUR",
+   "marginPct": 50.4,
+   "landedCost": 1.97
+  },
+  {
+   "sku": "12605VCFBA",
+   "asin": "B0CL3BJQRG",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 1.77,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 2.91,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 8.99,
+   "title": "ROCKING GIFTS Colgante Drusa de Cuarzo Ahumado: Piedra Natural para Chakras, Meditación y Protección",
+   "margin": 4.01,
+   "currency": "EUR",
+   "marginPct": 44.6,
+   "landedCost": 2.07
+  },
+  {
+   "sku": "1266VCFBA",
+   "asin": "B00KAJ23W4",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.49,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 2.99,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.99,
+   "title": "ROCKING GIFTS Colgante Corazon Cuarzo Blanco Minerales y Cristales para Curación, Belleza Energética, Meditacion, Medicina Alternativa, Amuletos Espirituales",
+   "margin": 5.21,
+   "currency": "EUR",
+   "marginPct": 52.2,
+   "landedCost": 1.79
+  },
+  {
+   "sku": "1268VCFBA",
+   "asin": "B00KAJ22FW",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.86,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.55,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 6.8,
+   "title": "Colgante Corazon Cuarzo Rosa Minerales y Cristales Para Curación, Belleza Energética, Meditacion, Medicina Alternativa, Amuletos Espirituales",
+   "margin": 1.09,
+   "currency": "EUR",
+   "marginPct": 16,
+   "landedCost": 2.16
+  },
+  {
+   "sku": "12728VCFBA",
+   "asin": "B0CLBFT3QL",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 1.86,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 4.04,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 14,
+   "title": "ROCKING GIFTS Colgante de ámbar Redondo Natural (1-3g) para Mujer y Hombre, Collar de Piedra Preciosa, joyería de protección",
+   "margin": 8.1,
+   "currency": "EUR",
+   "marginPct": 57.9,
+   "landedCost": 1.86
+  },
+  {
+   "sku": "1275VCFBA",
+   "asin": "B00KAJ1KCI",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.67,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 2.87,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.99,
+   "title": "Vives Cortada Collier Ange en Quartz Rose",
+   "margin": 5.15,
+   "currency": "EUR",
+   "marginPct": 51.6,
+   "landedCost": 1.97
+  },
+  {
+   "sku": "1277VCIFBA",
+   "asin": "B0GM1DMQDZ",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 1.67,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 2.93,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.24,
+   "title": "ROCKING GIFTS Colgante Ángel De Amatista Piedra Natural 3cm para Meditación Reiki Y Calma Emocional",
+   "margin": 4.64,
+   "currency": "EUR",
+   "marginPct": 50.2,
+   "landedCost": 1.67
+  },
+  {
+   "sku": "12890VCFBA",
+   "asin": "B0CL3B5TBY",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.35,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.35,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 14.5,
+   "title": "ROCKING GIFTS Péndulo ISIS 4 Baterías con Flor de la Vida de Bronce (PEND101)",
+   "margin": 7.5,
+   "currency": "EUR",
+   "marginPct": 51.7,
+   "landedCost": 3.65
+  },
+  {
+   "sku": "1293VCFBA",
+   "asin": "B00K59X3XW",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.86,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.38,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 10.95,
+   "title": "Colgante Merkaba en Cuarzo Rosa",
+   "margin": 4.41,
+   "currency": "EUR",
+   "marginPct": 40.3,
+   "landedCost": 2.16
+  },
+  {
+   "sku": "1294VCFBA",
+   "asin": "B00KAIWLMM",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.86,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.59,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 11.99,
+   "title": "Vives Cortada Colgante Merkaba en Cuarzo Verde, Adulto, Unisex, Collar, Verde, Cuarzo, 15 mm, 8 g, Aventurina, Pulido, Bohemio, Cumpleaños, Sin Sello, 1 Unidad",
+   "margin": 5.24,
+   "currency": "EUR",
+   "marginPct": 43.7,
+   "landedCost": 2.16
+  },
+  {
+   "sku": "1295VCFBA",
+   "asin": "B00K59X2CY",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.86,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.57,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 11.9,
+   "title": "Mineral Import Colgante Merkaba en Cuarzo Ahumado",
+   "margin": 5.17,
+   "currency": "EUR",
+   "marginPct": 43.4,
+   "landedCost": 2.16
+  },
+  {
+   "sku": "1297VCFBA",
+   "asin": "B00KAIWNRK",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.86,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.15,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 11.95,
+   "title": "Merkaba Collar en Cuarzo Blanco",
+   "margin": 6.64,
+   "currency": "EUR",
+   "marginPct": 55.6,
+   "landedCost": 2.16
+  },
+  {
+   "sku": "13009VCFBA",
+   "asin": "B0CLBF3J44",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.61,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.63,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 12.38,
+   "title": "ROCKING GIFTS Colgante de Cuarzo Rosa con Ojo de Horus en Baño de Plata - Joyería Esotérica",
+   "margin": 5.84,
+   "currency": "EUR",
+   "marginPct": 47.2,
+   "landedCost": 2.91
+  },
+  {
+   "sku": "13036VCTFBA",
+   "asin": "B0CV4F54L7",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 2.61,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 4.93,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 13.7,
+   "title": "ROCKING GIFTS Colgante de Cuarzo Cho-KU-Rei: Símbolo de Poder y Sanación",
+   "margin": 6.16,
+   "currency": "EUR",
+   "marginPct": 45,
+   "landedCost": 2.61
+  },
+  {
+   "sku": "13064SGFBA",
+   "asin": "B075RKW8MX",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.4,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.76,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 14.5,
+   "title": "Art Deco Home Adorno Pared Metalico Golondrina 25 cm, Decoracion forja Colgante",
+   "margin": 7.04,
+   "currency": "EUR",
+   "marginPct": 48.6,
+   "landedCost": 3.7
+  },
+  {
+   "sku": "13065SGFBA",
+   "asin": "B075RSNDSB",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.7,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.39,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 13.95,
+   "title": "ROCKING GIFTS Adorno Pared Metalico Golondrina Color Negro, 21 cm, con Gancho para Colgar, Decoracion forja Colgante, Golondrinas, Adorno Metal Pared",
+   "margin": 7.56,
+   "currency": "EUR",
+   "marginPct": 54.2,
+   "landedCost": 3
+  },
+  {
+   "sku": "13159SGFBA",
+   "asin": "B07F3GPRGD",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.34,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.86,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.95,
+   "title": "ROCKING GIFTS Figura Metal Hormiga, 7 cm, Adorno Pared para Colgar, Decoración del Hogar y Jardín, Forja",
+   "margin": 4.45,
+   "currency": "EUR",
+   "marginPct": 44.7,
+   "landedCost": 1.64
+  },
+  {
+   "sku": "1326VCFBA",
+   "asin": "B010TN825W",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.12,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.76,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 8.76,
+   "title": "ROCKING GIFTS Jabon de Selenita Minerales y Cristales, Belleza energética, Meditacion, Amuletos Espirituales",
+   "margin": 3.58,
+   "currency": "EUR",
+   "marginPct": 40.9,
+   "landedCost": 1.42
+  },
+  {
+   "sku": "13352VCFBA",
+   "asin": "B0CV4D9BJ4",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 0.89,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.52,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 10.95,
+   "title": "ROCKING GIFTS Péndulo Facetado de Aragonito Azul, Herramienta para Meditación, Equilibrio y Energía Espiritual, Piedra Natural, Ideal para Terapia de Chakras y Sanación Holística",
+   "margin": 6.24,
+   "currency": "EUR",
+   "marginPct": 57,
+   "landedCost": 1.19
+  },
+  {
+   "sku": "13439VCFBA",
+   "asin": "B0CV4CSPLT",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 0.79,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.19,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.99,
+   "title": "ROCKING GIFTS Pulsera Chip de Cuarzo Ahumado – Piedra Natural Energética, Protección y Equilibrio, Sanación y Bloqueo de Energías Negativas, Confort y Estilo Bohemio, Durabilidad",
+   "margin": 4.71,
+   "currency": "EUR",
+   "marginPct": 47.1,
+   "landedCost": 1.09
+  },
+  {
+   "sku": "13765VCIFBA",
+   "asin": "B0DG16GXT7",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 3.86,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.95,
+   "title": "Bombita Herbal x4 Fortuna Sagrada Madre - Incienso Natural Hecho a Mano, Ideal para Defumar y Sahumar, Limpieza Energética, Aromas de Canela, Anís y Cedro, Duración 10 Minutos",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "14807VCFBA",
+   "asin": "B0GM1JW8SG",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 0.74,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 4.19,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.99,
+   "title": "ROCKING GIFTS Pulsera Chip Pequeña Labradorita Piedra Natural 5cm Elástica Meditación Energía Chakra Curación Equilibrio Espiritual",
+   "margin": 5.06,
+   "currency": "EUR",
+   "marginPct": 50.7,
+   "landedCost": 0.74
+  },
+  {
+   "sku": "1534VCFBA",
+   "asin": "B00KAIZ2G4",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.49,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.07,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.95,
+   "title": "Pendulo Gota en Piedra Luna Minerales y Cristales para Curación, Belleza Energética, Meditacion, Medicina Alternativa, Amuletos Espirituales",
+   "margin": 5.09,
+   "currency": "EUR",
+   "marginPct": 51.2,
+   "landedCost": 1.79
+  },
+  {
+   "sku": "1539VCFBA",
+   "asin": "B00K59VFIW",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.49,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 2.99,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.95,
+   "title": "Mineral Import Péndulo en Obsidiana Negra",
+   "margin": 5.17,
+   "currency": "EUR",
+   "marginPct": 52,
+   "landedCost": 1.79
+  },
+  {
+   "sku": "1541VCFBA",
+   "asin": "B00K59VLTA",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.49,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 2.94,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.4,
+   "title": "PÈndulo Gota en Cuarzo Blanco",
+   "margin": 4.67,
+   "currency": "EUR",
+   "marginPct": 49.7,
+   "landedCost": 1.79
+  },
+  {
+   "sku": "1542VCFBA",
+   "asin": "B076N64DFQ",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.37,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 2.99,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.95,
+   "title": "Pendulo Metalico Conico 1 Color Cobre Minerales y Cristales, Belleza energética, Meditacion, Amuletos Espirituales",
+   "margin": 5.29,
+   "currency": "EUR",
+   "marginPct": 53.2,
+   "landedCost": 1.67
+  },
+  {
+   "sku": "15833SGFBA",
+   "asin": "B07NCWFLJM",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 5.59,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 7.22,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 21.9,
+   "title": "Campana de Barco para Colgar en Pared de Laton Titanic 10 cm con Cuerda Sonajero, Timbre Recepción, Decoración Nautica Retro Vintage",
+   "margin": 8.79,
+   "currency": "EUR",
+   "marginPct": 40.1,
+   "landedCost": 5.89
+  },
+  {
+   "sku": "15838VCIFBA",
+   "asin": "B0GM16ZXRZ",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 2.23,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 3.34,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 14.35,
+   "title": "ROCKING GIFTS Péndulo Cónico De Cobre con Chakras 25cm para Radiestesia Sanación Reiki Y Meditación Espiritual",
+   "margin": 8.78,
+   "currency": "EUR",
+   "marginPct": 61.2,
+   "landedCost": 2.23
+  },
+  {
+   "sku": "15846VCIFBA",
+   "asin": "B0GLZT3DN8",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 2.23,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 4.74,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 12.75,
+   "title": "ROCKING GIFTS Péndulo Espiral Color Bronce 26cm para Radiestesia Limpieza Energía Sanación Chakras",
+   "margin": 5.78,
+   "currency": "EUR",
+   "marginPct": 45.3,
+   "landedCost": 2.23
+  },
+  {
+   "sku": "1666VCFBA",
+   "asin": "B00KAIYQCK",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.93,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.59,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 12,
+   "title": "Pendulo Metalico Espiral Dorado Grande Minerales y Cristales para Curación, Belleza Energética, Meditacion, Medicina Alternativa, Amuletos Espirituales",
+   "margin": 5.18,
+   "currency": "EUR",
+   "marginPct": 43.2,
+   "landedCost": 2.23
+  },
+  {
+   "sku": "16725SGRFBA",
+   "asin": "B08NTQ1YRK",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 6.48,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 7.06,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 19.96,
+   "title": "Vidal Regalos Plato Hondo Limones Madera de Mango Bandeja 15 cm",
+   "margin": 6.12,
+   "currency": "EUR",
+   "marginPct": 30.7,
+   "landedCost": 6.78
+  },
+  {
+   "sku": "1676SGFBA",
+   "asin": "B01BD50140",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.38,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.77,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 18.5,
+   "title": "Set de 6 Llaves Antiguas Decorativas en Metal con Acabado Vintage de 20 cm de Largo, Decorar tu casa, Oficina o Negocio",
+   "margin": 10.05,
+   "currency": "EUR",
+   "marginPct": 54.3,
+   "landedCost": 3.68
+  },
+  {
+   "sku": "16828SGRFBA",
+   "asin": "B08NTPPYP3",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 10.26,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 25,
+   "title": "Vidal Regalos Tabla Ovalada Cortar Madera de Mango Limones 49 cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "1696VCIFBA",
+   "asin": "B0GM8H4VZM",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 3.64,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.99,
+   "title": "ROCKING GIFTS Pulsera Cornalina Piedra Natural 4mm Goma Elástica 5cm Energía Positiva Meditación Sanación Brasil",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "1700VCFBA",
+   "asin": "B010TMRUDI",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.04,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.19,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.99,
+   "title": "Braccialetto elastico di sfere di CRISTALLO DI ROCCA (diam. 4 mm)",
+   "margin": 3.46,
+   "currency": "EUR",
+   "marginPct": 34.6,
+   "landedCost": 2.34
+  },
+  {
+   "sku": "1701VCFBA",
+   "asin": "B010TMSKZK",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.49,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.78,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 7.96,
+   "title": "Pulsera Elastica Bolas de Ojo de Tigre de 4 mm Minerales y Cristales, Belleza energética, Meditacion, Amuletos Espirituales",
+   "margin": 2.39,
+   "currency": "EUR",
+   "marginPct": 30,
+   "landedCost": 1.79
+  },
+  {
+   "sku": "1703VCOFBA",
+   "asin": "B010TMSNXY",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.89,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.1,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.56,
+   "title": "Mineral Import - Pulsera Elastica Bolas de Turmalina Negra de 4 mm - 1703VC",
+   "margin": 2.27,
+   "currency": "EUR",
+   "marginPct": 23.7,
+   "landedCost": 3.19
+  },
+  {
+   "sku": "1706VCFBAsl",
+   "asin": "B010TMR876",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 0.59,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.69,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 7.49,
+   "title": "ROCKING GIFTS Pulsera de Chip de Cuarzo Verde, Pulseras Piedra Natural para Mujer, Minerales y Cristales, Belleza energÈtica, Meditacion, Amuletos Espirituales",
+   "margin": 2.91,
+   "currency": "EUR",
+   "marginPct": 38.9,
+   "landedCost": 0.89
+  },
+  {
+   "sku": "1707VCFBA",
+   "asin": "B00KAJ0K7O",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 4.09,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 5.77,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 17.6,
+   "title": "Bracciale di turmalina nera, palline 8mm",
+   "margin": 7.44,
+   "currency": "EUR",
+   "marginPct": 42.3,
+   "landedCost": 4.39
+  },
+  {
+   "sku": "17549SGFBA",
+   "asin": "B07NCW4D81",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 0.83,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.42,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 16.95,
+   "title": "Vidal Regalos Iman de Nevera x4 Peces 13 cm",
+   "margin": 11.4,
+   "currency": "EUR",
+   "marginPct": 67.3,
+   "landedCost": 1.13
+  },
+  {
+   "sku": "1880VCFBA",
+   "asin": "B00K59WJ5A",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.86,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 1.8,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 11.95,
+   "title": "ROCKING GIFTS Pirámide Shungit Sin Pulir Pequeña: Equilibrio Energético, Protección y Sanación en Tus Manos",
+   "margin": 7.99,
+   "currency": "EUR",
+   "marginPct": 66.9,
+   "landedCost": 2.16
+  },
+  {
+   "sku": "1882VCFBA",
+   "asin": "B010TNDPB8",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.72,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 5.82,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 19.1,
+   "title": "ROCKING GIFTS Shungit en Bruto Pequeños (Pack de 1 kg), Piedras de Shungita, Sungita, Shungite Original para Purificacion de Agua",
+   "margin": 9.26,
+   "currency": "EUR",
+   "marginPct": 48.5,
+   "landedCost": 4.02
+  },
+  {
+   "sku": "1883VCFBA",
+   "asin": "B00K59TXUY",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.23,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 2.99,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.95,
+   "title": "ROCKING GIFTS Shungit shungite, shungita, Protezione, Naturale, minerali e pianti circolanti, Bellezza energetica, Meditazione, Medicina Alternativa, amuleti spirituali, amule spirituali",
+   "margin": 4.43,
+   "currency": "EUR",
+   "marginPct": 44.5,
+   "landedCost": 2.53
+  },
+  {
+   "sku": "1884VCFBA",
+   "asin": "B00K59TYSU",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.2,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.06,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 10.9,
+   "title": "Colgante de Shungit Círculo Grande, Shungite, Shungita, Protección, Natural,Minerales y Cristales Para Curación, Belleza Energética, Meditacion, Medicina Alternativa, Amuletos Espirituales",
+   "margin": 5.34,
+   "currency": "EUR",
+   "marginPct": 49,
+   "landedCost": 2.5
+  },
+  {
+   "sku": "1885VCFBA",
+   "asin": "B00K59YIJU",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.23,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.07,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 10.95,
+   "title": "Colgante Triángulo Shungit Shungite, Shungita, Rectangular, Protección, Natural,Minerales y Cristales Para Curación, Belleza Energética, Meditacion, Medicina Alternativa, Amuletos Espirituales",
+   "margin": 5.35,
+   "currency": "EUR",
+   "marginPct": 48.9,
+   "landedCost": 2.53
+  },
+  {
+   "sku": "1886VCFBS",
+   "asin": "B07796PYPC",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.9,
+    "domesticShippingCost": 5.5
+   },
+   "fees": {
+    "total": 4.11,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.59,
+   "title": "ROCKING GIFTS Colgante rodado Shungit, Shungite Natural Minerales y Cristales para Curación, Belleza Energética, Meditacion, Medicina Alternativa, Amuletos Espirituales",
+   "margin": -1.92,
+   "currency": "EUR",
+   "marginPct": -20,
+   "landedCost": 7.4
+  },
+  {
+   "sku": "1921VCFBA",
+   "asin": "B00K59VSBG",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.23,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 2.91,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 8.99,
+   "title": "Pendulo ISIS Pequeño con Testigo. 100% Bronce Minerales y Cristales, Belleza energética, Meditacion, Amuletos Espirituales",
+   "margin": 3.55,
+   "currency": "EUR",
+   "marginPct": 39.5,
+   "landedCost": 2.53
+  },
+  {
+   "sku": "1965VCFBA",
+   "asin": "B010TMJ2C0",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.49,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 2.98,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.9,
+   "title": "Plat Tambour Pierre Oeil de Faucons",
+   "margin": 5.13,
+   "currency": "EUR",
+   "marginPct": 51.8,
+   "landedCost": 1.79
+  },
+  {
+   "sku": "1968RGVCFBA",
+   "asin": "B0BX4MP53K",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 0.75,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.77,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 7.9,
+   "title": "ROCKING GIFTS Pulsera Chip de Ojo de Buey: Aumenta tu energía y equilibra Tus emociones con la Piedra de la claridad Mental y la protección Espiritual",
+   "margin": 3.08,
+   "currency": "EUR",
+   "marginPct": 39,
+   "landedCost": 1.05
+  },
+  {
+   "sku": "1968VCFBA",
+   "asin": "B010TMQKIO",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 0.59,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.66,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 7.35,
+   "title": "Pulsera Chip de Ojo de Buey Minerales y Cristales, Belleza energética, Meditacion, Amuletos Espirituales",
+   "margin": 2.8,
+   "currency": "EUR",
+   "marginPct": 38.1,
+   "landedCost": 0.89
+  },
+  {
+   "sku": "20008MDFBA",
+   "asin": "B0BW9RZ53Q",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 32.95,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 16.23,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 82,
+   "title": "Pipa Madera y Metal Falcon, Serie Standard, modelo semi curva, filtro 6mm",
+   "margin": 32.52,
+   "currency": "EUR",
+   "marginPct": 39.7,
+   "landedCost": 33.25
+  },
+  {
+   "sku": "2004VCFBA",
+   "asin": "B00KAIYBP2",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.96,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.22,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 11.25,
+   "title": "Pendentif étoile, Quartz Rose",
+   "margin": 5.77,
+   "currency": "EUR",
+   "marginPct": 51.3,
+   "landedCost": 2.26
+  },
+  {
+   "sku": "2064VCFBA",
+   "asin": "B00KAIYA7Q",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.23,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.29,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 13.75,
+   "title": "ROCKING GIFTS Colgante Pendulo Shungit, Shungita, Autentica, Minerales y Cristales para Curación, Belleza Energética, Meditacion, Medicina Alternativa, Amuletos Espirituales",
+   "margin": 7.93,
+   "currency": "EUR",
+   "marginPct": 57.7,
+   "landedCost": 2.53
+  },
+  {
+   "sku": "2150SGFBA",
+   "asin": "B01HN3CCB6",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.8,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 5.25,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 17.5,
+   "title": "Placa Pared Decorativa, Para Colgar, 30x30 cm, Surf Area, Metalica, Color amarillo, Cuadros Decoracion Casa para Cocina, Jardin, Casa, Pub, Oficina. Retro Art Pintura Aluminio. Gran Selección",
+   "margin": 8.15,
+   "currency": "EUR",
+   "marginPct": 46.6,
+   "landedCost": 4.1
+  },
+  {
+   "sku": "2166VCFBA",
+   "asin": "B0DFZ9GP7K",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 1.57,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.19,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.99,
+   "title": "Colgante de Cianita en Bruto para Meditación, Cristal Azul Natural, Mineral de Alta Vibra, Joyería Energética, Ideal para Reiki y Sanación, Piedra Protectora, Cristal de Energía Positiva",
+   "margin": 3.93,
+   "currency": "EUR",
+   "marginPct": 39.3,
+   "landedCost": 1.87
+  },
+  {
+   "sku": "2167VCFBA",
+   "asin": "B076MK545T",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.35,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.57,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 11.92,
+   "title": "Palline bracciale di turmalina nera 6mm",
+   "margin": 3.7,
+   "currency": "EUR",
+   "marginPct": 31,
+   "landedCost": 3.65
+  },
+  {
+   "sku": "2179VCFBA",
+   "asin": "B00K59UHWW",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.23,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.15,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 11.99,
+   "title": "Colgante Donut Shungit Shungite, Shungita, protección, Natural,Minerales y Cristales Para Curación, Belleza Energética, Meditacion, Medicina Alternativa, Amuletos Espirituales",
+   "margin": 6.31,
+   "currency": "EUR",
+   "marginPct": 52.6,
+   "landedCost": 2.53
+  },
+  {
+   "sku": "2180VCFBA",
+   "asin": "B00K59X95O",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.23,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.38,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 10.95,
+   "title": "ROCKING GIFTS Colgante Ovalado Shungit Shungite, Shungita, protección, Natural,Minerales y Cristales para Curación, Belleza Energética, Meditacion, Medicina Alternativa, Amuletos Espirituales",
+   "margin": 4.04,
+   "currency": "EUR",
+   "marginPct": 36.9,
+   "landedCost": 2.53
+  },
+  {
+   "sku": "21821148CLMFBA",
+   "asin": "B0D47SWXGT",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 10.95,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 11.34,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 42,
+   "title": "ROCKING GIFTS Buzón Decorativo para Carta Reyes Magos de Navidad, Decoración Navideña para los más Pequeños, 23x13x26cm",
+   "margin": 19.41,
+   "currency": "EUR",
+   "marginPct": 46.2,
+   "landedCost": 11.25
+  },
+  {
+   "sku": "2182901CLMFBA",
+   "asin": "B08WR3DKHL",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.32,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 7.97,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 26,
+   "title": "Cuadro Decorativo Madera Arbol de La Vida 40x25 cm",
+   "margin": 14.41,
+   "currency": "EUR",
+   "marginPct": 55.4,
+   "landedCost": 3.62
+  },
+  {
+   "sku": "2182971CLMFBA",
+   "asin": "B08WRVYHCR",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.84,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.65,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 17,
+   "title": "Vidal Regalos Posavasos Juego 4 Unidades Panot Barcelona 10 cm",
+   "margin": 9.21,
+   "currency": "EUR",
+   "marginPct": 54.2,
+   "landedCost": 3.14
+  },
+  {
+   "sku": "2182972CLMFBA",
+   "asin": "B08WRM13YL",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 9.9,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 13.43,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 45,
+   "title": "ROCKING GIFTS Tapa Contador Panot Barcelona 45 cm, Cuadro Cubre Cuadro Electrico, Caja de Luz, Madera, Horizontal",
+   "margin": 21.37,
+   "currency": "EUR",
+   "marginPct": 47.5,
+   "landedCost": 10.2
+  },
+  {
+   "sku": "2182976CLMFB",
+   "asin": "B08WRSNBXN",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 4.02,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 5.44,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 17.6,
+   "title": "Vidal Regalos Caja Decorativa Panot Barcelona 16 cm",
+   "margin": 7.84,
+   "currency": "EUR",
+   "marginPct": 44.5,
+   "landedCost": 4.32
+  },
+  {
+   "sku": "2182VCFBA",
+   "asin": "B00KAIX5ZE",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.1,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 2.83,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 7.99,
+   "title": "Vives Cortada Schungit-Platte, selbstklebend, rechteckig, Schutz gegen Strahlen Fuer Handys",
+   "margin": 3.76,
+   "currency": "EUR",
+   "marginPct": 47.1,
+   "landedCost": 1.4
+  },
+  {
+   "sku": "22092SGFBA",
+   "asin": "B089DJMMKK",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 4.56,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.65,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 14,
+   "title": "Vidal Regalos Adorno de Pared Colgante Movil Cencerro 13 cm",
+   "margin": 4.49,
+   "currency": "EUR",
+   "marginPct": 32.1,
+   "landedCost": 4.86
+  },
+  {
+   "sku": "2210VCFBA",
+   "asin": "B0DFZJXPXB",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.65,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.63,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.95,
+   "title": "ROCKING GIFTS Colgante de Mineral: Punta Láser de Cuarzo Lemuriano, Energético y Curativo",
+   "margin": 3.37,
+   "currency": "EUR",
+   "marginPct": 33.9,
+   "landedCost": 1.95
+  },
+  {
+   "sku": "22211966CLMFBA",
+   "asin": "B07THB5K14",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 5.75,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 8.38,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 27.5,
+   "title": "ROCKING GIFTS Sujetador de Puertas Perro Tekel: Tope para Suelo, Resistente, Seguro y Duradero.",
+   "margin": 13.07,
+   "currency": "EUR",
+   "marginPct": 47.5,
+   "landedCost": 6.05
+  },
+  {
+   "sku": "22212445CLMFBA",
+   "asin": "B088XQKFS9",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 9.39,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 29,
+   "title": "Vidal Regalos Bandeja Madera Panot 40 cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "22212812CLMFBA",
+   "asin": "B0BHF2KK1H",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 4.75,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 7.07,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 19.99,
+   "title": "ROCKING GIFTS Revistero de Polipiel Plegable Negro, Cesta con Asas Cuero Sintético para Almacenaje Salón y Sofá, 40 cm",
+   "margin": 7.87,
+   "currency": "EUR",
+   "marginPct": 39.4,
+   "landedCost": 5.05
+  },
+  {
+   "sku": "22212891CLMFBA",
+   "asin": "B0BHF3MTWL",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 5.95,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 7.57,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 21.32,
+   "title": "ROCKING GIFTS Sujetapuertas Peluche Perro Terrier Divertido, Sujetador Tope Puerta de Tela Decorativo Infantil, 20 cm",
+   "margin": 7.5,
+   "currency": "EUR",
+   "marginPct": 35.2,
+   "landedCost": 6.25
+  },
+  {
+   "sku": "22212928CLMFBA",
+   "asin": "B0CPJT3JG5",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 7.03,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 19.99,
+   "title": "ROCKING GIFTS Sujeta Puertas Rayas Gris - Diseño Moderno y Funcional - Evita Que Las Puertas se cierren - Ideal para Cualquier Tipo de Suelo",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "22212969CLMFBA",
+   "asin": "B0CPJS6DLF",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.99,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 5.63,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 19.99,
+   "title": "ROCKING GIFTS Set da Bagno con Motivo a Foglie, Dispenser per Sapone e Bicchiere in Ceramica, Stile Elegante e Minimalista",
+   "margin": 11.07,
+   "currency": "EUR",
+   "marginPct": 55.4,
+   "landedCost": 3.29
+  },
+  {
+   "sku": "22212986CLMFBA",
+   "asin": "B0DLBP928L",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 3.5,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 5.63,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 19.99,
+   "title": "ROCKING GIFTS Juego de Baño Dispensador Jabon y Vaso de Baño Gotas",
+   "margin": 10.56,
+   "currency": "EUR",
+   "marginPct": 52.8,
+   "landedCost": 3.8
+  },
+  {
+   "sku": "22213081CLMFBA",
+   "asin": "B0CPJTDP5X",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 2.95,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 7.18,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 21,
+   "title": "ROCKING GIFTS Juego de Baño de Cerámica con Dispensador de Jabón y Vaso, Set de Baño con Diseño de Rayas en Colores Neutros, Accesorios Elegantes para Lavabo, 17x7 cm",
+   "margin": 10.57,
+   "currency": "EUR",
+   "marginPct": 50.3,
+   "landedCost": 3.25
+  },
+  {
+   "sku": "2293656CLMFBA",
+   "asin": "B07XSCZLS8",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.7,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 7.27,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 21.95,
+   "title": "ROCKING GIFTS Cesta de Metal con Asas de Madera, Color Negro, 26 cm",
+   "margin": 10.68,
+   "currency": "EUR",
+   "marginPct": 48.7,
+   "landedCost": 4
+  },
+  {
+   "sku": "2293668CLMFBA",
+   "asin": "B07XLF76YM",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.8,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 5.57,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 15.96,
+   "title": "Deco Line Panera de metal gris, 22 cm",
+   "margin": 6.29,
+   "currency": "EUR",
+   "marginPct": 39.4,
+   "landedCost": 4.1
+  },
+  {
+   "sku": "23481516CLMFBA",
+   "asin": "B09X8RG5YR",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 7.26,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 7.99,
+   "title": "ROCKING GIFTS Mantel Mesa Individual Decorativo Redondo Plástico Rosa con Mimbre Yute Trenzado Boho 38 cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "23481517CLMFBA",
+   "asin": "B09X8L5YNX",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 7.26,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 7.99,
+   "title": "ROCKING GIFTS Mantel Mesa Individual Decorativo Redondo Plástico Gris con Mimbre Yute Trenzado Boho 38 cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "23481581CLMFBA",
+   "asin": "B0BHF3J4VB",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 7.46,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.99,
+   "title": "Mantel de Mesa Individual Redondo Decorativo de Mimbre de Yute Trenzado, Salvamantel Decoración Elegante y Bohemia, 38 cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "2398VC0FBA",
+   "asin": "B0BRYKVQ3F",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.07,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.09,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 11.25,
+   "title": "ROCKING GIFTS Péndulo Semilla Rudraksha",
+   "margin": 5.79,
+   "currency": "EUR",
+   "marginPct": 51.5,
+   "landedCost": 2.37
+  },
+  {
+   "sku": "24003SGFBA",
+   "asin": "B08WPQRPT4",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 7.63,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 9.43,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 29,
+   "title": "Vidal Regalos Figura Decorativa Pareja Gallo Gallina Resina 16 cm",
+   "margin": 11.64,
+   "currency": "EUR",
+   "marginPct": 40.1,
+   "landedCost": 7.93
+  },
+  {
+   "sku": "2430205CLMFBA",
+   "asin": "B0859N3244",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.35,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 6.16,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 16.35,
+   "title": "Home Gadgets Escobillero WC con Tapa Madera Blanco 37 cm",
+   "margin": 6.54,
+   "currency": "EUR",
+   "marginPct": 40,
+   "landedCost": 3.65
+  },
+  {
+   "sku": "24465SG",
+   "asin": "B09F74D1LH",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 6.78,
+    "domesticShippingCost": 5.5
+   },
+   "fees": {
+    "total": 9.79,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 21.84,
+   "title": "Vidal Regalos Reloj de Pared Retro Madera Coffee 34 cm",
+   "margin": -0.23,
+   "currency": "EUR",
+   "marginPct": -1.1,
+   "landedCost": 12.28
+  },
+  {
+   "sku": "247733CLMFBA",
+   "asin": "B0CNS7V74S",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 0.55,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.79,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.99,
+   "title": "ROCKING GIFTS Cubo de Palomitas de 1L para Hacer deliciosas y crujientes Palomitas de maíz en casa. Ideal para Disfrutar de Tus películas y Series favoritas.",
+   "margin": 5.35,
+   "currency": "EUR",
+   "marginPct": 53.6,
+   "landedCost": 0.85
+  },
+  {
+   "sku": "24815SGFBA",
+   "asin": "B00YVE89AY",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.1,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.01,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 11.92,
+   "title": "Vidal Regalos Posavasos x4 Modelos Hidraulico Estrella Ceramica 11 cm",
+   "margin": 4.51,
+   "currency": "EUR",
+   "marginPct": 37.8,
+   "landedCost": 3.4
+  },
+  {
+   "sku": "2502VCFBA",
+   "asin": "B010TMGD1I",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.86,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.19,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.99,
+   "title": "Vives Cortada Colgante, Moldeador, Cuarzo Transparente Chapado en Plata",
+   "margin": 3.64,
+   "currency": "EUR",
+   "marginPct": 36.4,
+   "landedCost": 2.16
+  },
+  {
+   "sku": "253285DCFBA",
+   "asin": "B0F1NJ24ZP",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 5.56,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 13.56,
+   "title": "ROCKING GIFTS Caja Acrílico 40 Cápsulas Café Almacenamiento Organizador Transparente Protección",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "25410RGSGFBA",
+   "asin": "B0BVMRX55Z",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": null,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 10.33,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 35,
+   "title": "ROCKING GIFTS Figura Decorativa Gallo Gallina de Resina con Estampado Floral Rojo, Decoración Divertida Interior y Exterior, Jardín y Balcón, 21 cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "2546157CLMFBA",
+   "asin": "B0F1TD65L1",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 1.16,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.57,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 12.99,
+   "title": "ROCKING GIFTS Estropajero con Estropajo Blanco Profesional 14 cm Ceramica",
+   "margin": 6.96,
+   "currency": "EUR",
+   "marginPct": 53.6,
+   "landedCost": 1.46
+  },
+  {
+   "sku": "2546235CLMFBA",
+   "asin": "B0F1TYC1BW",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 1.63,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 6.44,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 17.5,
+   "title": "ROCKING GIFTS Salero de Cerámica Blanca con Tapa de Madera, 12 cm, Bote para Sal y Especias para la Cocina y Reposar en Pared",
+   "margin": 9.13,
+   "currency": "EUR",
+   "marginPct": 52.2,
+   "landedCost": 1.93
+  },
+  {
+   "sku": "255012DCIFBA",
+   "asin": "B0HKJ1XGL6",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 8.23,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 28,
+   "title": "Globo Terráqueo Decorativo Vintage Madera 25 cm | Bola del mundo educativa, estilo antiguo, ideal para escritorio o estantería, diseño clásico y elegante",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "255013CLMFBA",
+   "asin": "B0CPKGC1S4",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 5.5,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 8.37,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 28.95,
+   "title": "Globo Terráqueo Vintage 12,5 cm diametro: Explora el Mundo desde tu Escritorio. Bola del Mundo con Base, Mapa Antiguo para Decoración y Aprendizaje. Regalo Educativo para Niños y Adultos",
+   "margin": 14.78,
+   "currency": "EUR",
+   "marginPct": 51.1,
+   "landedCost": 5.8
+  },
+  {
+   "sku": "255014CLMFBA",
+   "asin": "B0CPJT4868",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 6.5,
+    "domesticShippingCost": 5.5
+   },
+   "fees": {
+    "total": 8.41,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 28.95,
+   "title": "Globo Terráqueo Vintage 12,5 cm diametro: Explora el Mundo desde tu Escritorio. Bola del Mundo con Base, Mapa Antiguo para Decoración y Aprendizaje. Regalo Educativo para Niños y Adultos",
+   "margin": 8.54,
+   "currency": "EUR",
+   "marginPct": 29.5,
+   "landedCost": 12
+  },
+  {
+   "sku": "255015CLMFBA",
+   "asin": "B0CPK8M38Q",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 10,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 11.07,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 39.95,
+   "title": "ROCKING GIFTS Globo Terraqueo, Bola del Mundo 20cm con Pie de Metal Dorado - Decoración y Regalo",
+   "margin": 18.58,
+   "currency": "EUR",
+   "marginPct": 46.5,
+   "landedCost": 10.3
+  },
+  {
+   "sku": "2574101CLMFBA",
+   "asin": "B0D47S4VTR",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 2.1,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.79,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 15.75,
+   "title": "ROCKING GIFTS Dispensador de Jabón de Cerámica Estampado Trencadís Colorido de Barcelona, Accesorio de Baño o Cocina, 17 cm",
+   "margin": 8.56,
+   "currency": "EUR",
+   "marginPct": 54.3,
+   "landedCost": 2.4
+  },
+  {
+   "sku": "2574107CLMFBA",
+   "asin": "B0D47QGBBG",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 4.5,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 6.64,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 19.96,
+   "title": "ROCKING GIFTS Escobillero Baño WC de Cerámica Verde Mate y Mango Plateado, Diseño Minimalista",
+   "margin": 8.52,
+   "currency": "EUR",
+   "marginPct": 42.7,
+   "landedCost": 4.8
+  },
+  {
+   "sku": "257468CLMFBA",
+   "asin": "B0BHF5BZ6G",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 3.75,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.89,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 19.99,
+   "title": "ROCKING GIFTS Juego de Baño 2 Piezas Jabonera y Vaso Natural Ceramica 17 cm",
+   "margin": 11.05,
+   "currency": "EUR",
+   "marginPct": 55.3,
+   "landedCost": 4.05
+  },
+  {
+   "sku": "2597374CLMFBA",
+   "asin": "B08WRFR769",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 2.75,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.7,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 13,
+   "title": "Vidal Regalos Marco de Fotos 15 x 20 cm Portafotos Metalico Plateado 20 cm",
+   "margin": 6.25,
+   "currency": "EUR",
+   "marginPct": 48.1,
+   "landedCost": 3.05
+  },
+  {
+   "sku": "2676122CLMFBA",
+   "asin": "B0DLBTCBQG",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.25,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 7.63,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 24,
+   "title": "ROCKING GIFTS Quesera Redonda de Madera con Tapa 19x19 cm",
+   "margin": 12.82,
+   "currency": "EUR",
+   "marginPct": 53.4,
+   "landedCost": 3.55
+  },
+  {
+   "sku": "2676186CLMFBA",
+   "asin": "B0DLBQYK9Q",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 1.39,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 2.41,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 10.92,
+   "title": "ROCKING GIFTS Sottopentola da Cucina Cromato 20x20 cm",
+   "margin": 6.82,
+   "currency": "EUR",
+   "marginPct": 62.5,
+   "landedCost": 1.69
+  },
+  {
+   "sku": "2682204CLMFBA",
+   "asin": "B0859N3R3B",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 3.44,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 5.39,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 16.95,
+   "title": "Home Gadgets Bote Cristal Sal 17 cm: Tarro de Cristal para Sal con Cierre Hermético, Recipiente de Cocina para Conservar Especias, Apto Lavavajillas",
+   "margin": 7.82,
+   "currency": "EUR",
+   "marginPct": 46.1,
+   "landedCost": 3.74
+  },
+  {
+   "sku": "2684298CLMFBA",
+   "asin": "B09X8M6WVB",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": null,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.49,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 12,
+   "title": "ROCKING GIFTS Vaso Baño Portacepillos Blanco Efecto Granito Elegante 10 cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "2684310CLMFBA",
+   "asin": "B0BHF4T6N7",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 4.75,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 7.18,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 21,
+   "title": "ROCKING GIFTS Estropajero Doble MARMOL con estropajos",
+   "margin": 8.77,
+   "currency": "EUR",
+   "marginPct": 41.8,
+   "landedCost": 5.05
+  },
+  {
+   "sku": "2684314CLMFBA",
+   "asin": "B0BHF3D2H6",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 6.33,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 23,
+   "title": "Dispensador de jabon de Cocina Arena con Estropajo",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "2684315CLMFBA",
+   "asin": "B0BHF5418W",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 4.99,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 5.63,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 19.99,
+   "title": "ROCKING GIFTS Estropajero Doble Arena con estropajos",
+   "margin": 9.07,
+   "currency": "EUR",
+   "marginPct": 45.4,
+   "landedCost": 5.29
+  },
+  {
+   "sku": "2684319CLMFBA",
+   "asin": "B0BHF4VZCL",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 5.9,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 5.63,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 19.99,
+   "title": "ROCKING GIFTS Dispensador de jabon de Cocina con Estropajo Pizarra Negro",
+   "margin": 8.16,
+   "currency": "EUR",
+   "marginPct": 40.8,
+   "landedCost": 6.2
+  },
+  {
+   "sku": "2684320CLMFBA",
+   "asin": "B0BHF55ZCX",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 6.25,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 7.51,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 23.23,
+   "title": "ROCKING GIFTS Estropajero Doble Pizarra Negro con estropajos",
+   "margin": 9.17,
+   "currency": "EUR",
+   "marginPct": 39.5,
+   "landedCost": 6.55
+  },
+  {
+   "sku": "2684325CLMFBA",
+   "asin": "B0BHF3JTRJ",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 5.25,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 7.03,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 19.99,
+   "title": "ROCKING GIFTS Estropajero Doble Pizarra Blanco con Estropajos | Organizador Fregadero Cocina | Soporte para Esponja, Bayeta y Cepillos",
+   "margin": 7.41,
+   "currency": "EUR",
+   "marginPct": 37.1,
+   "landedCost": 5.55
+  },
+  {
+   "sku": "2684338CLMFBA",
+   "asin": "B0DLBTZR4G",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.9,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 7.32,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 21.95,
+   "title": "ROCKING GIFTS Bote para Utensilios de Cocina en Resina Efecto Mármol Blanco 14×12 cm, Organizador de Cubiertos y Cucharones, Accesorio para Encimera, Portautensilios Diseño Moderno y Elegante",
+   "margin": 10.43,
+   "currency": "EUR",
+   "marginPct": 47.5,
+   "landedCost": 4.2
+  },
+  {
+   "sku": "271033CLMFBA",
+   "asin": "B09KW6L28W",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.45,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.29,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.55,
+   "title": "D'CASA Azucarero de Cristal con Tapa de Madera 12 cm (271033)",
+   "margin": 2.51,
+   "currency": "EUR",
+   "marginPct": 26.3,
+   "landedCost": 2.75
+  },
+  {
+   "sku": "27349SGFBA",
+   "asin": "B0BVMTCLP1",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 56.8,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 25.33,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 135,
+   "title": "ROCKING GIFTS Figura Decorativa Religiosa, Arcangel San Miguel con Espada y Balanza, Resina Efecto Bronce Antiguo, Escultura Angeles Guardianes, 28 cm",
+   "margin": 52.57,
+   "currency": "EUR",
+   "marginPct": 38.9,
+   "landedCost": 57.1
+  },
+  {
+   "sku": "27503SGFBA",
+   "asin": "B0BVMTMJ15",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 7.76,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 7.42,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 22.36,
+   "title": "ROCKING GIFTS Figura Decorativa Chica Mujer Sentada Feliz, Resina Efecto Oro Viejo, Adorno de Sobremesa Decoración Elegante y Original para Salón, Despacho, 14 cm",
+   "margin": 6.88,
+   "currency": "EUR",
+   "marginPct": 30.8,
+   "landedCost": 8.06
+  },
+  {
+   "sku": "2758455CLMFBA",
+   "asin": "B09X8PP9GL",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.55,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.7,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 13,
+   "title": "ROCKING GIFTS Marco de Fotos 10x15 Canage Efecto Madera Beige Portafotos Decorativo Boho Rústico 20 cm",
+   "margin": 6.45,
+   "currency": "EUR",
+   "marginPct": 49.6,
+   "landedCost": 2.85
+  },
+  {
+   "sku": "27585SGRGFBA",
+   "asin": "B0CC3GK4C9",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 2.2,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 5.45,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 12.85,
+   "title": "ROCKING GIFTS Runder keramischer Untersetzer, blaues hydraulisches Design,sortiertes Modell (1 Stück), Elegantes Schneidebrett-Tablett, 20 cm",
+   "margin": 4.9,
+   "currency": "EUR",
+   "marginPct": 38.1,
+   "landedCost": 2.5
+  },
+  {
+   "sku": "27760SGRGFBA",
+   "asin": "B0CC3XZCKP",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 8.92,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 35,
+   "title": "ROCKING GIFTS Brujula de Laton Vintage con Tapa, 5,5 cm, Accesorio Nautico, Senderismo",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "2776439CLMFBA",
+   "asin": "B08MZ1NKLT",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 4.54,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 6.19,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 14.4,
+   "title": "Frühstücksset für Kinder, Rosa",
+   "margin": 3.37,
+   "currency": "EUR",
+   "marginPct": 23.4,
+   "landedCost": 4.84
+  },
+  {
+   "sku": "2776483CLMFBA",
+   "asin": "B07XSD2J5Y",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.95,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 6.58,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 16.99,
+   "title": "Azucarero de Cerámica Sugar Blanco con Tapa de Bambú - Recipiente para Azúcar de 8 cm con Cuchara Dosificadora - Diseño Original para Cocina",
+   "margin": 7.16,
+   "currency": "EUR",
+   "marginPct": 42.1,
+   "landedCost": 3.25
+  },
+  {
+   "sku": "2776653CLMFBA",
+   "asin": "B08WR9QVR3",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.58,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 6.91,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 18.95,
+   "title": "Set Taza Mug 350ML x2 Regalo Jubilación - Taza Original Divertida para Desayuno Café Té, Cerámica 10 cm - Regalo para Hombre Mujer, Despedida Jubilada Profesor Maestra Amigo Jefe",
+   "margin": 8.16,
+   "currency": "EUR",
+   "marginPct": 43.1,
+   "landedCost": 3.88
+  },
+  {
+   "sku": "2776698CLMFBA",
+   "asin": "B09KX5GZNP",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 6.89,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 12.95,
+   "title": "Dcasa Salero con Tapa Bambu Gris",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "2776701CLMFBA",
+   "asin": "B09KX5QRCF",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 4.83,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.99,
+   "title": "D'CASA Dcasa Azucarero con Tapa Bambu Gris, con Cuchara",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "2776702CLMSELLERPRIME",
+   "asin": "B09KX5GMGK",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.55,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 6.21,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 14.5,
+   "title": "Azucarero Cocina, con Tapa, Original, Ceramica, Negro, con Cuchara Dosificador 16 cm, Azucareros de Diseño Ceramica Modernos",
+   "margin": 4.44,
+   "currency": "EUR",
+   "marginPct": 30.6,
+   "landedCost": 3.85
+  },
+  {
+   "sku": "2776780CLMFBA",
+   "asin": "B0BHF4TDK6",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.75,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 6.51,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 18,
+   "title": "ROCKING GIFTS Azucarero de Cerámica Negro con Tapa de Bambú y Cuchara: Elegancia Natural para tu Mesa",
+   "margin": 8.44,
+   "currency": "EUR",
+   "marginPct": 46.9,
+   "landedCost": 3.05
+  },
+  {
+   "sku": "2776983CLMFBA",
+   "asin": "B0D47TM7GV",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 7.76,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 23.16,
+   "title": "ROCKING GIFTS Juego de Café 6 Tazas Pequeñas 90ML con Plato, Cerámica Turquesa con Flores, Apto Lavavajillas y Microondas, para Invitados Fiesta",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "2776988CLMFBA",
+   "asin": "B0D47QSVGG",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 7.89,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 24,
+   "title": "ROCKING GIFTS Juego de Café 6 Tazas Pequeñas 90ML con Plato, Cerámica Blanca Topos Negros, Apto Lavavajillas y Microondas, para Invitados Fiesta",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "2786184CLMFBA",
+   "asin": "B09X88TSZW",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 3.08,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 5.2,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 16.85,
+   "title": "ROCKING GIFTS Organizador Tela Colgante Pared 10 Bolsillos Bolsa Almacenaje Puerta Armario 50 cm",
+   "margin": 8.27,
+   "currency": "EUR",
+   "marginPct": 49.1,
+   "landedCost": 3.38
+  },
+  {
+   "sku": "2827192CLMFBA",
+   "asin": "B08MYXJXZP",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.16,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.68,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.45,
+   "title": "Vidal Regalos Neceser Viaje Estuche Algodon y Poliester Panot Flor Barcelona Gris 31 cm",
+   "margin": 4.31,
+   "currency": "EUR",
+   "marginPct": 45.6,
+   "landedCost": 1.46
+  },
+  {
+   "sku": "2827285CLMFBA",
+   "asin": "B0F1NB3M93",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 4.18,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 8.95,
+   "title": "ROCKING GIFTS Bolsa PANOT 48x36 cm Algodon Auténtico Resistente Viaje Trabajo",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "2827464CLMFBA",
+   "asin": "B0D47TJDTP",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 8.95,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 24.95,
+   "title": "Bolsa de Deporte para Gimnasio de Algodón, Blanco y Gris, Bolso de Viaje Fin de Semana, 44 x 26 x 22cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "282885CLMFBA",
+   "asin": "B09KWZXTZZ",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 24.95,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 14.97,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 59,
+   "title": "CIAL LAMA 282885 PARAGUEROS, 0, 59 x 24 x 24 cm",
+   "margin": 18.78,
+   "currency": "EUR",
+   "marginPct": 31.8,
+   "landedCost": 25.25
+  },
+  {
+   "sku": "2836613CLMFBA",
+   "asin": "B0F1NG5L3T",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 12.88,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 52,
+   "title": "Caja Costurero Madera con Cajón Grande 26x23 cm Organización Costura Almacenamiento",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "284526CLMFBA",
+   "asin": "B0F1TCTRGM",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 1.75,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 5.88,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 12.99,
+   "title": "ROCKING GIFTS Mantel Individual 30x30cm Alga Trenzada - Salvamanteles - Posavasos - Decora Mesa - Artesanal",
+   "margin": 5.06,
+   "currency": "EUR",
+   "marginPct": 39,
+   "landedCost": 2.05
+  },
+  {
+   "sku": "284531CLMFBA",
+   "asin": "B0F1TFSXGJ",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 8.9,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 15.95,
+   "title": "ROCKING GIFTS Mantel Individual 40x40cm Alga - Salvamanteles, Protección Mesa, Cocina, Comedor, Resistente",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "284532CLMFBA",
+   "asin": "B0F1T9L1NM",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 5.43,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.99,
+   "title": "ROCKING GIFTS Mantel Individual 30x30 cm Alga - Salvamanteles - Protección Mesa - Decora tu hogar",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "284533CLMFBA",
+   "asin": "B07THDFDM8",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 0.75,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 2.99,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 8.99,
+   "title": "ROCKING GIFTS Salvamantel Mimbre Redondo 20 cm | Mantel Individual | Resistente al Calor | Antideslizante | Decorativo | Protege tu Mesa",
+   "margin": 4.95,
+   "currency": "EUR",
+   "marginPct": 55.1,
+   "landedCost": 1.05
+  },
+  {
+   "sku": "284540CLMFBA",
+   "asin": "B07THCLSLN",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.79,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 6.18,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 14.3,
+   "title": "Hogar Deco Cesta Panera Mimbre 20 cm",
+   "margin": 6.03,
+   "currency": "EUR",
+   "marginPct": 42.2,
+   "landedCost": 2.09
+  },
+  {
+   "sku": "2847562CLMFBA",
+   "asin": "B0F1TYC5X8",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 8.66,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 29.16,
+   "title": "ROCKING GIFTS Juego 6 Cajas Carton Rayas Azul 28x19x11 cm Papel Almacenamiento",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "2857133CLMFBA",
+   "asin": "B09KXF69M8",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 11.75,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 21.6,
+   "title": "CIAL LAMA Felpudo Antideslizante Fibra de Coco Panot Barcelona 70x40 cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "2857147CLMFBA",
+   "asin": "B0F1TG9GCH",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 3.95,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 14.12,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 28.99,
+   "title": "ROCKING GIFTS Felpudo 40x70 EUSKERA Antideslizante Entrada Exterior Interior Casa Hogar Resistente",
+   "margin": 10.62,
+   "currency": "EUR",
+   "marginPct": 36.6,
+   "landedCost": 4.25
+  },
+  {
+   "sku": "2872VCFBA",
+   "asin": "B010TML2FA",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.86,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.44,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.99,
+   "title": "Ciondolo a forma di lacrima di DIASPRO ROSSO",
+   "margin": 4.39,
+   "currency": "EUR",
+   "marginPct": 43.9,
+   "landedCost": 2.16
+  },
+  {
+   "sku": "2890438CLMFBA",
+   "asin": "B0D47R93K3",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 7.31,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 35,
+   "title": "ROCKING GIFTS Joyero de Polipiel y Terciopelo con Compartimentos y Espejo, Primera Comunión de Niña, Blanco y Rosa, Organizador Bisutería y Pequeños Objetos, 20 cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "2902VCFBA",
+   "asin": "B010TMRXU8",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.6,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.49,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 14.95,
+   "title": "Mineral Import DONUT DI ARAGONITE (da ciondolo), grande",
+   "margin": 7.56,
+   "currency": "EUR",
+   "marginPct": 50.6,
+   "landedCost": 2.9
+  },
+  {
+   "sku": "290911CLMFBA",
+   "asin": "B0859MYBB8",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.64,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 9.98,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 22.75,
+   "title": "Home Gadgets Piñata Celebracion Fiestas Novio 45 cm",
+   "margin": 9.83,
+   "currency": "EUR",
+   "marginPct": 43.2,
+   "landedCost": 2.94
+  },
+  {
+   "sku": "291146CLMFBA",
+   "asin": "B0F1N8QTSS",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 17.84,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 46.9,
+   "title": "Bandeja Planchar Mimbre Rectangular 70x50 cm Resistente Almacenamiento Hogar",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "2914123CLMFBA",
+   "asin": "B09X8GHYQF",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 9.21,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 16.91,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 56,
+   "title": "Miroir mural décoratif rectangulaire avec cadre en bois marron foncé rustique classique 43 x 58 cm",
+   "margin": 29.58,
+   "currency": "EUR",
+   "marginPct": 52.8,
+   "landedCost": 9.51
+  },
+  {
+   "sku": "291949DCIFBA",
+   "asin": "B0HKKC96NF",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 9.89,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 37,
+   "title": "Lámpara de Mesa Cerámica Rayas Negras 41 cm | Lámpara de sobremesa con base de cerámica y pantalla a juego, diseño de rayas negras y cremas, 41 cm de alto",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "29307SGRFBA",
+   "asin": "B0CWFFRRG1",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 5.57,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 13.65,
+   "title": "ROCKING GIFTS Salvamantel Redondo de Cerámica, Peces Azules, Modelo Surtido (1 Unidad), Protector Mantel Decoración Náutica, 20 cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "29308SGFBA",
+   "asin": "B0CW6P2M5X",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 5.47,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 13,
+   "title": "ROCKING GIFTS Salvamantel Redondo de Cerámica, Peces Azules, Modelo Surtido (1 Unidad), Protector Mantel Decoración Náutica, 20 cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "29419SGRGFBA",
+   "asin": "B0CC3HKK98",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 3.5,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 7.43,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 11.48,
+   "title": "ROCKING GIFTS Adorno de Pared Ancora con Mensajes, Madera, 37x40 cm",
+   "margin": 0.25,
+   "currency": "EUR",
+   "marginPct": 2.2,
+   "landedCost": 3.8
+  },
+  {
+   "sku": "29573SGFBA",
+   "asin": "B0CC3YWV36",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 14.01,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 14.86,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 54.95,
+   "title": "ROCKING GIFTS Figura Decorativa de Resina Cabeza Buda sobre Base, 42 cm, Decoracion etnica, meditacion",
+   "margin": 25.78,
+   "currency": "EUR",
+   "marginPct": 46.9,
+   "landedCost": 14.31
+  },
+  {
+   "sku": "29878SGFBA",
+   "asin": "B0CC3P6YDX",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 6.78,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 8.43,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 29.99,
+   "title": "ROCKING GIFTS Armario Llavero Buda para Colgar en Pared o de Sobremesa, Madera MDF Marrón y Blanco, Colgador Llaves Organizador para Entrada Recibidor, Decoración Elegante y Étnica, 26 cm",
+   "margin": 14.48,
+   "currency": "EUR",
+   "marginPct": 48.3,
+   "landedCost": 7.08
+  },
+  {
+   "sku": "299525CLMFBA",
+   "asin": "B0BHF5TK12",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.48,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.17,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 11.6,
+   "title": "ROCKING GIFTS Perchero de Pared Negro PAJAROS con 3 Ganchos",
+   "margin": 5.65,
+   "currency": "EUR",
+   "marginPct": 48.7,
+   "landedCost": 1.78
+  },
+  {
+   "sku": "299526CLMFBA",
+   "asin": "B0BHF5BWJL",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 3.35,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.1,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 8,
+   "title": "ROCKING GIFTS Perchero de Pared Beige PAJAROS con 3 Ganchos",
+   "margin": 0.25,
+   "currency": "EUR",
+   "marginPct": 3.1,
+   "landedCost": 3.65
+  },
+  {
+   "sku": "299527CLMFBA",
+   "asin": "B0BHF3YJL9",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 3.28,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 6.87,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 21.52,
+   "title": "ROCKING GIFTS Wandgarderobe Weiﬂ PAJAROS mit 4 Haken",
+   "margin": 11.07,
+   "currency": "EUR",
+   "marginPct": 51.4,
+   "landedCost": 3.58
+  },
+  {
+   "sku": "299529CLMFBA",
+   "asin": "B0BHF4LZH7",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.28,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 7.04,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 24.5,
+   "title": "ROCKING GIFTS Perchero de Pared Beige PAJAROS con 4 Ganchos",
+   "margin": 13.88,
+   "currency": "EUR",
+   "marginPct": 56.7,
+   "landedCost": 3.58
+  },
+  {
+   "sku": "299533CLMFBA",
+   "asin": "B0BHF6F3CV",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 4.13,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 8.04,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 19.99,
+   "title": "ROCKING GIFTS Revistero Metálico Blanco: Organizador de Revistas, Periódicos y Documentos | Almacenamiento Moderno para Hogar, Oficina o Sala de Espera | Diseño Vertical, Resistente y Estable",
+   "margin": 7.52,
+   "currency": "EUR",
+   "marginPct": 37.6,
+   "landedCost": 4.43
+  },
+  {
+   "sku": "299534CLMFBA",
+   "asin": "B0BHF6WSXR",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 4.63,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 9.54,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 29.99,
+   "title": "ROCKING GIFTS Revistero metálico Negro en Forma de Bolso Magazine",
+   "margin": 15.52,
+   "currency": "EUR",
+   "marginPct": 51.8,
+   "landedCost": 4.93
+  },
+  {
+   "sku": "299535CLMFBA",
+   "asin": "B0BHF5TQLM",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 4.13,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 8.34,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 22,
+   "title": "ROCKING GIFTS Portariviste in Metallo Beige a Forma di Borsa Magazine",
+   "margin": 9.23,
+   "currency": "EUR",
+   "marginPct": 42,
+   "landedCost": 4.43
+  },
+  {
+   "sku": "299537CLMFBA",
+   "asin": "B0BHF3VB4B",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.88,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 8.18,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 25.95,
+   "title": "ROCKING GIFTS Portariviste in Metallo Nero Magazine",
+   "margin": 13.59,
+   "currency": "EUR",
+   "marginPct": 52.4,
+   "landedCost": 4.18
+  },
+  {
+   "sku": "299538CLMFBA",
+   "asin": "B0BHF4FQ6V",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.88,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 9.09,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 27,
+   "title": "ROCKING GIFTS Revistero metálico Beige Magazine",
+   "margin": 13.73,
+   "currency": "EUR",
+   "marginPct": 50.9,
+   "landedCost": 4.18
+  },
+  {
+   "sku": "299540CLMFBA",
+   "asin": "B0BHF3732V",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.88,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 7.4,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 20.76,
+   "title": "ROCKING GIFTS Portariviste metallico Nero Citt‡",
+   "margin": 9.18,
+   "currency": "EUR",
+   "marginPct": 44.2,
+   "landedCost": 4.18
+  },
+  {
+   "sku": "30008MDFBA",
+   "asin": "B01HU3TEEC",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 11.43,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 49.99,
+   "title": "Madelcar CAZOLETA Pipa Falcon STD Dublin",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "30024MDFBA",
+   "asin": "B074PC9CLS",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 18.75,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 11.72,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 53.65,
+   "title": "Madelcar pisadientes für Pfeife Falcon Extra Dental gebogen",
+   "margin": 22.88,
+   "currency": "EUR",
+   "marginPct": 42.6,
+   "landedCost": 19.05
+  },
+  {
+   "sku": "30036MDFBA",
+   "asin": "B01HU3WJDK",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 8.4,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 6.57,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 24.95,
+   "title": "Madelcar - PACK 12 FILTROS-01404 PIPA ALUMINIO - 30036MD",
+   "margin": 9.68,
+   "currency": "EUR",
+   "marginPct": 38.8,
+   "landedCost": 8.7
+  },
+  {
+   "sku": "300437CLMFBA",
+   "asin": "B09X8MLG2B",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 6.99,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 27,
+   "title": "ROCKING GIFTS Reloj Sobremesa Cuadrado Madera Base Metal Diseño Vintage Industrial Elegante 23 cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "30052MDFBA",
+   "asin": "B0BW9QF84Y",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 7.45,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.9,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 18.39,
+   "title": "ROCKING GIFTS Boquilla Denicotea para Cigarrillo expulsora, Modelo Largo 100mm, Color Dorado",
+   "margin": 5.74,
+   "currency": "EUR",
+   "marginPct": 31.2,
+   "landedCost": 7.75
+  },
+  {
+   "sku": "300743CLMFBA",
+   "asin": "B09X84RJR4",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 9.98,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 13.18,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 54,
+   "title": "ROCKING GIFTS Figura Decorativa Busto Griego Romano Escultura Clásica Antigua de Resina con Efecto Piedra - Estatua de Dioses de la Mitología para Decoración del Hogar, Salón o Dormitorio - 28 cm",
+   "margin": 30.54,
+   "currency": "EUR",
+   "marginPct": 56.6,
+   "landedCost": 10.28
+  },
+  {
+   "sku": "300746CLMFBA",
+   "asin": "B09X8JQDN3",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 6.88,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 9.54,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 29.99,
+   "title": "ROCKING GIFTS Set 2 dekorative Buchstützen Dekorative Büste Griechisch Römisch Kopf Frau Harz Weiß Gebrochen Elegant 21 cm",
+   "margin": 13.27,
+   "currency": "EUR",
+   "marginPct": 44.2,
+   "landedCost": 7.18
+  },
+  {
+   "sku": "303722CLMFBA",
+   "asin": "B08WQ194TV",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": null,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 7.31,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 23.3,
+   "title": "Vidal Regalos Dispensador Jabon Cemento 19 cm Blanco",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "3041311DCIFBA",
+   "asin": "B0HKPFHF6F",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 3.34,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 10.95,
+   "title": "Carta para los Reyes Magos x2 con Sobre 21x29,7 cm | Incluye 2 cartas y 2 sobres, diseño navideño, rayas rojas y azules, espacio para escribir, 21x29,7 cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "3041335CLMFBA",
+   "asin": "B0GFDK9NTK",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 4.14,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 10,
+   "title": "ROCKING GIFTS Juego De 2 Cartas Con Sobre Olentzero Papel - Ideal Para Regalar, Envíos, Navidad, Fiestas 21x29.7cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "30512242CLMFBA",
+   "asin": "B0BHF7XZR5",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 9.51,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 39,
+   "title": "Pack de 100 Bolas Rojas de Árbol Navidad, Colgante Decorativo Rojo de Diferentes Tamaños y Texturas, Adorno Navideño de Plástico",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "3051320CLMFBA",
+   "asin": "B09KWZX63K",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.59,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 2.87,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 4.79,
+   "title": "CIAL LAMA Vaciabolsillos Madera Marron Entrada Recibidor Bandeja Llaves Decorativo 11 cm",
+   "margin": 0.03,
+   "currency": "EUR",
+   "marginPct": 0.6,
+   "landedCost": 1.89
+  },
+  {
+   "sku": "30537MDFBA",
+   "asin": "B07K2GW7Z2",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 4.55,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 4.51,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 12.2,
+   "title": "CENICERO PUSH CROMADO SI50 D:11CM",
+   "margin": 3.14,
+   "currency": "EUR",
+   "marginPct": 25.7,
+   "landedCost": 4.55
+  },
+  {
+   "sku": "305439CLMFBA",
+   "asin": "B09X8GT12M",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.25,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 6.37,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 18,
+   "title": "ROCKING GIFTS Dessous de plat en céramique bois fleurs oranges Design rustique élégant 20 cm",
+   "margin": 9.08,
+   "currency": "EUR",
+   "marginPct": 50.4,
+   "landedCost": 2.55
+  },
+  {
+   "sku": "305441CLMFBA",
+   "asin": "B09X8GRD8N",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.95,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 6.67,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 19.99,
+   "title": "ROCKING GIFTS Salvamantel Cerámica Madera Panot Barcelona Gris 20 cm",
+   "margin": 9.07,
+   "currency": "EUR",
+   "marginPct": 45.4,
+   "landedCost": 4.25
+  },
+  {
+   "sku": "305442CLMFBA",
+   "asin": "B09X8RCLHW",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.99,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.42,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 16.95,
+   "title": "ROCKING GIFTS Set de 4 Posavasos de cerámica Decorativos con el diseño del Mosaico Panot Barcelona, de 10 cm de diámetro, en Color Gris",
+   "margin": 9.24,
+   "currency": "EUR",
+   "marginPct": 54.5,
+   "landedCost": 3.29
+  },
+  {
+   "sku": "306347CLMFBA",
+   "asin": "B0D47QCRVB",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 4.55,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 12.11,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 26.99,
+   "title": "ROCKING GIFTS Felpudo Antideslizante Entrada Puerta de Casa Fibra de Coco Reyes Magos 70x40 cm",
+   "margin": 10.03,
+   "currency": "EUR",
+   "marginPct": 37.2,
+   "landedCost": 4.85
+  },
+  {
+   "sku": "306356CLMFBA",
+   "asin": "B0D47R4ZQG",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 3.6,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 24,
+   "title": "ROCKING GIFTS Felpudo Antideslizante Entrada Puerta de Casa Fibra de Coco Feliz Navidad 70x40 cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "306968CLMFBA",
+   "asin": "B0D47SYTM2",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 7.17,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 19.99,
+   "title": "Manta Polar Decorativa de Microfibra Roja con Papá Noel, Decoración de Navidad, para Cama y Sofá, 125x150 cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "308642CLMFBA",
+   "asin": "B0DLBQQFTP",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 2.35,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 5.98,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 12.76,
+   "title": "ROCKING GIFTS Bandeja de Cocina de Metal 40x28 cm Panot Barcelona",
+   "margin": 4.13,
+   "currency": "EUR",
+   "marginPct": 32.4,
+   "landedCost": 2.65
+  },
+  {
+   "sku": "308653CLMFBA",
+   "asin": "B0DLBQG9P2",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.25,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.52,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 15.4,
+   "title": "ROCKING GIFTS Caja Costurero Metal Cuadrado Costura 17x17 cm",
+   "margin": 8.33,
+   "currency": "EUR",
+   "marginPct": 54.1,
+   "landedCost": 2.55
+  },
+  {
+   "sku": "30925MDFBA",
+   "asin": "B0FX3389S5",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 9.11,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 53,
+   "title": "ROCKING GIFTS Caja Jumbo 250 Filtros Aktiv 9mm 16x7x25: Filtros de Repuesto para boquillas, 9mm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "30940RGMDFBA",
+   "asin": "B0BW9NXGM5",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 1.83,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 8.95,
+   "title": "ROCKING GIFTS Umidificatore per scatola di sigari in plastica, forma rotonda, colore nero, con spugna interna per inumidire",
+   "margin": 5.82,
+   "currency": "EUR",
+   "marginPct": 65,
+   "landedCost": 1.3
+  },
+  {
+   "sku": "3141SGFBA",
+   "asin": "B01LWUI3JC",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 50.13,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 34.43,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 189,
+   "title": "ROCKING GIFTS Figura Clasica Decorativa Zadkiel Resina 36 cm Efecto Bronce",
+   "margin": 104.14,
+   "currency": "EUR",
+   "marginPct": 55.1,
+   "landedCost": 50.43
+  },
+  {
+   "sku": "31442SGFBA",
+   "asin": "B0D4R7724M",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 5,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 7.07,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 20.25,
+   "title": "ROCKING GIFTS Figura de Ganesha en Resina - Estatua Decorativa de 14 cm, Ideal para Hogar y Oficina, Atrae Buena Suerte, Detalles Cuidadosamente Pintados a Mano, Símbolo de Prosperidad y Sabiduría",
+   "margin": 7.88,
+   "currency": "EUR",
+   "marginPct": 38.9,
+   "landedCost": 5.3
+  },
+  {
+   "sku": "31513SGFBA",
+   "asin": "B0CW6QBXFJ",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 9.85,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 49,
+   "title": "ROCKING GIFTS Lampara de Sobremesa Mosaico Cristal 22 cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "31612SGFBA",
+   "asin": "B0CW6M5LDL",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 5.48,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 10.56,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 26.99,
+   "title": "ROCKING GIFTS Adorno de Pared Lagarto Colores Mosaico 45 cm",
+   "margin": 10.65,
+   "currency": "EUR",
+   "marginPct": 39.5,
+   "landedCost": 5.78
+  },
+  {
+   "sku": "3370VCFBA",
+   "asin": "B01D0MQBS4",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.3,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 2.98,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.9,
+   "title": "Colgante Amatista en Espiral Baño Plata 925 Minerales y Cristales, Belleza energética, Meditacion, Amuletos Espirituales",
+   "margin": 5.32,
+   "currency": "EUR",
+   "marginPct": 53.7,
+   "landedCost": 1.6
+  },
+  {
+   "sku": "3371VCIFBA",
+   "asin": "B0DFZVGK66",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.65,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.39,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 10.99,
+   "title": "Colgante de cuarzo rosa con espiral elegante protección energía positiva bienestar equilibrio conexión natural para meditación y chakra terapia - Adorno espiritual y armonizador personal",
+   "margin": 4.65,
+   "currency": "EUR",
+   "marginPct": 42.3,
+   "landedCost": 1.95
+  },
+  {
+   "sku": "347VCFBA",
+   "asin": "B00KAIZHL4",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 1.18,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.19,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.99,
+   "title": "Pendulo Cuarzo Rosa Minerales y Cristales para Curación, Belleza Energética, Meditacion, Medicina Alternativa, Amuletos Espirituales",
+   "margin": 4.32,
+   "currency": "EUR",
+   "marginPct": 43.2,
+   "landedCost": 1.48
+  },
+  {
+   "sku": "348VCFBA",
+   "asin": "B00K59UUGU",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.49,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 2.7,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 6.32,
+   "title": "Péndulo Amatista",
+   "margin": 1.83,
+   "currency": "EUR",
+   "marginPct": 29,
+   "landedCost": 1.79
+  },
+  {
+   "sku": "35024SGIFBA",
+   "asin": "B0HKF5N47T",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 4.66,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 19.95,
+   "title": "ROCKING GIFTS Plato Limón Vidrio Decorativo 31x3x20 cm | Plato con forma de limón, vidrio translúcido, hoja verde decorativa, 31 cm, uso decorativo",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "3504VCFBA",
+   "asin": "B01D0MQ0ZS",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.89,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.07,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 10.99,
+   "title": "Cubo de Shungit sin pulir 2 cm Minerales y Cristales, Belleza energética, Meditacion, Amuletos Espirituales",
+   "margin": 4.73,
+   "currency": "EUR",
+   "marginPct": 43,
+   "landedCost": 3.19
+  },
+  {
+   "sku": "39195SGRIFBA",
+   "asin": "B0GXGHRDQ6",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 11.03,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 5.39,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 35.96,
+   "title": "ROCKING GIFTS Adorno De Pared Circular De Yute Natural 60 Cm Decoración para Salón O Dormitorio Cuadro De Fibra Natural",
+   "margin": 19.54,
+   "currency": "EUR",
+   "marginPct": 54.3,
+   "landedCost": 11.03
+  },
+  {
+   "sku": "40071MDFBA",
+   "asin": "B074PCMGRD",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.25,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 8.62,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 12.95,
+   "title": "Madelcar Tapete Poker 50x50 cm",
+   "margin": 0.78,
+   "currency": "EUR",
+   "marginPct": 6,
+   "landedCost": 3.55
+  },
+  {
+   "sku": "40202SGIFBA",
+   "asin": "B0HKG6G9D1",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 4.65,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 14,
+   "title": "Figura San Rafael Arcángel Resina 14 cm Decoración | Estatua de San Rafael Arcángel, figura decorativa de resina, 14 cm de alto, ideal para altar u hogar",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "40203SGIFBA",
+   "asin": "B0HKG9JJYP",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 6.33,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 23,
+   "title": "Figura San Rafael Arcángel Resina 21,5 cm | Estatua decorativa de San Rafael, material resina, diseño con alas doradas y bastón, base con nombre",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "40813MDFBA",
+   "asin": "B07QDZQ8BZ",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 19.95,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 24.28,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 99,
+   "title": "Vitrina para Pared Madera y Cristal Cierre Magnetico 42 cm",
+   "margin": 54.47,
+   "currency": "EUR",
+   "marginPct": 55,
+   "landedCost": 20.25
+  },
+  {
+   "sku": "40973MDFBA",
+   "asin": "B0FX2ZVG3F",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 7.8,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 8.91,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 26.91,
+   "title": "ROCKING GIFTS Bingo 90 Profesional: Juego de Mesa 21x21x21cm, Tablero Metálico/ABS, con Accesorios, Diversión Familiar, Fiestas",
+   "margin": 9.9,
+   "currency": "EUR",
+   "marginPct": 36.8,
+   "landedCost": 8.1
+  },
+  {
+   "sku": "41618MDFBA",
+   "asin": "B0BW9QKBLC",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.5,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 5.2,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 11.16,
+   "title": "ROCKING GIFTS Taza de cerámica, diseño Travel MAPAMUNDI Azul, Capacidad 300ml, con Caja de Regalo",
+   "margin": 2.16,
+   "currency": "EUR",
+   "marginPct": 19.4,
+   "landedCost": 3.8
+  },
+  {
+   "sku": "41647RGMDFBA",
+   "asin": "B0BW9RWTRF",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 5.25,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 6.28,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 19.95,
+   "title": "ROCKING GIFTS Cubilete de Cuero con Forro de Fieltro y 5 Dados de póker de 16mm | para Juegos de Casino, Poker, cubiletes | Juego de Entretenimiento Familiar | Regalo para Hombre",
+   "margin": 8.12,
+   "currency": "EUR",
+   "marginPct": 40.7,
+   "landedCost": 5.55
+  },
+  {
+   "sku": "4199VCFBA",
+   "asin": "B076N3VYWK",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.83,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 5.04,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 13.95,
+   "title": "ROCKING GIFTS Pendulo ISIS Grande 16 Baterias Bronce 100% con Testigo,Pendulos Adivinación, Radiestesia, Meditación, Videncia, Color Oro, Belleza Energética",
+   "margin": 5.78,
+   "currency": "EUR",
+   "marginPct": 41.4,
+   "landedCost": 3.13
+  },
+  {
+   "sku": "42061MDFBA",
+   "asin": "B0FX3653JY",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 9.3,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 29,
+   "title": "ROCKING GIFTS Figura Decorativa Cámara Fotos Fuelle Retro Negra/Marrón",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "42289MDFBA",
+   "asin": "B0FX35RY9H",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 12.75,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 10.47,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 35.95,
+   "title": "ROCKING GIFTS Figura Decorativa Cámara Fotos Fuelle Retro Marrón",
+   "margin": 12.73,
+   "currency": "EUR",
+   "marginPct": 35.4,
+   "landedCost": 12.75
+  },
+  {
+   "sku": "42812MDFBA",
+   "asin": "B0FX2ZXZRP",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 4.68,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 13.95,
+   "title": "Cubilete Dados Poker 5 Dados Negro 8x9cm Juego Dados Azar Casino",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "43037SGFBA",
+   "asin": "B01BD4Z3C6",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 7.28,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 7.44,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 42,
+   "title": "ROCKING GIFTS Adorno de Pared x2 Lagartos, Metal, 30 cm, decoración de Pared, jardín al Aire Libre, Figura de Lagartos, decoración de Metal, Colgante, para Patio o Valla, Sala de Estar, baño",
+   "margin": 26.98,
+   "currency": "EUR",
+   "marginPct": 64.2,
+   "landedCost": 7.58
+  },
+  {
+   "sku": "43047SGFBA",
+   "asin": "B00Y3H7EXC",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 10.6,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 10.8,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 39.99,
+   "title": "ROCKING GIFTS Ornement mural, x2 lézards, métal, 37 cm, décoration murale, jardin, extérieur, figurine lézard, décoration métallique, terrasse ou pendentif de clôture, salon, salle de bain",
+   "margin": 18.29,
+   "currency": "EUR",
+   "marginPct": 45.7,
+   "landedCost": 10.9
+  },
+  {
+   "sku": "43057SGFBA",
+   "asin": "B00Y3H7GWG",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 7.2,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 11.57,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 38.5,
+   "title": "Art Deco Home Wanddekoration Echse, 46°cm",
+   "margin": 19.43,
+   "currency": "EUR",
+   "marginPct": 50.5,
+   "landedCost": 7.5
+  },
+  {
+   "sku": "4365VCFBA",
+   "asin": "B0DFZT8GDS",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.65,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.18,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.95,
+   "title": "ROCKING GIFTS Colgante Gota de Cuarzo Ahumado Elegante diseño para Chakras, meditación y energía Positiva, Ideal como Accesorio para Bienestar y Equilibrio Espiritual",
+   "margin": 3.82,
+   "currency": "EUR",
+   "marginPct": 38.4,
+   "landedCost": 1.95
+  },
+  {
+   "sku": "4878VCFBA",
+   "asin": "B0BRYJNS4G",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 3.6,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 11.95,
+   "title": "ROCKING GIFTS Colgante de Ágata Azul Teñida con Espiral en Baño de Plata",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "4890VCFBA",
+   "asin": "B0CV4D42ZZ",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 0.66,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 2.91,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 8.99,
+   "title": "ROCKING GIFTS Punta de Flecha de Obsidiana Pequeña: Herramienta Artesanal para Coleccionistas y Entusiastas",
+   "margin": 5.42,
+   "currency": "EUR",
+   "marginPct": 60.3,
+   "landedCost": 0.66
+  },
+  {
+   "sku": "4917VCFBA",
+   "asin": "B0CV4C83LZ",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.72,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 5.26,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 14.95,
+   "title": "Péndulo Isis 10 baterías con testigo de bronce para radiestesia, equilibrio energético y meditación; herramienta precisa para prácticas de sanación, armonización y detección de energías sutiles.",
+   "margin": 5.67,
+   "currency": "EUR",
+   "marginPct": 37.9,
+   "landedCost": 4.02
+  },
+  {
+   "sku": "4920VCFBA",
+   "asin": "B0BRYL18YJ",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.89,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.23,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 12.95,
+   "title": "ROCKING GIFTS Péndulo Metálico ISIS 16 Baterías Pequeño - Una opción Ideal para potenciar Tus Habilidades de energía y espiritualidad",
+   "margin": 6.53,
+   "currency": "EUR",
+   "marginPct": 50.4,
+   "landedCost": 3.19
+  },
+  {
+   "sku": "50477SGFBA",
+   "asin": "B005JTMHMG",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 9.93,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 9.18,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 35,
+   "title": "ROCKING GIFTS Reloj Solar con brujula de Bolsillo, Laton, 6 cm, Relojes de Bolsillo, Nostalgia, Clásico, marítimo, Embarcacion",
+   "margin": 15.59,
+   "currency": "EUR",
+   "marginPct": 44.5,
+   "landedCost": 10.23
+  },
+  {
+   "sku": "50507SGFBA",
+   "asin": "B005JTL8LC",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 24.78,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 17.66,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 84.75,
+   "title": "Statuette classique L'homme de Vitruve",
+   "margin": 42.01,
+   "currency": "EUR",
+   "marginPct": 49.6,
+   "landedCost": 25.08
+  },
+  {
+   "sku": "5278SGFBA",
+   "asin": "B008O62WRQ",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.84,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.86,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 9.95,
+   "title": "Signes Grimalt - 5278SG Frasco de aceite aromático aroma de coco",
+   "margin": 3.95,
+   "currency": "EUR",
+   "marginPct": 39.7,
+   "landedCost": 2.14
+  },
+  {
+   "sku": "5501VCFBA",
+   "asin": "B088J6CN7X",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.72,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 5.71,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 17.6,
+   "title": "Armband mit Meeresjaspis, 8 mm, Mineralien und Kristalle, energetische Schönheit, Meditation, spirituelle Amulette",
+   "margin": 7.87,
+   "currency": "EUR",
+   "marginPct": 44.7,
+   "landedCost": 4.02
+  },
+  {
+   "sku": "5741SGFBA",
+   "asin": "B00FNVHIII",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 4.83,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.63,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 16.8,
+   "title": "Vidal Regalos Cenicero Retro de latón con Mango de 18 cm - Cenicero clásico de diseño Vintage para Fumadores - Decoración para el hogar y la Oficina",
+   "margin": 7.04,
+   "currency": "EUR",
+   "marginPct": 41.9,
+   "landedCost": 5.13
+  },
+  {
+   "sku": "5745SGFBA",
+   "asin": "B07NCW6S9W",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 12.56,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 10.92,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 45.9,
+   "title": "Vidal Regalos Adorno Decorativo Pared Campana Laton 20 cm",
+   "margin": 22.12,
+   "currency": "EUR",
+   "marginPct": 48.2,
+   "landedCost": 12.86
+  },
+  {
+   "sku": "5878SGFBA",
+   "asin": "B07NCWFXKK",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 8.74,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 9.53,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 36.65,
+   "title": "Timbre de Recepción Hotel Retro Latón 12 cm: Timbre de Mesa para Servicio, Llamadas al Camarero, Campanas de Recepción, Color Dorado",
+   "margin": 18.08,
+   "currency": "EUR",
+   "marginPct": 49.3,
+   "landedCost": 9.04
+  },
+  {
+   "sku": "5915SGFBA",
+   "asin": "B01M0R5EF2",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.28,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.7,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 17.6,
+   "title": "Dekorative Figur Ant Metall 12 Zentimeter Auch für Wandbehangschmiede",
+   "margin": 10.32,
+   "currency": "EUR",
+   "marginPct": 58.6,
+   "landedCost": 2.58
+  },
+  {
+   "sku": "59226SGFBA",
+   "asin": "B00C7EVB6E",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 3.94,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 11,
+   "title": "Signes Grimalt - Figurine en Metal LEZARD, 12 cm 59226SG",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "6047SGFBA",
+   "asin": "B07W7VSCG4",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 7.86,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 27,
+   "title": "Vidal Regalos Juego de Mesa Domino de Madera 16 cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "62157RGSGFBA",
+   "asin": "B0BX4NYLQD",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 5.93,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 7.52,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 28.5,
+   "title": "ROCKING GIFTS Termometro Galileo Tubo de Cristal 22 cm, para Exterior o Interior, Analógico, Bolas Flotantes Colores",
+   "margin": 14.75,
+   "currency": "EUR",
+   "marginPct": 51.8,
+   "landedCost": 6.23
+  },
+  {
+   "sku": "70506SGFBA",
+   "asin": "B00FNVH7FM",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 26.08,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 15.39,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 74,
+   "title": "Signes Grimalt - Figura, Resina, Don Quijote 19 cm 70506SG",
+   "margin": 32.23,
+   "currency": "EUR",
+   "marginPct": 43.6,
+   "landedCost": 26.38
+  },
+  {
+   "sku": "7098VCFBA",
+   "asin": "B0CLZXHNP3",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 8.02,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 25.95,
+   "title": "ROCKING GIFTS Colgante de Shungit Arbol de la Vida Grande",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "7370VC0",
+   "asin": "B0BRYK2SDF",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 5.2,
+    "domesticShippingCost": 5.5
+   },
+   "fees": {
+    "total": 4.43,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 11.2,
+   "title": "ROCKING GIFTS Pulsera de Shungit 4mm",
+   "margin": -3.93,
+   "currency": "EUR",
+   "marginPct": -35.1,
+   "landedCost": 10.7
+  },
+  {
+   "sku": "7490VCFBA",
+   "asin": "B0CLZY2RMY",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 3.3,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.75,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 13.95,
+   "title": "ROCKING GIFTS Colgante de Shungit Oliva",
+   "margin": 5.6,
+   "currency": "EUR",
+   "marginPct": 40.1,
+   "landedCost": 3.6
+  },
+  {
+   "sku": "7495VCFBA",
+   "asin": "B09QV1BT6X",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.6,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.65,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 11.99,
+   "title": "Mineral Import Colgante de Shungit Media Luna Negro 5 cm",
+   "margin": 4.44,
+   "currency": "EUR",
+   "marginPct": 37,
+   "landedCost": 2.9
+  },
+  {
+   "sku": "77126SGFBA",
+   "asin": "B00JJUMP9Q",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 5.42,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 8.76,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 31.5,
+   "title": "Figura Decorativa de 3 Monos Sabios, Resina, 20 cm",
+   "margin": 17.02,
+   "currency": "EUR",
+   "marginPct": 54,
+   "landedCost": 5.72
+  },
+  {
+   "sku": "7752VCFBA",
+   "asin": "B09GS88RMN",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.5,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.39,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 10.99,
+   "title": "ROCKING GIFTS Pulsera de Azurita con Malaquita 4mm",
+   "margin": 3.8,
+   "currency": "EUR",
+   "marginPct": 34.6,
+   "landedCost": 2.8
+  },
+  {
+   "sku": "77596SGFBA",
+   "asin": "B00JJURU5A",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 20.04,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 16.27,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 75.95,
+   "title": "ROCKING GIFTS Megafono Tradicional Nautico Retro en Latón Brillante - Cuerno de Llamada Henley 33 cm, Altavoz para Decoración Nautica",
+   "margin": 39.34,
+   "currency": "EUR",
+   "marginPct": 51.8,
+   "landedCost": 20.34
+  },
+  {
+   "sku": "7818VCFBA",
+   "asin": "B09GS853VW",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.23,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.94,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 10.99,
+   "title": "ROCKING GIFTS Monolito de Selenita Mini Blanco Natural Pequeño, Eisberg Torre Skyscraper Catedral Cascada con Base Aprox. 6 cm de Alto, procedencia Marruecos, Cristal y Minerales",
+   "margin": 5.52,
+   "currency": "EUR",
+   "marginPct": 50.2,
+   "landedCost": 1.53
+  },
+  {
+   "sku": "79067SGFBA",
+   "asin": "B005JTK40I",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 28.37,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 16.05,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 74,
+   "title": "Art Deco Home - Deko-Objekt ARMILLARSPHÄRE, Messing, 21 cm - 79067SG",
+   "margin": 29.28,
+   "currency": "EUR",
+   "marginPct": 39.6,
+   "landedCost": 28.67
+  },
+  {
+   "sku": "79157RGSGFBA",
+   "asin": "B0BVMV4MTL",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 2.74,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 3.39,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 14.95,
+   "title": "ROCKING GIFTS Llavero de Ancla en Latón Dorado Vintage, con Caja Decorativa de Madera, Regalo Elegante Náutico, 6 cm",
+   "margin": 8.52,
+   "currency": "EUR",
+   "marginPct": 57,
+   "landedCost": 3.04
+  },
+  {
+   "sku": "7982VCFBA",
+   "asin": "B09X1Z1RLG",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 0.93,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.39,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 10.99,
+   "title": "ROCKING GIFTS Pulsera Semilla de Rudrashka 8mm",
+   "margin": 5.37,
+   "currency": "EUR",
+   "marginPct": 48.9,
+   "landedCost": 1.23
+  },
+  {
+   "sku": "7986VCFBA",
+   "asin": "B09X21YQH3",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.77,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.59,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 11.99,
+   "title": "Colgante de Cianita Negra - Piedra Natural para Protección, Energía y Equilibrio - Collar para Meditación, Yoga y Espiritualidad - Amuleto para Limpieza del Aura y Conexión con la Tierra",
+   "margin": 5.33,
+   "currency": "EUR",
+   "marginPct": 44.5,
+   "landedCost": 2.07
+  },
+  {
+   "sku": "83577SGFBA",
+   "asin": "B005JTKZDY",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 13.5,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 9.56,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 55,
+   "title": "Art Deco Home - Bussola Titanic, Ottone, 8 cm - 83577SG",
+   "margin": 31.64,
+   "currency": "EUR",
+   "marginPct": 57.5,
+   "landedCost": 13.8
+  },
+  {
+   "sku": "879VCFBA",
+   "asin": "B010TME0D6",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.49,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.02,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 11.99,
+   "title": "ROCKING GIFTS Monolito de Selenita Blanco Natural Pequeño, Eisberg Torre Skyscraper Catedral Cascada Aprox. 10 cm de Alto, procedencia Marruecos, Cristal y Minerales",
+   "margin": 6.18,
+   "currency": "EUR",
+   "marginPct": 51.5,
+   "landedCost": 1.79
+  },
+  {
+   "sku": "880VCIFBA",
+   "asin": "B010TMDWBC",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 5.68,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 15.95,
+   "title": "Monolito de Selenita Grande, Minerales y Cristales Para Curación, Belleza Energética, Meditacion, Medicina Alternativa, Amuletos Espirituales",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "881VCFBA",
+   "asin": "B00KAIWWPI",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.45,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.29,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 10.99,
+   "title": "ROCKING GIFTS Masajeador de Mineral de Selenita Natural, Barra, Palo, Stick, Redondo,Minerales y Cristales para Curación, Belleza Energética, Meditacion, Medicina Alternativa, Amuletos Espirituales",
+   "margin": 4.95,
+   "currency": "EUR",
+   "marginPct": 45,
+   "landedCost": 1.75
+  },
+  {
+   "sku": "882VCFBA",
+   "asin": "B00KAIWVUY",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.45,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.85,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 11.9,
+   "title": "Vives Cortada Masajeador de Selenita Doble Minerales y Cristales para Curación, Belleza Energética, Meditación, Medicina Alternativa, Amuletos Espirituales",
+   "margin": 5.3,
+   "currency": "EUR",
+   "marginPct": 44.5,
+   "landedCost": 1.75
+  },
+  {
+   "sku": "889VCFBA",
+   "asin": "B010TMKKQC",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 0.37,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 2.89,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 8.72,
+   "title": "Colgante Jaula Flexible para Minerales (Intercambiable) Minerales y Cristales, Belleza energética, Meditacion, Amuletos Espirituales",
+   "margin": 5.16,
+   "currency": "EUR",
+   "marginPct": 59.2,
+   "landedCost": 0.67
+  },
+  {
+   "sku": "942VCFBA",
+   "asin": "B010TMG16A",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 1.49,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 2.85,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 7.56,
+   "title": "ROCKING GIFTS Piedra Cuarzo Blanco Plana (1 Unidad), Piedras Naturales y Originales, Minerales y Cristales, Belleza energética, Meditacion, Amuletos Espirituales",
+   "margin": 2.92,
+   "currency": "EUR",
+   "marginPct": 38.6,
+   "landedCost": 1.79
+  },
+  {
+   "sku": "9745VCFBA",
+   "asin": "B0BRYKHH6Z",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 2.06,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 4.78,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 12.95,
+   "title": "ROCKING GIFTS Colgante de Selenita Blanca Natural – Piedra Energética de 3 cm – Amuleto de Protección y Limpieza Energética",
+   "margin": 5.81,
+   "currency": "EUR",
+   "marginPct": 44.9,
+   "landedCost": 2.36
+  },
+  {
+   "sku": "Agujas1slFBA",
+   "asin": "B089FQ7T2C",
+   "cost": {
+    "vatRate": 21,
+    "unitCost": 0.05,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 2.36,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 3.99,
+   "title": "Agujas de Ojo Grande Agujas de Coser Set de 12 Piezas | Fáciles de Enhebrar | Para Coser a Mano Lana Gruesa, Tapicería, Cuero | Agujas de Bordado, Punto de Cruz, Ganchillo",
+   "margin": 1.28,
+   "currency": "EUR",
+   "marginPct": 32.1,
+   "landedCost": 0.35
+  },
+  {
+   "sku": "amzn.gr.10127SGFBA-2Zq4Rjc_hqaKYn6Hqt-LN",
+   "asin": "B07JWGHNB9",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": null,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": "NOT_FOUND: SKU 'amzn.gr.10127SGFBA-2Zq4Rjc_hqaKYn6Hqt-LN' not found in marketplace(s) A1RKKUPIHCS9HS",
+   "price": null,
+   "title": "Globo Terraqueo Marron 20 cm - 10127SG",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "amzn.gr.10168SG-0BdBdhqwBHo3qn-Gb6uqY-LN",
+   "asin": "B0756P3SXZ",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": null,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": "NOT_FOUND: SKU 'amzn.gr.10168SG-0BdBdhqwBHo3qn-Gb6uqY-LN' not found in marketplace(s) A1RKKUPIHCS9HS",
+   "price": null,
+   "title": "Globo Terraqueo Peana 20 cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "amzn.gr.1304VC0FBA-F9eyFbujV2Cs3Ah3ie-PO",
+   "asin": "B00KAJ1OZ6",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": null,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": "NOT_FOUND: SKU 'amzn.gr.1304VC0FBA-F9eyFbujV2Cs3Ah3ie-PO' not found",
+   "price": null,
+   "title": "Colgante De Turmalina Negra Sin Pulir En Bruto Minerales y Cristales Para Curación, Belleza Energética, Meditacion, Medicina Alternativa, Amuletos Espirituales",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "amzn.gr.17649SGR-SYyXa1f7J4R3GdL18h5t-PO",
+   "asin": "B08NTRTF9T",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": null,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": "NOT_FOUND: SKU 'amzn.gr.17649SGR-SYyXa1f7J4R3GdL18h5t-PO' not found",
+   "price": null,
+   "title": "Tabla Cortar Ceramica Colores Surtidos Mosaico Hidraulico 24 cm (1 unidad)",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "amzn.gr.1969VC-SbqegrHnvSvNYvKHyQaRti-VG",
+   "asin": "B010TMQC2I",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": null,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": "No hay precio activo para el SKU amzn.gr.1969VC-SbqegrHnvSvNYvKHyQaRti-VG en Amazon; indícalo con ?price=",
+   "price": null,
+   "title": "Pulsera Chip de Cuarzo Rutilado Minerales y Cristales, Belleza energética, Meditacion, Amuletos Espirituales",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "amzn.gr.22212658CLM-ZCzZ4U7qFiRco9iY2-PO",
+   "asin": "B07XSCP9TN",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": null,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": "NOT_FOUND: SKU 'amzn.gr.22212658CLM-ZCzZ4U7qFiRco9iY2-PO' not found",
+   "price": null,
+   "title": "Rocking Gifts L·Mina Decorativa con Soporte de Madera y MDF, marrÛn, 29 cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "amzn.gr.2293716CLM-u0e1z_HXbRkvnAsNr6-PO",
+   "asin": "B08WR79HQ3",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": null,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": "NOT_FOUND: SKU 'amzn.gr.2293716CLM-u0e1z_HXbRkvnAsNr6-PO' not found",
+   "price": null,
+   "title": "Dispensador de Jabon Efecto Marmol Blanco 16 cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "amzn.gr.26761212CLMFBA-FB-SFfqSJvkxAj-PO",
+   "asin": "B0DLBTTX9G",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": null,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": "NOT_FOUND: SKU 'amzn.gr.26761212CLMFBA-FB-SFfqSJvkxAj-PO' not found",
+   "price": null,
+   "title": "ROCKING GIFTS Quesera Rectangular de Madera con Tapa Acacia 24x18 cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "amzn.gr.2857149CLM-hZcBO5u2Rnr6v2ohKn-VG",
+   "asin": "B0F1TGJ3LT",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 4.55,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": 9.75,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 11.25,
+   "title": "ROCKING GIFTS Felpudo Antideslizante CATALA 40X70 CM Entrada Exterior Interior Absorbente Resistente",
+   "margin": -3.05,
+   "currency": "EUR",
+   "marginPct": -27.1,
+   "landedCost": 4.55
+  },
+  {
+   "sku": "amzn.gr.300735CLM-b1tsfqyZLguBldDxk1V-LN",
+   "asin": "B08WRQ2LKP",
+   "cost": {
+    "vatRate": 20,
+    "unitCost": 10.27,
+    "domesticShippingCost": 0.3
+   },
+   "fees": {
+    "total": 6.99,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": null,
+   "price": 13.03,
+   "title": "Vidal Regalos Figura Decorativa Mujer Africana Resina 20 cm",
+   "margin": -4.53,
+   "currency": "EUR",
+   "marginPct": -34.8,
+   "landedCost": 10.57
+  },
+  {
+   "sku": "amzn.gr.37668RO-ROSSGFBA--Q5lsXankyKd-PO",
+   "asin": "B0FZCT42YF",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": null,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": "NOT_FOUND: SKU 'amzn.gr.37668RO-ROSSGFBA--Q5lsXankyKd-PO' not found",
+   "price": null,
+   "title": "ROCKING GIFTS Lámpara de Lava 37 cm Rojo-Rosa con Base Metálica, Bombilla y Cable – Luz Ambiental y Decorativa para Habitación Infantil o Juvenil – Lámpara Relajante Estilo Retro para el Hogar",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "amzn.gr.45926SG-ssiUiV8AkpWbqWNioavwd-PO",
+   "asin": "B0078FYF2O",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": null,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": "NOT_FOUND: SKU 'amzn.gr.45926SG-ssiUiV8AkpWbqWNioavwd-PO' not found",
+   "price": null,
+   "title": "Signes Grimalt - 45926 Estatuilla Arcángel Gabriel, Resina, 31 cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  },
+  {
+   "sku": "amzn.gr.v2.TqQnlKS-we8xL3Uxn8varqBNAjA",
+   "asin": "B086T2X4PK",
+   "cost": {
+    "vatRate": null,
+    "unitCost": null,
+    "domesticShippingCost": null
+   },
+   "fees": {
+    "total": null,
+    "referral": null,
+    "fulfillment": null
+   },
+   "error": "NOT_FOUND: SKU 'amzn.gr.v2.TqQnlKS-we8xL3Uxn8varqBNAjA' not found",
+   "price": null,
+   "title": "Signes Grimalt - Lampara Sobremesa Lava Bicolor 38 cm",
+   "margin": null,
+   "currency": "EUR",
+   "marginPct": null,
+   "landedCost": null
+  }
+ ],
+ "fulfilled": "amazon",
+ "generatedAt": "2026-11-24T07:44:10.584Z"
+}

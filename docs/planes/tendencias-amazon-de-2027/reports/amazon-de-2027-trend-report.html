@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Amazon Germany 2027 · Trend Radar &amp; Opportunity Map</title>
+<style>
+  :root{
+    --ink:#111A27; --ink-2:#334155; --muted:#6B7280; --line:#E6E1D8; --line-2:#EFEBE4;
+    --paper:#FBFAF7; --card:#FFFFFF; --navy:#0E1A2B; --navy-2:#16263D;
+    --toys:#E4562B; --toys-soft:#FDEEE7; --beauty:#0E8C7F; --beauty-soft:#E4F4F1;
+    --gold:#C08A1E; --gold-soft:#FAF1DC; --red:#B42318; --red-soft:#FDECEA;
+    --green:#1B7F4B; --green-soft:#E6F4EC; --slate-soft:#EEF0F3;
+  }
+  @page { size: A4; margin: 0; }
+  *{ box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  html,body{ margin:0; padding:0; background:#DDD9D1; }
+  body{
+    font-family:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif;
+    color:var(--ink); font-size:12.9px; line-height:1.45;
+    font-feature-settings:"kern","liga","tnum";
+  }
+  .page{
+    width:210mm; height:297mm; overflow:hidden; position:relative;
+    background:var(--paper); page-break-after:always; margin:0 auto;
+    padding:16mm 15mm 12mm; display:flex; flex-direction:column;
+  }
+  .page:last-child{ page-break-after:auto; }
+
+  /* ---------- shared chrome ---------- */
+  .topbar{ display:flex; justify-content:space-between; align-items:center; margin-bottom:7mm; }
+  .eyebrow{ font-size:8.6px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:7px; }
+  .dot{ width:7px; height:7px; border-radius:50%; background:var(--toys); display:inline-block; }
+  .dot.teal{ background:var(--beauty); } .dot.gold{ background:var(--gold); } .dot.ink{ background:var(--ink); }
+  .pagenum{ font-size:8.6px; font-weight:600; color:var(--muted); letter-spacing:.08em; }
+  .footer{ margin-top:auto; padding-top:4mm; border-top:1px solid var(--line); display:flex; justify-content:space-between; font-size:8px; color:#8A909C; letter-spacing:.04em; }
+  h1{ font-size:26.5px; line-height:1.12; letter-spacing:-.025em; font-weight:700; margin:0 0 3.2mm; max-width:165mm; }
+  h1 em{ font-style:normal; color:var(--toys); }
+  .lead{ font-size:13.8px; line-height:1.5; color:var(--ink-2); margin:0 0 5mm; max-width:172mm; }
+  h2.sec{ font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); font-weight:700; margin:0 0 2.6mm; display:flex; align-items:center; gap:7px; }
+  h2.sec::after{ content:""; flex:1; height:1px; background:var(--line); }
+  .muted{ color:var(--muted); }
+  .small{ font-size:9.6px; line-height:1.4; }
+  .tag{ display:inline-block; font-size:7.4px; font-weight:700; letter-spacing:.06em; padding:1px 5px; border-radius:3px; vertical-align:1px; }
+  .tag.pub{ background:#E8F1FF; color:#2456A6; }
+  .tag.est{ background:#F1ECFB; color:#5B3FA6; }
+  .tag.hip{ background:#FFF3D9; color:#8A6100; }
+  .tag.int{ background:#E4F4F1; color:#0B6B61; }
+
+  /* ---------- cover ---------- */
+  .cover{
+    background:
+      radial-gradient(520px 380px at 88% 8%, rgba(228,86,43,.34), transparent 62%),
+      radial-gradient(520px 420px at 6% 96%, rgba(14,140,127,.30), transparent 64%),
+      linear-gradient(158deg,#0B1523 0%,#0E1A2B 48%,#122238 100%);
+    color:#F4F1EA; padding:16mm 15mm 13mm;
+  }
+  .cover .top{ display:flex; justify-content:space-between; align-items:center; font-size:8.6px; letter-spacing:.18em; text-transform:uppercase; color:#A9B4C4; font-weight:600; }
+  .cover .brandmark{ display:flex; align-items:center; gap:9px; color:#E9E4DA; }
+  .cover .mark{ width:22px; height:22px; border-radius:6px; background:linear-gradient(135deg,var(--toys),#F09A55); position:relative; }
+  .cover .mark::after{ content:""; position:absolute; inset:7px; border:2px solid #fff; border-radius:50%; border-right-color:transparent; border-bottom-color:transparent; transform:rotate(45deg); }
+  .cover .hero{ margin-top:40mm; position:relative; }
+  .cover .kicker{ font-size:9.4px; letter-spacing:.2em; text-transform:uppercase; color:#F2A27E; font-weight:700; margin-bottom:6mm; display:flex; align-items:center; gap:9px; }
+  .cover .kicker::before{ content:""; width:26px; height:1px; background:#F2A27E; }
+  .cover h1.title{ font-size:53px; line-height:1.02; letter-spacing:-.035em; font-weight:700; margin:0; max-width:180mm; color:#F8F5EF; }
+  .cover h1.title span{ color:#FF8B5E; }
+  .cover .sub{ font-size:17px; line-height:1.42; color:#B9C4D3; margin:6mm 0 0; max-width:148mm; font-weight:400; }
+  .cover .stats{ margin-top:auto; display:grid; grid-template-columns:repeat(4,1fr); gap:5mm; border-top:1px solid rgba(255,255,255,.16); padding-top:6mm; }
+  .cover .stat .v{ font-size:25px; font-weight:700; letter-spacing:-.02em; color:#fff; line-height:1.1; }
+  .cover .stat .v small{ font-size:13px; font-weight:600; color:#FF9A72; margin-left:2px; }
+  .cover .stat .l{ font-size:8.8px; color:#93A1B5; margin-top:1.6mm; line-height:1.35; letter-spacing:.02em; }
+  .cover .meta{ display:flex; justify-content:space-between; margin-top:6mm; font-size:8.4px; color:#8290A4; letter-spacing:.08em; text-transform:uppercase; }
+  .cover .rings{ position:absolute; right:-38mm; top:34mm; width:150mm; height:150mm; opacity:.5; pointer-events:none; }
+
+  /* ---------- exec summary ---------- */
+  .grid-5{ display:grid; grid-template-columns:1fr 1fr; gap:3.2mm; }
+  .msg{ background:var(--card); border:1px solid var(--line); border-radius:10px; padding:3.6mm 4mm; display:flex; gap:3.4mm; }
+  .msg .n{ font-size:19px; font-weight:700; color:var(--toys); line-height:1; min-width:11px; letter-spacing:-.02em; }
+  .msg .n.t{ color:var(--beauty); }
+  .msg h3{ font-size:11.9px; margin:0 0 1mm; letter-spacing:-.01em; }
+  .msg p{ margin:0; font-size:10.5px; line-height:1.42; color:var(--ink-2); }
+  .msg.wide{ grid-column:1 / -1; }
+  .rec{ margin-top:4.6mm; background:var(--navy); color:#EDE9E1; border-radius:12px; padding:4.8mm 5.4mm; display:grid; grid-template-columns:1.15fr 1fr; gap:6mm; }
+  .rec h3{ margin:0 0 1.6mm; font-size:8.8px; letter-spacing:.16em; text-transform:uppercase; color:#FF9A72; }
+  .rec p{ margin:0; font-size:10.4px; line-height:1.5; color:#C7D0DD; }
+  .rec .big{ font-size:29px; font-weight:700; color:#fff; letter-spacing:-.02em; line-height:1; }
+  .rec .big small{ font-size:11px; color:#A7B3C5; font-weight:500; letter-spacing:0; }
+  .rec ol{ margin:3.6mm 0 0; padding:0; list-style:none; counter-reset:g; display:grid; gap:1.4mm; }
+  .rec li{ counter-increment:g; font-size:9.6px; color:#E7E2DA; display:flex; gap:2.2mm; align-items:baseline; }
+  .rec li::before{ content:counter(g); font-size:7.4px; font-weight:700; width:14px; height:14px; border-radius:4px; background:rgba(255,255,255,.12); color:#FFB18F; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+
+  /* ---------- metric cards ---------- */
+  .metrics{ display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; }
+  .metric{ background:var(--card); border:1px solid var(--line); border-radius:10px; padding:3.4mm 3.6mm; }
+  .metric .v{ font-size:21.5px; font-weight:700; letter-spacing:-.025em; line-height:1.1; }
+  .metric .v.up{ color:var(--green); } .metric .v.down{ color:var(--red); } .metric .v.warn{ color:var(--gold); }
+  .metric .l{ font-size:8.8px; color:var(--muted); line-height:1.35; margin-top:1.5mm; }
+  .metric .src{ font-size:7.2px; color:#9CA3AF; margin-top:1.4mm; letter-spacing:.02em; }
+
+  .two{ display:grid; grid-template-columns:1fr 1fr; gap:4mm; }
+  .two.a{ grid-template-columns:1.12fr .88fr; }
+  .panel{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:4.2mm 4.6mm; }
+  .trendcard{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:4mm 4.4mm; position:relative; overflow:hidden; }
+  .trendcard::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--toys); }
+  .trendcard.teal::before{ background:var(--beauty); }
+  .trendcard .lab{ font-size:7.8px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+  .trendcard h3{ margin:1.2mm 0 1.6mm; font-size:15px; letter-spacing:-.02em; line-height:1.18; }
+  .trendcard p{ margin:0; font-size:9.8px; color:var(--ink-2); line-height:1.44; }
+  .pillrow{ display:flex; gap:1.6mm; margin-top:2.6mm; flex-wrap:wrap; }
+  .pill{ font-size:7.6px; font-weight:700; letter-spacing:.04em; padding:1.2px 6px; border-radius:99px; }
+  .pill.fit{ background:var(--green-soft); color:var(--green); }
+  .pill.avoid{ background:var(--red-soft); color:var(--red); }
+  .pill.neutral{ background:var(--slate-soft); color:var(--ink-2); }
+
+  /* ---------- trend tables ---------- */
+  table{ width:100%; border-collapse:collapse; }
+  .trends th{ text-align:left; font-size:7.2px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:700; padding:0 2mm 1.6mm 0; border-bottom:1px solid var(--ink); }
+  .trends td{ padding:1.6mm 1.8mm 1.6mm 0; border-bottom:1px solid var(--line-2); vertical-align:top; font-size:9.1px; line-height:1.33; }
+  .trends tr:last-child td{ border-bottom:0; }
+  .trends .num{ font-size:9.6px; font-weight:700; color:var(--muted); width:6mm; }
+  .trends .name{ font-weight:700; color:var(--ink); }
+  .trends .ev{ color:var(--ink-2); }
+  .trends .ev b{ font-weight:700; color:var(--ink); }
+  .stage{ font-size:7.3px; font-weight:700; letter-spacing:.04em; padding:1.4px 5px; border-radius:99px; white-space:nowrap; }
+  .stage.em{ background:var(--gold-soft); color:#7A5A08; }
+  .stage.gr{ background:var(--green-soft); color:var(--green); }
+  .stage.ma{ background:var(--slate-soft); color:var(--ink-2); }
+  .dots5{ display:inline-flex; gap:2px; vertical-align:middle; }
+  .dots5 i{ width:5px; height:5px; border-radius:50%; background:#D9D5CC; display:block; }
+  .dots5 i.on{ background:var(--toys); } .dots5.teal i.on{ background:var(--beauty); }
+  .fitcell{ white-space:nowrap; }
+  .catband{ display:flex; align-items:center; gap:8px; margin:1mm 0 2.2mm; font-size:8.2px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
+  .catband .sw{ width:16px; height:3px; border-radius:2px; background:var(--toys); }
+  .catband.teal .sw{ background:var(--beauty); }
+  .catband.teal{ color:#0B6E64; } .catband.toyb{ color:#B8421E; }
+
+  /* ---------- scoring ---------- */
+  .bars{ display:grid; gap:2.3mm; }
+  .bar-row{ display:grid; grid-template-columns:7mm 1fr 22mm 11mm; align-items:center; gap:2.6mm; }
+  .bar-row .idx{ font-size:9.5px; font-weight:700; color:var(--muted); }
+  .bar-row .lab{ font-size:10.7px; font-weight:600; line-height:1.25; }
+  .bar-row .lab small{ display:block; font-weight:400; color:var(--muted); font-size:8.2px; margin-top:.3mm; }
+  .track{ height:9px; border-radius:99px; background:#EEEAE3; overflow:hidden; }
+  .fill{ height:100%; border-radius:99px; background:var(--toys); }
+  .fill.teal{ background:var(--beauty); } .fill.grey{ background:#9AA3AF; }
+  .bar-row .sc{ font-size:13px; font-weight:700; text-align:right; letter-spacing:-.01em; }
+  .bar-row .sc small{ font-size:7px; color:var(--muted); font-weight:600; }
+  .weightbar{ display:flex; gap:1.8mm; flex-wrap:wrap; margin-top:1mm; }
+  .wchip{ font-size:8.4px; color:var(--ink-2); background:var(--card); border:1px solid var(--line); border-radius:8px; padding:1.6mm 2.6mm; }
+  .wchip b{ color:var(--ink); }
+  .note{ background:var(--gold-soft); border-radius:9px; padding:3.2mm 3.8mm; font-size:9px; line-height:1.45; color:#5F4708; margin-top:3.6mm; }
+  .note.blue{ background:#EAF0F8; color:#243A5E; }
+  .note b{ font-weight:700; }
+
+  /* ---------- go cards ---------- */
+  .go-grid{ display:grid; grid-template-columns:1fr 1fr; gap:3.2mm; }
+  .go{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:3.8mm 4.2mm; position:relative; }
+  .go.wide{ grid-column:1 / -1; }
+  .go .head{ display:flex; justify-content:space-between; align-items:flex-start; gap:3mm; }
+  .go .badge{ font-size:7.4px; font-weight:800; letter-spacing:.12em; color:#fff; background:var(--green); border-radius:5px; padding:1.6px 6px; }
+  .go .rank{ font-size:8px; color:var(--muted); font-weight:700; letter-spacing:.08em; }
+  .go h3{ font-size:13px; margin:2mm 0 1mm; letter-spacing:-.015em; line-height:1.2; }
+  .go .why{ font-size:9.9px; color:var(--ink-2); line-height:1.42; margin:0 0 2.2mm; }
+  .go .facts{ display:grid; grid-template-columns:repeat(3,1fr); gap:2mm; border-top:1px solid var(--line-2); padding-top:2.2mm; }
+  .go .f .k{ font-size:7px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:700; }
+  .go .f .v{ font-size:10.6px; font-weight:700; margin-top:.4mm; letter-spacing:-.01em; }
+  .go .score{ font-size:20px; font-weight:700; color:var(--toys); letter-spacing:-.03em; line-height:1; }
+  .go .score small{ display:block; font-size:6.8px; color:var(--muted); letter-spacing:.1em; font-weight:700; margin-top:1mm; }
+
+  /* ---------- lists ---------- */
+  .nogo{ background:var(--card); border:1px solid var(--line); border-left:3px solid var(--red); border-radius:10px; padding:3.2mm 3.8mm; margin-bottom:2.4mm; }
+  .nogo h3{ margin:0 0 1mm; font-size:11px; letter-spacing:-.01em; }
+  .nogo p{ margin:0; font-size:9.7px; color:var(--ink-2); line-height:1.4; }
+  .watch{ background:var(--card); border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:10px; padding:2.9mm 3.6mm; margin-bottom:2.2mm; }
+  .watch h3{ margin:0 0 .6mm; font-size:10.4px; }
+  .watch p{ margin:0; font-size:9.4px; color:var(--ink-2); line-height:1.38; }
+  .startgrid{ display:grid; grid-template-columns:1fr 1fr; gap:2.6mm; }
+  .start{ background:var(--navy); color:#E9E4DA; border-radius:10px; padding:3.4mm 3.8mm; }
+  .start .v{ font-size:21px; font-weight:700; letter-spacing:-.02em; color:#fff; }
+  .start .l{ font-size:8.6px; color:#A9B4C4; line-height:1.35; margin-top:1mm; }
+
+  /* ---------- risks table ---------- */
+  .risks th{ text-align:left; font-size:7.2px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); padding:0 2.4mm 1.8mm 0; border-bottom:1px solid var(--ink); }
+  .risks td{ padding:2.35mm 2.4mm 2.35mm 0; border-bottom:1px solid var(--line-2); vertical-align:top; font-size:9.15px; line-height:1.38; }
+  .risks td.r{ font-weight:700; width:23%; }
+  .risks td.tp{ width:13%; color:var(--muted); font-size:7.8px; text-transform:uppercase; letter-spacing:.05em; }
+  .risks td.im{ width:13%; white-space:nowrap; }
+  .chip{ display:inline-block; font-size:7.2px; font-weight:700; padding:1px 5px; border-radius:4px; margin:0 2px 2px 0; }
+  .hi{ background:var(--red-soft); color:var(--red); } .me{ background:var(--gold-soft); color:#7A5A08; } .mid{ background:var(--slate-soft); color:var(--ink-2); }
+
+  /* ---------- roadmap ---------- */
+  .timeline{ display:grid; grid-template-columns:repeat(5,1fr); gap:2.6mm; margin-bottom:4.4mm; }
+  .tl{ background:var(--card); border:1px solid var(--line); border-radius:10px; padding:3mm 3mm 3.2mm; position:relative; }
+  .tl .when{ font-size:7.6px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--toys); margin-bottom:1.4mm; }
+  .tl h3{ font-size:10px; margin:0 0 1.2mm; letter-spacing:-.01em; }
+  .tl p{ font-size:8.3px; color:var(--ink-2); line-height:1.4; margin:0; }
+  .tl::after{ content:""; position:absolute; right:-8px; top:50%; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2px solid var(--line); transform:translateY(-50%); }
+  .tl:last-child::after{ display:none; }
+  .kpi th{ text-align:left; font-size:7.2px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); padding:0 2mm 1.6mm 0; border-bottom:1px solid var(--ink); }
+  .kpi td{ padding:2.3mm 2mm 2.3mm 0; border-bottom:1px solid var(--line-2); font-size:9.5px; }
+  .kpi td.g{ color:var(--green); font-weight:600; } .kpi td.r{ color:var(--red); font-weight:600; }
+
+  /* ---------- appendix ---------- */
+  .roster td{ padding:1.55mm 1.6mm 1.55mm 0; border-bottom:1px solid var(--line-2); font-size:8.65px; vertical-align:top; line-height:1.32; }
+  .roster td.n{ font-weight:700; color:var(--muted); width:5mm; }
+  .roster td.a{ font-weight:700; width:33%; }
+  .srcs{ margin:0; padding:0; list-style:none; counter-reset:s; }
+  .srcs li{ counter-increment:s; font-size:8.2px; line-height:1.4; color:var(--ink-2); padding:1.5mm 0; border-bottom:1px solid var(--line-2); display:flex; gap:2.4mm; }
+  .srcs li::before{ content:counter(s,decimal-leading-zero); color:var(--muted); font-weight:700; font-size:7.4px; min-width:12px; }
+  .metricrow{ display:grid; grid-template-columns:repeat(3,1fr); gap:2.6mm; }
+
+  /* ---------- additions ---------- */
+  .cover .toc{ display:grid; grid-template-columns:repeat(4,1fr); gap:3mm 5mm; margin-top:13mm; max-width:174mm; }
+  .cover .toc div{ font-size:8.2px; color:#A7B3C5; letter-spacing:.07em; text-transform:uppercase; display:flex; gap:7px; border-top:1px solid rgba(255,255,255,.16); padding-top:2.4mm; }
+  .cover .toc b{ color:#FF8B5E; font-weight:700; }
+  .rule3{ display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; margin-top:4.2mm; }
+  .rulem{ background:var(--card); border:1px solid var(--line); border-radius:10px; padding:3.2mm 3.6mm; }
+  .rulem .k{ font-size:7.4px; font-weight:700; letter-spacing:.12em; color:var(--muted); text-transform:uppercase; }
+  .rulem h4{ margin:1mm 0 1mm; font-size:11.2px; letter-spacing:-.01em; }
+  .rulem p{ margin:0; font-size:9.3px; color:var(--ink-2); line-height:1.42; }
+  .rulem.toy{ border-top:2px solid var(--toys); } .rulem.teal{ border-top:2px solid var(--beauty); } .rulem.gold{ border-top:2px solid var(--gold); }
+  .budget .bar{ display:flex; height:13px; border-radius:99px; overflow:hidden; background:#EEEAE3; margin:2.8mm 0 2.4mm; }
+  .budget .bar i{ display:block; height:100%; }
+  .legend{ display:flex; flex-wrap:wrap; gap:2.2mm 5mm; font-size:9px; color:var(--ink-2); }
+  .legend b{ font-weight:700; color:var(--ink); }
+  .legend .sw{ display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:1.4mm; }
+  .checklist{ display:grid; grid-template-columns:1fr 1fr; gap:1.8mm 6mm; margin:0; padding:0; list-style:none; }
+  .checklist li{ font-size:9.7px; color:var(--ink-2); line-height:1.42; display:flex; gap:2.4mm; }
+  .checklist li::before{ content:""; width:5px; height:5px; border-radius:50%; background:var(--toys); margin-top:5px; flex:none; }
+  .darkband{ background:var(--navy); color:#E9E4DA; border-radius:12px; padding:4.4mm 5.2mm; display:flex; justify-content:space-between; align-items:center; gap:8mm; margin-top:4.6mm; }
+  .darkband p{ margin:0; font-size:10.8px; line-height:1.45; color:#D3DAE5; }
+  .darkband b{ color:#fff; }
+  .darkband .tagline{ font-size:8px; letter-spacing:.16em; text-transform:uppercase; color:#FF9A72; font-weight:700; white-space:nowrap; }
+  .p2 .rec{ margin-top:auto; } .p2 .footer{ margin-top:5mm; }
+  .cover .thesis{ margin-top:15mm; max-width:160mm; padding-left:6mm; border-left:2px solid #FF8B5E; }
+  .cover .thesis .thlabel{ font-size:8.4px; letter-spacing:.18em; text-transform:uppercase; color:#F2A27E; font-weight:700; margin-bottom:2.6mm; }
+  .cover .thesis .thtext{ font-size:27px; line-height:1.26; letter-spacing:-.02em; color:#F3EFE8; font-weight:500; }
+  .cover .proof{ margin-top:12mm; font-size:8.6px; letter-spacing:.13em; text-transform:uppercase; color:#8A99AD; display:flex; gap:5mm; flex-wrap:wrap; }
+  .cover .proof b{ color:#E7E2DA; font-weight:600; }
+  .p4 .trends td{ font-size:8.95px; padding:1.3mm 1.6mm 1.3mm 0; }
+  .p4 .catband{ margin:0.8mm 0 1.8mm; }
+  .p4 .note{ margin-top:3mm !important; }
+  .steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:2.6mm; margin-top:4.6mm; }
+  .step{ background:var(--card); border:1px solid var(--line); border-radius:10px; padding:3mm 3.4mm; position:relative; }
+  .step .sn{ font-size:7.4px; font-weight:800; letter-spacing:.12em; color:var(--toys); }
+  .step h4{ margin:1mm 0 1mm; font-size:10.6px; letter-spacing:-.01em; }
+  .step p{ margin:0; font-size:8.9px; color:var(--ink-2); line-height:1.4; }
+  .steps .step:not(:last-child)::after{ content:"›"; position:absolute; right:-7px; top:50%; transform:translateY(-50%); font-size:16px; color:var(--muted); font-weight:400; }
+  .nxt{ display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; margin-top:4.6mm; }
+  .nx{ background:var(--card); border:1px solid var(--line); border-top:2px solid var(--toys); border-radius:10px; padding:3.2mm 3.6mm; }
+  .nx:nth-child(2){ border-top-color:var(--beauty); } .nx:nth-child(3){ border-top-color:var(--gold); }
+  .nx .k{ font-size:7.4px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+  .nx h4{ margin:1mm 0 1.2mm; font-size:11.4px; letter-spacing:-.01em; }
+  .nx p{ margin:0; font-size:9.3px; color:var(--ink-2); line-height:1.42; }
+
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 · COVER ============ -->
+<section class="page cover">
+  <svg class="rings" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="200" r="70" stroke="#FFFFFF" stroke-opacity=".22"/>
+    <circle cx="200" cy="200" r="120" stroke="#FFFFFF" stroke-opacity=".16"/>
+    <circle cx="200" cy="200" r="170" stroke="#FFFFFF" stroke-opacity=".10"/>
+    <circle cx="200" cy="200" r="196" stroke="#FFFFFF" stroke-opacity=".06"/>
+    <line x1="200" y1="4" x2="200" y2="396" stroke="#FFFFFF" stroke-opacity=".07"/>
+    <line x1="4" y1="200" x2="396" y2="200" stroke="#FFFFFF" stroke-opacity=".07"/>
+    <circle cx="292" cy="136" r="5" fill="#FF8B5E"/>
+    <circle cx="130" cy="248" r="4" fill="#2BB7A6"/>
+    <circle cx="248" cy="292" r="3" fill="#F4C36A"/>
+  </svg>
+  <div class="top">
+    <div class="brandmark"><span class="mark"></span><span>Amazon Seller · DE Market Intelligence</span></div>
+    <div>Board briefing · December 2026</div>
+  </div>
+  <div class="hero">
+    <div class="kicker">Trend radar &amp; opportunity map</div>
+    <h1 class="title">Amazon Germany <span>2027</span></h1>
+    <p class="sub">Where the next profitable niches are in toys for children under 8 — and in kids’ cosmetics — for a third-party seller without IP or a formulation lab.</p>
+    <div class="toc">
+      <div><b>01</b> Executive summary</div>
+      <div><b>02</b> Market pulse &amp; method</div>
+      <div><b>03</b> Trend radar 2027</div>
+      <div><b>04</b> Opportunity score</div>
+      <div><b>05</b> Five go bets</div>
+      <div><b>06</b> Watch &amp; no-go</div>
+      <div><b>07</b> Risk register</div>
+      <div><b>08</b> Roadmap &amp; KPIs</div>
+    </div>
+    <div class="thesis">
+      <div class="thlabel">The thesis in one line</div>
+      <div class="thtext">Win with proof, wood and minerals — not with licences or formulations.</div>
+    </div>
+    <div class="proof"><span><b>20</b> agents</span><span><b>19</b> niche reports</span><span><b>12</b> trends</span><span><b>10</b> scored opportunities</span><span><b>5</b> bets</span></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="v">€4.6<small>bn</small></div><div class="l">German toy market 2026, up +1.5% on a flat year</div></div>
+    <div class="stat"><div class="v">€12.46</div><div class="l">Average toy price — falling 7% as shoppers trade down</div></div>
+    <div class="stat"><div class="v">32<small>%</small></div><div class="l">of sales are licensed products, growing at +11%</div></div>
+    <div class="stat"><div class="v">5<small> bets</small></div><div class="l">recommended for 2027 · €18.8k pilot · €11.6k in wave 1</div></div>
+  </div>
+  <div class="meta">
+    <span>Prepared by a 20-agent research unit · cut-off 18 December 2026</span>
+    <span>Confidential · internal use only</span>
+  </div>
+</section>
+
+<!-- ============ PAGE 2 · EXECUTIVE SUMMARY ============ -->
+<section class="page p2">
+  <div class="topbar"><div class="eyebrow"><span class="dot"></span>01 · Executive summary</div><div class="pagenum">02 / 11</div></div>
+  <h1>The market is flat. <em>Safety, price discipline and non-licensed niches</em> are where the margin is.</h1>
+  <p class="lead">Germany’s toy market is flat at roughly €4.6bn (+1.5%) and the average price is falling (−7% to €12.46). Licensed products take a third of sales, and drugstore private labels set kids’ cosmetics at €1.45–€7.60. For a third-party seller without IP or a formulation lab, the opening sits in the €10–30 range: safety-proven wooden and sensory products, non-cosmetic care accessory sets and the audio-accessory ecosystem — three areas where our minerals catalogue and supplier base give us an edge.</p>
+
+  <div class="grid-5">
+    <div class="msg"><div class="n">1</div><div><h3>A flat market that is getting cheaper</h3><p>Toys in Germany: ~€4.6bn at +1.5%. Average price €12.46 (−7%). Births fell to 654,241 (−3.4%) — the post-war low. Volume growth must come from share, not the tide.</p></div></div>
+    <div class="msg"><div class="n">2</div><div><h3>Licences are a wall, not a door</h3><p>Licensed products are 32% of sales and grew 11%; non-licensed sales fell 2%. The 2027 ToyTrend “License to Play” reinforces it. We cannot win a licence fight — we should not enter one.</p></div></div>
+    <div class="msg"><div class="n">3</div><div><h3>The opening is “Beyond Limits”</h3><p>The second 2027 ToyTrend — therapeutic, sensory and calming play — fits our brand and cost structure. Weighted plush and calm/exploratory kits are already topping German guides.</p></div></div>
+    <div class="msg"><div class="n">4</div><div><h3>German shoppers buy proof</h3><p>Stiftung Warentest failed 7 of 9 busy boards and 5 of 23 kids’ sunscreens; Öko-Test punished scented and mineral-oil products. A visible ISO 17025 test report becomes the sales pitch.</p></div></div>
+    <div class="msg wide"><div class="n t">5</div><div><h3>Own-brand cosmetics does not pay; the accessory around it does</h3><p>A €9.90 own-label balm returns −35% in the pilot once formula, safety file (PIF), EU Responsible Person and CPNP are included (€2–4k per formula). The winning space is <b>non-cosmetic gift sets and accessories</b> in Babypflege and Pflegesets, where top-12 listings still enter with 1–40 reviews. Sell the set, not the cream.</p></div></div>
+  </div>
+
+  <div class="rec">
+    <div>
+      <h3>Recommendation to the board</h3>
+      <p>Approve a <b>€18.8k first-half pilot</b> (€11.6k in wave 1) across five SKUs. Launch wave 1 in mid-February with Vine and €10/day of Ads per SKU. Hold wave 2 until at least two pilots turn green at day 60. Kill any SKU whose TACoS exceeds 30% at day 60.</p>
+      <div class="big" style="margin-top:4mm">82<small> / 100 top opportunity score — Baby Pflegeset Geschenkbox</small></div>
+    </div>
+    <div>
+      <h3>The five GO bets</h3>
+      <ol>
+        <li>Baby Pflegeset Geschenkbox — utensils, no cosmetic · 82</li>
+        <li>Magnetic wooden Tonie shelf · 75</li>
+        <li>Gemstone dig kit + mineral collection · 70</li>
+        <li>Wooden play-makeup set / case · 70</li>
+        <li>Family wooden game box / magnetic travel game · 66</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="footer"><span>Amazon Germany 2027 · Trend Radar &amp; Opportunity Map</span><span>Internal · 18 Dec 2026</span></div>
+</section>
+
+<!-- ============ PAGE 3 · MARKET PULSE & METHOD ============ -->
+<section class="page">
+  <div class="topbar"><div class="eyebrow"><span class="dot"></span>02 · Market pulse &amp; method</div><div class="pagenum">03 / 11</div></div>
+  <h1>A flat market with two opposite trends</h1>
+  <p class="lead">German consumers are trading down and buying safety. Licences and price wars dominate the volume; calm, sensory and demonstrably safe products command a premium.</p>
+
+  <div class="metrics" style="margin-bottom:4.4mm">
+    <div class="metric"><div class="v">€4.6bn</div><div class="l">German toy market 2026</div><div class="src">BVS / Circana, Dec 2026 <span class="tag pub">PUB</span></div></div>
+    <div class="metric"><div class="v up">+1.5%</div><div class="l">Year-on-year market growth</div><div class="src">BVS, Dec 2026 <span class="tag pub">PUB</span></div></div>
+    <div class="metric"><div class="v down">−7%</div><div class="l">Average price · now €12.46</div><div class="src">Circana / BVS 2026 <span class="tag pub">PUB</span></div></div>
+    <div class="metric"><div class="v warn">−3.4%</div><div class="l">Births in 2025 · 654,241</div><div class="src">Destatis, 2026 <span class="tag pub">PUB</span></div></div>
+    <div class="metric"><div class="v">32%</div><div class="l">Licensed share of sales (+11% growth)</div><div class="src">Circana via retail-news <span class="tag pub">PUB</span></div></div>
+    <div class="metric"><div class="v up">+4%</div><div class="l">Online toy sales · offline −2%</div><div class="src">Agent 10, industry data <span class="tag pub">PUB</span></div></div>
+    <div class="metric"><div class="v">€214m</div><div class="l">Tonies DACH revenue · +16% (2025)</div><div class="src">Tonies / mynewsdesk <span class="tag pub">PUB</span></div></div>
+    <div class="metric"><div class="v up">+27.1%</div><div class="l">Interactive audio growth in DE</div><div class="src">IFH, Nov 2026 <span class="tag pub">PUB</span></div></div>
+  </div>
+
+  <div class="two" style="margin-bottom:4.2mm">
+    <div class="trendcard">
+      <div class="lab">ToyTrend 2027 · № 1</div>
+      <h3>Beyond Limits</h3>
+      <p>Therapeutic play, sensory regulation and calm. The trend is cited by seven of our 19 niche reports and aligns with a seller who already sources stones, wood and gift objects. Weighted plush and calm kits are leading German editorial guides.</p>
+      <div class="pillrow"><span class="pill fit">Fit for us 4 / 5</span><span class="pill neutral">Emerging</span><span class="pill neutral">All-year + Q4</span></div>
+    </div>
+    <div class="trendcard teal">
+      <div class="lab">ToyTrend 2027 · № 2</div>
+      <h3>License to Play</h3>
+      <p>Fandom and licensed IP keep gaining share: 32% of sales and +11% growth while non-licensed falls 2%. It is a wall for a third-party brand: licence fees, IP risk and Amazon gating. Treat it as a market fact, not an entry route.</p>
+      <div class="pillrow"><span class="pill avoid">Fit for us 1 / 5</span><span class="pill neutral">Growing</span><span class="pill neutral">Q4-heavy</span></div>
+    </div>
+  </div>
+
+  <h2 class="sec">How the research was produced</h2>
+  <div class="two a">
+    <div class="panel">
+      <p style="margin:0 0 2.4mm;font-size:9.6px;color:var(--ink-2);line-height:1.45">A <b>20-agent research unit</b> ran in parallel on 18 December 2026: ten agents on toys under 8, eight on kids’ cosmetics, one on catalogue fit and unit economics, one on synthesis and scoring. Each wrote a self-contained brief with a fixed structure.</p>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:2mm">
+        <div class="wchip"><b>10</b> toy niche agents</div>
+        <div class="wchip"><b>8</b> cosmetics niche agents</div>
+        <div class="wchip"><b>1</b> sourcing &amp; margin model</div>
+        <div class="wchip"><b>1</b> synthesis &amp; go/no-go</div>
+      </div>
+    </div>
+    <div class="panel">
+      <p style="margin:0 0 2mm;font-size:9.6px;font-weight:700">Evidence labels used throughout</p>
+      <div style="display:grid;gap:1.6mm;font-size:9px;color:var(--ink-2)">
+        <div><span class="tag pub">PUB</span>&nbsp; Published source with URL — 20 key sources listed in the appendix</div>
+        <div><span class="tag est">EST</span>&nbsp; Reasoned estimate from several sources</div>
+        <div><span class="tag hip">HIP</span>&nbsp; Hypothesis still to be validated with a quote or test</div>
+        <div><span class="tag int">INT</span>&nbsp; Internal data from our own catalogue and reports</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note blue" style="margin-top:3.6mm"><b>Read this first — what we could not verify.</b> Amazon.de returned HTTP 503 to most agents. There is <b>no verified BSR and no keyword search volume</b> anywhere in the corpus; only agents 11 and 18 read live Bestseller and New Releases pages, in Babypflege. Demand evidence is therefore indirect (consumer tests, Circana/IFH, comparison sites). All product costs and MOQs are <b>[HIP]</b> until quotes arrive. Treat the numbers as a direction, not a forecast.</div>
+
+  <h2 class="sec" style="margin-top:4.6mm">What it means for a third-party seller</h2>
+  <div class="rule3">
+    <div class="rulem toy"><div class="k">Price floor</div><h4>€20 or nothing</h4><p>Below €13 the unit is eaten by FBA and Ads. The winning band is the €20–30 mainstream, not the €12 impulse buy.</p></div>
+    <div class="rulem gold"><div class="k">Trust</div><h4>Proof outsells claims</h4><p>Warentest and Öko-Test move demand more than any brand campaign. A visible lab report is the marketing asset.</p></div>
+    <div class="rulem teal"><div class="k">Calendar</div><h4>November decides the year</h4><p>26–33% of annual sales land in Nov–Dec. Stock has to be in FBA by 1 September; late receipts sink the season.</p></div>
+  </div>
+
+  <div class="footer"><span>Amazon Germany 2027 · Trend Radar &amp; Opportunity Map</span><span>Internal · 18 Dec 2026</span></div>
+</section>
+
+<!-- ============ PAGE 4 · TREND RADAR ============ -->
+<section class="page p4">
+  <div class="topbar"><div class="eyebrow"><span class="dot"></span>03 · Trend radar for 2027</div><div class="pagenum">04 / 11</div></div>
+  <h1>Twelve trends that will shape 2027</h1>
+  <p class="lead" style="margin-bottom:4mm">Maturity, seasonality, regulatory barrier and fit with our capability. Fit is scored 1–5 where 5 is a direct match with our minerals, wooden ranges, suppliers and no-IP position.</p>
+
+  <div class="catband toyb"><span class="sw"></span> Toys · children under 8</div>
+  <table class="trends">
+    <thead><tr><th style="width:5mm">#</th><th style="width:31%">Trend</th><th>Evidence</th><th style="width:13%">Stage</th><th style="width:15%">Seasonality</th><th style="width:11%">Barrier</th><th style="width:12%">Fit</th></tr></thead>
+    <tbody>
+      <tr><td class="num">01</td><td class="name">Calm, sensory &amp; therapeutic play</td><td class="ev">ToyTrend 2027 “Beyond Limits”; weighted plush top of kita.de guides <span class="tag pub">PUB</span></td><td><span class="stage em">Emerging</span></td><td>All year + Q4</td><td>EN 71; small parts, filling</td><td class="fitcell"><span class="dots5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td></tr>
+      <tr><td class="num">02</td><td class="name">The €10–30 mainstream</td><td class="ev">Average price <b>€12.46</b>, −7%; hypermarkets +10% <span class="tag pub">PUB</span></td><td><span class="stage ma">Mature</span></td><td>—</td><td>—</td><td class="fitcell"><span class="dots5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td></tr>
+      <tr><td class="num">03</td><td class="name">Licences &amp; viral IP</td><td class="ev"><b>32%</b> of sales, +11%; “License to Play” <span class="tag pub">PUB</span></td><td><span class="stage gr">Growing</span></td><td>Q4</td><td>Licence &amp; IP</td><td class="fitcell"><span class="dots5"><i class="on"></i><i></i><i></i><i></i><i></i></span></td></tr>
+      <tr><td class="num">04</td><td class="name">Screen-free audio ecosystem</td><td class="ev">Tonies DACH <b>€214m</b> (+16%); interactive audio +27.1% <span class="tag pub">PUB</span></td><td><span class="stage gr">Growing</span></td><td>Q4 = 38% of year</td><td>Accessories are not toys: GPSR only</td><td class="fitcell"><span class="dots5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td></tr>
+      <tr><td class="num">05</td><td class="name">Exploration &amp; mineral dig kits</td><td class="ev">NatGeo ≈<b>21,000</b> reviews at €58–63; Kosmos &amp; Lisciani at €11.99 <span class="tag pub">PUB</span></td><td><span class="stage gr">Growing</span></td><td>Einschulung + Q4</td><td>EN 71 of the kit; &lt;3 warning</td><td class="fitcell"><span class="dots5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr>
+      <tr><td class="num">06</td><td class="name">Proven safety as a sales pitch</td><td class="ev">Warentest failed <b>7/9</b> busy boards and 5/15 wooden toys <span class="tag pub">PUB</span></td><td><span class="stage gr">Growing</span></td><td>—</td><td>ISO 17025 report</td><td class="fitcell"><span class="dots5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td></tr>
+      <tr><td class="num">07</td><td class="name">Family &amp; two-player games, kidults</td><td class="ev">Hitster #1 in card games; Kinderspiel 2026 for two players <span class="tag pub">PUB</span></td><td><span class="stage ma">Mature</span></td><td>Q4 + holidays</td><td>EN 71-3, wood formaldehyde</td><td class="fitcell"><span class="dots5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="catband teal" style="margin-top:4.2mm"><span class="sw"></span> Kids’ cosmetics · care &amp; accessories</div>
+  <table class="trends">
+    <thead><tr><th style="width:5mm">#</th><th style="width:31%">Trend</th><th>Evidence</th><th style="width:13%">Stage</th><th style="width:15%">Seasonality</th><th style="width:11%">Barrier</th><th style="width:12%">Fit</th></tr></thead>
+    <tbody>
+      <tr><td class="num">08</td><td class="name">Gift sets &amp; accessories in Babypflege</td><td class="ev">Weleda at #6 in Pflegesets with <b>40 reviews</b>; new launches are accessories <span class="tag pub">PUB</span></td><td><span class="stage gr">Growing</span></td><td>Births all year + Q4</td><td>GPSR only if no cosmetic</td><td class="fitcell"><span class="dots5 teal"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr>
+      <tr><td class="num">09</td><td class="name">Heat-up plush (Wärmekissen)</td><td class="ev">3 listings in New Releases; BJORKI #17 with <b>592 reviews</b> <span class="tag pub">PUB</span></td><td><span class="stage em">Emerging</span></td><td>Oct–Feb</td><td>EN 71 if toy; heating warnings</td><td class="fitcell"><span class="dots5 teal"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td></tr>
+      <tr><td class="num">10</td><td class="name">“Parfümfrei”, short formulas, no mineral oil</td><td class="ev">Reg. 2023/1545 since <b>31 Jul 2026</b>; Öko-Test penalises fragrance &amp; MOAH <span class="tag pub">PUB</span></td><td><span class="stage gr">Growing</span></td><td>—</td><td>Full cosmetic</td><td class="fitcell"><span class="dots5 teal"><i class="on"></i><i></i><i></i><i></i><i></i></span></td></tr>
+      <tr><td class="num">11</td><td class="name">DTC “clean” brands with “sehr gut”</td><td class="ev">MABYEN, boep, Naïf bidding PPC at <b>€6–13</b> <span class="tag pub">PUB</span></td><td><span class="stage ma">Mature</span></td><td>Cold cream Oct–Feb</td><td>Full cosmetic</td><td class="fitcell"><span class="dots5 teal"><i class="on"></i><i></i><i></i><i></i><i></i></span></td></tr>
+      <tr><td class="num">12</td><td class="name">Kids SPF 50+ with environmental criteria</td><td class="ev">Warentest 7/2026: <b>5 of 23</b> failed; IQVIA kids’ sun flat <span class="tag pub">PUB</span></td><td><span class="stage ma">Mature</span></td><td>Apr–Jul</td><td>SPF in-vivo €3–8k</td><td class="fitcell"><span class="dots5 teal"><i class="on"></i><i></i><i></i><i></i><i></i></span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="note" style="margin-top:4mm"><b>Reading the radar:</b> the highest-fit trends (05 mineral dig kits, 08 care sets, 02 mainstream pricing) share two traits — they live above €20 and they do not need a licence. The lowest-fit trends (03 licences, 10–12 formulated cosmetics) are the ones with the strongest growth: that growth belongs to brands with IP or a lab, not to us.</div>
+
+  <div class="footer"><span>Amazon Germany 2027 · Trend Radar &amp; Opportunity Map</span><span>Internal · 18 Dec 2026</span></div>
+</section>
+
+<!-- ============ PAGE 5 · SCORING ============ -->
+<section class="page">
+  <div class="topbar"><div class="eyebrow"><span class="dot gold"></span>04 · Opportunity scoring</div><div class="pagenum">05 / 11</div></div>
+  <h1>Ten opportunities, one ranking</h1>
+  <p class="lead">Weighted score (0–100) across demand in Germany, competition, margin, regulatory ease, fit with our catalogue and suppliers, and seasonality/stock risk.</p>
+
+  <div class="weightbar" style="margin-bottom:4.4mm">
+    <div class="wchip">Demand DE <b>20%</b></div>
+    <div class="wchip">Competition <b>15%</b></div>
+    <div class="wchip">Margin <b>25%</b></div>
+    <div class="wchip">Regulatory ease <b>15%</b></div>
+    <div class="wchip">Catalogue fit <b>15%</b></div>
+    <div class="wchip">Seasonality &amp; stock <b>10%</b></div>
+  </div>
+
+  <div class="bars">
+    <div class="bar-row"><div class="idx">01</div><div class="lab">Baby Pflegeset Geschenkbox <small>utensils only, no cosmetic · score 82</small></div><div class="track"><div class="fill teal" style="width:82%"></div></div><div class="sc">82</div></div>
+    <div class="bar-row"><div class="idx">02</div><div class="lab">Tonie shelf — magnetic wooden rack <small>+ matching carry bag · score 75</small></div><div class="track"><div class="fill" style="width:75%"></div></div><div class="sc">75</div></div>
+    <div class="bar-row"><div class="idx">03</div><div class="lab">Gemstone dig kit <small>12 real minerals + mineral collection · score 70</small></div><div class="track"><div class="fill" style="width:70%"></div></div><div class="sc">70</div></div>
+    <div class="bar-row"><div class="idx">04</div><div class="lab">Wooden play-makeup set / case <small>symbolic play, zero substances · score 70</small></div><div class="track"><div class="fill" style="width:70%"></div></div><div class="sc">70</div></div>
+    <div class="bar-row"><div class="idx">05</div><div class="lab">Family wooden game box <small>incl. magnetic travel game · score 66</small></div><div class="track"><div class="fill" style="width:66%"></div></div><div class="sc">66</div></div>
+    <div class="bar-row"><div class="idx">06</div><div class="lab">Heat-up plush (Wärmekuscheltier) <small>seeds / lavender, season Oct–Feb · score 65</small></div><div class="track"><div class="fill teal" style="width:65%"></div></div><div class="sc">65</div></div>
+    <div class="bar-row"><div class="idx">07</div><div class="lab">Kids dental set <small>cup, 2-minute timer, brushing chart · score 64</small></div><div class="track"><div class="fill teal" style="width:64%"></div></div><div class="sc">64</div></div>
+    <div class="bar-row"><div class="idx">08</div><div class="lab">Mineral collection + magnifier <small>expands our own stock · score 61</small></div><div class="track"><div class="fill" style="width:61%"></div></div><div class="sc">61</div></div>
+    <div class="bar-row"><div class="idx">09</div><div class="lab">Wooden play-shop accessories <small>Kaufladen add-ons · score 60</small></div><div class="track"><div class="fill" style="width:60%"></div></div><div class="sc">60</div></div>
+    <div class="bar-row"><div class="idx">10</div><div class="lab">Mitgebsel party-favour set <small>12 pcs, sub-€13 unit · score 48</small></div><div class="track"><div class="fill" style="width:48%"></div></div><div class="sc">48</div></div>
+    <div class="bar-row" style="margin-top:1.2mm;padding-top:2.6mm;border-top:1px dashed var(--line)"><div class="idx">—</div><div class="lab">White-label skincare <small>reference only — pilot margin −35% · score 38</small></div><div class="track"><div class="fill grey" style="width:38%"></div></div><div class="sc" style="color:var(--red)">38</div></div>
+  </div>
+
+  <div class="two" style="margin-top:5mm">
+    <div class="note" style="margin:0"><b>The number that drives everything: margin closes only above ~€20 PVP.</b> Below €13, FBA fees and Ads eat the unit. The base case leaves 26–32% contribution before Ads on items above €20; the white-label balm at €9.90 lands at −35% once the formula, PIF and responsible-person costs are spread over pilot volumes.</div>
+    <div class="panel" style="padding:3.4mm 3.8mm">
+      <p style="margin:0 0 1.4mm;font-size:8.8px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)">Sensitivity check</p>
+      <p style="margin:0;font-size:9.3px;line-height:1.45;color:var(--ink-2)">If margin weight rises to 35% and demand drops to 10%, the top two do not change (82 and 75). The wooden play-makeup set overtakes the dig kit (72 vs 68), the mineral collection falls to 9th (59) and Mitgebsel stays last (44). The dig kit remains a GO on catalogue fit — it consumes our own mineral stock.</p>
+    </div>
+  </div>
+
+  <h2 class="sec" style="margin-top:5mm">Three rules behind the ranking</h2>
+  <div class="rule3" style="margin-top:0">
+    <div class="rulem toy"><div class="k">Rule 01</div><h4>Price above €20</h4><p>Below that line the FBA fee, the referral fee and a €10/day Ads budget leave nothing. Both top bets sit above €19.99.</p></div>
+    <div class="rulem teal"><div class="k">Rule 02</div><h4>No licence, no lab</h4><p>Own-brand formulation and licensed IP both need fixed investment before the first sale. We avoid both in 2027.</p></div>
+    <div class="rulem gold"><div class="k">Rule 03</div><h4>Accessory, not substance</h4><p>Where a category is regulated, sell what surrounds it: a shelf for the audio box, a case for the make-up, a set for the cream.</p></div>
+  </div>
+
+  <div class="footer"><span>Amazon Germany 2027 · Trend Radar &amp; Opportunity Map</span><span>Internal · 18 Dec 2026</span></div>
+</section>
+
+<!-- ============ PAGE 6 · GO BET ============ -->
+<section class="page">
+  <div class="topbar"><div class="eyebrow"><span class="dot"></span>05 · Go decisions — the five bets</div><div class="pagenum">06 / 11</div></div>
+  <h1>Five bets to launch in 2027</h1>
+  <p class="lead">Total pilot budget <b>≈€18.8k</b> across the first half; wave 1 is <b>≈€11.6k</b> and starts in February. Every bet must pass the day-60 gates before wave 2 is funded.</p>
+
+  <div class="go-grid">
+    <div class="go">
+      <div class="head"><div><span class="badge">GO</span><div class="rank" style="margin-top:1.4mm">RANK 01 · WAVE 1</div></div><div class="score" style="color:var(--beauty)">82<small>SCORE</small></div></div>
+      <h3>Baby Pflegeset Geschenkbox</h3>
+      <p class="why">Care utensils set without any cosmetic — no Responsible Person, no CPNP, GPSR only if needed. The strongest signal in the corpus: a top-12 Pflegesets listing enters with 40 reviews while generic care sets hold 1–40. 300 units.</p>
+      <div class="facts"><div class="f"><div class="k">Budget</div><div class="v">≈€3.4k</div></div><div class="f"><div class="k">Launch</div><div class="v">Jan–Feb</div></div><div class="f"><div class="k">Target</div><div class="v">≥1.5/day</div></div></div>
+    </div>
+    <div class="go">
+      <div class="head"><div><span class="badge">GO</span><div class="rank" style="margin-top:1.4mm">RANK 02 · WAVE 1</div></div><div class="score">75<small>SCORE</small></div></div>
+      <h3>Magnetic wooden Tonie shelf</h3>
+      <p class="why">A complementary accessory, not a toy, riding the €214m Tonies ecosystem. Legal check on the “Tonie” mark before publishing: use “compatible with” wording only, no logo, no figures. 200 units incl. matching carry bag.</p>
+      <div class="facts"><div class="f"><div class="k">Budget</div><div class="v">≈€3.0k</div></div><div class="f"><div class="k">Launch</div><div class="v">Jan–Feb</div></div><div class="f"><div class="k">Target</div><div class="v">Session ≥10%</div></div></div>
+    </div>
+    <div class="go">
+      <div class="head"><div><span class="badge">GO</span><div class="rank" style="margin-top:1.4mm">RANK 03 · WAVE 1</div></div><div class="score">70<small>SCORE</small></div></div>
+      <h3>Gemstone dig kit + mineral collection</h3>
+      <p class="why">12 real minerals, 2 SKUs, built on our own stock (956 active mineral listings in DE, median price €25.50). NatGeo dominates at €58–63 with ~21,000 reviews; Kosmos and Lisciani sit at €11.99 with few reviews — the €19–25 gap is open.</p>
+      <div class="facts"><div class="f"><div class="k">Budget</div><div class="v">≈€5.2k</div></div><div class="f"><div class="k">Launch</div><div class="v">Jan–Feb</div></div><div class="f"><div class="k">Target</div><div class="v">≥10% after Ads</div></div></div>
+    </div>
+    <div class="go">
+      <div class="head"><div><span class="badge" style="background:var(--toys)">GO</span><div class="rank" style="margin-top:1.4mm">RANK 04 · WAVE 2</div></div><div class="score">70<small>SCORE</small></div></div>
+      <h3>Wooden play-makeup set / case</h3>
+      <p class="why">Symbolic play with zero substances: a wooden case with pretend compacts and brushes. Real kids’ makeup is a compliance minefield (33 of 75 nail polishes unmarketable; only 2 of 40 toy makeup sets passed). Fund only in April if ≥2 pilots are green.</p>
+      <div class="facts"><div class="f"><div class="k">Budget</div><div class="v">≈€3.3k</div></div><div class="f"><div class="k">Launch</div><div class="v">April</div></div><div class="f"><div class="k">Target</div><div class="v">0 incidents</div></div></div>
+    </div>
+    <div class="go wide">
+      <div class="head"><div><span class="badge" style="background:var(--toys)">GO</span><div class="rank" style="margin-top:1.4mm">RANK 05 · WAVE 2</div></div><div class="score">66<small>SCORE</small></div></div>
+      <h3>Family wooden game box / magnetic travel game</h3>
+      <p class="why">Extends our existing wooden domino and card-box range in DE. Family and two-player games are a mature, Q4-fed category; entry cost is meaningful (EN 71-3 and formaldehyde on wood) but the supplier base is already there. Budget ≈€3.9k, launch April–May, stock in FBA by 1 September for Q4.</p>
+      <div class="facts"><div class="f"><div class="k">Budget</div><div class="v">≈€3.9k</div></div><div class="f"><div class="k">Launch</div><div class="v">Apr–May</div></div><div class="f"><div class="k">Target</div><div class="v">≥1 unit/day by day 60</div></div></div>
+    </div>
+  </div>
+
+  <div class="note blue" style="margin-top:4mm"><b>Why wave 2 is conditional.</b> The first three bets cost ≈€11.6k and can be sourced, tested and listed for mid-February. The last two add ≈€7.2k and depend on lab budgets (EN 71, ~€0.6–1.0k per SKU) plus the day-60 evidence that our German listings actually convert. No wave-2 purchase order before 1 April.</div>
+
+  <div class="panel budget" style="margin-top:4.2mm;padding:3.8mm 4.6mm">
+    <div style="display:flex;justify-content:space-between;align-items:baseline">
+      <div style="font-size:8.8px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">Pilot budget allocation · €18.8k</div>
+      <div style="font-size:8.8px;color:var(--muted)">Landing cost incl. goods, compliance, photos &amp; launch Ads</div>
+    </div>
+    <div class="bar">
+      <i style="width:18.1%;background:#0E8C7F"></i>
+      <i style="width:16.0%;background:#E4562B"></i>
+      <i style="width:27.7%;background:#F09A55"></i>
+      <i style="width:17.6%;background:#7C8BA1"></i>
+      <i style="width:20.6%;background:#C08A1E"></i>
+    </div>
+    <div class="legend">
+      <span><span class="sw" style="background:#0E8C7F"></span>Pflegeset <b>€3.4k</b></span>
+      <span><span class="sw" style="background:#E4562B"></span>Tonie shelf <b>€3.0k</b></span>
+      <span><span class="sw" style="background:#F09A55"></span>Dig kit <b>€5.2k</b></span>
+      <span><span class="sw" style="background:#7C8BA1"></span>Play make-up <b>€3.3k</b> <span class="muted">(wave 2)</span></span>
+      <span><span class="sw" style="background:#C08A1E"></span>Game box <b>€3.9k</b> <span class="muted">(wave 2)</span></span>
+    </div>
+  </div>
+
+  <div class="footer"><span>Amazon Germany 2027 · Trend Radar &amp; Opportunity Map</span><span>Internal · 18 Dec 2026</span></div>
+</section>
+
+<!-- ============ PAGE 7 · WATCH / NO-GO / START ============ -->
+<section class="page">
+  <div class="topbar"><div class="eyebrow"><span class="dot gold"></span>06 · Watch list, no-go &amp; starting position</div><div class="pagenum">07 / 11</div></div>
+  <h1>What we will not do — and where we start from</h1>
+  <p class="lead">Discipline is the strategy: three categories are ruled out, three are on watch, and the pilot is sized against a catalogue with 12,041 live German listings and zero kids’ sales.</p>
+
+  <div class="two a">
+    <div>
+      <h2 class="sec">No-go — do not enter</h2>
+      <div class="nogo"><h3>Own-brand formulated cosmetics</h3><p>Sunscreen, balm, bath, shampoo, toothpaste: negative margin in the pilot (€9.90 balm at −35%), €2–4k fixed cost per formula (PIF, Responsible Person, CPNP) and a drugstore price anchor at €1.45–€7.60. At most, resell already-notified third-party brands inside a set.</p></div>
+      <div class="nogo"><h3>Real makeup, tattoos, glitter, squishies, blind boxes</h3><p>CVUA declared 33 of 75 kids’ nail polishes unmarketable and AGES failed 23 of 23 squishies; blind boxes are a counterfeiting battleground. With our own brand we would be the manufacturer of the risk.</p></div>
+      <div class="nogo"><h3>Cheap (&lt;€13), bulky, licensed or electronic toys</h3><p>6% margin before Ads, FBA oversize fees, licence fees — and the EU removable-battery rule applies from 18 February 2027 (Reg. 2023/1542). The Mitgebsel score (48) already reflects it.</p></div>
+
+      <h2 class="sec" style="margin-top:4.6mm">Watch — decide with data</h2>
+      <div class="watch"><h3>Heat-up plush (Wärmekuscheltier)</h3><p>Real New-Release signal (BJORKI #17, 592 reviews) but sells Oct–Feb only and carries heating warnings. Decide in June with SQP data; if yes, stock in FBA by 15 September.</p></div>
+      <div class="watch"><h3>Kids dental set</h3><p>Demand not verifiable and margin 21%. Test it as a variant of the Pflegeset, not as a standalone SKU.</p></div>
+      <div class="watch"><h3>Wooden play-shop accessories</h3><p>Proposed by two agents without cost or margin data. Request FOB quotes at the Nuremberg toy fair (2–6 February 2027).</p></div>
+    </div>
+
+    <div>
+      <h2 class="sec">Where we start from</h2>
+      <div class="startgrid">
+        <div class="start"><div class="v">12,041</div><div class="l">active listings in Amazon.de <span class="tag int" style="margin-left:3px">INT</span></div></div>
+        <div class="start"><div class="v">0</div><div class="l">kids-category sales Sep–Nov 2026 <span class="tag int" style="margin-left:3px">INT</span></div></div>
+        <div class="start"><div class="v">956</div><div class="l">active mineral listings in DE <span class="tag int" style="margin-left:3px">INT</span></div></div>
+        <div class="start"><div class="v">€25.50</div><div class="l">median mineral price — above the €20 margin line <span class="tag int" style="margin-left:3px">INT</span></div></div>
+      </div>
+
+      <h2 class="sec" style="margin-top:4.6mm">Implications</h2>
+      <div class="panel" style="padding:4mm 4.2mm">
+        <p style="margin:0 0 2.4mm;font-size:9.6px;line-height:1.45;color:var(--ink-2)"><b>No legacy to defend.</b> Kids is a clean start: no old listings, no cannibalisation, no reviews to protect. It also means no review base — expect a cold start and budget for Vine.</p>
+        <p style="margin:0 0 2.4mm;font-size:9.6px;line-height:1.45;color:var(--ink-2)"><b>Minerals are the unfair advantage.</b> Our only category that already clears the €20 line is minerals. The dig kit and the mineral collection turn existing stock into a giftable kids’ product — the lowest sourcing risk of the five bets.</p>
+        <p style="margin:0 0 2.4mm;font-size:9.6px;line-height:1.45;color:var(--ink-2)"><b>Wood and gift sets reuse the supplier network.</b> The remaining bets are wooden accessories and care sets: same factories as our décor range, same FBA profile (light, small), same customer (gift buyers).</p>
+        <p style="margin:0;font-size:9.6px;line-height:1.45;color:var(--ink-2)"><b>Fee structure favours the model.</b> On Amazon.de the referral fee is 8% up to €10 and 15% above; a €20–30 PVP pays the higher rate but still clears the margin line.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="darkband">
+    <p><b>The discipline rule.</b> Every euro in 2027 goes to a product we can test, list and ship <b>without a licence, a lab or a cosmetic notification</b>. If a bet needs IP or a formulation, it is not for us — regardless of how fast the category is growing.</p>
+    <div class="tagline">One rule<br>above all</div>
+  </div>
+
+  <div class="footer"><span>Amazon Germany 2027 · Trend Radar &amp; Opportunity Map</span><span>Internal · 18 Dec 2026</span></div>
+</section>
+
+<!-- ============ PAGE 8 · RISKS ============ -->
+<section class="page">
+  <div class="topbar"><div class="eyebrow"><span class="dot"></span>07 · Risk &amp; compliance</div><div class="pagenum">08 / 11</div></div>
+  <h1>The risk register: compliance is the moat</h1>
+  <p class="lead">With our own brand we are the manufacturer. The obligations are real, the costs are manageable — and they are the reason why a well-documented listing is hard to copy.</p>
+
+  <table class="risks">
+    <thead><tr><th>Risk</th><th>Type</th><th>Likelihood / impact</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr><td class="r">Toy safety — we are the manufacturer</td><td class="tp">Regulatory · toys</td><td class="im"><span class="chip hi">High</span><span class="chip hi">High</span></td><td>DoC, technical file for 10 years, CE. Amazon requires the EN 71 report to be sent by an approved lab (ISO 17025) on production samples before FBA. Audit the active “für Babys” plush listings now.</td></tr>
+      <tr><td class="r">Regulation (EU) 2025/2509</td><td class="tp">Regulatory · 2030</td><td class="im"><span class="chip mid">Certain</span><span class="chip me">Medium</span></td><td>DPP per model, PFAS and bisphenols — applicable from August 2030. Ask suppliers from 2027 for digital technical data and a “no PFAS, no bisphenols” declaration.</td></tr>
+      <tr><td class="r">Fragrance allergens — Reg. 2023/1545</td><td class="tp">Regulatory · cosmetics</td><td class="im"><span class="chip hi">High</span><span class="chip hi">High</span></td><td>Do not formulate. In bundles, only third-party cosmetics carrying the new label (~80 allergens, since 31 Jul 2026; old-label sell-through until 31 Jul 2028).</td></tr>
+      <tr><td class="r">Claims &amp; green claims</td><td class="tp">Regulatory · claims</td><td class="im"><span class="chip me">Medium</span><span class="chip hi">High</span></td><td>EmpCo / UWG since 27 Sep 2026 plus medical-claim limits. Only demonstrable claims: “schadstoffgeprüft”, lab report visible; no health or green claims, no “öko” without proof.</td></tr>
+      <tr><td class="r">Intellectual property — “Tonie”, “LEGO-compatible”</td><td class="tp">IP</td><td class="im"><span class="chip me">Medium</span><span class="chip hi">High</span></td><td>Only “kompatibel mit” in the body text; no logo, no figures, no character names. Legal check before publishing the shelf. Same rule for games: avoid trademarks in search terms.</td></tr>
+      <tr><td class="r">Product safety — small parts, wood, heating</td><td class="tp">Safety</td><td class="im"><span class="chip me">Medium</span><span class="chip hi">High</span></td><td>Dig kit labelled 5+ with a &lt;3 warning (small parts, dust); oiled wood to reduce formaldehyde and lacquer risk; batch testing; heating warnings on the plush.</td></tr>
+      <tr><td class="r">Seasonality &amp; FBA peak fees</td><td class="tp">Commercial</td><td class="im"><span class="chip hi">High</span><span class="chip hi">High</span></td><td>26–33% of the year’s sales fall in Nov–Dec; a late FBA receipt in October sinks the year. Stock in FBA by 1 September, and price the €0.21–0.44/unit peak fee into the PVP from day one.</td></tr>
+      <tr><td class="r">Tariffs &amp; FX exposure</td><td class="tp">Commercial</td><td class="im"><span class="chip hi">High</span><span class="chip mid">Mid</span></td><td>Not quantified by any agent. Favour EU procurement routes in wave 1; ask for FOB in EUR or add a 10% cushion [HIP].</td></tr>
+      <tr><td class="r">Cold start — no reviews in DE</td><td class="tp">Commercial</td><td class="im"><span class="chip hi">High</span><span class="chip me">Medium</span></td><td>Vine (≤30 units per ASIN); cut a SKU at day 60 if TACoS &gt;30%; keep Ads at €10/day per SKU during launch.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note blue" style="margin-top:3.8mm"><b>Compliance cost is part of the unit.</b> Budget €400–900 per SKU for EN 71 testing [EST until quotes], plus LUCID/GPSR packaging registration and a visible test-report badge on the listing. The contradiction between the €100 figure (a validation upload) and €400–900 (the actual assay) is resolved by budgeting the higher number.</div>
+
+  <h2 class="sec" style="margin-top:4.8mm">Compliance workflow — supplier to FBA</h2>
+  <div class="steps">
+    <div class="step"><div class="sn">STEP 01</div><h4>Supplier data pack</h4><p>EN 71 report, DoC, technical file, safety data sheet, packaging declaration and a “no PFAS / no bisphenols” statement from the factory.</p></div>
+    <div class="step"><div class="sn">STEP 02</div><h4>Independent lab test</h4><p>ISO 17025 assay on a production sample (budget €400–900/SKU). This is the report Amazon asks for and the buyer trusts.</p></div>
+    <div class="step"><div class="sn">STEP 03</div><h4>Listing &amp; registration</h4><p>German copy with GPSR data, EU responsible person, LUCID packaging registration, batch and warnings; test report visible on the listing.</p></div>
+    <div class="step"><div class="sn">STEP 04</div><h4>Monitor &amp; keep</h4><p>Batch tests per production run, safety-gateway alerts, technical file archived 10 years, annual review against the 2030 DPP rules.</p></div>
+  </div>
+
+  <div class="footer"><span>Amazon Germany 2027 · Trend Radar &amp; Opportunity Map</span><span>Internal · 18 Dec 2026</span></div>
+</section>
+
+<!-- ============ PAGE 9 · ROADMAP & KPI ============ -->
+<section class="page">
+  <div class="topbar"><div class="eyebrow"><span class="dot gold"></span>08 · 90-day plan &amp; KPIs</div><div class="pagenum">09 / 11</div></div>
+  <h1>From board approval to day 90</h1>
+  <p class="lead">Wave 1 launches mid-February. The gates at day 30, 60 and 90 decide whether wave 2 gets funded and whether we reorder before the July <i>Einschulung</i> and the September Q4 fill.</p>
+
+  <div class="timeline">
+    <div class="tl"><div class="when">4–31 Jan</div><h3>Prepare</h3><p>Keyword seeding via Brand Analytics/SQP (DE). EN 71 lab quotes. Legal check on “Tonie”. Samples from EU route B. Audit “für Babys” plush compliance.</p></div>
+    <div class="tl"><div class="when">2–6 Feb</div><h3>Nuremberg</h3><p>Spielwarenmesse: Pflegeset (OEKO-TEX), FSC wood suppliers for Schminkset, Holzspielebox and Kaufladen. Ask FOB in EUR.</p></div>
+    <div class="tl"><div class="when">Feb</div><h3>Wave 1</h3><p>Purchase 4 SKUs / 1,000 units. EN 71 tests, LUCID/GPSR, German listings + A+ with visible test report. Ship to FBA DE.</p></div>
+    <div class="tl"><div class="when">~15 Feb</div><h3>Launch</h3><p>Day 0: Vine (≤30 units/ASIN). Ads at €10/day per SKU — auto + exact. Monitor session conversion, not volume.</p></div>
+    <div class="tl"><div class="when">Apr–May</div><h3>Scale or stop</h3><p>Day 60 gates. Wave 2 only if ≥2 pilots are green. ~15 May: reorder decision for 1 July (Einschulung) and 1 September (Q4).</p></div>
+  </div>
+
+  <h2 class="sec">KPI gates per SKU</h2>
+  <table class="kpi">
+    <thead><tr><th style="width:22%">Metric</th><th>Day 30</th><th>Day 60</th><th>Day 90 · continue</th><th>Stop rule</th></tr></thead>
+    <tbody>
+      <tr><td><b>Unit Session %</b></td><td>≥6%</td><td>≥9%</td><td class="g">≥10%</td><td class="r">&lt;5% at day 60</td></tr>
+      <tr><td><b>Units per day</b></td><td>≥0.5</td><td>≥1</td><td class="g">≥1.5</td><td class="r">&lt;0.5 at day 60</td></tr>
+      <tr><td><b>TACoS</b></td><td>≤40%</td><td>≤25%</td><td class="g">≤15%</td><td class="r">&gt;30% at day 60</td></tr>
+      <tr><td><b>Rating (reviews ≥10 from day 60)</b></td><td>—</td><td>≥4.2</td><td class="g">≥4.3</td><td class="r">&lt;4.0</td></tr>
+      <tr><td><b>Returns</b></td><td>—</td><td>≤5%</td><td class="g">≤5%</td><td class="r">&gt;8%</td></tr>
+      <tr><td><b>Contribution after Ads</b></td><td>—</td><td>≥0</td><td class="g">≥10% of net</td><td class="r">Negative</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note" style="margin-top:3.8mm"><b>Judge conversion and TACoS — not volume — during low season.</b> Off-peak months (March–August) will not show Q4 volumes. A SKU that converts at ≥9% with TACoS ≤25% by day 60 is on track even if units are below one a day.</div>
+
+  <h2 class="sec" style="margin-top:4.8mm">Day-0 launch checklist — every SKU</h2>
+  <div class="panel" style="padding:3.6mm 4.4mm">
+    <ul class="checklist">
+      <li>German listing copy compliant with GPSR: EU responsible person, batch, warnings, “kompatibel mit” wording only</li>
+      <li>EN 71 report from an ISO 17025 lab attached and visible on the listing + A+ as a trust badge</li>
+      <li>Vine enrolment (≤30 units per ASIN) on launch day; 5–8 images + short video; no trademark in search terms</li>
+      <li>Ads structure live at €10/day per SKU: one auto (close-match discovery) + one exact campaign on seed terms</li>
+      <li>Price includes the FBA peak-fee buffer (€0.21–0.44/unit) and a 10% discount headroom for Q4 promotions</li>
+      <li>LUCID packaging registration and GPSR data sheet filed; monthly business review booked with the board</li>
+    </ul>
+  </div>
+
+  <div class="footer"><span>Amazon Germany 2027 · Trend Radar &amp; Opportunity Map</span><span>Internal · 18 Dec 2026</span></div>
+</section>
+
+<!-- ============ PAGE 10 · LIMITS ============ -->
+<section class="page">
+  <div class="topbar"><div class="eyebrow"><span class="dot ink"></span>09 · Evidence, conflicts &amp; open questions</div><div class="pagenum">10 / 11</div></div>
+  <h1>What we know, what we don’t, and what would change the answer</h1>
+  <p class="lead">Good board papers are explicit about their blind spots. These are ours.</p>
+
+  <div class="two">
+    <div class="panel">
+      <h2 class="sec">Conflicts resolved across the 19 reports</h2>
+      <table style="width:100%;border-collapse:collapse">
+        <tbody>
+          <tr><td style="padding:2mm 0;border-bottom:1px solid var(--line-2);font-size:9px;line-height:1.4"><b>Q4 weight.</b> 1/3 (Circana), 26.2% (HDE/Statista), ~1/4 (Statista). → <b>Plan with 26–33%</b>; use the Circana figure for stock.</td></tr>
+          <tr><td style="padding:2mm 0;border-bottom:1px solid var(--line-2);font-size:9px;line-height:1.4"><b>Circana data year.</b> 2025 vs 2026 across agents. → <b>2026</b>: the source was published 2 Dec 2026. The +19% in “Explorative” is driven by FIFA cards, not dig kits.</td></tr>
+          <tr><td style="padding:2mm 0;border-bottom:1px solid var(--line-2);font-size:9px;line-height:1.4"><b>EN 71 cost.</b> €100 vs €400–900 per SKU. → Budget <b>€400–900</b> until lab quotes arrive; €100 is the validation upload.</td></tr>
+          <tr><td style="padding:2mm 0;border-bottom:1px solid var(--line-2);font-size:9px;line-height:1.4"><b>Low-Price FBA threshold.</b> ≤€20 vs ≤€12 (Beauty) vs seller site. → <b>Unverified</b>; confirm in Seller Central.</td></tr>
+          <tr><td style="padding:2mm 0;border-bottom:1px solid var(--line-2);font-size:9px;line-height:1.4"><b>Pflegesets competition.</b> Incumbents with 300–6,189 reviews vs new entrants with 1–40. → Both true: leaders exist <b>and</b> there is an entry gap. This is the best signal in the corpus.</td></tr>
+          <tr><td style="padding:2mm 0;font-size:9px;line-height:1.4"><b>Report 19 vs 18.</b> 19 was written before 18 existed. → Crossed here: Pflegesets, heat-up plush and the 8%/15% referral fee split.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <div class="nogo" style="border-left-color:var(--gold)"><h3>What we could not verify</h3><p>Amazon.de returned HTTP 503 to most agents: <b>no BSR, no review counts and no keyword search volume</b> anywhere in the corpus. Only two agents read live Bestseller / New Releases pages (Babypflege). Demand evidence is indirect: tests, Circana/IFH, comparison sites. All product costs and MOQs are <b>[HIP]</b> until quotes arrive. Tariffs and FX were not studied by any agent.</p></div>
+
+      <h2 class="sec">Eight questions still open</h2>
+      <ol style="margin:0;padding-left:4.6mm;font-size:9.2px;line-height:1.42;color:var(--ink-2);display:grid;gap:1.4mm">
+        <li>Real keyword volume in DE — Brand Analytics / SQP.</li>
+        <li>FOB, MOQ and lead times from Item International and routes C/D.</li>
+        <li>Actual EN 71 cost per SKU and whether toys require ungating on Amazon.de.</li>
+        <li>Whether our stones fit a 5+ kit (size, edges, dust) without redesigning the collection.</li>
+        <li>Low-Price FBA threshold and returns rate by subcategory.</li>
+        <li>Real Q4 weight on Amazon.de for our categories (use historical ES Business Reports as proxy).</li>
+        <li>Tariffs and EUR/USD exposure on direct imports.</li>
+        <li>Whether our active baptism and communion plush listings classify as toys.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="note blue" style="margin-top:4mm"><b>What would change the recommendation.</b> A confirmed Low-Price FBA threshold at ≤€12, a keyword volume under 300/month for the Pflegeset terms, or an EN 71 quote above €1.5k per SKU would push the wooden play-makeup set and the family game box out and concentrate the pilot on the top three. Conversely, a first FOB quote showing a landed cost below €6 for the dig kit would justify doubling its 500-unit order.</div>
+
+  <h2 class="sec" style="margin-top:4.8mm">Next 30 days — how we close the gaps</h2>
+  <div class="nxt">
+    <div class="nx"><div class="k">Data</div><h4>Seed the keywords</h4><p>Run Brand Analytics / SQP in DE for the five bets. Replace every volumed guess with monthly search volume and click share; re-run the scoring with real demand.</p></div>
+    <div class="nx"><div class="k">Quotes</div><h4>Price the tests and goods</h4><p>Request EN 71 quotes (ISO 17025) and FOB in EUR for the five SKUs. The pilot is confirmed only when landed cost and assay cost are inside the model.</p></div>
+    <div class="nx"><div class="k">Legal</div><h4>Clear the two edges</h4><p>Written legal check on “Tonie” compatible wording; confirm the Low-Price FBA threshold and ungating rules in Seller Central. Both take one week.</p></div>
+  </div>
+
+  <div class="footer"><span>Amazon Germany 2027 · Trend Radar &amp; Opportunity Map</span><span>Internal · 18 Dec 2026</span></div>
+</section>
+
+<!-- ============ PAGE 11 · APPENDIX ============ -->
+<section class="page">
+  <div class="topbar"><div class="eyebrow"><span class="dot"></span>10 · Appendix — research unit, sources &amp; files</div><div class="pagenum">11 / 11</div></div>
+  <h1>The 20-agent research unit</h1>
+
+  <div class="two" style="gap:5mm">
+    <div>
+      <h2 class="sec">Toys · children under 8</h2>
+      <table class="roster">
+        <tbody>
+          <tr><td class="n">01</td><td class="a">Macro trends</td><td>Flat €4.6bn market; ToyTrends 2027: Beyond Limits &amp; License to Play.</td></tr>
+          <tr><td class="n">02</td><td class="a">Ages 0–2</td><td>Segment declining (−11%); Warentest failed 7/9 busy boards; tested rattles as best idea.</td></tr>
+          <tr><td class="n">03</td><td class="a">Ages 3–4 · role play</td><td>Playmobil −8% in DE; demand moves to mid-range; FSC wooden play food.</td></tr>
+          <tr><td class="n">04</td><td class="a">Ages 5–7 · STEM</td><td>Magnetic tiles commoditised; gemstone dig kit bridges Kosmos €11.99 and NatGeo €58–63.</td></tr>
+          <tr><td class="n">05</td><td class="a">Games &amp; puzzles</td><td>Games powered 2025 (+18%) but puzzles fall −3% in 2026; magnetic travel set 3-in-1 at €19.95.</td></tr>
+          <tr><td class="n">06</td><td class="a">Plush &amp; collectibles</td><td>Blind boxes and squishies ruled out by chemical, IP and licensing risk; weighted plush 29.99–39.99.</td></tr>
+          <tr><td class="n">07</td><td class="a">Outdoor &amp; ride-on</td><td>Balance bikes, mud kitchens, sledges ruled out by FBA volume; wooden Kubb set 29.95–39.95.</td></tr>
+          <tr><td class="n">08</td><td class="a">Wood &amp; regulation</td><td>Reg. 2025/2509 applies from Aug 2030; until then Directive 2009/48 + GPSR; own brand = manufacturer.</td></tr>
+          <tr><td class="n">09</td><td class="a">Audio &amp; screen-free</td><td>Tonies DACH €214m, +16%; room is in compatible accessories — magnetic wooden shelf 29.99–34.99.</td></tr>
+          <tr><td class="n">10</td><td class="a">Amazon.de commercial</td><td>Avg €12.46 (−7%); top-5 brands only ~7% of Amazon.de; 15% referral + 0.30 fee; EN 71 lab validation.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h2 class="sec">Kids’ cosmetics &amp; cross-cutting</h2>
+      <table class="roster">
+        <tbody>
+          <tr><td class="n">11</td><td class="a">Baby skin, creams, bath</td><td>Weleda and Penaten take 13 of 24 top slots; care sets without cosmetic are the only open gap.</td></tr>
+          <tr><td class="n">12</td><td class="a">Kids sun care</td><td>Warentest 5/23 failed (Jul 2026); private labels win at €3–5; non-cosmetic accessories only.</td></tr>
+          <tr><td class="n">13</td><td class="a">Hair care</td><td>Drugstore shampoo under €2; lice products are medicinal; detangling brush own-brand 9.99–12.99.</td></tr>
+          <tr><td class="n">14</td><td class="a">Oral care</td><td>Germany advises 1,000 ppm fluoride from the first tooth; electric brushes won by Oral-B/Philips; 2-minute timer accessory.</td></tr>
+          <tr><td class="n">15</td><td class="a">Play cosmetics</td><td>33 of 75 nail polishes unmarketable; only 2 of 40 sets passed; empty wooden makeup case 20–35.</td></tr>
+          <tr><td class="n">16</td><td class="a">Natural, vegan, tests</td><td>~80 allergens since 31 Jul 2026; NATRUE €250/2 yrs; PETA $350; fragrance-free vegan set via EU contract manufacturer.</td></tr>
+          <tr><td class="n">17</td><td class="a">Cosmetics regulation</td><td>Own brand = Responsible Person; annexes change with no sell-off window; white-label EU ISO 22716 low-risk route.</td></tr>
+          <tr><td class="n">18</td><td class="a">Amazon.de commercial</td><td>Babypflege is the battleground; Pflegesets enter with 1–40 reviews; 8% fee ≤€10, 15% above.</td></tr>
+          <tr><td class="n">19</td><td class="a">Catalogue fit &amp; sourcing</td><td>Margin only above €20 PVP; pilot ranked; 90-day plan; DE: 12,041 active listings, 0 kids’ sales.</td></tr>
+          <tr><td class="n">20</td><td class="a">Synthesis &amp; go/no-go</td><td>12 trends, 10-opportunity matrix, 5 GO, 3 watch, 3 no-go, risk register and roadmap.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="two" style="margin-top:4.6mm;gap:5mm">
+    <div>
+      <h2 class="sec">Key sources</h2>
+      <ol class="srcs">
+        <li>BVS / Circana 2026: market €4.6bn, €12.46 average price — infranken.de/6415725</li>
+        <li>Circana via retail-news: licences 32% of sales, +11% — retail-news.de</li>
+        <li>IFH: interactive audio +27.1% — retail-news.de/spielwarenmarkt-2026</li>
+        <li>ToyTrends 2027: wallstreet-online.de (Spielwarenmesse)</li>
+        <li>Destatis: 654,241 births in 2025 (−3.4%) — destatis.de</li>
+        <li>Stiftung Warentest: busy boards 7/9 failed (test.de) · kids’ sunscreens 5/23 (test.de)</li>
+        <li>Tonies DACH €214m, +16% — mynewsdesk.com/de/tonies</li>
+        <li>Amazon.de Bestsellers / New Releases Baby › Babypflege (agents 11, 18)</li>
+        <li>Sell.amazon.de fee schedule; FBA 2026 tariff (amalytix)</li>
+        <li>Reg. 2025/2509, 2023/1545, 2023/1542 — European Commission / EUR-Lex</li>
+      </ol>
+    </div>
+    <div>
+      <h2 class="sec">Files &amp; reproducibility</h2>
+      <div class="panel" style="padding:3.6mm 4mm">
+        <p style="margin:0 0 2mm;font-size:9.2px;line-height:1.45;color:var(--ink-2)"><b>Full study (Spanish):</b> <code style="font-size:8px">docs/planes/tendencias-amazon-de-2027/</code> — 19 niche reports + synthesis <code style="font-size:8px">20-sintesis-scoring-go-no-go.md</code>.</p>
+        <p style="margin:0 0 2mm;font-size:9.2px;line-height:1.45;color:var(--ink-2)"><b>This briefing (EN):</b> <code style="font-size:8px">reports/amazon-de-2027-trend-report.html</code> → PDF via headless Chromium.</p>
+        <p style="margin:0 0 2mm;font-size:9.2px;line-height:1.45;color:var(--ink-2)"><b>Run:</b> Orca orchestration <code style="font-size:8px">run_24f0c9af9d31</code> — 20 workers, 4 at a time, cut-off 18 Dec 2026.</p>
+        <p style="margin:0;font-size:8.4px;line-height:1.4;color:var(--muted)">All monetary values in EUR; prices are gross PVP (incl. 19% German VAT) unless marked net. This document is an internal decision aid, not legal or tax advice.</p>
+      </div>
+      <div class="metricrow" style="margin-top:3mm">
+        <div class="metric" style="padding:3mm"><div class="v" style="font-size:17px">19</div><div class="l">niche reports + synthesis</div></div>
+        <div class="metric" style="padding:3mm"><div class="v" style="font-size:17px">20</div><div class="l">agents · 10 + 8 + 1 + 1</div></div>
+        <div class="metric" style="padding:3mm"><div class="v" style="font-size:17px">€18.8k</div><div class="l">pilot budget, H1 2027</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer"><span>Amazon Germany 2027 · Trend Radar &amp; Opportunity Map</span><span>Internal · 18 Dec 2026</span></div>
+</section>
+
+</body>
+</html>
