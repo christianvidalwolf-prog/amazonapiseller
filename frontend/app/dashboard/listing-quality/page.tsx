@@ -36,6 +36,15 @@ interface QualityReport {
 }
 
 const DOMAIN: Record<string, string> = { ES: "es", DE: "de", FR: "fr", IT: "it" };
+const AUTO_FIXABLE = new Set([
+  "LANG_IDENTICAL_ES",
+  "LANG_MISMATCH",
+  "LANG_TAG_MISMATCH",
+  "NO_BULLETS",
+  "FEW_BULLETS",
+  "NO_DESCRIPTION",
+  "SHORT_DESCRIPTION",
+]);
 const SEV_STYLE: Record<string, string> = {
   P0: "bg-red-500/20 text-red-300 ring-red-500/40",
   P1: "bg-amber-500/20 text-amber-300 ring-amber-500/40",
@@ -49,6 +58,42 @@ export default function ListingQualityPage() {
   const [sevFilter, setSevFilter] = useState<string>("ALL");
   const [countryFilter, setCountryFilter] = useState<string>("ALL");
   const [search, setSearch] = useState("");
+  const [approved, setApproved] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    fetch(`${API_ORIGIN}/api/listing-quality/approvals`)
+      .then(async (res) => {
+        if (!res.ok) return [];
+        const keys = (await res.json()) as string[];
+        return keys
+          .filter((k) => k.startsWith("rules:quality-fix:"))
+          .map((k) => k.slice("rules:quality-fix:".length).replaceAll(":", "|"));
+      })
+      .then((list) => setApproved(new Set(list)))
+      .catch(() => {});
+  }, []);
+
+  const toggleApprove = async (f: QualityFinding) => {
+    const key = `${f.sku}|${f.pais}|${f.codigo}`;
+    const nextStatus = approved.has(key) ? "cancelled" : "approved";
+    const prev = new Set(approved);
+    setApproved((s) => {
+      const n = new Set(s);
+      if (nextStatus === "approved") n.add(key);
+      else n.delete(key);
+      return n;
+    });
+    try {
+      const res = await fetch(`${API_ORIGIN}/api/listing-quality/approvals`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sku: f.sku, pais: f.pais, codigo: f.codigo, status: nextStatus }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    } catch {
+      setApproved(prev);
+    }
+  };
 
   useEffect(() => {
     fetch(`${API_ORIGIN}/api/listing-quality`)
@@ -144,7 +189,9 @@ export default function ListingQualityPage() {
             ))}
           </ul>
           <p className="mt-3 text-xs text-slate-500">
-            Fase 1 solo lectura: detecta y prioriza; no corrige en Amazon. Ignorados por lista: {data.ignorados}.
+            Detecta a diario. Los arreglos de idioma/huecos se aplican solo tras aprobarlos aquí (botón por hallazgo):
+            se ejecutan en la corrida de arreglos —manual desde GitHub Actions o automática si se activa
+            QUALITY_FIX_MODE=approved—. Medidas y términos prohibidos requieren arreglo manual. Ignorados por lista: {data.ignorados}.
           </p>
         </div>
       </section>
@@ -182,6 +229,7 @@ export default function ListingQualityPage() {
               <th className="px-3 py-2">Código</th>
               <th className="px-3 py-2">Campo</th>
               <th className="px-3 py-2">Detalle</th>
+              <th className="px-3 py-2">Arreglo</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-800 bg-slate-950/60">
@@ -209,6 +257,25 @@ export default function ListingQualityPage() {
                 <td className="px-3 py-2 font-mono text-xs">{f.codigo}</td>
                 <td className="px-3 py-2 text-xs text-slate-400">{f.campo ?? "—"}</td>
                 <td className="max-w-xl px-3 py-2 text-xs text-slate-300">{f.detalle}</td>
+                <td className="px-3 py-2">
+                  {AUTO_FIXABLE.has(f.codigo) ? (
+                    <button
+                      type="button"
+                      onClick={() => void toggleApprove(f)}
+                      className={`whitespace-nowrap rounded px-2 py-1 text-xs font-medium ring-1 ${
+                        approved.has(`${f.sku}|${f.pais}|${f.codigo}`)
+                          ? "bg-emerald-500/20 text-emerald-300 ring-emerald-500/40"
+                          : "bg-sky-500/15 text-sky-300 ring-sky-500/40 hover:bg-sky-500/25"
+                      }`}
+                    >
+                      {approved.has(`${f.sku}|${f.pais}|${f.codigo}`) ? "Aprobado ✓ (quitar)" : "Aprobar arreglo"}
+                    </button>
+                  ) : (
+                    <span className="text-xs text-slate-500" title="Requiere arreglo manual">
+                      manual
+                    </span>
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>
