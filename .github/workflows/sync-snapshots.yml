@@ -158,10 +158,13 @@ jobs:
         run: |
           if [ -f fixed_prices.csv ]; then
             echo "Aplicando precios fijos obligatorios..."
-            python price_overrides.py check-fixed --csv=fixed_prices.csv --allow-additions
-            python price_overrides.py publish-fixed --csv=fixed_prices.csv
-            python price_overrides.py check-fixed --csv=fixed_prices.csv
-            python sync_prices_stock.py --csv=fixed_prices.csv --skip-manual
+            if python price_overrides.py check-fixed --csv=fixed_prices.csv --allow-additions; then
+              python price_overrides.py publish-fixed --csv=fixed_prices.csv
+              python price_overrides.py check-fixed --csv=fixed_prices.csv
+              python sync_prices_stock.py --csv=fixed_prices.csv --skip-manual
+            else
+              echo "::warning::fixed_prices.csv no coincide con Supabase (rules:fixed-prices); se omite la actualización de precios fijos para no revertir cambios recientes y el resto del workflow continúa."
+            fi
           fi
 
       - name: Save CSV cache

@@ -85,8 +85,25 @@ def read_fixed_prices_csv(path: str) -> Dict[str, Dict[str, float]]:
     return prices
 
 
-def publish_fixed_prices(path: str = "fixed_prices.csv") -> int:
-    prices = read_fixed_prices_csv(path)
+def publish_fixed_prices(path: str = "fixed_prices.csv", replace: bool = False) -> int:
+    local = read_fixed_prices_csv(path)
+    if replace:
+        prices = local
+    else:
+        remote_data = _read(FIXED_KEY)
+        if remote_data and remote_data.get("prices"):
+            merged = {sku: dict(by_c) for sku, by_c in remote_data.get("prices", {}).items()}
+            preserved = sum(1 for sku, by_c in merged.items() for c in by_c if c not in local.get(sku, {}))
+            for sku, by_c in local.items():
+                merged.setdefault(sku, {}).update(by_c)
+            if preserved > 0:
+                print(
+                    f"⚠️ Supabase tenía {preserved} precio(s) fijo(s) ausente(s) en {path}; "
+                    f"se conservan en {FIXED_KEY} para no perderlos (usa --replace para reemplazar por completo)."
+                )
+            prices = merged
+        else:
+            prices = local
     _write(FIXED_KEY, {"updatedAt": _now(), "source": os.path.basename(path), "prices": prices})
     return sum(len(v) for v in prices.values())
 
@@ -186,6 +203,8 @@ def main():
     parser.add_argument("--pais")
     parser.add_argument("--allow-additions", action="store_true",
                         help="check-fixed: acepta filas nuevas del CSV que aún no están en Supabase")
+    parser.add_argument("--replace", action="store_true",
+                        help="publish-fixed: reemplaza por completo rules:fixed-prices con el CSV (por defecto fusiona para no perder filas de otras ramas)")
     args = parser.parse_args()
     if args.command == "clear-manual":
         if not args.sku or not args.pais:
@@ -193,7 +212,7 @@ def main():
         clear_manual_price(args.sku, args.pais.upper())
         print(f"🗑️ Precio del panel de {args.sku} ({args.pais.upper()}) borrado.")
     elif args.command == "publish-fixed":
-        n = publish_fixed_prices(args.csv)
+        n = publish_fixed_prices(args.csv, replace=args.replace)
         print(f"☁️ {n} precios fijos publicados en Supabase ({FIXED_KEY}).")
     elif args.command == "check-fixed":
         n = check_fixed_prices(args.csv, allow_additions=args.allow_additions)
