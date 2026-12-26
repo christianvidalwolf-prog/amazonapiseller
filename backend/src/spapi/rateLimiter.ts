@@ -78,6 +78,8 @@ export function sleep(ms: number): Promise<void> {
  */
 export const SP_API_RATE_LIMITS: Record<string, RateLimitConfig> = {
   "orders.getOrders": { rate: 0.0167, burst: 20 },
+  "orders.getOrder": { rate: 0.5, burst: 30 },
+  "orders.getOrderItems": { rate: 0.5, burst: 30 },
   "reports.createReport": { rate: 0.0167, burst: 15 },
   "reports.getReport": { rate: 2, burst: 15 },
   "reports.getReportDocument": { rate: 0.0222, burst: 10 },

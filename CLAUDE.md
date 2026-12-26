@@ -122,6 +122,8 @@ A separate workflow, `.github/workflows/watch-listing-quality.yml`, runs `npm ru
 
 Problems with live Amazon listings (inactive/suppressed listings, Amazon issue codes, the daily FBA watcher email) are handled with `docs/runbooks/listings-inactivos.md` (skill `.claude/skills/listings-inactivos`). Read it before acting; after resolving a case, add a row to its case log, add any new issue code to its table, and automate a fix that has been repeated by hand. Reusable tools: `npm run listing:status -- <SKU>`, templates in `backend/scripts/ops/`. Commit the runbook together with the code.
 
+**Customer service** (`/dashboard/customer-service`, spec `specs/customer-service/`): Amazon buyer messages read live from Gmail and answered through it; nothing of a message is ever stored. It lives entirely in `frontend/` (`lib/customer-service/`, `app/api/customer-service/`), needs a personal user (`lib/userSession.ts`, table `cs_users`), and uses the closed `cs_*` tables of `supabase/customer-service.sql` — never put customer data in `snapshots`, which the public key can read. Replies only leave when `cs_settings.send_mode` allows it.
+
 ## Working in parallel (worktrees + AGENTS_STATUS.md)
 
 Several agents (Claude sessions, Codex, Gemini) work on this repo at the same time, and `main` is production (Vercel deploys every push; scheduled workflows write to Amazon). To avoid stepping on each other:

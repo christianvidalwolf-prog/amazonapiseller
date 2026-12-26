@@ -2,7 +2,7 @@
 
 Fuente de verdad: `frontend/components/nav/navConfig.ts` (secciones, orden, etiquetas e iconos).
 
-- **Escritorio (≥1024 px):** menú vertical fijo a la izquierda, con el logo (`frontend/assets/logo-rocking-gifts.png`) y Modo Privacidad arriba; con Modo Privacidad activo el logo se sustituye por el nombre de la app. Las páginas se agrupan en Resultados, Marketing, Catálogo, Logística FBA y Cuenta; cada grupo se pliega. El botón superior reduce el menú a solo iconos.
+- **Escritorio (≥1024 px):** menú vertical fijo a la izquierda, con el logo (`frontend/assets/logo-rocking-gifts.png`) y Modo Privacidad arriba; con Modo Privacidad activo el logo se sustituye por el nombre de la app. Las páginas se agrupan en Resultados, Clientes, Marketing, Catálogo, Logística FBA y Cuenta; cada grupo se pliega. El botón superior reduce el menú a solo iconos.
 - **Móvil y tableta:** barra superior con botón que abre el mismo menú como cajón. Se cierra al navegar, con Escape o al pulsar fuera.
 - La página activa va en negro. Al entrar en una página, su grupo se muestra desplegado.
 - El estado (plegado, grupos cerrados) se guarda en `localStorage` (`nav_compact`, `nav_closed_groups`).

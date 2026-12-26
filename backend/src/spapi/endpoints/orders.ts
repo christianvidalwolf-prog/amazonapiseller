@@ -23,3 +23,31 @@ export async function getOrders(
     rateLimitKey: "orders.getOrders",
   });
 }
+
+export interface OrderSummary {
+  OrderStatus: string;
+  FulfillmentChannel?: "AFN" | "MFN";
+  PurchaseDate?: string;
+  LatestShipDate?: string;
+  EarliestDeliveryDate?: string;
+  LatestDeliveryDate?: string;
+  OrderTotal?: { CurrencyCode: string; Amount: string };
+}
+
+export interface OrderItem {
+  ASIN: string;
+  SellerSKU?: string;
+  Title?: string;
+  QuantityOrdered: number;
+  QuantityShipped?: number;
+}
+
+/** GET /orders/v0/orders/{orderId} — the response also carries buyer data; callers must not store or forward it. */
+export async function getOrder(client: SpApiClient, orderId: string): Promise<{ payload: OrderSummary }> {
+  return client.request({ method: "GET", path: `/orders/v0/orders/${encodeURIComponent(orderId)}`, rateLimitKey: "orders.getOrder" });
+}
+
+/** GET /orders/v0/orders/{orderId}/orderItems */
+export async function getOrderItems(client: SpApiClient, orderId: string): Promise<{ payload: { OrderItems: OrderItem[] } }> {
+  return client.request({ method: "GET", path: `/orders/v0/orders/${encodeURIComponent(orderId)}/orderItems`, rateLimitKey: "orders.getOrderItems" });
+}

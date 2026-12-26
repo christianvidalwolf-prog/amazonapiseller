@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { AUTH_COOKIE, expectedToken, safeEqual } from "@/lib/auth";
+import { USER_COOKIE, verifySession } from "@/lib/userSession";
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
@@ -17,6 +18,8 @@ export async function middleware(req: NextRequest) {
 
   const cookie = req.cookies.get(AUTH_COOKIE)?.value ?? "";
   if (cookie && safeEqual(cookie, expected)) return NextResponse.next();
+  // Personal users (specs/customer-service). Their API routes also check that the user is still active.
+  if (await verifySession(req.cookies.get(USER_COOKIE)?.value)) return NextResponse.next();
 
   if (pathname.startsWith("/api/")) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

@@ -15,6 +15,11 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
+    id: "customers",
+    label: "Clientes",
+    items: [{ href: "/dashboard/customer-service", label: "Atención al cliente", icon: "chat" }],
+  },
+  {
     id: "marketing",
     label: "Marketing",
     items: [

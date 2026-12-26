@@ -36,6 +36,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama | Tarea | Fecha |
 |---|---|---|---|
+| Claude (atencion-cliente) | wt/atencion-cliente | Atención al cliente, fase 1: usuarios personales, bandeja de mensajes de Amazon leída de Gmail y respuesta por Gmail (envío desactivado hasta la prueba). Tablas `cs_*` en `supabase/customer-service.sql` | 2026-12-26 |
 | Claude (ventas-mtd) | wt/ventas-mtd | Facturación MTD junto a la YTD en Ventas | 2026-12-26 |
 | Claude (ventas-2027) | wt/ventas-2027 | Ventas sin años fijos: ficheros por año en los scripts de sincronización, caché del workflow con comodines, `sales:year-<año>`, selector de año; previsión en una línea (espec sales §2.4–2.5) | 2026-12-26 |
 | Claude (sales-forecast) | wt/sales-forecast | Previsión de cierre del mes en Ventas: `GET /api/sales/forecast`, snapshots `sales:forecast` y `sales:forecast:history`, tarjeta con gráfico (espec sales §2.4) | 2026-12-26 |
