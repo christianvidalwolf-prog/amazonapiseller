@@ -12,6 +12,7 @@ import type {
   ProductBsrOverview,
   BsrWeeklyOverview,
 } from "./bsr.types";
+import { repairMojibake } from "../../lib/catalogCsv";
 
 interface StoredSnapshot {
   asin: string;
@@ -577,7 +578,7 @@ export class BsrService {
           const thirtyDaysAgoStr = new Date(Date.now() - 30 * 24 * 3600 * 1000).toISOString();
 
           for (let i = 1; i < lines.length; i++) {
-            const parts = lines[i].split(";");
+            const parts = repairMojibake(lines[i]).split(";");
             const asin = parts[asinIdx]?.trim();
             if (!asin) continue;
 

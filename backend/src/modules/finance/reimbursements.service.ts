@@ -9,6 +9,7 @@ import {
   getReports,
 } from "../../spapi/endpoints/reports";
 import { sleep } from "../../spapi/rateLimiter";
+import { repairMojibakeText } from "../../lib/catalogCsv";
 
 export interface ReimbursementClaimItem {
   id: string;
@@ -189,8 +190,8 @@ export class ReimbursementsAuditService {
       ...this.parseTabDelimited(returnsRaw2025),
     ];
 
-    const salesRaw2026 = this.loadFile("ventas_2026.csv") || "";
-    const salesRaw2025 = this.loadFile("ventas_2025.csv") || "";
+    const salesRaw2026 = repairMojibakeText(this.loadFile("ventas_2026.csv") || "");
+    const salesRaw2025 = repairMojibakeText(this.loadFile("ventas_2025.csv") || "");
     const orderRows = [
       ...this.parseCsvSemicolon(salesRaw2026),
       ...this.parseCsvSemicolon(salesRaw2025),

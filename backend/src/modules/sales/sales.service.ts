@@ -3,6 +3,7 @@ import path from "node:path";
 import type { SpApiClient } from "../../spapi/client";
 import { createReport, downloadReportDocument, getReport, getReportDocument } from "../../spapi/endpoints/reports";
 import { sleep } from "../../spapi/rateLimiter";
+import { repairMojibakeText } from "../../lib/catalogCsv";
 
 const REPORT_TYPE = "GET_FLAT_FILE_ALL_ORDERS_DATA_BY_ORDER_DATE_GENERAL";
 const POLL_INTERVAL_MS = 3000;
@@ -705,7 +706,7 @@ export class SalesService {
       if (!targetPath) continue;
       try {
         const text = fs.readFileSync(targetPath, "utf-8");
-        const rows = parseCsvSemicolon(text);
+        const rows = parseCsvSemicolon(repairMojibakeText(text));
         if (rows.length > 0) {
           const filtered = rows.filter((r) => {
             const date = r["purchase-date"] ?? "";
@@ -763,7 +764,7 @@ export class SalesService {
         if (!status.reportDocumentId) return [];
         const document = await getReportDocument(this.client, status.reportDocumentId);
         const buffer = await downloadReportDocument(document);
-        return parseTabDelimited(buffer.toString("latin1"));
+        return parseTabDelimited(buffer.toString("utf-8"));
       }
 
       if (status.processingStatus === "FATAL" || status.processingStatus === "CANCELLED") {

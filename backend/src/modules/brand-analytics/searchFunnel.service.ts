@@ -24,6 +24,7 @@ import {
   reportPeriodRange,
   SEARCH_QUERY_PERFORMANCE_REPORT,
 } from "./searchQueryReport";
+import { repairMojibake } from "../../lib/catalogCsv";
 
 const POLL_INTERVAL_MS = 15_000;
 const POLL_TIMEOUT_MS = 20 * 60_000;
@@ -471,7 +472,7 @@ export class SearchFunnelService {
     if (asinAt < 0) return products;
 
     for (const line of lines.slice(1)) {
-      const cells = line.split(";");
+      const cells = repairMojibake(line).split(";");
       const asin = cells[asinAt]?.trim();
       if (!asin) continue;
       if (salesChannel && cells[channelAt]?.trim().toLowerCase() !== salesChannel.toLowerCase()) continue;

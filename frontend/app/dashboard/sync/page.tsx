@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { SyncNowButton } from "@/components/sync/SyncNowButton";
 import { API_ORIGIN } from "@/lib/apiBase";
 
 interface SyncHistoryItem {
@@ -219,23 +220,26 @@ export default function SyncDashboardPage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => fetchStatus(true)}
-              disabled={refreshing}
-              className="px-3.5 py-2 text-xs font-semibold rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 disabled:opacity-50 transition"
-            >
-              {refreshing ? "Comprobando..." : "Refrescar estado"}
-            </button>
-            <a
-              href={cloudStatus.workflowsUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="px-4 py-2 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white shadow transition"
-            >
-              Ejecutar / Ver GitHub Actions ↗
-            </a>
+          <div className="flex flex-col gap-3 md:shrink-0 md:items-end">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => fetchStatus(true)}
+                disabled={refreshing}
+                className="px-3.5 py-2 text-xs font-semibold rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 disabled:opacity-50 transition"
+              >
+                {refreshing ? "Comprobando..." : "Refrescar estado"}
+              </button>
+              <a
+                href={cloudStatus.workflowsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="px-3.5 py-2 text-xs font-semibold rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 transition"
+              >
+                Ver GitHub Actions ↗
+              </a>
+            </div>
+            <SyncNowButton />
           </div>
         </div>
 

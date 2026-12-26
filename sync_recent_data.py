@@ -17,6 +17,7 @@ import argparse
 from datetime import datetime, timedelta
 import requests
 from auth import get_access_token, get_base_url
+from report_text import decode_report
 
 DEFAULT_MARKETPLACE_ID = "A1RKKUPIHCS9HS" # España
 
@@ -203,7 +204,7 @@ def fetch_sales_window(token, base_url, start_time, end_time):
     if doc_data.get("compressionAlgorithm") == "GZIP":
         raw_data = gzip.decompress(raw_data)
 
-    lines = raw_data.decode("latin1", errors="replace").splitlines()
+    lines = decode_report(raw_data).splitlines()
     if len(lines) <= 1:
         return []
     return list(csv.DictReader(lines, delimiter="\t"))

@@ -106,6 +106,22 @@ function getSupabaseConfig(): { url: string; key: string } | null {
   return { url, key };
 }
 
+/**
+ * Newest rows and exact count of one key prefix (null = whole table). One query per prefix: Supabase returns
+ * at most 1000 rows, and a BSR publish alone writes more than that, which hid every other module.
+ */
+async function readLatest(supabase: { url: string; key: string }, prefix: string | null): Promise<{ rows: SnapshotMetaRow[]; count: number }> {
+  const filter = prefix ? `&key=like.${encodeURIComponent(`${prefix}*`)}` : "";
+  const res = await fetch(`${supabase.url}/rest/v1/snapshots?select=key,updated_at&order=updated_at.desc&limit=4${filter}`, {
+    headers: { apikey: supabase.key, Authorization: `Bearer ${supabase.key}`, Prefer: "count=exact" },
+    cache: "no-store",
+    signal: AbortSignal.timeout(15_000),
+  });
+  if (!res.ok) throw new Error(`Supabase respondió ${res.status}: ${(await res.text().catch(() => "")).slice(0, 200)}`);
+  const count = Number(res.headers.get("content-range")?.split("/")[1]) || 0;
+  return { rows: (await res.json()) as SnapshotMetaRow[], count };
+}
+
 export async function GET() {
   // In local dev, prefer the local Express sync worker if it is actually running.
   if (process.env.NODE_ENV !== "production") {
@@ -135,28 +151,15 @@ export async function GET() {
   }
 
   try {
-    const res = await fetch(
-      `${supabase.url}/rest/v1/snapshots?select=key,updated_at&order=updated_at.desc&limit=2000`,
-      {
-        headers: { apikey: supabase.key, Authorization: `Bearer ${supabase.key}` },
-        cache: "no-store",
-        signal: AbortSignal.timeout(15_000),
-      }
-    );
-    if (!res.ok) {
-      const body = await res.text().catch(() => "");
-      return NextResponse.json(
-        { error: "supabase_error", message: `Supabase respondió ${res.status}: ${body.slice(0, 200)}` },
-        { status: 503 }
-      );
-    }
-
-    const rows = (await res.json()) as SnapshotMetaRow[];
     const nowMs = Date.now();
-    const lastSyncAt = rows[0]?.updated_at ?? null;
+    const [total, ...groups] = await Promise.all([
+      readLatest(supabase, null),
+      ...MODULES.map((mod) => Promise.all(mod.prefixes.map((prefix) => readLatest(supabase, prefix)))),
+    ]);
+    const lastSyncAt = total.rows[0]?.updated_at ?? null;
 
-    const modules = MODULES.map((mod) => {
-      const matched = rows.filter((r) => mod.prefixes.some((p) => r.key.startsWith(p)));
+    const modules = MODULES.map((mod, index) => {
+      const matched = groups[index].flatMap((group) => group.rows).sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at));
       const latest = matched[0]?.updated_at ?? null;
       const ageHours = latest ? Math.max(0, (nowMs - Date.parse(latest)) / 3_600_000) : null;
       const health: "fresh" | "stale" | "old" | "missing" =
@@ -167,7 +170,7 @@ export async function GET() {
         label: mod.label,
         href: mod.href,
         description: mod.description,
-        snapshotCount: matched.length,
+        snapshotCount: groups[index].reduce((sum, group) => sum + group.count, 0),
         lastUpdatedAt: latest,
         ageHours: ageHours !== null ? Math.round(ageHours * 10) / 10 : null,
         health,
@@ -181,7 +184,7 @@ export async function GET() {
       mode: "supabase",
       checkedAt: new Date().toISOString(),
       lastSyncAt,
-      totalSnapshots: rows.length,
+      totalSnapshots: total.count,
       freshModules,
       totalModules: modules.length,
       scheduleLabel: "4 ejecuciones/noche vía GitHub Actions (00:00, 02:00, 04:00 y 06:00 CET)",

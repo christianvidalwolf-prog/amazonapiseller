@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useId } from "react";
+import logo from "@/assets/logo-rocking-gifts.png";
 import { usePrivacy } from "@/lib/PrivacyContext";
 import { NavIcon } from "./NavIcon";
 import { HOME_ITEM, isActivePath, NAV_GROUPS, type NavItem } from "./navConfig";
@@ -56,18 +58,25 @@ function PrivacyRow({ compact }: { compact: boolean }) {
 }
 
 export function SidebarContent({ pathname, compact, closedGroups, onToggleGroup, action }: SidebarContentProps) {
-  const { maskCompanyName } = usePrivacy();
+  const { isPrivacyMode, maskCompanyName } = usePrivacy();
   const baseId = useId(); // the menu is rendered twice (sidebar and mobile drawer)
 
   return (
     <>
       <div className={`border-b border-slate-800 pb-3 pt-4 ${compact ? "px-2" : "px-3"}`}>
-        <div className={`flex items-start ${compact ? "justify-center" : "justify-between px-2.5"}`}>
-          {!compact && (
-            <Link href="/" className={`rounded text-xl font-extrabold leading-[1.05] tracking-tight text-slate-50 ${FOCUS}`}>
-              Amazon
-              <br />
-              Seller Ops
+        <div className={`flex ${compact ? "flex-col items-center gap-2" : "items-start justify-between pl-2.5"}`}>
+          {/* The logo names the company, so Privacy Mode swaps it for the plain app name. */}
+          {isPrivacyMode ? (
+            !compact && (
+              <Link href="/" className={`rounded text-xl font-extrabold leading-[1.05] tracking-tight text-slate-50 ${FOCUS}`}>
+                Amazon
+                <br />
+                Seller Ops
+              </Link>
+            )
+          ) : (
+            <Link href="/" className={`rounded-full ${FOCUS}`}>
+              <Image src={logo} alt="Rocking Gifts by Vidal Regals" priority className={compact ? "h-11 w-11" : "h-32 w-32"} />
             </Link>
           )}
           <button
@@ -80,7 +89,11 @@ export function SidebarContent({ pathname, compact, closedGroups, onToggleGroup,
             <NavIcon name={action.icon} />
           </button>
         </div>
-        {!compact && <p className="mb-2 mt-2 px-2.5 text-xs font-semibold text-slate-400">{maskCompanyName("ROCKING GIFTS")}</p>}
+        {!compact && (
+          <p className="mb-2 mt-2 px-2.5 text-xs font-semibold text-slate-400">
+            {isPrivacyMode ? maskCompanyName("ROCKING GIFTS") : "Amazon Seller Ops"}
+          </p>
+        )}
         <PrivacyRow compact={compact} />
       </div>
 

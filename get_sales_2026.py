@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from typing import Optional
 import requests
 from auth import get_access_token, get_base_url
+from report_text import decode_report
 
 DEFAULT_MARKETPLACE_ID = "A1RKKUPIHCS9HS"
 SPANISH_MONTHS = [
@@ -95,9 +96,9 @@ def request_and_download_report(start_time, end_time, label):
             # Descargar archivo
             file_data = requests.get(doc_url)
             if comp == "GZIP":
-                text = gzip.decompress(file_data.content).decode("latin-1", errors="replace")
+                text = decode_report(gzip.decompress(file_data.content))
             else:
-                text = file_data.text
+                text = decode_report(file_data.content)
             
             lines = text.splitlines()
             if len(lines) <= 1:
