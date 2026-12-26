@@ -1,0 +1,3 @@
+# Casos que el agente de calidad no debe avisar por email (quedan en el informe).
+# Formato: SKU;PAÍS|*;MOTIVO   (MOTIVO = código del hallazgo o texto contenido en el detalle)
+# Ejemplo: 12345VC;DE;MEASURE_ONLY_ATTRIBUTE

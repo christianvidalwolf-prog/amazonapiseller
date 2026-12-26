@@ -169,6 +169,7 @@ export interface ListingsSearchItem {
 
 export interface ListingsSearchPage {
   items?: ListingsSearchItem[];
+  numberOfResults?: number;
   pagination?: { nextToken?: string };
 }
 
@@ -178,17 +179,31 @@ export interface ListingsSearchPage {
  */
 export async function searchListingsItems(
   client: SpApiClient,
-  params: { sellerId: string; marketplaceId: string; includedData?: string[]; withIssueSeverity?: string; pageToken?: string }
+  params: {
+    sellerId: string;
+    marketplaceId: string;
+    includedData?: string[];
+    withIssueSeverity?: string;
+    pageToken?: string;
+    pageSize?: number;
+    /** Filtra por una lista de SKUs/ASINs/EANs (máx. 20 por llamada). Sin esto, la API pagina el catálogo entero. */
+    identifiers?: string[];
+    identifiersType?: "SKU" | "ASIN" | "UPC" | "EAN";
+  }
 ): Promise<ListingsSearchPage> {
+  const pageSize = Math.min(Math.max(params.pageSize ?? 20, 1), 20);
   return client.request<ListingsSearchPage>({
     method: "GET",
     path: `/listings/2021-08-01/items/${params.sellerId}`,
     query: {
       marketplaceIds: params.marketplaceId,
       includedData: (params.includedData ?? ["summaries"]).join(","),
-      pageSize: "20",
+      pageSize: String(pageSize),
       ...(params.withIssueSeverity ? { withIssueSeverity: params.withIssueSeverity } : {}),
       ...(params.pageToken ? { pageToken: params.pageToken } : {}),
+      ...(params.identifiers?.length
+        ? { identifiers: params.identifiers.join(","), identifiersType: params.identifiersType ?? "SKU" }
+        : {}),
     },
     rateLimitKey: "listingsItems.searchListingsItems",
   });

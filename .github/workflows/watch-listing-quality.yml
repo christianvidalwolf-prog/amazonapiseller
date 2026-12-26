@@ -1,0 +1,96 @@
+name: Agente calidad listings (incompletos, idioma, medidas)
+
+# Cada día a las 10:00 hora de Madrid: barre el catálogo en ES/DE/FR/IT buscando
+# listings incompletos, contenido en idioma equivocado y medidas contradictorias.
+# Fase 1 solo lectura: no escribe en Amazon; deja informe en Supabase y email solo
+# de novedades P0/P1. Ver specs/listings/quality.spec.md.
+on:
+  schedule:
+    # GitHub usa UTC y no ajusta el cambio de hora: 8:00 UTC = 10:00 en verano, 9:00 en invierno.
+    - cron: "0 8 * * *"
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+    inputs:
+      max_skus:
+        description: "Piloto: máximo de SKU por país (vacío = catálogo completo)"
+        type: string
+        default: ""
+
+concurrency:
+  group: watch-listing-quality
+  cancel-in-progress: false
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      LWA_CLIENT_ID: ${{ secrets.LWA_CLIENT_ID }}
+      LWA_CLIENT_SECRET: ${{ secrets.LWA_CLIENT_SECRET }}
+      SP_API_REFRESH_TOKEN: ${{ secrets.SP_API_REFRESH_TOKEN }}
+      SP_API_REGION: EU
+      SP_API_SELLER_ID: ${{ secrets.SP_API_SELLER_ID }}
+      SP_API_MARKETPLACE_IDS: A1RKKUPIHCS9HS
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      GMAIL_USER: ${{ secrets.GMAIL_USER }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      ALERT_EMAIL_TO: ${{ vars.ALERT_EMAIL_TO || 'christianvidalwolf@gmail.com' }}
+      QUALITY_COUNTRIES: ${{ vars.QUALITY_COUNTRIES || 'ES,DE,FR,IT' }}
+      MAX_SKUS_PER_COUNTRY: ${{ inputs.max_skus }}
+      DATABASE_URL: postgresql://unused:unused@localhost:5432/unused
+
+    steps:
+      - name: Hora local
+        id: hour
+        env:
+          CRON: ${{ github.event.schedule }}
+        run: |
+          offset=$(TZ=Europe/Madrid date +%z)
+          echo "Cron: ${CRON:-manual} · Madrid UTC$offset"
+          if [ -z "$CRON" ] || { [ "$offset" = "+0200" ] && [ "$CRON" = "0 8 * * *" ]; } || { [ "$offset" = "+0100" ] && [ "$CRON" = "0 9 * * *" ]; }; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.hour.outputs.run == 'true'
+
+      - uses: actions/setup-python@v4
+        if: steps.hour.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+      - run: pip install requests python-dotenv
+        if: steps.hour.outputs.run == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.hour.outputs.run == 'true'
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      # El catálogo no está en git: se restaura de la misma caché que mantiene el workflow nocturno.
+      - name: Restore catalog cache
+        if: steps.hour.outputs.run == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: catalogo_completo.csv
+          key: csv-never-matches
+          restore-keys: csv-
+
+      - name: Bootstrap catalogo completo (solo si falta)
+        if: steps.hour.outputs.run == 'true'
+        run: |
+          if [ ! -f catalogo_completo.csv ]; then python get_full_catalog.py; fi
+
+      - name: Instalar dependencias backend
+        if: steps.hour.outputs.run == 'true'
+        working-directory: backend
+        run: npm ci
+
+      - name: Barrer calidad de listings
+        if: steps.hour.outputs.run == 'true'
+        working-directory: backend
+        run: npm run listing:quality
