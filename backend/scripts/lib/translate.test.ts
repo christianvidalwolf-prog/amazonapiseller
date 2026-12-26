@@ -4,12 +4,14 @@ import {
   chunkTranslationCache,
   gtxBreaker,
   isQuotaStatus,
+  loadSupabaseTranslationCache,
   mergeTranslationCaches,
   myMemoryBreaker,
   myMemoryEmail,
   myMemoryUrl,
   QuotaCircuitBreaker,
   resetTranslationBreakers,
+  saveSupabaseTranslationCache,
   translate,
   TRANSLATION_CACHE_CHUNK_SIZE,
   type TranslationCache,
@@ -103,6 +105,91 @@ test("translate a caché pega aunque los breakers estén abiertos; sin caché de
     assert.equal(await translate("Hola", cache, "de"), "Hallo");
     assert.equal(await translate("Sin traducir", cache, "de"), null);
   } finally {
+    resetTranslationBreakers();
+  }
+});
+
+test("caché Supabase: guarda trozos + meta y los vuelve a leer (fetch simulado)", async () => {
+  const prevFetch = globalThis.fetch;
+  const prevEnv = { url: process.env.SUPABASE_URL, key: process.env.SUPABASE_SERVICE_ROLE_KEY };
+  process.env.SUPABASE_URL = "https://sb.example";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "test-key";
+  const calls: Array<{ url: string; method: string; body?: unknown }> = [];
+  try {
+    globalThis.fetch = (async (input: unknown, init?: { method?: string; body?: string }) => {
+      const url = String(input);
+      calls.push({ url, method: init?.method ?? "GET", body: init?.body ? JSON.parse(init.body) : undefined });
+      const data = url.includes("meta")
+        ? { chunks: 1, entries: 1 }
+        : { "de::Hola": "Hallo" };
+      return { ok: true, status: 200, json: async () => [{ data }] } as Response;
+    }) as typeof fetch;
+
+    assert.equal(await saveSupabaseTranslationCache({ "de::Hola": "Hallo" }), true);
+    assert.equal(calls.length, 2, "1 trozo + meta");
+    assert.ok(calls[0].url.includes("on_conflict=key"));
+    assert.deepEqual((calls[0].body as { data: unknown }).data, { "de::Hola": "Hallo" });
+    assert.deepEqual((calls[1].body as { data: { chunks: number } }).data.chunks, 1);
+
+    calls.length = 0;
+    assert.deepEqual(await loadSupabaseTranslationCache(), { "de::Hola": "Hallo" });
+    assert.ok(calls.length >= 2, "meta + cada trozo");
+  } finally {
+    globalThis.fetch = prevFetch;
+    if (prevEnv.url === undefined) delete process.env.SUPABASE_URL;
+    else process.env.SUPABASE_URL = prevEnv.url;
+    if (prevEnv.key === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = prevEnv.key;
+  }
+});
+
+test("translate: éxito de GTX devuelve la traducción y la cachea (fetch simulado)", async () => {
+  const prevFetch = globalThis.fetch;
+  resetTranslationBreakers();
+  let calls = 0;
+  try {
+    globalThis.fetch = (async () => {
+      calls += 1;
+      return { ok: true, status: 200, json: async () => [[["Hallo Welt", "Hola mundo"]]] } as Response;
+    }) as typeof fetch;
+    const cache: TranslationCache = {};
+    assert.equal(await translate("Hola mundo", cache, "de"), "Hallo Welt");
+    assert.equal(calls, 1);
+    assert.equal(cache["de::Hola mundo"], "Hallo Welt");
+  } finally {
+    globalThis.fetch = prevFetch;
+    resetTranslationBreakers();
+  }
+});
+
+test("translate: 429 en GTX + WARNING en MyMemory abren ambos breakers y deja de llamar (fetch simulado)", async () => {
+  const prevFetch = globalThis.fetch;
+  resetTranslationBreakers();
+  let calls = 0;
+  try {
+    globalThis.fetch = (async (input: unknown) => {
+      calls += 1;
+      if (String(input).includes("googleapis")) {
+        return { ok: false, status: 429, json: async () => [] } as Response;
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          responseData: { translatedText: "MYMEMORY WARNING: YOU USED ALL AVAILABLE FREE TRANSLATIONS FOR TODAY" },
+          quotaFinished: true,
+        }),
+      } as Response;
+    }) as typeof fetch;
+    const cache: TranslationCache = {};
+    assert.equal(await translate("Uno", cache, "de"), null);
+    assert.equal(gtxBreaker.open, true);
+    assert.equal(myMemoryBreaker.open, true);
+    const callsWhenOpen = calls;
+    assert.equal(await translate("Dos", cache, "de"), null);
+    assert.equal(calls, callsWhenOpen, "con ambos breakers abiertos no toca la red");
+  } finally {
+    globalThis.fetch = prevFetch;
     resetTranslationBreakers();
   }
 });

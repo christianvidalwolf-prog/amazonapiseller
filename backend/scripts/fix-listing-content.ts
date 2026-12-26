@@ -33,6 +33,16 @@ import {
   searchListingsItems,
   type ListingsItemPatch,
 } from "../src/spapi/endpoints/listingsItems";
+import {
+  gtxBreaker,
+  isQuotaStatus,
+  loadSupabaseTranslationCache,
+  mergeTranslationCaches,
+  myMemoryBreaker,
+  myMemoryEmail,
+  myMemoryUrl,
+  saveSupabaseTranslationCache,
+} from "./lib/translate";
 
 interface FieldInfo {
   count: number;
@@ -202,26 +212,39 @@ async function translate(text: string, cache: TranslationCache, target: string):
   const key = `${target}::${clean}`;
   if (cache[key]) return cache[key];
 
+  // Cuota agotada en ambos proveedores (breakers abiertos): no martillear,
+  // esta ficha queda pendiente para el siguiente bloque tras el reset.
+  if (!gtxBreaker.canCall() && !myMemoryBreaker.canCall()) return null;
+
   try {
-    const url =
-      "https://translate.googleapis.com/translate_a/single?client=gtx&sl=es&dt=t&tl=" +
-      encodeURIComponent(target) +
-      "&q=" +
-      encodeURIComponent(clean);
-    const res = await fetch(url, {
-      headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36" },
-      signal: AbortSignal.timeout(8000),
-    });
-    if (res.ok) {
-      const data = (await res.json()) as unknown[];
-      const parts = (data?.[0] ?? []) as Array<[string] | null>;
-      const out = parts.map((p) => (p && p[0]) || "").join("").trim();
-      if (out) {
-        cache[key] = out;
-        return out;
+    if (gtxBreaker.canCall()) {
+      const url =
+        "https://translate.googleapis.com/translate_a/single?client=gtx&sl=es&dt=t&tl=" +
+        encodeURIComponent(target) +
+        "&q=" +
+        encodeURIComponent(clean);
+      const res = await fetch(url, {
+        headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36" },
+        signal: AbortSignal.timeout(8000),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as unknown[];
+        const parts = (data?.[0] ?? []) as Array<[string] | null>;
+        const out = parts.map((p) => (p && p[0]) || "").join("").trim();
+        if (out) {
+          gtxBreaker.recordSuccess();
+          cache[key] = out;
+          return out;
+        }
+        gtxBreaker.recordOtherFailure();
+      } else if (isQuotaStatus(res.status)) {
+        gtxBreaker.recordQuotaFailure();
+      } else {
+        gtxBreaker.recordOtherFailure();
       }
     }
   } catch {
+    gtxBreaker.recordOtherFailure();
     // seguimos con el respaldo
   }
 
@@ -238,26 +261,33 @@ async function translate(text: string, cache: TranslationCache, target: string):
     }
     if (rest) pieces.push(rest);
 
+    if (!myMemoryBreaker.canCall()) return null;
     const translated: string[] = [];
     for (const piece of pieces) {
-      const url =
-        "https://api.mymemory.translated.net/get?langpair=es|" +
-        encodeURIComponent(target) +
-        "&q=" +
-        encodeURIComponent(piece);
+      const url = myMemoryUrl(piece, target, myMemoryEmail());
       const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(10_000) });
-      if (!res.ok) return null;
-      const data = (await res.json()) as { responseData?: { translatedText?: string } };
+      if (!res.ok) {
+        if (isQuotaStatus(res.status)) myMemoryBreaker.recordQuotaFailure();
+        else myMemoryBreaker.recordOtherFailure();
+        return null;
+      }
+      const data = (await res.json()) as { responseData?: { translatedText?: string }; quotaFinished?: boolean };
       const out = data.responseData?.translatedText?.trim();
-      if (!out || out.startsWith("MYMEMORY WARNING")) return null;
+      if (!out || out.startsWith("MYMEMORY WARNING")) {
+        if (data.quotaFinished || out?.startsWith("MYMEMORY WARNING")) myMemoryBreaker.recordQuotaFailure();
+        else myMemoryBreaker.recordOtherFailure();
+        return null;
+      }
       translated.push(out);
     }
     const joined = translated.join(" ").trim();
     if (joined) {
+      myMemoryBreaker.recordSuccess();
       cache[key] = joined;
       return joined;
     }
   } catch {
+    myMemoryBreaker.recordOtherFailure();
     // sin traducción
   }
 
@@ -589,6 +619,17 @@ async function main() {
   const sourceCache = await readJson<SourceCache>(sourceCacheFile, {});
   const translationCache = await readJson<TranslationCache>(translationCacheFile, {});
   const ownCache = await readJson<OwnCache>(ownCacheFile, {});
+  // Caché persistente en Supabase: en runners efímeros el disco se pierde
+  // entre corridas y sin esto cada bloque retransduciría lo ya hecho.
+  try {
+    const remoteCache = await loadSupabaseTranslationCache();
+    if (Object.keys(remoteCache).length) {
+      Object.assign(translationCache, mergeTranslationCaches(remoteCache, translationCache));
+      log(`[translate] caché Supabase: ${Object.keys(translationCache).length} segmentos`);
+    }
+  } catch (err) {
+    log(`[translate] caché Supabase no leída (${err instanceof Error ? err.message : err}); sigo con disco`);
+  }
 
   log(
     `Modo: ${apply ? "APPLY (publica)" : "VALIDATION_PREVIEW (no publica)"}${derive ? " · DERIVE (título + viñetas propias)" : ""} · países ${countries.join(", ")} · campos ${onlyFields.join(", ")}`
@@ -648,6 +689,13 @@ async function main() {
   await writeFile(sourceCacheFile, JSON.stringify(sourceCache));
   await writeFile(translationCacheFile, JSON.stringify(translationCache));
   await writeFile(ownCacheFile, JSON.stringify(ownCache));
+  // Persistir la caché de segmentos en Supabase solo al final: los checkpoints
+  // intermedios ya quedan en disco (local); en CI el disco no sobrevive.
+  try {
+    await saveSupabaseTranslationCache(translationCache);
+  } catch (err) {
+    log(`[translate] caché Supabase no guardada (${err instanceof Error ? err.message : err})`);
+  }
   log("Hecho");
 }
 
