@@ -52,7 +52,7 @@ export function SalesForecastChart({ rows, lastYear, hasForecast }: { rows: Fore
         {hasForecast && <LegendKey label="Previsto" color={SOLD_COLOR} dashed />}
         <LegendKey label={String(lastYear)} color={LAST_YEAR_COLOR} />
       </div>
-      <div className="mt-3 h-56">
+      <div className="mt-3 h-44">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={rows} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
             <CartesianGrid vertical={false} stroke="#ececec" />

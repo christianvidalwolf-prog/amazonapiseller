@@ -70,7 +70,7 @@ cd frontend && npm install && npm run dev
 
 ## Nota sobre los scripts Python existentes
 
-`auth.py`, `get_fba_inventory.py`, `get_sales_2026.py` y `.env` en la raíz son
+`auth.py`, `get_fba_inventory.py`, `get_sales.py` y `.env` en la raíz son
 scripts previos independientes de este scaffold — no se han tocado. Las
 credenciales LWA que ya usan (`LWA_CLIENT_ID`, `LWA_CLIENT_SECRET`,
 `SP_API_REFRESH_TOKEN`, `SP_API_REGION`) son las mismas que necesita

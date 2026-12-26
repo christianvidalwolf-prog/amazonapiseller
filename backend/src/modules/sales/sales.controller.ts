@@ -18,8 +18,8 @@ export class SalesController {
   };
 
   getSummary = async (req: Request, res: Response): Promise<void> => {
-    // Si no se especifica start, cargar todo el año 2026
-    const dataStartTime = typeof req.query.start === "string" ? req.query.start : "2026-01-01T00:00:00.000Z";
+    // Si no se especifica start, cargar todo el año en curso
+    const dataStartTime = typeof req.query.start === "string" ? req.query.start : `${new Date().getUTCFullYear()}-01-01T00:00:00.000Z`;
     const dataEndTime = typeof req.query.end === "string" ? req.query.end : new Date().toISOString();
 
     const report = await this.salesService.getSalesReport(dataStartTime, dataEndTime);

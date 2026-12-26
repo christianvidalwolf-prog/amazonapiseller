@@ -242,7 +242,7 @@ function sliceSummary<T extends SalesSummarySliceable>(
 
 /**
  * Slices a full-year SalesReport into any custom date range or set of months,
- * recomputing every channel and country summary (2026 + 2025 YoY) client-side.
+ * recomputing every channel and country summary and its year-over-year figures client-side.
  */
 export function sliceSalesReportByDates<T extends SalesSummarySliceable>(
   report: SalesReportSliceable<T>,
@@ -285,10 +285,11 @@ const SHORT_MONTHS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "S
 export function formatSelectedMonthsLabel(months: string[]): string {
   if (months.length === 0) return "Sin meses seleccionados";
   const sorted = [...months].sort();
-  if (sorted.length === 12) return "Todo el año 2026";
+  const year = sorted[0].slice(0, 4);
+  if (sorted.length === 12) return `Todo el año ${year}`;
   const labels = sorted.map((ym) => {
     const [, m] = ym.split("-").map(Number);
     return SHORT_MONTHS[(m ?? 1) - 1] ?? ym;
   });
-  return `${labels.join(", ")} 2026`;
+  return `${labels.join(", ")} ${year}`;
 }

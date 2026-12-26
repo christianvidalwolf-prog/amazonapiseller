@@ -2,11 +2,11 @@
 """
 sync_external_sales.py
 
-Descarga y sincroniza las ventas de PrestaShop, Cdiscount y Temu (2025 y 2026).
+Descarga y sincroniza las ventas de PrestaShop, Cdiscount y Temu (desde 2025 hasta el año en curso).
 Genera archivos CSV compatibles con la estructura unificada de ventas:
-  - ventas_prestashop_2025.csv / ventas_prestashop_2026.csv
-  - ventas_cdiscount_2025.csv / ventas_cdiscount_2026.csv
-  - ventas_temu_2025.csv / ventas_temu_2026.csv
+  - ventas_prestashop_<año>.csv
+  - ventas_cdiscount_<año>.csv
+  - ventas_temu_<año>.csv
 y, con el mismo formato que devoluciones_<año>.csv de Amazon, los reembolsos:
   - devoluciones_prestashop_<año>.csv / devoluciones_cdiscount_<año>.csv / devoluciones_temu_<año>.csv
 
@@ -24,6 +24,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from dotenv import load_dotenv
+
+from sales_files import sales_years
 
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
@@ -185,16 +187,18 @@ def sync_prestashop():
         if oid and (h.get("date_add") or "") > refund_dates.get(oid, ""):
             refund_dates[oid] = h["date_add"]
 
-    rows_2025 = []
-    rows_2026 = []
-    returns_by_year = {"2025": [], "2026": []}
+    rows_by_year = {year: [] for year in sales_years()}
+    returns_by_year = {year: [] for year in rows_by_year}
 
     for o in orders:
         date_add = (o.get("date_add") or "").strip()
         if not date_add or len(date_add) < 4:
             continue
-        year = date_add[:4]
-        if year not in ("2025", "2026"):
+        # El año es el de la fecha UTC, la que lee el panel: un pedido de la 00:30 del 1 de enero
+        # (hora de España) cuenta en el 31 de diciembre.
+        purchase_date = ps_date_to_utc(date_add)
+        year = purchase_date[:4]
+        if year not in rows_by_year:
             continue
 
         order_id = str(o.get("id") or "")
@@ -207,7 +211,6 @@ def sync_prestashop():
             status = "Shipped"
         else:
             status = None
-        purchase_date = ps_date_to_utc(date_add)
         if status is None:
             # Sin pagar (transferencia, contra reembolso...): Pending como en Amazon; pasado el
             # plazo ya no se va a cobrar y deja de contar, igual que un pedido cancelado.
@@ -269,10 +272,7 @@ def sync_prestashop():
                 "order-item-id": f"PS-{order_id}-1",
                 "is-prime": "false"
             }
-            if year == "2025":
-                rows_2025.append(row_data)
-            else:
-                rows_2026.append(row_data)
+            rows_by_year[year].append(row_data)
             if refunded:
                 returns_by_year.setdefault(refund_date[:4], []).append(
                     return_row(refund_date, f"PS-{order_id}", f"PS-{order_id}", "", "Pedido PrestaShop", 1, "Reembolsado")
@@ -333,18 +333,14 @@ def sync_prestashop():
                     "order-item-id": f"PS-{order_id}-{item.get('id') or idx}",
                     "is-prime": "false"
                 }
-                if year == "2025":
-                    rows_2025.append(row_data)
-                else:
-                    rows_2026.append(row_data)
+                rows_by_year[year].append(row_data)
                 if refunded:
                     returns_by_year.setdefault(refund_date[:4], []).append(
                         return_row(refund_date, f"PS-{order_id}", sku, row_data["asin"], p_name, qty, "Reembolsado")
                     )
 
-    write_csv("ventas_prestashop_2025.csv", rows_2025)
-    write_csv("ventas_prestashop_2026.csv", rows_2026)
-    for year in ("2025", "2026"):
+    for year, rows in rows_by_year.items():
+        write_csv(f"ventas_prestashop_{year}.csv", rows)
         write_returns(f"devoluciones_prestashop_{year}.csv", returns_by_year.get(year, []))
 
 # -------------------------------------------------------------
@@ -395,9 +391,8 @@ def sync_cdiscount():
     c = CdiscountClient()
     headers = c.get_headers()
 
-    rows_2025 = []
-    rows_2026 = []
-    returns_by_year = {"2025": [], "2026": []}
+    rows_by_year = {year: [] for year in sales_years()}
+    returns_by_year = {year: [] for year in rows_by_year}
 
     page = 1
     total_orders_count = 0
@@ -425,7 +420,7 @@ def sync_cdiscount():
             if not purchased_at or len(purchased_at) < 4:
                 continue
             year = purchased_at[:4]
-            if year not in ("2025", "2026"):
+            if year not in rows_by_year:
                 continue
 
             order_id = str(order.get("orderId") or "")
@@ -487,10 +482,7 @@ def sync_cdiscount():
                     "order-item-id": f"CD-{order_id}-1",
                     "is-prime": "false"
                 }
-                if year == "2025":
-                    rows_2025.append(row_data)
-                else:
-                    rows_2026.append(row_data)
+                rows_by_year[year].append(row_data)
             else:
                 for line in lines:
                     line_status = str(line.get("status") or "")
@@ -558,10 +550,7 @@ def sync_cdiscount():
                         "order-item-id": f"CD-{order_id}-{line_id}",
                         "is-prime": "false"
                     }
-                    if year == "2025":
-                        rows_2025.append(row_data)
-                    else:
-                        rows_2026.append(row_data)
+                    rows_by_year[year].append(row_data)
                     if refunded:
                         refund_date = cd_refund_date(line, updated_at)
                         returns_by_year.setdefault(refund_date[:4], []).append(
@@ -574,9 +563,8 @@ def sync_cdiscount():
         page += 1
 
     print(f"Total pedidos Cdiscount procesados: {total_orders_count}")
-    write_csv("ventas_cdiscount_2025.csv", rows_2025)
-    write_csv("ventas_cdiscount_2026.csv", rows_2026)
-    for year in ("2025", "2026"):
+    for year, rows in rows_by_year.items():
+        write_csv(f"ventas_cdiscount_{year}.csv", rows)
         write_returns(f"devoluciones_cdiscount_{year}.csv", returns_by_year.get(year, []))
 
 # -------------------------------------------------------------
@@ -722,7 +710,7 @@ def sync_temu():
     missing = [k for k, v in temu_env.items() if not v]
     if missing:
         print(f"⚠️ Faltan variables Temu en el entorno ({', '.join(missing)}); se intenta respaldo Supabase.")
-        for year in ("2025", "2026"):
+        for year in sales_years():
             _restore_temu_from_supabase(year)
         return
 
@@ -734,9 +722,8 @@ def sync_temu():
 
     api = TemuApi(temu_env)
 
-    rows_2025 = []
-    rows_2026 = []
-    returns_by_year = {"2025": [], "2026": []}
+    rows_by_year = {year: [] for year in sales_years()}
+    returns_by_year = {year: [] for year in rows_by_year}
 
     goods_cache: dict[int, dict[int, dict]] = {}
     amount_api_denied = False
@@ -808,7 +795,7 @@ def sync_temu():
             if not purchase_date or len(purchase_date) < 4:
                 continue
             year = purchase_date[:4]
-            if year not in ("2025", "2026"):
+            if year not in rows_by_year:
                 continue
 
             total_orders += 1
@@ -910,10 +897,7 @@ def sync_temu():
                     "order-item-id": f"TM-{order_sn}",
                     "is-prime": "false",
                 }
-                if year == "2025":
-                    rows_2025.append(row_data)
-                else:
-                    rows_2026.append(row_data)
+                rows_by_year[year].append(row_data)
 
         total_num = int(result.get("totalItemNum") or result.get("totalCount") or 0)
         if len(items) < page_size or (total_num and page * page_size >= total_num):
@@ -923,14 +907,12 @@ def sync_temu():
     print(f"Total pedidos Temu procesados: {total_orders}")
     if api_failed and total_orders == 0:
         print("⚠️ No se sobrescriben los CSV de Temu tras el error de API; buscando respaldo en Supabase...")
-        for year in ("2025", "2026"):
+        for year in sales_years():
             _restore_temu_from_supabase(year)
         return
-    write_csv("ventas_temu_2025.csv", rows_2025)
-    write_csv("ventas_temu_2026.csv", rows_2026)
-    _save_temu_rows_supabase("2025", rows_2025)
-    _save_temu_rows_supabase("2026", rows_2026)
-    for year in ("2025", "2026"):
+    for year, rows in rows_by_year.items():
+        write_csv(f"ventas_temu_{year}.csv", rows)
+        _save_temu_rows_supabase(year, rows)
         write_returns(f"devoluciones_temu_{year}.csv", returns_by_year.get(year, []))
 
 

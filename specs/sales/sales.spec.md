@@ -1,6 +1,6 @@
 # Especificación SDD: Sales (Ventas y Pedidos)
 **Módulo:** `sales`  
-**Versión:** 1.3.0  
+**Versión:** 1.4.0  
 **Estado:** Activo  
 
 ---
@@ -50,9 +50,18 @@ Código: `backend/src/modules/sales/salesForecast*.ts` y `salesDaily.ts`; tarjet
 - **Último día completo:** ayer, o el día anterior a la última venta cargada si los datos están atrasados (manda la última venta de Amazon, no la de otros canales). Hoy no cuenta nunca. Si no hay datos del mes, el endpoint falla y se conserva la previsión anterior.
 - **Margen:** el mismo cálculo se repite en los meses anteriores (hasta 12, solo los que tienen un año de historia) como si solo se conociera hasta ese día. La amplitud es el percentil 80 del error (8 de cada 10 de esos meses acabaron dentro), tomando el máximo desde ese día hasta fin de mes para que nunca se ensanche. El mínimo no baja de lo ya vendido.
 - **Datos insuficientes:** sin cifra si el canal tiene ventas en menos de 45 de los últimos 90 días, menos de 3 meses comprobables, margen > 50 % o error medio > 25 %.
+- **Presentación:** una línea bajo los indicadores (importe, margen y variación sobre el año anterior); el gráfico y el error medio se abren con «Ver gráfico».
 - **Canal y métrica:** respeta los filtros de canal y Neta/Bruta. Los canales se calculan por separado, así que su suma no coincide exactamente con el total. La tarjeta se oculta al ver un mes pasado o un rango a medida.
 - **Control de acierto:** `publish-snapshots.ts` guarda cada día la previsión en `sales:forecast:history` (24 meses) y publica `sales:forecast` con la comprobación del mes anterior: la previsión más cercana al día 15 frente al cierre real. Si no puede leer el histórico, no escribe nada.
 - **Referencia (neta, mar–nov 2026):** error medio 8,2 % el día 3, 5,1 % el día 10, 4,9 % el día 15, 3,6 % el día 20 y 1,8 % el día 25; peor caso, noviembre por el Black Friday (hasta 33 % a principios de mes).
+
+### 2.5 Años naturales
+Nada en el módulo depende de un año concreto; el 1 de enero no hay que tocar nada.
+- **Ficheros:** uno por año (UTC) y origen: `ventas_<año>.csv`, `ventas_{prestashop,cdiscount,temu}_<año>.csv` y sus `devoluciones_*`. Cada línea va al fichero del año de su fecha (`sales_files.py`); un pedido de diciembre que cambia en enero se actualiza en el suyo. El backend los localiza con `backend/src/lib/salesFiles.ts` y un periodo a caballo de dos años lee ambos. El workflow los conserva en su caché con comodines (`ventas_*.csv`, `devoluciones_*.csv`).
+- **Comparativa:** siempre con las mismas fechas del año anterior. 2025 no se ofrece como año propio porque no hay 2024.
+- **Snapshots:** `sales:year-<año>` del año en curso y del anterior, y `sales:month-<año>-<mes>` desde el diciembre anterior; los más antiguos se quedan como se publicaron por última vez.
+- **Panel:** se elige cualquier año desde 2026; el rango a medida y «Varios meses» tienen selector de año. Si el año nuevo aún no tiene datos (antes de la primera sincronización de enero), se abre el anterior. Los periodos que abarcan dos años se rotulan «actual» y «año anterior».
+- **BSR y Funnels:** toman sus productos de las ventas de los últimos 365 días, no del año natural.
 
 ## Reposición FBA
 Agregar en servidor las unidades Shipped de pedidos FBA Amazon.* de los

@@ -7,7 +7,9 @@ on:
       - '.github/workflows/**'
       - 'sync_external_sales.py'
       - 'get_sales_2025.py'
-      - 'get_sales_2026.py'
+      - 'get_sales.py'
+      - 'sales_files.py'
+      - 'sync_recent_data.py'
       - 'cdiscount_client.py'
       - 'temu_api.py'
       - 'backend/scripts/**'
@@ -93,9 +95,23 @@ jobs:
           cache: npm
           cache-dependency-path: backend/package-lock.json
 
-      # Los CSV (ventas 2025/2026, devoluciones, inventario, catálogo) no están en git: se conservan entre ejecuciones con la caché.
+      # Los CSV (ventas y devoluciones de cada año, inventario, catálogo) no están en git: se conservan entre ejecuciones con la caché.
       - name: Restore CSV cache
         id: csv-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ventas_*.csv
+            devoluciones_*.csv
+            inventario_fba.csv
+            catalogo_completo.csv
+          key: csv-never-matches
+          restore-keys: csv-
+
+      # Una caché solo se encuentra con la misma lista de rutas con que se guardó. Las guardadas
+      # antes de pasar a comodines llevan esta lista; sin este paso se perdería el histórico.
+      - name: Restore CSV cache (lista de rutas anterior)
+        if: steps.csv-cache.outputs.cache-matched-key == ''
         uses: actions/cache/restore@v6
         with:
           path: |
@@ -134,10 +150,10 @@ jobs:
         run: |
           python get_sales_2025.py || echo "Aviso: no se pudieron completar todos los meses de 2025"
 
-      - name: Bootstrap / completar meses faltantes ventas 2026
+      - name: Bootstrap / completar meses faltantes ventas 2026 y siguientes
         run: |
           if [ ! -f ventas_2026.csv ]; then echo "BOOTSTRAPPED=1" >> "$GITHUB_ENV"; fi
-          python get_sales_2026.py || echo "Aviso: no se pudieron completar todos los meses de 2026"
+          python get_sales.py || echo "Aviso: no se pudieron completar todos los meses desde 2026"
 
       - name: Bootstrap devoluciones 2026 (solo la primera vez)
         run: |
@@ -171,22 +187,8 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: |
-            ventas_2025.csv
-            ventas_2026.csv
-            devoluciones_2025.csv
-            devoluciones_2026.csv
-            ventas_prestashop_2025.csv
-            ventas_prestashop_2026.csv
-            ventas_cdiscount_2025.csv
-            ventas_cdiscount_2026.csv
-            ventas_temu_2025.csv
-            ventas_temu_2026.csv
-            devoluciones_prestashop_2025.csv
-            devoluciones_prestashop_2026.csv
-            devoluciones_cdiscount_2025.csv
-            devoluciones_cdiscount_2026.csv
-            devoluciones_temu_2025.csv
-            devoluciones_temu_2026.csv
+            ventas_*.csv
+            devoluciones_*.csv
             inventario_fba.csv
             catalogo_completo.csv
           key: csv-${{ github.run_id }}

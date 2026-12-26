@@ -5,6 +5,7 @@ import { DeltaBadge } from "@/components/sales/DeltaBadge";
 import { SegmentedControl } from "@/components/sales/SegmentedControl";
 import { formatEur, formatPctSigned } from "@/lib/salesFormat";
 import { type SalesMetric, type SalesTotalsLike, salesTotals } from "@/lib/salesMetrics";
+import { panelYears } from "@/lib/salesYears";
 
 const CHANNEL_CHIPS = [
   { key: "ALL", label: "Total", color: null },
@@ -107,7 +108,9 @@ export function SalesFilterBar(props: SalesFilterBarProps) {
           onChange={(e) => props.onPeriodChange(e.target.value)}
           className={FIELD}
         >
-          <option value="2026">Todo el año 2026</option>
+          {panelYears().map((year) => (
+            <option key={year} value={String(year)}>Todo el año {year}</option>
+          ))}
           <option value="this_month">Mes actual ({props.currentMonthName})</option>
           <option value="last_30d">Últimos 30 días</option>
           <option value="custom_range">Rango de fechas…</option>

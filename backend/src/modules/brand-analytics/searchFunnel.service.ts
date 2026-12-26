@@ -25,6 +25,7 @@ import {
   SEARCH_QUERY_PERFORMANCE_REPORT,
 } from "./searchQueryReport";
 import { repairMojibake } from "../../lib/catalogCsv";
+import { readRecentSalesLines } from "../../lib/salesFiles";
 
 const POLL_INTERVAL_MS = 15_000;
 const POLL_TIMEOUT_MS = 20 * 60_000;
@@ -211,7 +212,7 @@ export class SearchFunnelService {
 
     try {
       if (!asins.length) {
-        throw new Error("No hay ASINs que analizar: define SQP_ASINS o revisa SQP_BRAND / ventas_2026.csv.");
+        throw new Error("No hay ASINs que analizar: define SQP_ASINS o revisa SQP_BRAND / ventas_<año>.csv.");
       }
       const reportPeriod: ReportPeriod = isAggregatedPeriod(period) ? "MONTH" : period;
       const periods = isAggregatedPeriod(period) ? AGGREGATED_MONTHS[period] : 1;
@@ -452,19 +453,16 @@ export class SearchFunnelService {
     return [];
   }
 
-  /** Units sold and title per ASIN from the root sales export (same file the sales module reads). */
+  /** Units sold and title per ASIN over the last 365 days, from the root sales exports. */
   private loadSalesByAsin(salesChannel?: string): Map<string, { name: string; units: number }> {
     const products = new Map<string, { name: string; units: number }>();
-    const file = [path.resolve(process.cwd(), "..", "ventas_2026.csv"), path.resolve(process.cwd(), "ventas_2026.csv")].find(
-      (candidate) => fs.existsSync(candidate)
-    );
-    if (!file) {
+    const lines = readRecentSalesLines();
+    if (!lines.length) {
       this.loadInventoryAsins(products);
       return products;
     }
 
-    const lines = fs.readFileSync(file, "utf-8").split(/\r?\n/);
-    const header = lines[0].replace(/^﻿/, "").split(";");
+    const header = lines[0].split(";");
     const asinAt = header.indexOf("asin");
     const nameAt = header.indexOf("product-name");
     const quantityAt = header.indexOf("quantity");

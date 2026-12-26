@@ -1,3 +1,4 @@
+import { salesYears } from "../../lib/salesFiles";
 import type { SalesService } from "./sales.service";
 import { buildMonthForecast, type DailyAmounts, type MonthForecast } from "./salesForecast";
 import { addDays } from "./salesForecast.dates";
@@ -62,9 +63,8 @@ export class SalesForecastService {
   constructor(private readonly salesService: Pick<SalesService, "getDailyByChannel">) {}
 
   async getForecast(now = new Date()): Promise<SalesForecastReport> {
-    const year = now.getUTCFullYear();
-    const years = [];
-    for (const y of [year - 1, year]) years.push(await this.salesService.getDailyByChannel(y));
+    // Every year: checking a past month needs the sales of the year before it.
+    const years = await Promise.all(salesYears(now).map((year) => this.salesService.getDailyByChannel(year)));
     return buildForecastReport(mergeYears(years), now);
   }
 }

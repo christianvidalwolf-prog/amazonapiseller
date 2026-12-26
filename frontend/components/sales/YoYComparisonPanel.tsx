@@ -12,6 +12,7 @@ import {
   formatIntSigned as intSigned,
 } from "@/lib/salesFormat";
 import { calcPctChange } from "@/lib/salesMetrics";
+import type { YearLabels } from "@/lib/salesYears";
 
 export interface YoYSalesSummaryLike {
   totalRevenue: number;
@@ -38,10 +39,11 @@ export interface YoYComparisonPanelProps {
   selectedChannel: string;
   onSelectChannel: (channel: string) => void;
   metric: "net" | "gross";
+  years: YearLabels;
   periodLabel: string;
 }
 
-type SortKey = "rev2026" | "revDiff" | "revPct" | "units2026" | "unitsDiff" | "unitsPct" | "share";
+type SortKey = "revCurrent" | "revDiff" | "revPct" | "unitsCurrent" | "unitsDiff" | "unitsPct" | "share";
 type ViewMode = "both" | "channels" | "countries";
 const VIEW_OPTIONS = [["both", "Todo"], ["channels", "Canales"], ["countries", "Países de Amazon"]] as const;
 
@@ -51,22 +53,22 @@ interface YoYRow {
   flag: string;
   dotColor: string;
   isTotal?: boolean;
-  rev2026: number;
-  rev2025: number;
+  revCurrent: number;
+  revPrevious: number;
   revDiff: number;
   revPct: number | null;
-  units2026: number;
-  units2025: number;
+  unitsCurrent: number;
+  unitsPrevious: number;
   unitsDiff: number;
   unitsPct: number | null;
-  returnRate2026: number | null;
-  returnRate2025: number | null;
-  share2026: number;
-  share2025: number;
+  returnRateCurrent: number | null;
+  returnRatePrevious: number | null;
+  shareCurrent: number;
+  sharePrevious: number;
   shareDiffPp: number;
-  globalShare2026: number;
+  globalShareCurrent: number;
   globalShareDiffPp: number;
-  unitsShare2026: number;
+  unitsShareCurrent: number;
 }
 
 const COUNTRY_META: Record<string, { label: string; flag: string }> = {
@@ -93,60 +95,61 @@ function buildRow(
   meta: { key: string; label: string; flag: string; dotColor: string; isTotal?: boolean },
   s: YoYSalesSummaryLike,
   metric: "net" | "gross",
-  baseRev2026: number,
-  baseRev2025: number,
-  globalRev2026: number,
-  globalRev2025: number,
-  baseUnits2026: number
+  baseRevCurrent: number,
+  baseRevPrevious: number,
+  globalRevCurrent: number,
+  globalRevPrevious: number,
+  baseUnitsCurrent: number
 ): YoYRow {
-  const rev2026 = metric === "net" ? (s.netRevenue ?? s.totalRevenue - (s.returnedRevenue || 0)) : s.totalRevenue;
-  const rev2025 =
+  const revCurrent = metric === "net" ? (s.netRevenue ?? s.totalRevenue - (s.returnedRevenue || 0)) : s.totalRevenue;
+  const revPrevious =
     metric === "net"
       ? (s.prevYearNetRevenue ?? (s.prevYearTotalRevenue ?? 0) - (s.prevYearReturnedRevenue || 0))
       : (s.prevYearTotalRevenue ?? 0);
-  const revDiff = rev2026 - rev2025;
-  const revPct = calcPctChange(rev2026, rev2025);
+  const revDiff = revCurrent - revPrevious;
+  const revPct = calcPctChange(revCurrent, revPrevious);
 
-  const units2026 = metric === "net" ? (s.netUnits ?? s.totalUnits - (s.returnedUnits || 0)) : s.totalUnits;
-  const units2025 =
+  const unitsCurrent = metric === "net" ? (s.netUnits ?? s.totalUnits - (s.returnedUnits || 0)) : s.totalUnits;
+  const unitsPrevious =
     metric === "net"
       ? (s.prevYearNetUnits ?? (s.prevYearTotalUnits ?? 0) - (s.prevYearReturnedUnits || 0))
       : (s.prevYearTotalUnits ?? 0);
-  const unitsDiff = units2026 - units2025;
-  const unitsPct = calcPctChange(units2026, units2025);
+  const unitsDiff = unitsCurrent - unitsPrevious;
+  const unitsPct = calcPctChange(unitsCurrent, unitsPrevious);
 
-  const returnRate2026 = s.totalUnits > 0 ? ((s.returnedUnits || 0) / s.totalUnits) * 100 : null;
+  const returnRateCurrent = s.totalUnits > 0 ? ((s.returnedUnits || 0) / s.totalUnits) * 100 : null;
   const prevTotalUnits = s.prevYearTotalUnits ?? 0;
-  const returnRate2025 = prevTotalUnits > 0 ? ((s.prevYearReturnedUnits || 0) / prevTotalUnits) * 100 : null;
+  const returnRatePrevious = prevTotalUnits > 0 ? ((s.prevYearReturnedUnits || 0) / prevTotalUnits) * 100 : null;
 
-  const share2026 = baseRev2026 > 0 ? (rev2026 / baseRev2026) * 100 : 0;
-  const share2025 = baseRev2025 > 0 ? (rev2025 / baseRev2025) * 100 : 0;
-  const globalShare2026 = globalRev2026 > 0 ? (rev2026 / globalRev2026) * 100 : 0;
-  const globalShare2025 = globalRev2025 > 0 ? (rev2025 / globalRev2025) * 100 : 0;
-  const unitsShare2026 = baseUnits2026 > 0 ? (units2026 / baseUnits2026) * 100 : 0;
+  const shareCurrent = baseRevCurrent > 0 ? (revCurrent / baseRevCurrent) * 100 : 0;
+  const sharePrevious = baseRevPrevious > 0 ? (revPrevious / baseRevPrevious) * 100 : 0;
+  const globalShareCurrent = globalRevCurrent > 0 ? (revCurrent / globalRevCurrent) * 100 : 0;
+  const globalSharePrevious = globalRevPrevious > 0 ? (revPrevious / globalRevPrevious) * 100 : 0;
+  const unitsShareCurrent = baseUnitsCurrent > 0 ? (unitsCurrent / baseUnitsCurrent) * 100 : 0;
 
   return {
     ...meta,
-    rev2026,
-    rev2025,
+    revCurrent,
+    revPrevious,
     revDiff,
     revPct,
-    units2026,
-    units2025,
+    unitsCurrent,
+    unitsPrevious,
     unitsDiff,
     unitsPct,
-    returnRate2026,
-    returnRate2025,
-    share2026,
-    share2025,
-    shareDiffPp: share2026 - share2025,
-    globalShare2026,
-    globalShareDiffPp: globalShare2026 - globalShare2025,
-    unitsShare2026,
+    returnRateCurrent,
+    returnRatePrevious,
+    shareCurrent,
+    sharePrevious,
+    shareDiffPp: shareCurrent - sharePrevious,
+    globalShareCurrent,
+    globalShareDiffPp: globalShareCurrent - globalSharePrevious,
+    unitsShareCurrent,
   };
 }
 
 function YoYTable({
+  years,
   title,
   subtitle,
   rows,
@@ -158,6 +161,7 @@ function YoYTable({
   onSort,
   showGlobalSubShare = false,
 }: {
+  years: YearLabels;
   title: string;
   subtitle: string;
   rows: YoYRow[];
@@ -200,11 +204,11 @@ function YoYTable({
         </td>
 
         <td className="py-2.5 px-3 text-right font-mono font-semibold text-slate-100 whitespace-nowrap">
-          {eur(row.rev2026)}
+          {eur(row.revCurrent)}
         </td>
 
         <td className="py-2.5 px-3 text-right font-mono text-slate-400 whitespace-nowrap">
-          {row.rev2025 > 0 ? eur(row.rev2025) : "—"}
+          {row.revPrevious > 0 ? eur(row.revPrevious) : "—"}
         </td>
 
         <td
@@ -212,7 +216,7 @@ function YoYTable({
             row.revDiff > 0 ? "text-emerald-400" : row.revDiff < 0 ? "text-rose-400" : "text-slate-400"
           }`}
         >
-          {row.rev2025 > 0 || row.rev2026 > 0 ? eurSigned(row.revDiff) : "—"}
+          {row.revPrevious > 0 || row.revCurrent > 0 ? eurSigned(row.revDiff) : "—"}
         </td>
 
         <td className="py-2.5 px-3 whitespace-nowrap">
@@ -222,16 +226,16 @@ function YoYTable({
         </td>
 
         <td className="py-2.5 px-3 text-right font-mono font-semibold text-blue-300 whitespace-nowrap">
-          <div>{int(row.units2026)}</div>
+          <div>{int(row.unitsCurrent)}</div>
           {!row.isTotal && (
             <div className="text-[10px] font-normal text-slate-500">
-              {formatPct(row.unitsShare2026)} uds
+              {formatPct(row.unitsShareCurrent)} uds
             </div>
           )}
         </td>
 
         <td className="py-2.5 px-3 text-right font-mono text-slate-400 whitespace-nowrap">
-          {row.units2025 > 0 ? int(row.units2025) : "—"}
+          {row.unitsPrevious > 0 ? int(row.unitsPrevious) : "—"}
         </td>
 
         <td
@@ -239,7 +243,7 @@ function YoYTable({
             row.unitsDiff > 0 ? "text-emerald-400" : row.unitsDiff < 0 ? "text-rose-400" : "text-slate-400"
           }`}
         >
-          {row.units2025 > 0 || row.units2026 > 0 ? intSigned(row.unitsDiff) : "—"}
+          {row.unitsPrevious > 0 || row.unitsCurrent > 0 ? intSigned(row.unitsDiff) : "—"}
         </td>
 
         <td className="py-2.5 px-3 text-right whitespace-nowrap">
@@ -251,16 +255,16 @@ function YoYTable({
             <div className="hidden md:block w-14 h-1.5 rounded-full bg-slate-800 overflow-hidden">
               <div
                 className="h-full rounded-full bg-indigo-400"
-                style={{ width: `${Math.min(100, Math.max(2, row.globalShare2026))}%` }}
+                style={{ width: `${Math.min(100, Math.max(2, row.globalShareCurrent))}%` }}
               />
             </div>
-            <span className="text-slate-100 font-semibold">{formatPct(row.globalShare2026)}</span>
+            <span className="text-slate-100 font-semibold">{formatPct(row.globalShareCurrent)}</span>
           </div>
           <div className="flex items-center justify-end gap-1.5 text-[10px] mt-0.5">
             {showGlobalSubShare && !row.isTotal && (
-              <span className="text-amber-400/80">{formatPct(row.share2026)} de Amazon</span>
+              <span className="text-amber-400/80">{formatPct(row.shareCurrent)} de Amazon</span>
             )}
-            {row.rev2025 > 0 && !row.isTotal && (
+            {row.revPrevious > 0 && !row.isTotal && (
               <span
                 className={
                   row.globalShareDiffPp > 0.05
@@ -296,11 +300,11 @@ function YoYTable({
             <tr>
               <th className="py-2.5 px-3.5">Canal / País</th>
               <th className="py-2.5 px-3 text-right">
-                <button type="button" onClick={() => onSort("rev2026")} className="hover:text-slate-200">
-                  Ventas 2026{sortArrow("rev2026")}
+                <button type="button" onClick={() => onSort("revCurrent")} className="hover:text-slate-200">
+                  Ventas {years.current}{sortArrow("revCurrent")}
                 </button>
               </th>
-              <th className="py-2.5 px-3 text-right">Ventas 2025</th>
+              <th className="py-2.5 px-3 text-right">Ventas {years.previous}</th>
               <th className="py-2.5 px-3 text-right">
                 <button type="button" onClick={() => onSort("revDiff")} className="hover:text-slate-200">
                   Dif. €{sortArrow("revDiff")}
@@ -312,11 +316,11 @@ function YoYTable({
                 </button>
               </th>
               <th className="py-2.5 px-3 text-right">
-                <button type="button" onClick={() => onSort("units2026")} className="hover:text-slate-200">
-                  Uds 2026{sortArrow("units2026")}
+                <button type="button" onClick={() => onSort("unitsCurrent")} className="hover:text-slate-200">
+                  Uds {years.current}{sortArrow("unitsCurrent")}
                 </button>
               </th>
-              <th className="py-2.5 px-3 text-right">Uds 2025</th>
+              <th className="py-2.5 px-3 text-right">Uds {years.previous}</th>
               <th className="py-2.5 px-3 text-right">
                 <button type="button" onClick={() => onSort("unitsDiff")} className="hover:text-slate-200">
                   Dif. Uds{sortArrow("unitsDiff")}
@@ -350,10 +354,11 @@ export function YoYComparisonPanel({
   selectedChannel,
   onSelectChannel,
   metric,
+  years,
   periodLabel,
 }: YoYComparisonPanelProps) {
   const [viewMode, setViewMode] = useState<ViewMode>("both");
-  const [sortKey, setSortKey] = useState<SortKey>("rev2026");
+  const [sortKey, setSortKey] = useState<SortKey>("revCurrent");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
 
   const handleSort = (key: SortKey) => {
@@ -367,17 +372,17 @@ export function YoYComparisonPanel({
 
   const { globalRow, channelRows, countryRows, amazonFooterRow } = useMemo(() => {
     const allSummary = summaries.ALL;
-    const baseGlobal2026 = allSummary
+    const baseGlobalCurrent = allSummary
       ? metric === "net"
         ? (allSummary.netRevenue ?? allSummary.totalRevenue - (allSummary.returnedRevenue || 0))
         : allSummary.totalRevenue
       : 0;
-    const baseGlobal2025 = allSummary
+    const baseGlobalPrevious = allSummary
       ? metric === "net"
         ? (allSummary.prevYearNetRevenue ?? (allSummary.prevYearTotalRevenue ?? 0) - (allSummary.prevYearReturnedRevenue || 0))
         : (allSummary.prevYearTotalRevenue ?? 0)
       : 0;
-    const baseGlobalUnits2026 = allSummary
+    const baseGlobalUnitsCurrent = allSummary
       ? metric === "net"
         ? (allSummary.netUnits ?? allSummary.totalUnits - (allSummary.returnedUnits || 0))
         : allSummary.totalUnits
@@ -388,11 +393,11 @@ export function YoYComparisonPanel({
           MACRO_CHANNELS[0],
           allSummary,
           metric,
-          baseGlobal2026,
-          baseGlobal2025,
-          baseGlobal2026,
-          baseGlobal2025,
-          baseGlobalUnits2026
+          baseGlobalCurrent,
+          baseGlobalPrevious,
+          baseGlobalCurrent,
+          baseGlobalPrevious,
+          baseGlobalUnitsCurrent
         )
       : null;
 
@@ -403,41 +408,41 @@ export function YoYComparisonPanel({
           def,
           summaries[def.key],
           metric,
-          baseGlobal2026,
-          baseGlobal2025,
-          baseGlobal2026,
-          baseGlobal2025,
-          baseGlobalUnits2026
+          baseGlobalCurrent,
+          baseGlobalPrevious,
+          baseGlobalCurrent,
+          baseGlobalPrevious,
+          baseGlobalUnitsCurrent
         )
       );
 
     const amzSummary = summaries.AMAZON_ALL;
-    const baseAmz2026 = amzSummary
+    const baseAmzCurrent = amzSummary
       ? metric === "net"
         ? (amzSummary.netRevenue ?? amzSummary.totalRevenue - (amzSummary.returnedRevenue || 0))
         : amzSummary.totalRevenue
-      : baseGlobal2026;
-    const baseAmz2025 = amzSummary
+      : baseGlobalCurrent;
+    const baseAmzPrevious = amzSummary
       ? metric === "net"
         ? (amzSummary.prevYearNetRevenue ?? (amzSummary.prevYearTotalRevenue ?? 0) - (amzSummary.prevYearReturnedRevenue || 0))
         : (amzSummary.prevYearTotalRevenue ?? 0)
-      : baseGlobal2025;
-    const baseAmzUnits2026 = amzSummary
+      : baseGlobalPrevious;
+    const baseAmzUnitsCurrent = amzSummary
       ? metric === "net"
         ? (amzSummary.netUnits ?? amzSummary.totalUnits - (amzSummary.returnedUnits || 0))
         : amzSummary.totalUnits
-      : baseGlobalUnits2026;
+      : baseGlobalUnitsCurrent;
 
     const amzFooter = amzSummary
       ? buildRow(
           { key: "AMAZON_ALL", label: "Total Amazon EU", flag: "", dotColor: "#f59e0b", isTotal: true },
           amzSummary,
           metric,
-          baseAmz2026,
-          baseAmz2025,
-          baseGlobal2026,
-          baseGlobal2025,
-          baseAmzUnits2026
+          baseAmzCurrent,
+          baseAmzPrevious,
+          baseGlobalCurrent,
+          baseGlobalPrevious,
+          baseAmzUnitsCurrent
         )
       : null;
 
@@ -450,31 +455,31 @@ export function YoYComparisonPanel({
           { key: ch, label: meta.label, flag: meta.flag, dotColor: "#f59e0b" },
           summaries[ch],
           metric,
-          baseAmz2026,
-          baseAmz2025,
-          baseGlobal2026,
-          baseGlobal2025,
-          baseAmzUnits2026
+          baseAmzCurrent,
+          baseAmzPrevious,
+          baseGlobalCurrent,
+          baseGlobalPrevious,
+          baseAmzUnitsCurrent
         );
       });
 
     const sortFn = (a: YoYRow, b: YoYRow) => {
       const val = (r: YoYRow): number => {
         switch (sortKey) {
-          case "rev2026":
-            return r.rev2026;
+          case "revCurrent":
+            return r.revCurrent;
           case "revDiff":
             return r.revDiff;
           case "revPct":
             return r.revPct ?? -999999;
-          case "units2026":
-            return r.units2026;
+          case "unitsCurrent":
+            return r.unitsCurrent;
           case "unitsDiff":
             return r.unitsDiff;
           case "unitsPct":
             return r.unitsPct ?? -999999;
           case "share":
-            return r.share2026;
+            return r.shareCurrent;
         }
       };
       return sortDir === "desc" ? val(b) - val(a) : val(a) - val(b);
@@ -497,7 +502,7 @@ export function YoYComparisonPanel({
     <div className="rounded-xl border border-slate-800 bg-slate-900 p-5 sm:p-6 space-y-6">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between border-b border-slate-800 pb-4">
         <div>
-          <h2 className="text-base font-semibold text-slate-50">2026 frente a 2025 por canal y país</h2>
+          <h2 className="text-base font-semibold text-slate-50">Comparativa {years.current} y {years.previous} por canal y país</h2>
           <p className="mt-1 text-xs text-slate-400">
             Facturación {metric === "net" ? "neta" : "bruta"}, unidades y peso. {periodLabel}.
           </p>
@@ -508,6 +513,7 @@ export function YoYComparisonPanel({
 
       {(viewMode === "both" || viewMode === "channels") && channelRows.length > 0 && (
         <YoYTable
+          years={years}
           title="Por canal"
           subtitle="Peso sobre el total global"
           rows={channelRows}
@@ -522,6 +528,7 @@ export function YoYComparisonPanel({
 
       {(viewMode === "both" || viewMode === "countries") && countryRows.length > 0 && (
         <YoYTable
+          years={years}
           title="Por país de Amazon"
           subtitle="Peso sobre el total global y dentro de Amazon"
           rows={countryRows}

@@ -13,6 +13,7 @@ import type {
   BsrWeeklyOverview,
 } from "./bsr.types";
 import { repairMojibake } from "../../lib/catalogCsv";
+import { readRecentSalesLines } from "../../lib/salesFiles";
 
 interface StoredSnapshot {
   asin: string;
@@ -552,61 +553,50 @@ export class BsrService {
       { sku: string; name: string; totalUnits30d: number; salesByDay: Map<string, number> }
     >();
 
-    // 1. Cargar desde ventas_2026.csv o ventas_2025.csv si existen
-    const salesPaths = [
-      path.resolve(process.cwd(), "..", "ventas_2026.csv"),
-      path.resolve(process.cwd(), "ventas_2026.csv"),
-      path.resolve(process.cwd(), "..", "ventas_2025.csv"),
-      path.resolve(process.cwd(), "ventas_2025.csv"),
-    ];
-    const salesTarget = salesPaths.find((p) => fs.existsSync(p));
-
-    if (salesTarget) {
+    // 1. Ventas de los últimos 365 días
+    const lines = readRecentSalesLines();
+    if (lines.length > 1) {
       try {
-        const text = fs.readFileSync(salesTarget, "utf-8");
-        const lines = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
-        if (lines.length > 1) {
-          const headers = lines[0].replace(/^\uFEFF/, "").split(";");
-          const asinIdx = headers.indexOf("asin");
-          const skuIdx = headers.indexOf("sku");
-          const nameIdx = headers.indexOf("product-name");
-          const qtyIdx = headers.indexOf("quantity");
-          const dateIdx = headers.indexOf("purchase-date");
-          const statusIdx = headers.indexOf("order-status");
-          const channelIdx = headers.indexOf("sales-channel");
+        const headers = lines[0].split(";");
+        const asinIdx = headers.indexOf("asin");
+        const skuIdx = headers.indexOf("sku");
+        const nameIdx = headers.indexOf("product-name");
+        const qtyIdx = headers.indexOf("quantity");
+        const dateIdx = headers.indexOf("purchase-date");
+        const statusIdx = headers.indexOf("order-status");
+        const channelIdx = headers.indexOf("sales-channel");
 
-          const thirtyDaysAgoStr = new Date(Date.now() - 30 * 24 * 3600 * 1000).toISOString();
+        const thirtyDaysAgoStr = new Date(Date.now() - 30 * 24 * 3600 * 1000).toISOString();
 
-          for (let i = 1; i < lines.length; i++) {
-            const parts = repairMojibake(lines[i]).split(";");
-            const asin = parts[asinIdx]?.trim();
-            if (!asin) continue;
+        for (let i = 1; i < lines.length; i++) {
+          const parts = repairMojibake(lines[i]).split(";");
+          const asin = parts[asinIdx]?.trim();
+          if (!asin) continue;
 
-            const status = (parts[statusIdx] || "").toLowerCase();
-            if (status === "cancelled") continue;
+          const status = (parts[statusIdx] || "").toLowerCase();
+          if (status === "cancelled") continue;
 
-            const sku = parts[skuIdx]?.trim() || asin;
-            const name = parts[nameIdx]?.trim() || sku;
-            const qty = parseInt(parts[qtyIdx] || "1", 10) || 1;
-            const purchaseDate = parts[dateIdx] || "";
-            const day = purchaseDate.slice(0, 10);
+          const sku = parts[skuIdx]?.trim() || asin;
+          const name = parts[nameIdx]?.trim() || sku;
+          const qty = parseInt(parts[qtyIdx] || "1", 10) || 1;
+          const purchaseDate = parts[dateIdx] || "";
+          const day = purchaseDate.slice(0, 10);
 
-            let entry = products.get(asin);
-            if (!entry) {
-              entry = { sku, name, totalUnits30d: 0, salesByDay: new Map<string, number>() };
-              products.set(asin, entry);
-            }
+          let entry = products.get(asin);
+          if (!entry) {
+            entry = { sku, name, totalUnits30d: 0, salesByDay: new Map<string, number>() };
+            products.set(asin, entry);
+          }
 
-            // Todos los ASIN forman el catálogo, pero solo cuentan las ventas del país elegido.
-            if (channelIdx !== -1 && parts[channelIdx] !== marketplace.salesChannel) continue;
+          // Todos los ASIN forman el catálogo, pero solo cuentan las ventas del país elegido.
+          if (channelIdx !== -1 && parts[channelIdx] !== marketplace.salesChannel) continue;
 
-            if (purchaseDate >= thirtyDaysAgoStr) {
-              entry.totalUnits30d += qty;
-            }
+          if (purchaseDate >= thirtyDaysAgoStr) {
+            entry.totalUnits30d += qty;
+          }
 
-            if (day) {
-              entry.salesByDay.set(day, (entry.salesByDay.get(day) ?? 0) + qty);
-            }
+          if (day) {
+            entry.salesByDay.set(day, (entry.salesByDay.get(day) ?? 0) + qty);
           }
         }
       } catch (err) {

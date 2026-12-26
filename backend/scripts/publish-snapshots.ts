@@ -13,7 +13,7 @@ import { publishPricingSnapshots } from "./lib/publish-pricing";
 import { publishBsrSnapshots } from "./lib/publish-bsr";
 import { BSR_MARKETPLACES } from "../src/modules/bsr/bsr.marketplaces";
 import { SALES_FORECAST_KEY, publishSalesForecast } from "../src/modules/sales/salesForecast.history";
-import { salesDetailTargets } from "./lib/sales-detail-targets";
+import { salesDetailTargets, salesSummaryTargets } from "./lib/sales-detail-targets";
 import { buildApp } from "../src/app";
 import { env } from "../src/config/env";
 import { EU_MARKETPLACES } from "../src/modules/account-health/account-health.service";
@@ -30,31 +30,7 @@ const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
 const DRY_RUN = process.env.DRY_RUN === "1";
 const ONLY = (process.env.ONLY ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 
-function isoStartOfYear(): string {
-  return new Date(Date.UTC(new Date().getUTCFullYear(), 0, 1)).toISOString();
-}
-function isoStartOfMonth(): string {
-  const now = new Date();
-  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();
-}
-function isoDaysAgo(days: number): string {
-  return new Date(Date.now() - days * 24 * 3600 * 1000).toISOString();
-}
-
 const enc = encodeURIComponent;
-
-/** One snapshot per month of the current year up to today, e.g. sales:month-2026-03. */
-function monthlySalesTargets(): Array<[string, string]> {
-  const now = new Date();
-  const year = now.getUTCFullYear();
-  const targets: Array<[string, string]> = [];
-  for (let m = 0; m <= now.getUTCMonth(); m++) {
-    const start = new Date(Date.UTC(year, m, 1)).toISOString();
-    const end = new Date(Date.UTC(year, m + 1, 0, 23, 59, 59, 999)).toISOString();
-    targets.push([`sales:month-${year}-${String(m + 1).padStart(2, "0")}`, `/api/sales/summary?start=${enc(start)}&end=${enc(end)}`]);
-  }
-  return targets;
-}
 
 /**
  * One snapshot per marketplace and view. The default marketplace keeps the
@@ -90,10 +66,7 @@ const TARGETS: Array<[key: string, path: string]> = [
   ["inventory:snapshot", "/api/inventory/snapshot"],
   ["fba-shipments:snapshot", "/api/fba-shipments?days=365&refresh=true"],
   ["listings:list", "/api/listings"],
-  ["sales:year", `/api/sales/summary?start=${enc(isoStartOfYear())}`],
-  ["sales:this_month", `/api/sales/summary?start=${enc(isoStartOfMonth())}`],
-  ["sales:last_30d", `/api/sales/summary?start=${enc(isoDaysAgo(30))}`],
-  ...monthlySalesTargets(),
+  ...salesSummaryTargets(),
   ...salesDetailTargets(),
   ["finance:summary", "/api/finance/summary?refresh=true"],
   ["finance:annual", "/api/finance/annual?refresh=true"],

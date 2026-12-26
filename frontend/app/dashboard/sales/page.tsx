@@ -22,6 +22,7 @@ import { SalesFilterBar } from "@/components/sales/SalesFilterBar";
 import { SalesForecastCard } from "@/components/sales/SalesForecastCard";
 import { SalesKpis } from "@/components/sales/SalesKpis";
 import { SegmentedControl } from "@/components/sales/SegmentedControl";
+import { YearSwitch } from "@/components/sales/YearSwitch";
 import { YoYComparisonPanel } from "@/components/sales/YoYComparisonPanel";
 import { API_ORIGIN } from "@/lib/apiBase";
 import { usePrivacy } from "@/lib/PrivacyContext";
@@ -36,6 +37,7 @@ import {
   formatIntSigned as signedInt,
 } from "@/lib/salesFormat";
 import { calcPctChange, lacksPrevYearReturns, salesTotals } from "@/lib/salesMetrics";
+import { YEAR_PERIOD, currentYear, monthOptions, moveToYear, panelYears, yearLabels, yearMonths } from "@/lib/salesYears";
 
 const API_URL = API_ORIGIN;
 
@@ -174,17 +176,6 @@ const MONTH_NAMES = [
   "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre",
 ];
 const MONTH_PERIOD = /^\d{4}-\d{2}$/;
-
-/** Months of the current year up to today, most recent first, e.g. { value: "2026-09", label: "Septiembre 2026" }. */
-function monthOptions(): Array<{ value: string; label: string }> {
-  const now = new Date();
-  const year = now.getUTCFullYear();
-  const options = [];
-  for (let m = now.getUTCMonth(); m >= 0; m--) {
-    options.push({ value: `${year}-${String(m + 1).padStart(2, "0")}`, label: `${MONTH_NAMES[m]} ${year}` });
-  }
-  return options;
-}
 
 const GLOBAL_CHANNEL = "ALL";
 const AMAZON_GLOBAL_CHANNEL = "AMAZON_ALL";
@@ -343,8 +334,8 @@ function ChartTooltip({
               {row.prevYearDate
                 ? `Mismo día (${shortDate(row.prevYearDate)})`
                 : row.weekEnd
-                ? "Misma semana 2025"
-                : "Mismo mes 2025"}:
+                ? "Misma semana del año anterior"
+                : "Mismo mes del año anterior"}:
             </span>
             <span className="font-semibold text-slate-300 font-mono">
               {currencyFull(showNet ? (row.prevYearNetRevenue ?? row.prevYearRevenue ?? 0) : (row.prevYearRevenue ?? 0))}
@@ -431,21 +422,23 @@ function ChannelDailyTooltip({
 export default function SalesPage() {
   const { maskProductName, maskSku } = usePrivacy();
   const [rawReport, setRawReport] = useState<SalesReport | null>(null);
-  const [yearReport, setYearReport] = useState<SalesReport | null>(null);
+  const [yearReports, setYearReports] = useState<Record<number, SalesReport>>({});
+  // Year of the "whole year" period and of the custom dates and months.
+  const [dataYear, setDataYear] = useState(() => currentYear());
+  const yearReport = yearReports[dataYear] ?? null;
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [period, setPeriod] = useState("2026");
-  const [customFrom, setCustomFrom] = useState("2026-11-01");
+  const [period, setPeriod] = useState(() => String(currentYear()));
+  const [customFrom, setCustomFrom] = useState(() => {
+    const monthAgo = new Date(Date.now() - 29 * 86400000).toISOString().slice(0, 10);
+    const newYear = `${currentYear()}-01-01`;
+    return monthAgo > newYear ? monthAgo : newYear;
+  });
   const [customTo, setCustomTo] = useState(() => new Date().toISOString().slice(0, 10));
   const [selectedMonths, setSelectedMonths] = useState<string[]>(() => {
     const now = new Date();
-    const y = now.getUTCFullYear();
     const m = now.getUTCMonth() + 1;
-    const months: string[] = [];
-    for (let i = Math.max(1, m - 2); i <= m; i++) {
-      months.push(`${y}-${String(i).padStart(2, "0")}`);
-    }
-    return months;
+    return yearMonths(currentYear(now), Math.max(1, m - 2), m);
   });
   const [channel, setChannel] = useState(GLOBAL_CHANNEL);
   const [granularity, setGranularity] = useState<"month" | "week" | "day">("week");
@@ -477,10 +470,25 @@ export default function SalesPage() {
   const [reasonLoading, setReasonLoading] = useState(false);
   const [reasonError, setReasonError] = useState<string | null>(null);
 
+  /** Keeps the custom dates and the chosen months, moved to another year. */
+  const handleDataYearChange = (year: number) => {
+    setDataYear(year);
+    setSelectedPeriod(null);
+    setSelectedMonths((prev) => moveToYear(prev, year));
+    const today = new Date().toISOString().slice(0, 10);
+    const lastDay = year === currentYear() ? today : `${year}-12-31`;
+    const move = (date: string) => (date ? [`${year}${date.slice(4)}`, lastDay].sort()[0] : date);
+    setCustomFrom(move);
+    setCustomTo(move);
+  };
+
   // When changing period, adapt granularity naturally
   const handlePeriodChange = (newPeriod: string) => {
     setPeriod(newPeriod);
     setSelectedPeriod(null);
+    if (YEAR_PERIOD.test(newPeriod)) setDataYear(Number(newPeriod));
+    // The dates and months may still be those of another year.
+    if (newPeriod === "custom_range" || newPeriod === "multi_month") handleDataYearChange(dataYear);
     if (newPeriod === "this_month" || MONTH_PERIOD.test(newPeriod) || newPeriod === "custom_range") {
       setGranularity("day");
       if (newPeriod === "custom_range") {
@@ -488,13 +496,13 @@ export default function SalesPage() {
         setDayFrom("");
         setDayTo("");
       }
-    } else if (newPeriod === "2026" || newPeriod === "multi_month") {
+    } else if (YEAR_PERIOD.test(newPeriod) || newPeriod === "multi_month") {
       setGranularity("month");
     }
   };
 
   useEffect(() => {
-    const needsYearData = period === "2026" || period === "custom_range" || period === "multi_month";
+    const needsYearData = YEAR_PERIOD.test(period) || period === "custom_range" || period === "multi_month";
     if (needsYearData && yearReport) {
       setRawReport(yearReport);
       setLoading(false);
@@ -506,7 +514,7 @@ export default function SalesPage() {
     setError(null);
     let url = `${API_URL}/api/sales/summary`;
     const isMonth = MONTH_PERIOD.test(period);
-    const periodKey = isMonth || period === "this_month" || period === "last_30d" ? period : "year";
+    const periodKey = isMonth || period === "this_month" || period === "last_30d" ? period : String(dataYear);
     const now = new Date();
     if (isMonth) {
       const [year, month] = period.split("-").map(Number);
@@ -522,7 +530,8 @@ export default function SalesPage() {
       const start = new Date(Date.now() - 30 * 24 * 3600 * 1000).toISOString();
       url += `?start=${encodeURIComponent(start)}`;
     } else {
-      url += `?start=2026-01-01T00:00:00.000Z`;
+      url += `?start=${dataYear}-01-01T00:00:00.000Z`;
+      if (dataYear < currentYear()) url += `&end=${dataYear}-12-31T23:59:59.999Z`;
     }
     url += `&period=${periodKey}`;
 
@@ -536,8 +545,8 @@ export default function SalesPage() {
       })
       .then((data: SalesReport) => {
         setRawReport(data);
-        if (periodKey === "year") {
-          setYearReport(data);
+        if (needsYearData) {
+          setYearReports((prev) => ({ ...prev, [dataYear]: data }));
           const allDays = data.summaries[GLOBAL_CHANNEL]?.byDay ?? [];
           if (allDays.length > 0) {
             const lastDay = allDays[allDays.length - 1].date;
@@ -546,9 +555,17 @@ export default function SalesPage() {
         }
         setChannel(GLOBAL_CHANNEL);
       })
-      .catch((err) => setError(err instanceof Error ? err.message : "Error cargando ventas"))
+      .catch((err) => {
+        // Until the first sync of January there is nothing for the new year: show the last one.
+        if (period === String(currentYear()) && panelYears().includes(currentYear() - 1)) {
+          setDataYear(currentYear() - 1);
+          setPeriod(String(currentYear() - 1));
+          return;
+        }
+        setError(err instanceof Error ? err.message : "Error cargando ventas");
+      })
       .finally(() => setLoading(false));
-  }, [period, yearReport]);
+  }, [period, yearReport, dataYear]);
 
   const report = useMemo<SalesReport | null>(() => {
     if (period === "custom_range") {
@@ -568,10 +585,10 @@ export default function SalesPage() {
   const yearBounds = useMemo(() => {
     const days = yearReport?.summaries[GLOBAL_CHANNEL]?.byDay ?? [];
     return {
-      min: days[0]?.date ?? "2026-01-01",
+      min: days[0]?.date ?? `${dataYear}-01-01`,
       max: days[days.length - 1]?.date ?? new Date().toISOString().slice(0, 10),
     };
-  }, [yearReport]);
+  }, [yearReport, dataYear]);
 
   // Fetch detailed breakdown whenever selectedPeriod or channel changes
   useEffect(() => {
@@ -644,17 +661,19 @@ export default function SalesPage() {
       const end = now.toISOString();
       return { start, end };
     } else {
-      return { start: "2026-01-01T00:00:00.000Z", end: now.toISOString() };
+      const end = dataYear < currentYear(now) ? `${dataYear}-12-31T23:59:59.999Z` : now.toISOString();
+      return { start: `${dataYear}-01-01T00:00:00.000Z`, end };
     }
-  }, [period, customFrom, customTo, selectedMonths, yearBounds]);
+  }, [period, customFrom, customTo, selectedMonths, yearBounds, dataYear]);
+  const years = yearLabels(currentPeriodRange.start, currentPeriodRange.end);
 
   // Period human-readable label
   const currentPeriodLabel = useMemo(() => {
-    if (period === "2026") return "Todo el año 2026";
+    if (YEAR_PERIOD.test(period)) return `Todo el año ${period}`;
     if (period === "this_month") return `Mes actual (${MONTH_NAMES[new Date().getUTCMonth()]})`;
     if (period === "last_30d") return "Últimos 30 días";
     if (period === "custom_range") {
-      return `${customFrom ? shortDate(customFrom) : "Inicio"} – ${customTo ? shortDate(customTo) : "Hoy"} 2026`;
+      return `${customFrom ? shortDate(customFrom) : "Inicio"} – ${customTo ? shortDate(customTo) : "Hoy"} ${dataYear}`;
     }
     if (period === "multi_month") {
       return formatSelectedMonthsLabel(selectedMonths);
@@ -996,7 +1015,7 @@ export default function SalesPage() {
   const yearDailyRecords = useMemo(() => {
     const yearData = yearReport?.summaries[channel]?.byDay ?? [];
     const periodData = report?.summaries[channel]?.byDay ?? [];
-    const records = period === "2026" ? yearData : periodData;
+    const records = YEAR_PERIOD.test(period) ? yearData : periodData;
     const completeThrough = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
     const completeDays = records.filter((row) => row.date < new Date().toISOString().slice(0, 10));
     const selected = isCustomFilter
@@ -1005,8 +1024,7 @@ export default function SalesPage() {
     return selected.length ? selected : completeDays;
   }, [yearReport, report, channel, period, isCustomFilter, customFrom, customTo]);
   const bestAndLowestDay = useMemo(() => {
-    const currentYear = new Date().getUTCFullYear();
-    const records = yearDailyRecords.filter((row) => row.date.startsWith(String(currentYear)));
+    const records = yearDailyRecords;
     if (!records.length) return { best: null, lowest: null };
     const revenueOf = (row: DailySalesRecord) =>
       chartMetric === "net" ? row.netRevenue ?? row.revenue - (row.returnedRevenue || 0) : row.revenue;
@@ -1052,7 +1070,7 @@ export default function SalesPage() {
       <div>
         <h1 className="text-2xl font-bold text-slate-50">Ventas</h1>
         <p className="mt-1 text-sm text-slate-400">
-          {channelLabel(channel)}, {currentPeriodLabel.charAt(0).toLowerCase() + currentPeriodLabel.slice(1)}, comparado con 2025
+          {channelLabel(channel)}, {currentPeriodLabel.charAt(0).toLowerCase() + currentPeriodLabel.slice(1)}, comparado con {years.previous === "año anterior" ? "el año anterior" : years.previous}
         </p>
       </div>
 
@@ -1075,6 +1093,7 @@ export default function SalesPage() {
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-indigo-500/30 bg-indigo-950/20 px-4 py-3 text-xs">
             <div className="flex flex-wrap items-center gap-3">
               <span className="font-semibold text-indigo-300">Rango personalizado:</span>
+              <YearSwitch year={dataYear} onChange={handleDataYearChange} />
               <label className="flex items-center gap-1.5 text-slate-300">
                 <span>Desde</span>
                 <input
@@ -1109,9 +1128,9 @@ export default function SalesPage() {
                 { label: "Últimos 7d", from: shiftIsoDate(yearBounds.max, -6), to: yearBounds.max },
                 { label: "Últimos 14d", from: shiftIsoDate(yearBounds.max, -13), to: yearBounds.max },
                 { label: "Últimos 30d", from: shiftIsoDate(yearBounds.max, -29), to: yearBounds.max },
-                { label: "Black Friday (20 Nov–2 Dic)", from: "2026-11-20", to: "2026-12-02" },
-                { label: "Q4 (Oct–Dic)", from: "2026-10-01", to: yearBounds.max },
-              ].map((preset) => (
+                { label: "Black Friday (20 Nov–2 Dic)", from: `${dataYear}-11-20`, to: `${dataYear}-12-02` },
+                { label: "Q4 (Oct–Dic)", from: `${dataYear}-10-01`, to: yearBounds.max },
+              ].filter((preset) => preset.from <= yearBounds.max).map((preset) => (
                 <button
                   key={preset.label}
                   type="button"
@@ -1137,16 +1156,17 @@ export default function SalesPage() {
                 Selecciona uno o varios meses ({selectedMonths.length} seleccionados):
               </span>
               <div className="flex flex-wrap items-center gap-1.5">
+                <YearSwitch year={dataYear} onChange={handleDataYearChange} />
                 {[
-                  { label: "Q1 (Ene–Mar)", months: ["2026-01", "2026-02", "2026-03"] },
-                  { label: "Q2 (Abr–Jun)", months: ["2026-04", "2026-05", "2026-06"] },
-                  { label: "Q3 (Jul–Sep)", months: ["2026-07", "2026-08", "2026-09"] },
-                  { label: "Q4 (Oct–Dic)", months: ["2026-10", "2026-11", "2026-12"] },
-                  { label: "1er Sem", months: ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06"] },
-                  { label: "2º Sem", months: ["2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"] },
+                  { label: "Q1 (Ene–Mar)", months: yearMonths(dataYear, 1, 3) },
+                  { label: "Q2 (Abr–Jun)", months: yearMonths(dataYear, 4, 6) },
+                  { label: "Q3 (Jul–Sep)", months: yearMonths(dataYear, 7, 9) },
+                  { label: "Q4 (Oct–Dic)", months: yearMonths(dataYear, 10, 12) },
+                  { label: "1er Sem", months: yearMonths(dataYear, 1, 6) },
+                  { label: "2º Sem", months: yearMonths(dataYear, 7, 12) },
                   {
                     label: "Todos",
-                    months: Array.from({ length: 12 }, (_, i) => `2026-${String(i + 1).padStart(2, "0")}`),
+                    months: yearMonths(dataYear),
                   },
                 ].map((preset) => (
                   <button
@@ -1166,7 +1186,7 @@ export default function SalesPage() {
 
             <div className="flex flex-wrap gap-1.5">
               {MONTH_NAMES.map((mName, idx) => {
-                const ym = `2026-${String(idx + 1).padStart(2, "0")}`;
+                const ym = `${dataYear}-${String(idx + 1).padStart(2, "0")}`;
                 const active = selectedMonths.includes(ym);
                 return (
                   <button
@@ -1216,11 +1236,12 @@ export default function SalesPage() {
             onMetricChange={setChartMetric}
             weightPct={selectedChannelWeightPct}
             missingPrevReturns={missingPrevReturns}
+            years={years}
           />
 
           {/* The forecast is about the running month, so it is out of place next to a past one */}
-          {!isCustomFilter && !MONTH_PERIOD.test(period) && (
-            <SalesForecastCard channel={channel} channelLabel={channelLabel(channel)} metric={chartMetric} />
+          {!isCustomFilter && !MONTH_PERIOD.test(period) && !(YEAR_PERIOD.test(period) && dataYear < currentYear()) && (
+            <SalesForecastCard channel={channel} metric={chartMetric} />
           )}
 
           {/* Trend & Chart Card */}
@@ -1232,10 +1253,10 @@ export default function SalesPage() {
                 </h2>
                 <p className="mt-0.5 text-xs text-slate-400">
                   {granularity === "month"
-                    ? "Desglose mensual comparado mes a mes con 2025."
+                    ? "Desglose mensual comparado mes a mes con el año anterior."
                     : granularity === "week"
-                    ? "Desglose semanal comparado semana a semana con 2025."
-                    : "Desglose diario comparado con el mismo día de 2025."}
+                    ? "Desglose semanal comparado semana a semana con el año anterior."
+                    : "Desglose diario comparado con el mismo día del año anterior."}
                 </p>
               </div>
 
@@ -1248,7 +1269,7 @@ export default function SalesPage() {
                     onChange={(e) => setCompareYoY(e.target.checked)}
                     className="rounded border-slate-700 bg-slate-900 text-indigo-600 focus:ring-0 cursor-pointer"
                   />
-                  <span>Comparar 2025</span>
+                  <span>Comparar {years.previous}</span>
                 </label>
 
                 <SegmentedControl label="Agrupar por" options={GRANULARITY_OPTIONS} value={granularity} onChange={setGranularity} />
@@ -1285,7 +1306,7 @@ export default function SalesPage() {
                   Desde
                   <input
                     type="date"
-                    value={dayPreset !== null ? shiftIsoDate(lastDataDay || "2026-01-01", -(dayPreset - 1)) : dayFrom}
+                    value={dayPreset !== null ? shiftIsoDate(lastDataDay || `${dataYear}-01-01`, -(dayPreset - 1)) : dayFrom}
                     min={firstDataDay}
                     max={dayTo || lastDataDay}
                     onChange={(event) => {
@@ -1354,7 +1375,7 @@ export default function SalesPage() {
                       const label = def
                         ? def.label
                         : value === "prevYearNetRevenue" || value === "prevYearRevenue"
-                        ? `2025 (${chartMetric === "net" ? "Neta" : "Bruta"})`
+                        ? `${years.previous[0].toUpperCase()}${years.previous.slice(1)} (${chartMetric === "net" ? "Neta" : "Bruta"})`
                         : String(value);
                       return <span className="text-xs text-slate-300">{label}</span>;
                     }}
@@ -1417,7 +1438,7 @@ export default function SalesPage() {
             </div>
           </div>
 
-          {/* Dedicated YoY 2026 vs 2025 Panel: Global, by Channel, and by Country */}
+          {/* Dedicated YoY panel: Global, by Channel, and by Country */}
           {report && (
             <YoYComparisonPanel
               summaries={report.summaries}
@@ -1425,6 +1446,7 @@ export default function SalesPage() {
               selectedChannel={channel}
               onSelectChannel={setChannel}
               metric={chartMetric}
+              years={years}
               periodLabel={currentPeriodLabel}
             />
           )}
@@ -1467,14 +1489,14 @@ export default function SalesPage() {
                   <thead className="sticky top-0 bg-slate-950 text-slate-400 font-semibold border-b border-slate-800 z-10">
                     <tr>
                       <th className="py-2.5 px-4">{granularity === "month" ? "Mes" : granularity === "week" ? "Semana" : "Fecha"}</th>
-                      <th className="py-2.5 px-4 text-right">Fact. Bruta 2026</th>
+                      <th className="py-2.5 px-4 text-right">Fact. Bruta {years.current}</th>
                       <th className="py-2.5 px-4 text-right">Devoluciones</th>
-                      <th className="py-2.5 px-4 text-right font-bold text-emerald-400">Fact. Neta 2026</th>
+                      <th className="py-2.5 px-4 text-right font-bold text-emerald-400">Fact. Neta {years.current}</th>
                       <th className="py-2.5 px-4 text-right">Peso %</th>
-                      {compareYoY && <th className="py-2.5 px-4 text-right">Fact. Neta 2025</th>}
+                      {compareYoY && <th className="py-2.5 px-4 text-right">Fact. Neta {years.previous}</th>}
                       {compareYoY && <th className="py-2.5 px-4 text-right">Var. € YoY</th>}
                       <th className="py-2.5 px-4 text-right">Uds Netas</th>
-                      {compareYoY && <th className="py-2.5 px-4 text-right">Uds 2025</th>}
+                      {compareYoY && <th className="py-2.5 px-4 text-right">Uds {years.previous}</th>}
                       {compareYoY && <th className="py-2.5 px-4 text-right">Var. Uds YoY</th>}
                       <th className="py-2.5 px-4 text-center">Detalle</th>
                     </tr>
@@ -1506,7 +1528,7 @@ export default function SalesPage() {
                             </div>
                             {granularity === "day" && row.prevYearDate && compareYoY && (
                               <div className="text-[10px] text-slate-500 pl-3.5">
-                                vs {shortDate(row.prevYearDate)} 2025
+                                vs {shortDate(row.prevYearDate)} {row.prevYearDate.slice(0, 4)}
                               </div>
                             )}
                           </td>
@@ -1617,15 +1639,15 @@ export default function SalesPage() {
 
           {/* Channels & Logistics Grid */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <SectionCard title="Ventas por marketplace / canal" subtitle={`Facturación ${chartMetric === "net" ? "neta" : "bruta"} y unidades, 2026 frente a 2025`}>
+            <SectionCard title="Ventas por marketplace / canal" subtitle={`Facturación ${chartMetric === "net" ? "neta" : "bruta"} y unidades, ${years.current} frente a ${years.previous}`}>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead className="border-b border-slate-800 text-slate-400 font-semibold">
                     <tr>
                       <th className="py-2">Canal / Marketplace</th>
-                      <th className="py-2 text-right">Ventas 2026</th>
+                      <th className="py-2 text-right">Ventas {years.current}</th>
                       <th className="py-2 text-right">Peso %</th>
-                      <th className="py-2 text-right">Ventas 2025</th>
+                      <th className="py-2 text-right">Ventas {years.previous}</th>
                       <th className="py-2 text-right">Var. %</th>
                       <th className="py-2 text-right">Unidades</th>
                     </tr>

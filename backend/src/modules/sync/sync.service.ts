@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { findRootFile, salesFileNames } from "../../lib/salesFiles";
 
 export interface SyncLogEntry {
   timestamp: string;
@@ -241,9 +242,7 @@ export class SyncService {
       }
     }
 
-    const salesPath = path.resolve(process.cwd(), "..", "ventas_2026.csv");
-    const altSalesPath = path.resolve(process.cwd(), "ventas_2026.csv");
-    const targetSales = fs.existsSync(salesPath) ? salesPath : fs.existsSync(altSalesPath) ? altSalesPath : null;
+    const targetSales = findRootFile(salesFileNames(new Date().getUTCFullYear())[0]);
     if (targetSales) {
       try {
         const lines = fs.readFileSync(targetSales, "utf-8").split(/\r?\n/).filter(Boolean);

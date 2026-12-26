@@ -511,7 +511,7 @@ export default function SyncDashboardPage() {
             </span>
           </div>
           <div className="mt-1 flex items-baseline justify-between">
-            <span className="text-xs text-slate-400">Ventas 2026:</span>
+            <span className="text-xs text-slate-400">Ventas {new Date().getUTCFullYear()}:</span>
             <span className="text-sm font-semibold text-slate-100">
               {status?.records.salesLines.toLocaleString("es-ES") ?? 0} líneas
             </span>

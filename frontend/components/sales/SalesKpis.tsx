@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { DeltaBadge } from "@/components/sales/DeltaBadge";
 import { formatEur, formatEurFull, formatEurSigned, formatInt, formatIntSigned, formatPct } from "@/lib/salesFormat";
 import { calcPctChange, type SalesMetric, type SalesTotalsLike, salesTotals } from "@/lib/salesMetrics";
+import type { YearLabels } from "@/lib/salesYears";
 
 interface SalesKpisProps {
   summary: SalesTotalsLike & { uniqueOrders: number };
@@ -9,8 +10,9 @@ interface SalesKpisProps {
   onMetricChange: (metric: SalesMetric) => void;
   /** Share of the global total, only when a single channel is selected. */
   weightPct: number | null;
-  /** 2025 returns are missing for Amazon, so net and returns are not comparable. */
+  /** Last year's returns are missing for Amazon, so net and returns are not comparable. */
   missingPrevReturns: boolean;
+  years: YearLabels;
 }
 
 function Kpi({ label, value, detail, children, primary = false }: {
@@ -32,10 +34,11 @@ function Kpi({ label, value, detail, children, primary = false }: {
   );
 }
 
-const NoComparison = () => <span>Sin datos comparables de 2025</span>;
+const NoComparison = () => <span>Sin datos comparables del año anterior</span>;
 
-export function SalesKpis({ summary, metric, onMetricChange, weightPct, missingPrevReturns }: SalesKpisProps) {
+export function SalesKpis({ summary, metric, onMetricChange, weightPct, missingPrevReturns, years }: SalesKpisProps) {
   const totals = salesTotals(summary, metric);
+  const previous = `${years.previous[0].toUpperCase()}${years.previous.slice(1)}`;
   const metricName = metric === "net" ? "neta" : "bruta";
   const returned = summary.returnedRevenue ?? 0;
   const prevReturned = summary.prevYearReturnedRevenue ?? 0;
@@ -62,7 +65,7 @@ export function SalesKpis({ summary, metric, onMetricChange, weightPct, missingP
             <>
               <DeltaBadge pct={totals.revenuePct} />
               <span className="tabular-nums">
-                {formatEurSigned(totals.revenue - totals.prevRevenue)} frente a {formatEur(totals.prevRevenue)} en 2025
+                {formatEurSigned(totals.revenue - totals.prevRevenue)} frente a {formatEur(totals.prevRevenue)} {years.inPrevious}
               </span>
             </>
           ) : <NoComparison />}
@@ -87,7 +90,7 @@ export function SalesKpis({ summary, metric, onMetricChange, weightPct, missingP
           {perUnit !== null && prevPerUnit !== null ? (
             <>
               <span className="tabular-nums">
-                {perOrder !== null ? `Por unidad: ${formatEurFull(perUnit)}` : `2025: ${formatEurFull(prevPerUnit)}`}
+                {perOrder !== null ? `Por unidad: ${formatEurFull(perUnit)}` : `${previous}: ${formatEurFull(prevPerUnit)}`}
               </span>
               <DeltaBadge pct={calcPctChange(perUnit, prevPerUnit)} />
             </>
@@ -101,14 +104,14 @@ export function SalesKpis({ summary, metric, onMetricChange, weightPct, missingP
           {!missingPrevReturns && prevReturned > 0 ? (
             <>
               <DeltaBadge pct={calcPctChange(returned, prevReturned)} invertColors />
-              <span className="tabular-nums">2025: -{formatEur(prevReturned)}</span>
+              <span className="tabular-nums">{previous}: -{formatEur(prevReturned)}</span>
             </>
           ) : <NoComparison />}
         </Kpi>
       </div>
       {missingPrevReturns && metric === "net" && (
         <p className="mt-2 text-xs text-slate-400">
-          Faltan las devoluciones de Amazon de 2025, así que la neta de 2025 sale más alta y el crecimiento real es algo mayor.{" "}
+          Faltan las devoluciones de Amazon del año anterior, así que su neta sale más alta y el crecimiento real es algo mayor.{" "}
           <button type="button" onClick={() => onMetricChange("gross")} className="font-medium text-indigo-400 underline underline-offset-2">
             Comparar en bruta
           </button>

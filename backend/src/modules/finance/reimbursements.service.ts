@@ -10,6 +10,7 @@ import {
 } from "../../spapi/endpoints/reports";
 import { sleep } from "../../spapi/rateLimiter";
 import { repairMojibakeText } from "../../lib/catalogCsv";
+import { returnsFileNames, salesFileNames, salesYears } from "../../lib/salesFiles";
 
 export interface ReimbursementClaimItem {
   id: string;
@@ -183,19 +184,11 @@ export class ReimbursementsAuditService {
     const reimbursementsRaw = await this.fetchReimbursementsReport();
     const reimbursementRows = this.parseTabDelimited(reimbursementsRaw);
 
-    const returnsRaw2026 = this.loadFile("devoluciones_2026.csv") || "";
-    const returnsRaw2025 = this.loadFile("devoluciones_2025.csv") || "";
-    const returnRows = [
-      ...this.parseTabDelimited(returnsRaw2026),
-      ...this.parseTabDelimited(returnsRaw2025),
-    ];
-
-    const salesRaw2026 = repairMojibakeText(this.loadFile("ventas_2026.csv") || "");
-    const salesRaw2025 = repairMojibakeText(this.loadFile("ventas_2025.csv") || "");
-    const orderRows = [
-      ...this.parseCsvSemicolon(salesRaw2026),
-      ...this.parseCsvSemicolon(salesRaw2025),
-    ];
+    const years = salesYears().reverse();
+    const returnRows = years.flatMap((year) => this.parseTabDelimited(this.loadFile(returnsFileNames(year)[0]) || ""));
+    const orderRows = years.flatMap((year) =>
+      this.parseCsvSemicolon(repairMojibakeText(this.loadFile(salesFileNames(year)[0]) || ""))
+    );
 
     const orderLookup = new Map<
       string,

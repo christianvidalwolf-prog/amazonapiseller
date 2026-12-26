@@ -1,9 +1,9 @@
 import fs from "node:fs";
-import path from "node:path";
 import type { SpApiClient } from "../../spapi/client";
 import { createReport, downloadReportDocument, getReport, getReportDocument } from "../../spapi/endpoints/reports";
 import { sleep } from "../../spapi/rateLimiter";
 import { repairMojibakeText } from "../../lib/catalogCsv";
+import { findRootFile, returnsFileNames, salesFileNames, salesYears, yearsInRange } from "../../lib/salesFiles";
 import { dailyByChannel } from "./salesDaily";
 
 const REPORT_TYPE = "GET_FLAT_FILE_ALL_ORDERS_DATA_BY_ORDER_DATE_GENERAL";
@@ -316,8 +316,8 @@ export class SalesService {
   async getDailyByChannel(year: number): Promise<Record<string, { net: Record<string, number>; gross: Record<string, number> }>> {
     const start = `${year}-01-01T00:00:00Z`;
     const end = `${year}-12-31T23:59:59Z`;
-    const rows = await this.loadRows(start, end, `ventas_${year}.csv`);
-    const returns = await this.loadReturnsRows(start, end, `devoluciones_${year}.csv`);
+    const rows = await this.loadRows(start, end);
+    const returns = await this.loadReturnsRows(start, end);
     return dailyByChannel(rows, returns, this.buildOrderLookup());
   }
 
@@ -380,11 +380,8 @@ export class SalesService {
     const normalizedStart = start.length === 10 ? `${start}T00:00:00.000Z` : start;
     const normalizedEnd = end.length === 10 ? `${end}T23:59:59.999Z` : end;
 
-    const preferredCsv = normalizedStart.startsWith("2025") ? "ventas_2025.csv" : "ventas_2026.csv";
-    const preferredReturnsCsv = normalizedStart.startsWith("2025") ? "devoluciones_2025.csv" : "devoluciones_2026.csv";
-
-    const rawRows = await this.loadRows(normalizedStart, normalizedEnd, preferredCsv);
-    const rawReturns = await this.loadReturnsRows(normalizedStart, normalizedEnd, preferredReturnsCsv);
+    const rawRows = await this.loadRows(normalizedStart, normalizedEnd);
+    const rawReturns = await this.loadReturnsRows(normalizedStart, normalizedEnd);
 
     const orderLookup = this.buildOrderLookup();
 
@@ -625,13 +622,13 @@ export class SalesService {
     prevYearReturns: Record<string, string>[];
     orderLookup: Map<string, OrderLookupInfo>;
   }> {
-    const currentRows = await this.loadRows(dataStartTime, dataEndTime, "ventas_2026.csv");
-    const currentReturns = await this.loadReturnsRows(dataStartTime, dataEndTime, "devoluciones_2026.csv");
+    const currentRows = await this.loadRows(dataStartTime, dataEndTime);
+    const currentReturns = await this.loadReturnsRows(dataStartTime, dataEndTime);
 
     const prevStart = shiftOneYearBack(dataStartTime);
     const prevEnd = shiftOneYearBack(dataEndTime);
-    const prevYearRows = await this.loadRows(prevStart, prevEnd, "ventas_2025.csv");
-    const prevYearReturns = await this.loadReturnsRows(prevStart, prevEnd, "devoluciones_2025.csv");
+    const prevYearRows = await this.loadRows(prevStart, prevEnd);
+    const prevYearReturns = await this.loadReturnsRows(prevStart, prevEnd);
 
     const orderLookup = this.buildOrderLookup();
 
@@ -639,25 +636,12 @@ export class SalesService {
   }
 
   /**
-   * Price and channel of every order line in the 2025/2026 sales files (Amazon, PrestaShop, Cdiscount, Temu),
+   * Price and channel of every order line in the sales files of all years (Amazon, PrestaShop, Cdiscount, Temu),
    * so a return is valued the same in the table and in the breakdown even when the order is from an
    * earlier period. Refund = item price per unit, without shipping.
    */
   private buildOrderLookup(): Map<string, OrderLookupInfo> {
-    const rows = this.readCsvFiles(
-      [
-        "ventas_2025.csv",
-        "ventas_prestashop_2025.csv",
-        "ventas_cdiscount_2025.csv",
-        "ventas_temu_2025.csv",
-        "ventas_2026.csv",
-        "ventas_prestashop_2026.csv",
-        "ventas_cdiscount_2026.csv",
-        "ventas_temu_2026.csv",
-      ],
-      "",
-      ""
-    );
+    const rows = this.readCsvFiles(salesYears().flatMap(salesFileNames), "", "");
     const orderLookup = new Map<string, OrderLookupInfo>();
     for (const row of rows) {
       const orderId = row["amazon-order-id"] ?? "";
@@ -673,21 +657,13 @@ export class SalesService {
 
   private async loadReturnsRows(
     dataStartTime: string,
-    dataEndTime: string,
-    preferredCsvFilename = "devoluciones_2026.csv"
+    dataEndTime: string
   ): Promise<Record<string, string>[]> {
     // Amazon returns plus the PrestaShop/Cdiscount/Temu refunds written in the same format by sync_external_sales.py.
-    const filenames = [
-      preferredCsvFilename,
-      preferredCsvFilename.replace("devoluciones_", "devoluciones_prestashop_"),
-      preferredCsvFilename.replace("devoluciones_", "devoluciones_cdiscount_"),
-      preferredCsvFilename.replace("devoluciones_", "devoluciones_temu_"),
-    ];
+    const filenames = yearsInRange(dataStartTime, dataEndTime).flatMap(returnsFileNames);
     const combined: Record<string, string>[] = [];
     for (const filename of filenames) {
-      const csvPath = path.resolve(process.cwd(), "..", filename);
-      const altCsvPath = path.resolve(process.cwd(), filename);
-      const targetPath = fs.existsSync(csvPath) ? csvPath : fs.existsSync(altCsvPath) ? altCsvPath : null;
+      const targetPath = findRootFile(filename);
       if (!targetPath) continue;
       try {
         const rows = parseTabDelimited(fs.readFileSync(targetPath, "utf-8"));
@@ -709,9 +685,7 @@ export class SalesService {
   private readCsvFiles(filenames: string[], dataStartTime: string, dataEndTime: string): Record<string, string>[] {
     const combined: Record<string, string>[] = [];
     for (const filename of filenames) {
-      const csvPath = path.resolve(process.cwd(), "..", filename);
-      const altCsvPath = path.resolve(process.cwd(), filename);
-      const targetPath = fs.existsSync(csvPath) ? csvPath : fs.existsSync(altCsvPath) ? altCsvPath : null;
+      const targetPath = findRootFile(filename);
 
       if (!targetPath) continue;
       try {
@@ -736,24 +710,18 @@ export class SalesService {
 
   private async loadRows(
     dataStartTime: string,
-    dataEndTime: string,
-    preferredCsvFilename = "ventas_2026.csv"
+    dataEndTime: string
   ): Promise<Record<string, string>[]> {
-    // Determine all relevant files for the period (Amazon + PrestaShop + Cdiscount + Temu)
-    const is2025 = preferredCsvFilename.includes("2025") || (dataStartTime && dataStartTime.startsWith("2025"));
-    const filesToLoad = is2025
-      ? ["ventas_2025.csv", "ventas_prestashop_2025.csv", "ventas_cdiscount_2025.csv", "ventas_temu_2025.csv"]
-      : ["ventas_2026.csv", "ventas_prestashop_2026.csv", "ventas_cdiscount_2026.csv", "ventas_temu_2026.csv"];
-
+    // Every file of the period (Amazon + PrestaShop + Cdiscount + Temu); a range may span two years.
+    const filesToLoad = yearsInRange(dataStartTime, dataEndTime).flatMap(salesFileNames);
     const localRows = this.readCsvFiles(filesToLoad, dataStartTime, dataEndTime);
-    if (localRows.length > 0) {
-      return localRows;
-    }
+    if (localRows.length > 0) return localRows;
 
-    // Si es 2025 y no hay CSV, no llamamos a SP-API de forma síncrona en cada petición para no bloquear
-    if (is2025) {
-      return [];
-    }
+    // Only a machine without any export asks Amazon live. A range without sales (the first hours of
+    // the year) or a past year without its file must not block the request with a report.
+    const isPastYear = dataEndTime.slice(0, 4) < String(new Date().getUTCFullYear());
+    const hasExports = salesYears().some((year) => findRootFile(salesFileNames(year)[0]));
+    if (isPastYear || hasExports) return [];
 
     return this.fetchOrderRows(dataStartTime, dataEndTime);
   }

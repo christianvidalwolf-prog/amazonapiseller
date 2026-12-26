@@ -5,7 +5,7 @@
  *
  * Env:
  *   CATALOG_CSV   → catalogo_completo.csv (por defecto ../catalogo_completo.csv).
- *   SALES_CSVS    → ventas separadas por comas (por defecto ../ventas_2025.csv,../ventas_2026.csv).
+ *   SALES_CSVS    → ventas separadas por comas (por defecto ../ventas_<año>.csv desde 2025).
  *   MAX_YEAR      → último año de creación incluido (por defecto 2024).
  *   SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY → archivo en la tabla snapshots.
  *
@@ -30,10 +30,12 @@ import {
   catalogCandidates,
   keepReason,
 } from "./lib/listing-cleanup";
+import { findRootFile, salesFileNames, salesYears } from "../src/lib/salesFiles";
 
 const root = path.resolve(process.cwd(), "..");
 const CATALOG = process.env.CATALOG_CSV ?? path.join(root, "catalogo_completo.csv");
-const SALES = (process.env.SALES_CSVS ?? `${path.join(root, "ventas_2025.csv")},${path.join(root, "ventas_2026.csv")}`).split(",");
+// Every year since 2025: a sale missed here would let a listing that sells be deleted.
+const SALES = process.env.SALES_CSVS?.split(",") ?? salesYears().flatMap((year) => findRootFile(salesFileNames(year)[0]) ?? []);
 const MAX_YEAR = Number(process.env.MAX_YEAR ?? 2024);
 const REFRESH = process.env.REFRESH_ARCHIVED === "1";
 const client = new SpApiClient({ credentials: env.spApi });

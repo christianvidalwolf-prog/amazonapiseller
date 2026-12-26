@@ -28,7 +28,7 @@ export function calcPctChange(curr: number, prev: number): number | null {
   return prev > 0 ? ((curr - prev) / prev) * 100 : null;
 }
 
-/** Revenue and units of a channel, and their change vs 2025, all measured the same way (net or gross). */
+/** Revenue and units of a channel, and their change vs last year, all measured the same way (net or gross). */
 export function salesTotals(s: SalesTotalsLike, metric: SalesMetric): SalesTotals {
   const net = metric === "net";
   const prevGross = s.prevYearTotalRevenue ?? 0;
@@ -48,8 +48,8 @@ export function salesTotals(s: SalesTotalsLike, metric: SalesMetric): SalesTotal
 }
 
 /**
- * True when last year's Amazon returns were never loaded: Amazon sold in 2025 and has returns this year,
- * but shows none for 2025. Net 2025 is then overstated for Amazon and for the global total.
+ * True when last year's Amazon returns were never loaded: Amazon sold last year and has returns this year,
+ * but shows none for last year, whose net is then overstated for Amazon and for the global total.
  */
 export function lacksPrevYearReturns(amazon: SalesTotalsLike | undefined, channel: string): boolean {
   const includesAmazon = channel === "ALL" || channel === "AMAZON_ALL" || channel.startsWith("Amazon.");

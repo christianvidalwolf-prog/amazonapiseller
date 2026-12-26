@@ -9,32 +9,32 @@ from typing import Optional
 import requests
 from auth import get_access_token, get_base_url
 from report_text import decode_report
+from sales_files import sales_years
 
 DEFAULT_MARKETPLACE_ID = "A1RKKUPIHCS9HS"
+FIRST_FULL_YEAR = 2026
 SPANISH_MONTHS = [
     "", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
     "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre",
 ]
 
 
-def build_months_2026(now: Optional[datetime] = None):
-    """Genera los meses de 2026 desde enero hasta hoy (sin fecha fija)."""
+def build_months(year: int, now: Optional[datetime] = None):
+    """Genera los meses de un año desde enero hasta hoy."""
     now = now or datetime.now(timezone.utc)
-    if now.year < 2026:
+    if now.year < year:
         return []
-    last_month = 12 if now.year > 2026 else now.month
+    last_month = 12 if now.year > year else now.month
     months = []
     for m in range(1, last_month + 1):
-        last_day = calendar.monthrange(2026, m)[1]
-        if now.year == 2026 and m == now.month:
+        last_day = calendar.monthrange(year, m)[1]
+        if now.year == year and m == now.month:
             end_str = now.strftime("%Y-%m-%dT%H:%M:%SZ")
         else:
-            end_str = f"2026-{m:02d}-{last_day:02d}T23:59:59Z"
-        months.append((f"2026-{m:02d}-01T00:00:00Z", end_str, f"{SPANISH_MONTHS[m]} 2026"))
+            end_str = f"{year}-{m:02d}-{last_day:02d}T23:59:59Z"
+        months.append((f"{year}-{m:02d}-01T00:00:00Z", end_str, f"{SPANISH_MONTHS[m]} {year}"))
     return months
 
-
-MONTHS_2026 = build_months_2026()
 
 def request_and_download_report(start_time, end_time, label):
     """Solicita un reporte a Amazon Reports API, espera a que finalice y devuelve su contenido."""
@@ -147,12 +147,12 @@ def _month_looks_complete(all_rows, month_prefix, end_time):
     return last_day_found >= max(1, last_day_expected - 3)
 
 
-def main():
+def sync_year(year: int):
     print("=" * 80)
-    print("🚀 EXTRAYENDO / COMPLETANDO VENTAS DE 2026 (SP-API REPORTS)")
+    print(f"🚀 EXTRAYENDO / COMPLETANDO VENTAS DE {year} (SP-API REPORTS)")
     print("=" * 80)
 
-    output_csv = "ventas_2026.csv"
+    output_csv = f"ventas_{year}.csv"
     rows_by_key = {}
     fieldnames = []
 
@@ -169,7 +169,7 @@ def main():
         except Exception as e:
             print(f"⚠️ Error leyendo {output_csv} existente: {e}")
 
-    months = build_months_2026()
+    months = build_months(year)
     updated_any = False
 
     for start_time, end_time, label in months:
@@ -262,7 +262,7 @@ def main():
         by_product[sku]["units"] += qty
         by_product[sku]["revenue"] += price
 
-    print("\n📊 RESUMEN EJECUTIVO DE VENTAS 2026")
+    print(f"\n📊 RESUMEN EJECUTIVO DE VENTAS {year}")
     print("-" * 80)
     print(f" • Facturación Total (Bruta):   {total_revenue:,.2f} €")
     print(f" • Total Pedidos Únicos:         {len(order_ids):,}")
@@ -281,7 +281,7 @@ def main():
         pct = (units / total_units * 100) if total_units > 0 else 0
         print(f"   • {f_label:<18} ({f_ch}): {units:>6,} uds ({pct:>5.1f}%)")
 
-    print("\n📅 Evolución Mensual de Ventas (2026):")
+    print(f"\n📅 Evolución Mensual de Ventas ({year}):")
     for m, rev in sorted(by_month.items()):
         print(f"   • {m}: {rev:>10,.2f} €")
 
@@ -291,6 +291,13 @@ def main():
     print("-" * 80)
     for sku, data in sorted_prods:
         print(f"{sku:<18} {data['units']:>6} {data['revenue']:>9,.2f} €  {data['name']}")
+
+def main():
+    """Sin argumentos completa todos los años desde 2026 (2025 tiene su propio script); con años, solo esos."""
+    years = [int(a) for a in sys.argv[1:]] or [int(y) for y in sales_years() if int(y) >= FIRST_FULL_YEAR]
+    for year in years:
+        sync_year(year)
+
 
 if __name__ == "__main__":
     main()

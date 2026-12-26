@@ -4,7 +4,7 @@ sync_recent_data.py
 Sincronizador incremental en segundo plano para Amazon SP-API.
 Soporta tres modos:
   --mode=inventory : Refresca inventario_fba.csv con los datos más recientes de SP-API.
-  --mode=sales     : Solicita reporte de ventas de los últimos días y hace upsert en ventas_2026.csv.
+  --mode=sales     : Solicita reporte de ventas de los últimos días y hace upsert en el ventas_<año>.csv de cada pedido.
   --mode=all       : Ejecuta ambos procesos.
 """
 
@@ -18,6 +18,9 @@ from datetime import datetime, timedelta
 import requests
 from auth import get_access_token, get_base_url
 from report_text import decode_report
+from sales_files import upsert_by_year
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 DEFAULT_MARKETPLACE_ID = "A1RKKUPIHCS9HS" # España
 
@@ -238,50 +241,13 @@ def sync_sales(days_back=15):
         return True
     log(f"   Líneas obtenidas en el periodo reciente: {len(new_rows)}")
 
-    # Cargar ventas_2026.csv existentes y realizar Upsert
-    csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ventas_2026.csv")
-    existing_rows = []
-    existing_fieldnames = []
-
-    if os.path.exists(csv_path):
-        with open(csv_path, "r", encoding="utf-8-sig") as f:
-            r = csv.DictReader(f, delimiter=";")
-            existing_fieldnames = r.fieldnames or []
-            existing_rows = list(r)
-
-    # Indexar por clave única: order_id + sku + (order-item-id si existe)
+    # Clave única: order_id + sku + order-item-id
     def row_key(row):
         return f"{row.get('amazon-order-id', '')}|{row.get('sku', '')}|{row.get('order-item-id', '')}"
 
-    merged_map = {}
-    for r in existing_rows:
-        merged_map[row_key(r)] = r
-
-    updated_count = 0
-    inserted_count = 0
-
-    for nr in new_rows:
-        key = row_key(nr)
-        if key in merged_map:
-            merged_map[key] = nr
-            updated_count += 1
-        else:
-            merged_map[key] = nr
-            inserted_count += 1
-
-    merged_rows = list(merged_map.values())
-    # Ordenar por fecha de compra descendente
-    merged_rows.sort(key=lambda x: x.get("purchase-date", ""), reverse=True)
-
-    fieldnames = existing_fieldnames if existing_fieldnames else list(new_rows[0].keys())
-
-    # Escribir de vuelta a ventas_2026.csv
-    with open(csv_path, "w", newline="", encoding="utf-8-sig") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames, delimiter=";", extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(merged_rows)
-
-    log(f"✅ Ventas actualizadas: {inserted_count} nuevos pedidos, {updated_count} actualizados. Total histórico: {len(merged_rows)} líneas.")
+    result = upsert_by_year(BASE_DIR, "ventas", new_rows, "purchase-date", row_key, ";", "utf-8-sig")
+    for year, (inserted, updated, total) in result.items():
+        log(f"✅ Ventas {year}: {inserted} líneas nuevas, {updated} actualizadas. Total del año: {total} líneas.")
     return True
 
 # ----------------------------------------------------------------------
@@ -371,49 +337,12 @@ def sync_returns(days_back=30):
     new_rows = list(reader)
     log(f"   Líneas de devolución obtenidas en el periodo reciente: {len(new_rows)}")
 
-    # Cargar devoluciones_2026.csv existentes y realizar Upsert
-    csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "devoluciones_2026.csv")
-    existing_rows = []
-    existing_fieldnames = []
-
-    if os.path.exists(csv_path):
-        with open(csv_path, "r", encoding="utf-8") as f:
-            r = csv.DictReader(f, delimiter="\t")
-            existing_fieldnames = r.fieldnames or []
-            existing_rows = list(r)
-
     def return_row_key(row):
         return f"{row.get('return-date', '')}|{row.get('order-id', '')}|{row.get('sku', '')}|{row.get('license-plate-number', '')}"
 
-    merged_map = {}
-    for r in existing_rows:
-        merged_map[return_row_key(r)] = r
-
-    updated_count = 0
-    inserted_count = 0
-
-    for nr in new_rows:
-        key = return_row_key(nr)
-        if key in merged_map:
-            merged_map[key] = nr
-            updated_count += 1
-        else:
-            merged_map[key] = nr
-            inserted_count += 1
-
-    merged_rows = list(merged_map.values())
-    # Ordenar por fecha de devolución descendente
-    merged_rows.sort(key=lambda x: x.get("return-date", ""), reverse=True)
-
-    fieldnames = existing_fieldnames if existing_fieldnames else list(new_rows[0].keys())
-
-    # Escribir de vuelta a devoluciones_2026.csv (con delimitador tabulador)
-    with open(csv_path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames, delimiter="\t", extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(merged_rows)
-
-    log(f"✅ Devoluciones actualizadas: {inserted_count} nuevas devoluciones, {updated_count} actualizadas. Total histórico: {len(merged_rows)} líneas.")
+    result = upsert_by_year(BASE_DIR, "devoluciones", new_rows, "return-date", return_row_key, "\t", "utf-8")
+    for year, (inserted, updated, total) in result.items():
+        log(f"✅ Devoluciones {year}: {inserted} nuevas, {updated} actualizadas. Total del año: {total} líneas.")
     return True
 
 # ----------------------------------------------------------------------
