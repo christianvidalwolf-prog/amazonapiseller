@@ -61,6 +61,7 @@
     "ads:plan:fba-no-ads": "tsx scripts/ads-plan-fba-no-ads.ts",
     "listing:audit": "tsx scripts/audit-active.ts",
     "listing:quality": "tsx scripts/watch-listing-quality.ts",
+    "listing:quality:fix": "tsx scripts/apply-quality-fixes.ts",
     "listing:images": "tsx scripts/fix-listing-images.ts",
     "listing:gpsr": "tsx scripts/fix-gpsr.ts",
     "listing:content": "tsx scripts/update-listing-content.ts",

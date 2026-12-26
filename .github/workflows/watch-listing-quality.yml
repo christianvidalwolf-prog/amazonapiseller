@@ -15,6 +15,24 @@ on:
         description: "Piloto: máximo de SKU por país (vacío = catálogo completo)"
         type: string
         default: ""
+      mode:
+        description: "detect = solo detectar; fix = aplicar arreglos aprobados en el panel"
+        type: choice
+        options:
+          - detect
+          - fix
+        default: detect
+      apply:
+        description: "Modo fix: ¿escribir en Amazon? (no = preview)"
+        type: choice
+        options:
+          - "no"
+          - "si"
+        default: "no"
+      max_fixes:
+        description: "Modo fix: máximo de grupos SKU×país por corrida"
+        type: string
+        default: "25"
 
 concurrency:
   group: watch-listing-quality
@@ -94,3 +112,21 @@ jobs:
         if: steps.hour.outputs.run == 'true'
         working-directory: backend
         run: npm run listing:quality
+
+      # Fase 2: arreglos aprobados desde el panel. Manual: al despachar con mode=fix.
+      # Programado: solo si la variable de repo QUALITY_FIX_MODE=approved.
+      - name: Aplicar arreglos aprobados (manual)
+        if: steps.hour.outputs.run == 'true' && inputs.mode == 'fix'
+        working-directory: backend
+        env:
+          QUALITY_FIX_APPLY: ${{ inputs.apply == 'si' && '1' || '0' }}
+          MAX_FIXES: ${{ inputs.max_fixes || '25' }}
+        run: npm run listing:quality:fix
+
+      - name: Aplicar arreglos aprobados (programado)
+        if: steps.hour.outputs.run == 'true' && vars.QUALITY_FIX_MODE == 'approved'
+        working-directory: backend
+        env:
+          QUALITY_FIX_APPLY: '1'
+          MAX_FIXES: ${{ vars.QUALITY_MAX_FIXES || '25' }}
+        run: npm run listing:quality:fix
