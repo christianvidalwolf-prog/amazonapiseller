@@ -37,7 +37,7 @@ Claves en Supabase `snapshots`:
 
 **Responder al email no dispara nada.** Para que el agente arregle algo:
 
-1. En el panel `/dashboard/listing-quality`, pulsa **«Aprobar arreglo»** en los hallazgos de idioma/huecos que quieras corregir (queda `status=approved` en Supabase, clave `rules:quality-fix:<sku>:<pais>:<codigo>`). «Quitar» lo cancela. Medidas, términos prohibidos e issues no tienen botón: son manuales u otros agentes.
+1. En el panel `/dashboard/listing-quality`, pulsa **«Aprobar arreglo»** en los hallazgos de idioma/huecos que quieras corregir (queda `status=approved` en Supabase, clave `rules:quality-fix:<sku>:<pais>:<codigo>`). «Quitar» lo cancela. Medidas, términos prohibidos e issues no tienen botón: son manuales u otros agentes. El botón **«Aprobar todo (n)»** aprueba de una vez todos los arreglos automáticos visibles con los filtros activos (confirma antes; el servidor revalida que solo entran códigos auto-aprobables).
 2. Lanza la aplicación de una de estas dos formas:
    - **Manual puntual:** GitHub Actions → *Agente calidad listings* → *Run workflow* con `mode=fix`, `apply=si` y `max_fixes` (con `apply=no` es preview: traduce y valida sin escribir).
    - **Automática diaria:** activa la variable de repo `QUALITY_FIX_MODE=approved` (opcional `QUALITY_MAX_FIXES`); la corrida programada de las 10:00 aplicará lo aprobado tras detectar, con tope diario.
