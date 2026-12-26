@@ -14,6 +14,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 | Agente / sesión
 |---|---|---|---|---|
 
+
 | opencode | main (sin worktree) | 14388VCI a 19,90 en IT/FR/DE (ES queda a 10,00): `price:set` + `price:feed` + `fixed_prices.csv` publicado en Supabase | **Precios en Amazon** (DE/FR/IT), `fixed_prices.csv`, scripts `set-price.ts` / `set-offer-feed.ts` | 2026-11-10 |
 | opencode | main (sin worktree) | Auditoría en vivo de listings ES (`listing:audit`): 11.512/12.508 comprables, 811 sin stock, 185 con error | `backend/scripts/audit-active.ts`, `specs/listings/audit.spec.md` | 2026-11-09 |
 | opencode | main (sin worktree) | Variantes paragüeros: 17 hijos añadidos al padre `paragueros` en ES/DE/FR/IT (17/17/17/16) + herramientas `listing:variations` / `listing:attach` | **Listings en Amazon** (parent/child), `backend/scripts/attach-variations.ts`, `inspect-variations.ts`, `specs/listings` | 2026-11-09 |
@@ -35,6 +36,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 |---|---|---|---|
 | opencode | wt/sync-main | Reconciliación del main local con origin/main (281 commits): merge en worktree, 13 conflictos resueltos (0 de precio), integrado en main y pusheado (84b9d2c) | 2026-12-26 |
 | opencode | wt/calidad-listings | Agente diario de calidad de listings (fase 1 solo lectura): `watch-listing-quality` + workflow 10:00 Madrid, detector idioma/medidas/completitud validado 19/19 en dataset CONFIRMADO, panel `/dashboard/listing-quality`; fase 2 (corrección automática) pendiente de calibración GTX | 2026-12-26 |
+| opencode | wt/calidad-fixes | Fase 2 del agente de calidad: aprobar arreglos desde el panel (`rules:quality-fix:*`) y aplicarlos con preview/invarianza numérica/topes (`apply-quality-fixes.ts`); apagado por defecto (manual `mode=fix` o `QUALITY_FIX_MODE=approved`); piloto preview 3/3 SKU DE sin escribir en Amazon | 2026-12-26 |
 | opencode | wt/traduccion-bloques | Traducción gratuita por bloques: `de=` en MyMemory (5k→50k chars/día), circuit-breaker anti-429 por proveedor y caché de segmentos persistente en Supabase (`rules:translation-cache:*`); tests en `lib/translate.test.ts` (11/11). Pendiente: calibración del reset GTX con un bloque real | 2026-12-26 |
 | opencode · 20 workers Orca (`run_24f0c9af9d31`) | main (sin worktree) | Tendencias Amazon.de 2027 (juguetes <8 y cosmética infantil): 20 informes + síntesis en `docs/planes/tendencias-amazon-de-2027/`. Solo documentación; sin cambios en Amazon ni precios | 2026-12-18 |
 | opencode (5 subagentes) | main (sin worktree) | Paridad FBA ES→DE/FR/IT: 45 ofertas creadas (no_existe DE 34→11, FR 19→7, IT 36→9), 0 issues 18155, bugs de réplica corregidos (DISCOVERABLE, productType, fixed_prices). Informe en `docs/auditorias/fba-multipais/INFORME.md`; pendientes manuales de cumplimiento | 2026-12-12 |

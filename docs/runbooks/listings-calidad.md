@@ -1,6 +1,6 @@
 # Runbook: agente diario de calidad de listings
 
-Agente de **solo lectura** (fase 1) que cada día ~10:00 Madrid barre ES/DE/FR/IT buscando listings incompletos, en idioma equivocado o con medidas contradictorias. Especificación: `specs/listings/quality.spec.md`. Script: `backend/scripts/watch-listing-quality.ts` (`npm run listing:quality`). Workflow: `.github/workflows/watch-listing-quality.yml`.
+Agente que cada día ~10:00 Madrid barre ES/DE/FR/IT buscando listings incompletos, en idioma equivocado o con medidas contradictorias (fase 1: detección solo lectura; fase 2: arreglos aprobados desde el panel, apagados por defecto — ver abajo). Especificación: `specs/listings/quality.spec.md`. Scripts: `backend/scripts/watch-listing-quality.ts` (`npm run listing:quality`) y `backend/scripts/apply-quality-fixes.ts` (`npm run listing:quality:fix`). Workflow: `.github/workflows/watch-listing-quality.yml`.
 
 ## Qué hace cada corrida
 
@@ -33,6 +33,15 @@ Claves en Supabase `snapshots`:
 - Solo informar sin email: quitar `GMAIL_*` del entorno deja el informe en Supabase.
 - Cortes: si una corrida se corta, hay checkpoint por país y el informe se marca `parcial:true`.
 
-## Fase 2 (pendiente, no activa)
+## Fase 2: arreglos aprobados (implementada, apagada por defecto)
 
-Corrección automática por bloques con el cupo gratuito (`fix-listing-content.ts` + caché/breaker ya implementados): primero títulos sin traducir de los que más venden y huecos de contenido, con calibración previa del reset GTX (`contenido-listings.md` §8) y verificación post-parche releyendo la ficha. Activar solo tras 1–2 semanas de fase 1 sin falsos positivos relevantes. Documentar aquí cada activación.
+**Responder al email no dispara nada.** Para que el agente arregle algo:
+
+1. En el panel `/dashboard/listing-quality`, pulsa **«Aprobar arreglo»** en los hallazgos de idioma/huecos que quieras corregir (queda `status=approved` en Supabase, clave `rules:quality-fix:<sku>:<pais>:<codigo>`). «Quitar» lo cancela. Medidas, términos prohibidos e issues no tienen botón: son manuales u otros agentes.
+2. Lanza la aplicación de una de estas dos formas:
+   - **Manual puntual:** GitHub Actions → *Agente calidad listings* → *Run workflow* con `mode=fix`, `apply=si` y `max_fixes` (con `apply=no` es preview: traduce y valida sin escribir).
+   - **Automática diaria:** activa la variable de repo `QUALITY_FIX_MODE=approved` (opcional `QUALITY_MAX_FIXES`); la corrida programada de las 10:00 aplicará lo aprobado tras detectar, con tope diario.
+3. Protección: preview siempre antes de escribir, invarianza numérica (si la traducción cambia un número, ese campo se descarta), control de idioma destino, tope por corrida y parada limpia si el cupo gratuito se agota (lo pendiente queda aprobado para el siguiente bloque). Cada clave pasa a `applied` o `failed:*`; el detector del día siguiente confirma si el hallazgo desapareció de verdad.
+4. Informe por corrida: `alerts:listing-quality:fix-last-run`.
+
+Piloto de la fase 2 (2026-12-26, preview local, sin escrituras): 3 SKU DE con título idéntico al ES (`16723SGI`, `21821229DCI`, `22213059DCI`) → traducción DE de título+bullets+descripción con números intactos y `VALIDATION_PREVIEW` aceptada en los tres. Sigue pendiente la calibración del reset GTX (`contenido-listings.md` §8) con la primera corrida real de aplicación.

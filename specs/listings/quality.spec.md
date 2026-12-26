@@ -79,8 +79,14 @@ Esperado: ES→es, DE→de, FR→fr, IT→it. BE/PL/NL quedan fuera de fase 1 (B
 
 Lectura pura de SP-API (sin `*_APPLY` porque no hay escritura que gobernar). Una corrida completa son ~2.748 llamadas (13,7k SKU × 4 marketplaces ÷ 20 por llamada): ≈9 min de suelo de cuota a 5/s, realista 15–35 min. Sin claves nuevas en fase 1. Los textos de listings no salen de la cuenta salvo el resumen por email.
 
-## 8. Fuera de alcance (fase 2)
+## 8. Fase 2: arreglos aprobados desde el panel (implementada, apagada por defecto)
 
-- Corrección automática (traducción por bloques con `fix-listing-content.ts`, parches de medidas) — tras 1–2 semanas de validación de precisión y calibración GTX del runbook de contenido §8.
-- Diff contra el esquema del Product Type (atributos requeridos) — v2; en fase 1 cubre los `issues` de Amazon.
-- BE/PL/NL, ventas/ads en la priorización, verificación post-parche, OCR de imágenes.
+Responder al email de novedades **no** dispara nada (el buzón solo envía). El circuito es:
+
+1. El usuario aprueba un arreglo en el panel (`/dashboard/listing-quality` → «Aprobar arreglo»): se escribe `rules:quality-fix:<sku>:<pais>:<codigo>` = `{status:"approved"}` en Supabase (auth del panel). «Quitar» pone `cancelled`. Solo se ofrecen arreglos automáticos para `LANG_*` y huecos (`NO_BULLETS`, `FEW_BULLETS`, `NO_DESCRIPTION`, `SHORT_DESCRIPTION`); medidas, términos prohibidos e issues quedan como manuales/otros agentes.
+2. `listing:quality:fix` (`backend/scripts/apply-quality-fixes.ts`) toma los `approved`, traduce desde ES con `lib/translate.ts` (caché persistente; GTX + MyMemory con `de=` vía `GMAIL_USER`), exige **invarianza numérica** y idioma destino correcto en el resultado, y parchea solo los campos necesarios conservando las entradas de otros marketplaces. Antes de escribir siempre hay `VALIDATION_PREVIEW`; sin `QUALITY_FIX_APPLY=1` la corrida es preview y no consume aprobaciones ni escribe.
+3. Topes: `MAX_FIXES` por corrida (def. 25 grupos SKU×país). Si el cupo gratuito se agota, el breaker para la corrida y lo restante queda `approved` para el siguiente bloque.
+4. Activación: despacho manual del workflow (`mode=fix`, `apply=si`) o variable de repo `QUALITY_FIX_MODE=approved` para que la corrida programada aplique tras detectar. Sin ninguna de las dos, la fase 2 no toca Amazon. Informe por corrida: `alerts:listing-quality:fix-last-run`.
+5. Verificación: el detector diario vuelve a evaluar; el hallazgo solo desaparece del panel si Amazon aplicó de verdad el cambio.
+
+Sigue fuera de alcance: diff contra el esquema del Product Type (v2; la fase 1 cubre los `issues` de Amazon), BE/PL/NL, ventas/ads en la priorización y OCR de imágenes. La calibración del reset GTX (runbook de contenido §8) sigue pendiente y se afina con las primeras corridas reales de arreglos.
