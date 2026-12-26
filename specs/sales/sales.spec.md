@@ -1,6 +1,6 @@
 # Especificación SDD: Sales (Ventas y Pedidos)
 **Módulo:** `sales`  
-**Versión:** 1.2.0  
+**Versión:** 1.3.0  
 **Estado:** Activo  
 
 ---
@@ -28,6 +28,7 @@ Ingesta, normalización y análisis de pedidos (Orders API y Reports API). Segui
 ## 3. Endpoints y Operaciones
 - `GET /api/sales/overview`: Resumen MTD (Month to Date), YTD (Year to Date) y comparativas interanuales.
 - `GET /api/sales/by-asin`: Desglose de ventas, unidades e ingresos por producto.
+- `GET /api/sales/forecast`: Previsión de cierre del mes en curso por canal, neta y bruta (§2.4).
 - `GET /api/sales/hourly-velocity`: Velocidad de pedidos por franjas horarias (útil para dayparting de PPC).
 
 ### 2.1 Desglose de Logística (FBA vs FBM) en Ventas
@@ -42,6 +43,16 @@ Ingesta, normalización y análisis de pedidos (Orders API y Reports API). Segui
 - **Ticket medio:** el informe no trae pedidos de 2025, así que la variación interanual es la del precio por unidad y se rotula «Por unidad».
 - **Devoluciones de 2025 ausentes:** si Amazon tiene ventas en 2025 y devoluciones en 2026, pero 0 € devueltos en 2025, los datos no se cargaron (falta `devoluciones_2025.csv`). El panel no muestra variación de devoluciones y avisa de que la neta de 2025 está sobrevalorada.
 - **Composición:** producto + envíos = bruta. El IVA se muestra como incluido; promociones y otros, como informativos.
+
+### 2.4 Previsión del mes en curso
+Código: `backend/src/modules/sales/salesForecast*.ts` y `salesDaily.ts`; tarjeta `frontend/components/sales/SalesForecastCard.tsx`.
+- **Cálculo:** vendido hasta el último día completo + para cada día restante, la media de ese día de la semana en los últimos 28 días × (temporada)^peso. Temporada = media de 7 días del año pasado alrededor del mismo día (364 días antes) ÷ media del año pasado en los mismos 28 días. El peso es 0 si el resto del mes difiere menos de un 16 % (e^0,15) de esas cuatro semanas, sube de forma lineal (en logaritmo) y es 1 a partir de un 49 % (e^0,40). Sin ventas el año pasado, el peso es 0.
+- **Último día completo:** ayer, o el día anterior a la última venta cargada si los datos están atrasados (manda la última venta de Amazon, no la de otros canales). Hoy no cuenta nunca. Si no hay datos del mes, el endpoint falla y se conserva la previsión anterior.
+- **Margen:** el mismo cálculo se repite en los meses anteriores (hasta 12, solo los que tienen un año de historia) como si solo se conociera hasta ese día. La amplitud es el percentil 80 del error (8 de cada 10 de esos meses acabaron dentro), tomando el máximo desde ese día hasta fin de mes para que nunca se ensanche. El mínimo no baja de lo ya vendido.
+- **Datos insuficientes:** sin cifra si el canal tiene ventas en menos de 45 de los últimos 90 días, menos de 3 meses comprobables, margen > 50 % o error medio > 25 %.
+- **Canal y métrica:** respeta los filtros de canal y Neta/Bruta. Los canales se calculan por separado, así que su suma no coincide exactamente con el total. La tarjeta se oculta al ver un mes pasado o un rango a medida.
+- **Control de acierto:** `publish-snapshots.ts` guarda cada día la previsión en `sales:forecast:history` (24 meses) y publica `sales:forecast` con la comprobación del mes anterior: la previsión más cercana al día 15 frente al cierre real. Si no puede leer el histórico, no escribe nada.
+- **Referencia (neta, mar–nov 2026):** error medio 8,2 % el día 3, 5,1 % el día 10, 4,9 % el día 15, 3,6 % el día 20 y 1,8 % el día 25; peor caso, noviembre por el Black Friday (hasta 33 % a principios de mes).
 
 ## Reposición FBA
 Agregar en servidor las unidades Shipped de pedidos FBA Amazon.* de los

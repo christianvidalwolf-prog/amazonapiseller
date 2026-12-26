@@ -43,6 +43,7 @@ import { PricingService } from "./modules/pricing/pricing.service";
 import { SalesController } from "./modules/sales/sales.controller";
 import { buildSalesRouter } from "./modules/sales/sales.routes";
 import { SalesService } from "./modules/sales/sales.service";
+import { SalesForecastService } from "./modules/sales/salesForecast.service";
 import { SyncController } from "./modules/sync/sync.controller";
 import { buildSyncRouter } from "./modules/sync/sync.routes";
 import { SyncService } from "./modules/sync/sync.service";
@@ -88,7 +89,7 @@ export function buildApp(): Express {
   app.use("/api/fba-shipments", buildFbaShipmentsRouter(fbaShipmentsController));
 
   const salesService = new SalesService(spApiClient, env.marketplaceIds);
-  const salesController = new SalesController(salesService);
+  const salesController = new SalesController(salesService, new SalesForecastService(salesService));
   app.use("/api/sales", buildSalesRouter(salesController));
 
   const financeService = new FinanceService(spApiClient, prisma, env.sellerId);

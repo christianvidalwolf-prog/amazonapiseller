@@ -19,6 +19,7 @@ import { PeriodSalesDetail, type PeriodSalesDetailResult } from "@/components/sa
 import { ReturnReasonDetailModal } from "@/components/sales/ReturnReasonDetailModal";
 import { RevenueBreakdown } from "@/components/sales/RevenueBreakdown";
 import { SalesFilterBar } from "@/components/sales/SalesFilterBar";
+import { SalesForecastCard } from "@/components/sales/SalesForecastCard";
 import { SalesKpis } from "@/components/sales/SalesKpis";
 import { SegmentedControl } from "@/components/sales/SegmentedControl";
 import { YoYComparisonPanel } from "@/components/sales/YoYComparisonPanel";
@@ -1216,6 +1217,11 @@ export default function SalesPage() {
             weightPct={selectedChannelWeightPct}
             missingPrevReturns={missingPrevReturns}
           />
+
+          {/* The forecast is about the running month, so it is out of place next to a past one */}
+          {!isCustomFilter && !MONTH_PERIOD.test(period) && (
+            <SalesForecastCard channel={channel} channelLabel={channelLabel(channel)} metric={chartMetric} />
+          )}
 
           {/* Trend & Chart Card */}
           <div className="rounded-xl border border-slate-800 bg-slate-900 p-5 sm:p-6">

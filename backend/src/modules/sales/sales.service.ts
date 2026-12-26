@@ -4,6 +4,7 @@ import type { SpApiClient } from "../../spapi/client";
 import { createReport, downloadReportDocument, getReport, getReportDocument } from "../../spapi/endpoints/reports";
 import { sleep } from "../../spapi/rateLimiter";
 import { repairMojibakeText } from "../../lib/catalogCsv";
+import { dailyByChannel } from "./salesDaily";
 
 const REPORT_TYPE = "GET_FLAT_FILE_ALL_ORDERS_DATA_BY_ORDER_DATE_GENERAL";
 const POLL_INTERVAL_MS = 3000;
@@ -309,6 +310,15 @@ export class SalesService {
       bump(lookup?.channel || "Desconocido", sku, "returnedUnits", Number.parseInt(ret["quantity"] ?? "1", 10) || 1);
     }
     return out;
+  }
+
+  /** Net and gross sales per day of a whole year, per channel plus the two combined views. Feeds the forecast. */
+  async getDailyByChannel(year: number): Promise<Record<string, { net: Record<string, number>; gross: Record<string, number> }>> {
+    const start = `${year}-01-01T00:00:00Z`;
+    const end = `${year}-12-31T23:59:59Z`;
+    const rows = await this.loadRows(start, end, `ventas_${year}.csv`);
+    const returns = await this.loadReturnsRows(start, end, `devoluciones_${year}.csv`);
+    return dailyByChannel(rows, returns, this.buildOrderLookup());
   }
 
   /**

@@ -12,11 +12,13 @@ import http from "node:http";
 import { publishPricingSnapshots } from "./lib/publish-pricing";
 import { publishBsrSnapshots } from "./lib/publish-bsr";
 import { BSR_MARKETPLACES } from "../src/modules/bsr/bsr.marketplaces";
+import { SALES_FORECAST_KEY, publishSalesForecast } from "../src/modules/sales/salesForecast.history";
 import { salesDetailTargets } from "./lib/sales-detail-targets";
 import { buildApp } from "../src/app";
 import { env } from "../src/config/env";
 import { EU_MARKETPLACES } from "../src/modules/account-health/account-health.service";
 import { fetchNegativeFeedback } from "../src/modules/account-health/sellerFeedback";
+import type { SalesForecastReport } from "../src/modules/sales/salesForecast.service";
 import { SpApiClient } from "../src/spapi/client";
 
 let rawUrl = (process.env.SUPABASE_URL ?? "").trim();
@@ -238,6 +240,16 @@ async function upsert(key: string, data: unknown, attempt = 1): Promise<void> {
   }
 }
 
+/** Current value of a snapshot, or null when it does not exist yet. Any other problem throws. */
+async function readSnapshot(key: string): Promise<unknown> {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/snapshots?key=eq.${enc(key)}&select=data`, {
+    headers: { apikey: SUPABASE_KEY!, Authorization: `Bearer ${SUPABASE_KEY}` },
+  });
+  if (!res.ok) throw new Error(`Supabase read failed (${res.status}) en '${key}'`);
+  const rows = (await res.json()) as Array<{ data: unknown }>;
+  return rows[0]?.data ?? null;
+}
+
 /** Spec advertising §5: demo/simulated payloads never reach production snapshots. */
 function assertPublishable(key: string, data: unknown): void {
   if (data && typeof data === "object" && (data as { isDemoData?: unknown }).isDemoData === true) {
@@ -337,9 +349,23 @@ async function main(): Promise<void> {
     }
   }
 
+  const includeForecast = !ONLY.length || ONLY.some((p) => SALES_FORECAST_KEY.startsWith(p));
+  if (includeForecast) {
+    try {
+      const res = await fetchWithTimeout(`${base}/api/sales/forecast`);
+      if (!res.ok) throw new Error(`endpoint returned ${res.status}: ${await res.text()}`);
+      const report = (await res.json()) as SalesForecastReport;
+      if (!DRY_RUN) await publishSalesForecast(report, readSnapshot, upsert);
+      published += 1;
+      console.log(`ok   ${SALES_FORECAST_KEY}${DRY_RUN ? " [dry-run]" : ""}`);
+    } catch (err) {
+      console.error(`FAIL ${SALES_FORECAST_KEY}: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+
   // Customer feedback goes straight through the service (no HTTP hop): Amazon allows ~1 feedback report/min,
   // so the full run takes several minutes and would outlast any request timeout.
-  let total = targets.length + (includeBsr ? 1 : 0) + (includePricing ? 1 : 0);
+  let total = targets.length + (includeBsr ? 1 : 0) + (includePricing ? 1 : 0) + (includeForecast ? 1 : 0);
 
   if (!ONLY.length || ONLY.some((p) => "account-health:negatives".startsWith(p) || p.startsWith("account-health"))) {
     total += 1;

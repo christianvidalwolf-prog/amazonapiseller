@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import type { SalesService } from "./sales.service";
+import type { SalesForecastService } from "./salesForecast.service";
 
 function firstOfMonthUtc(): string {
   const now = new Date();
@@ -7,7 +8,14 @@ function firstOfMonthUtc(): string {
 }
 
 export class SalesController {
-  constructor(private readonly salesService: SalesService) {}
+  constructor(
+    private readonly salesService: SalesService,
+    private readonly forecastService: SalesForecastService
+  ) {}
+
+  getForecast = async (_req: Request, res: Response): Promise<void> => {
+    res.json(await this.forecastService.getForecast());
+  };
 
   getSummary = async (req: Request, res: Response): Promise<void> => {
     // Si no se especifica start, cargar todo el año 2026

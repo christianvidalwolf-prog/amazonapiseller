@@ -36,6 +36,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama | Tarea | Fecha |
 |---|---|---|---|
+| Claude (sales-forecast) | wt/sales-forecast | Previsión de cierre del mes en Ventas: `GET /api/sales/forecast`, snapshots `sales:forecast` y `sales:forecast:history`, tarjeta con gráfico (espec sales §2.4) | 2026-12-26 |
 | Claude | wt/sidebar → main | Menú vertical a la izquierda (grupos plegables, solo iconos, cajón en móvil) + scroll propio en la tabla de Inventario | `frontend/components/nav/*`, `frontend/app/layout.tsx`, `specs/system/navigation.spec.md` | 2026-12-26 |
 | opencode | wt/sync-main | Reconciliación del main local con origin/main (281 commits): merge en worktree, 13 conflictos resueltos (0 de precio), integrado en main y pusheado (84b9d2c) | 2026-12-26 |
 | opencode | wt/calidad-listings | Agente diario de calidad de listings (fase 1 solo lectura): `watch-listing-quality` + workflow 10:00 Madrid, detector idioma/medidas/completitud validado 19/19 en dataset CONFIRMADO, panel `/dashboard/listing-quality`; fase 2 (corrección automática) pendiente de calibración GTX | 2026-12-26 |
