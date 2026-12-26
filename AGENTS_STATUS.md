@@ -36,6 +36,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama | Tarea | Fecha |
 |---|---|---|---|
+| Claude | wt/sidebar → main | Menú vertical a la izquierda (grupos plegables, solo iconos, cajón en móvil) + scroll propio en la tabla de Inventario | `frontend/components/nav/*`, `frontend/app/layout.tsx`, `specs/system/navigation.spec.md` | 2026-12-26 |
 | opencode | wt/sync-main | Reconciliación del main local con origin/main (281 commits): merge en worktree, 13 conflictos resueltos (0 de precio), integrado en main y pusheado (84b9d2c) | 2026-12-26 |
 | opencode | wt/calidad-listings | Agente diario de calidad de listings (fase 1 solo lectura): `watch-listing-quality` + workflow 10:00 Madrid, detector idioma/medidas/completitud validado 19/19 en dataset CONFIRMADO, panel `/dashboard/listing-quality`; fase 2 (corrección automática) pendiente de calibración GTX | 2026-12-26 |
 | opencode | wt/calidad-fixes | Fase 2 del agente de calidad: aprobar arreglos desde el panel (`rules:quality-fix:*`) y aplicarlos con preview/invarianza numérica/topes (`apply-quality-fixes.ts`); apagado por defecto (manual `mode=fix` o `QUALITY_FIX_MODE=approved`); piloto preview 3/3 SKU DE sin escribir en Amazon | 2026-12-26 |

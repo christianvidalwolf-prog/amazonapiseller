@@ -557,7 +557,7 @@ export default function InventoryPage() {
           </div>
 
           {/* Quick Filters Bar */}
-          <div className="mt-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="mt-8 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <div className="relative w-full sm:w-80">
                 <input
@@ -701,8 +701,8 @@ export default function InventoryPage() {
             </div>
           )}
 
-          {/* Table Container with Overflow Protection */}
-          <div className="mt-4 rounded-lg border border-slate-800 bg-slate-900/40 pb-20">
+          {/* The table scrolls inside its box; min-h leaves room for the column filter popovers when there are few rows. */}
+          <div className="mt-4 min-h-[36rem] overflow-x-auto rounded-lg border border-slate-800 bg-slate-900/40 pb-20">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-slate-800 bg-slate-900/80 text-slate-400 text-xs uppercase tracking-wider">
                 <tr>
