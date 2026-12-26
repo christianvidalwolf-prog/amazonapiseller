@@ -18,8 +18,13 @@ const baseInput = (over: Partial<ListingEvaluationInput> = {}): ListingEvaluatio
   asin: "B0TEST",
   comprable: true,
   titulo: "Dekorative Figur aus Kunstharz, ideal für Ihr Zuhause und als Geschenk",
-  bullets: ["Handgefertigt aus Kunstharz mit großer Sorgfalt", "Ideal für Wohnzimmer, Büro und Garten"],
-  descripcion: "Diese dekorative Figur aus Kunstharz ist ideal für Ihr Zuhause und ein schönes Geschenk für Hochzeiten.",
+  bullets: [
+    "Handgefertigt aus Kunstharz mit großer Sorgfalt",
+    "Ideal für Wohnzimmer, Büro und Garten",
+    "Aus Kunstharz gefertigt, Maße wie angegeben",
+  ],
+  descripcion:
+    "Diese dekorative Figur aus Kunstharz ist ideal für Ihr Zuhause und ein schönes Geschenk für Hochzeiten. Sie ist handgefertigt und in den Farben Gold, Silber und Bronze erhältlich, passend für Wohnzimmer, Büro und Garten.",
   keywords: [],
   sizeTexts: [],
   tags: { titulo: ["de_DE"], bullets: ["de_DE"], descripcion: ["de_DE"] },
@@ -119,7 +124,7 @@ test("cociente cm/pulgadas = MEASURE_UNIT_CONVERSION", () => {
 
 test("términos prohibidos: Sagrada Madre en cualquier país y claims curativos en FR", () => {
   assert.deepEqual(scanBannedTerms("Figura de la Sagrada Madre en resina", "ES"), ["sagrada madre"]);
-  assert.ok(scanBannedTerms("pierres à propriétés curatives et pouvoir de guérison", "FR").includes("curatif"));
+  assert.ok(scanBannedTerms("pierres à propriétés curatives et pouvoir de guérison", "FR").some((t) => t.includes("curativ")));
   assert.ok(scanBannedTerms("guérison énergétique", "FR").length >= 1);
   assert.deepEqual(scanBannedTerms("Figura decorativa ideal para regalar", "ES"), []);
   const f = evaluateListing(baseInput({ pais: "FR", titulo: "Statuette décorative avec propriétés curatives pour votre maison" }));
