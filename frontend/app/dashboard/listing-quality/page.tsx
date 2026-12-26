@@ -126,6 +126,45 @@ export default function ListingQualityPage() {
     );
   }, [data, sevFilter, countryFilter, search]);
 
+  const [bulkBusy, setBulkBusy] = useState(false);
+  const pendingKeys = useMemo(() => {
+    const keys = new Set<string>();
+    for (const f of items) {
+      if (!AUTO_FIXABLE.has(f.codigo)) continue;
+      if (f.codigo === "TITLE_TOO_LONG" && !f.propuesta) continue;
+      const k = `${f.sku}|${f.pais}|${f.codigo}`;
+      if (!approved.has(k)) keys.add(k);
+    }
+    return [...keys];
+  }, [items, approved]);
+
+  const approveAll = async () => {
+    if (!pendingKeys.length || bulkBusy) return;
+    if (!window.confirm(`¿Aprobar ${pendingKeys.length} arreglo(s)? Se aplicarán en la próxima corrida de arreglos (con preview y topes).`)) return;
+    setBulkBusy(true);
+    const prev = new Set(approved);
+    try {
+      const res = await fetch(`${API_ORIGIN}/api/listing-quality/approvals`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: pendingKeys.map((k) => {
+            const [sku, pais, codigo] = k.split("|");
+            return { sku, pais, codigo };
+          }),
+        }),
+      });
+      const json = (await res.json().catch(() => ({}))) as { keys?: string[]; count?: number };
+      if (!res.ok && !json.keys?.length) throw new Error(`HTTP ${res.status}`);
+      const written = (json.keys ?? []).map((k) => k.replace("rules:quality-fix:", "").replaceAll(":", "|"));
+      setApproved((s) => new Set([...s, ...written]));
+    } catch {
+      setApproved(prev);
+    } finally {
+      setBulkBusy(false);
+    }
+  };
+
   if (loading) return <main className="p-6 text-slate-300">Cargando calidad de listings…</main>;
   if (error || !data) {
     return (
@@ -218,6 +257,18 @@ export default function ListingQualityPage() {
           </button>
         ))}
         <span className="text-xs text-slate-500">{items.length} visibles</span>
+        <button
+          type="button"
+          disabled={!pendingKeys.length || bulkBusy}
+          onClick={() => void approveAll()}
+          className="ml-auto rounded-md bg-emerald-500/20 px-3 py-1.5 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-500/40 transition enabled:hover:bg-emerald-500/30 disabled:opacity-40"
+        >
+          {bulkBusy
+            ? "Aprobando…"
+            : pendingKeys.length
+              ? `Aprobar todo (${pendingKeys.length})`
+              : "Todo aprobado ✓"}
+        </button>
       </section>
 
       <div className="mt-3 overflow-x-auto rounded-lg ring-1 ring-slate-800">

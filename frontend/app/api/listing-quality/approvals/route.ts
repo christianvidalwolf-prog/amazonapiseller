@@ -9,7 +9,21 @@ interface ApprovalBody {
   pais?: unknown;
   codigo?: unknown;
   status?: unknown;
+  items?: unknown;
 }
+
+/** Espejo de AUTO_FIXABLE en backend/scripts/lib/listing-quality.ts (guardia en servidor). */
+const AUTO_FIXABLE = new Set([
+  "LANG_IDENTICAL_ES",
+  "LANG_MISMATCH",
+  "LANG_TAG_MISMATCH",
+  "NO_BULLETS",
+  "FEW_BULLETS",
+  "NO_DESCRIPTION",
+  "SHORT_DESCRIPTION",
+  "TITLE_TOO_LONG",
+]);
+const COUNTRIES = new Set(["ES", "DE", "FR", "IT"]);
 
 function supabaseConfig(): { url: string; key: string } | null {
   const rawUrl = (process.env.SUPABASE_URL ?? "").trim();
@@ -37,7 +51,7 @@ export async function GET() {
   }
 }
 
-/** POST: aprueba o retira un arreglo. El agente lo aplica en su corrida de arreglos. */
+/** POST: aprueba/retira un arreglo, o masivo con {items:[{sku,pais,codigo}]}. El agente los aplica en su corrida de arreglos. */
 export async function POST(req: Request) {
   let body: ApprovalBody;
   try {
@@ -45,12 +59,62 @@ export async function POST(req: Request) {
   } catch {
     return Response.json({ error: "JSON inválido" }, { status: 400 });
   }
+
+  // Aprobación masiva: valida en servidor (solo códigos auto-aprobables), deduplica y escribe por lotes.
+  if (Array.isArray(body.items)) {
+    if (body.items.length > 2000) {
+      return Response.json({ error: "máximo 2000 ítems por petición" }, { status: 400 });
+    }
+    const valid: Array<{ sku: string; pais: string; codigo: string }> = [];
+    const seen = new Set<string>();
+    let skipped = 0;
+    for (const raw of body.items) {
+      const it = (raw ?? {}) as { sku?: unknown; pais?: unknown; codigo?: unknown };
+      const sku = typeof it.sku === "string" ? it.sku.trim() : "";
+      const pais = typeof it.pais === "string" ? it.pais.trim().toUpperCase() : "";
+      const codigo = typeof it.codigo === "string" ? it.codigo.trim() : "";
+      if (!sku || !COUNTRIES.has(pais) || !AUTO_FIXABLE.has(codigo)) {
+        skipped += 1;
+        continue;
+      }
+      const key = `${sku}:${pais}:${codigo}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      valid.push({ sku, pais, codigo });
+    }
+    const keys: string[] = [];
+    try {
+      for (let i = 0; i < valid.length; i += 20) {
+        const batch = valid.slice(i, i + 20);
+        await Promise.all(
+          batch.map(async (v) => {
+            await writeSnapshot(`${PREFIX}${v.sku}:${v.pais}:${v.codigo}`, {
+              ...v,
+              status: "approved",
+              at: new Date().toISOString(),
+              source: "panel-bulk",
+            });
+            keys.push(`${PREFIX}${v.sku}:${v.pais}:${v.codigo}`);
+          }),
+        );
+      }
+    } catch (err) {
+      return Response.json(
+        { error: err instanceof Error ? err.message : String(err), count: keys.length, keys },
+        { status: 503 },
+      );
+    }
+    return Response.json({ ok: true, count: keys.length, keys, skipped });
+  }
   const sku = typeof body.sku === "string" ? body.sku.trim() : "";
   const pais = typeof body.pais === "string" ? body.pais.trim().toUpperCase() : "";
   const codigo = typeof body.codigo === "string" ? body.codigo.trim() : "";
   const status = body.status === "cancelled" ? "cancelled" : body.status === "approved" ? "approved" : null;
   if (!sku || !pais || !codigo || !status) {
     return Response.json({ error: "sku, pais, codigo y status (approved|cancelled) son obligatorios" }, { status: 400 });
+  }
+  if (!AUTO_FIXABLE.has(codigo)) {
+    return Response.json({ error: `código ${codigo} no es auto-aprobable` }, { status: 400 });
   }
   try {
     await writeSnapshot(`${PREFIX}${sku}:${pais}:${codigo}`, {
