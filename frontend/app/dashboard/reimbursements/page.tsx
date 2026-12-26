@@ -253,8 +253,8 @@ export default function ReimbursementsPage() {
       )}
 
       {/* TABS: PENDING CLAIMS VS HISTORICAL REIMBURSEMENTS */}
-      <div className="flex items-center justify-between gap-4 border-b border-slate-800 pb-3">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col gap-4 border-b border-slate-800 pb-3 xl:flex-row xl:items-center xl:justify-between">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setActiveTab("CLAIMS")}
             className={`px-4 py-2 rounded-lg text-xs font-semibold transition ${
@@ -278,7 +278,7 @@ export default function ReimbursementsPage() {
         </div>
 
         {activeTab === "CLAIMS" && (
-          <div className="flex items-center gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}

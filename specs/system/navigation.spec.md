@@ -8,3 +8,4 @@ Fuente de verdad: `frontend/components/nav/navConfig.ts` (secciones, orden, etiq
 - El estado (plegado, grupos cerrados) se guarda en `localStorage` (`nav_compact`, `nav_closed_groups`).
 - `/login` no muestra menú.
 - Página nueva en `app/dashboard/`: añadir su entrada en `navConfig.ts`.
+- `/dashboard/sync` solo enseña los controles del worker local (Sincronizar, intervalo) cuando responde el backend Express. En producción muestra el estado de Supabase; mientras carga o si falla, un aviso con Reintentar.

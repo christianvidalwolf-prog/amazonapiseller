@@ -175,6 +175,25 @@ export default function SyncDashboardPage() {
     }
   };
 
+  // The local worker controls only work against the Express backend: never show them until we know it is there.
+  if (!cloudStatus && !status) {
+    return (
+      <main className="mx-auto max-w-[1600px] px-6 py-8">
+        <h1 className="text-2xl font-bold text-slate-100">Auto-Sync</h1>
+        {loading || refreshing ? (
+          <p className="mt-4 text-sm text-slate-400">Consultando el estado de la sincronización…</p>
+        ) : (
+          <div role="alert" className="mt-4 rounded-lg border border-rose-800/60 bg-rose-950/40 p-4 text-sm text-rose-300">
+            <p>No se pudo consultar el estado de la sincronización. {error}</p>
+            <button type="button" onClick={() => fetchStatus(true)} className="mt-3 font-semibold underline">
+              Reintentar
+            </button>
+          </div>
+        )}
+      </main>
+    );
+  }
+
   if (cloudStatus) {
     return (
       <main className="max-w-[1600px] mx-auto px-6 py-8 space-y-6">

@@ -343,7 +343,7 @@ export default function BsrDashboardPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pb-6 border-b border-slate-800">
         <div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-2xl font-bold text-slate-100 flex items-center gap-2">
               <span className="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-lg">
                 🏆
@@ -360,7 +360,7 @@ export default function BsrDashboardPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-2 text-xs text-slate-400">
             Marketplace:
             <select
@@ -563,7 +563,7 @@ export default function BsrDashboardPage() {
         {/* Selected Product Banner */}
         {selectedProduct && (
           <div className="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-2 flex-wrap">
+            <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
               <span className="text-slate-400 font-medium">Producto seleccionado:</span>
               <span className="font-mono font-semibold text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20">
                 SKU: {maskSku(selectedProduct.sku)}
@@ -571,7 +571,7 @@ export default function BsrDashboardPage() {
               <span className="font-mono text-slate-300 bg-slate-950 px-2 py-0.5 rounded border border-slate-800">
                 ASIN: {maskAsin(selectedProduct.asin)}
               </span>
-              <span className="text-slate-200 font-medium max-w-md truncate">
+              <span className="min-w-0 max-w-full truncate font-medium text-slate-200 sm:max-w-md">
                 {maskProductName(selectedProduct.name, selectedProduct.sku)}
               </span>
             </div>
