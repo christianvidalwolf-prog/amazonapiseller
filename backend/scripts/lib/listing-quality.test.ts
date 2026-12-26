@@ -13,6 +13,7 @@ import {
   parseFixQueueKey,
   parseTextMeasures,
   patchedEntries,
+  proposeTitle,
   scanBannedTerms,
   severityFor,
   type Finding,
@@ -241,6 +242,65 @@ test("cola de arreglos: clave estable, parseo y agrupación solo de aprobados", 
   ]);
   assert.equal(groups.length, 1);
   assert.deepEqual(groups[0], { sku: "1", pais: "DE", codigos: ["LANG_IDENTICAL_ES", "NO_BULLETS"] });
+});
+
+test("proposeTitle DE: ≤75 caracteres conservando la medida y creando highlight con lo retirado", () => {
+  const p = proposeTitle({
+    titulo: "ROCKING GIFTS Dekorative Schale aus Kunstharz mit floralem Muster ideal für Ihr Zuhause 23 x 18 x 6 cm",
+    pais: "DE",
+    sku: "999VC",
+    bullets: ["Handgefertigte Schale aus Kunstharz", "Ideal für Wohnzimmer und Garten"],
+    highlightActual: null,
+  });
+  assert.ok(p, "debe haber propuesta");
+  assert.ok(p.tituloNuevo.length <= 75, p.tituloNuevo);
+  assert.ok(p.tituloNuevo.includes("23 x 18 x 6 cm"), p.tituloNuevo);
+  assert.ok(p.highlightNuevo && p.highlightNuevo.length <= 125, JSON.stringify(p));
+  assert.ok(!p.tituloNuevo.includes("999VC"));
+});
+
+test("proposeTitle: título ES >200 bytes queda ≤200 bytes; SKU fuera; sin números perdidos", () => {
+  const titulo = "Figura decorativa de resina 999VC con acabado artesanal pintado a mano pieza única ideal para decorar tu hogar estilo boho";
+  const p = proposeTitle({ titulo, pais: "ES", sku: "999VC", bullets: [], highlightActual: "Brillo" });
+  assert.ok(p);
+  assert.ok(new TextEncoder().encode(p.tituloNuevo).length <= 200, p.tituloNuevo);
+  assert.ok(!p.tituloNuevo.includes("999VC"));
+  assert.equal(p.highlightNuevo, null, "ya hay highlight: no se crea otro");
+});
+
+test("proposeTitle: ALL CAPS pasa a sentence case; con término prohibido devuelve null (manual)", () => {
+  const caps = proposeTitle({
+    titulo: "DEKORATIVE FIGUR AUS KUNSTHARZ FÜR IHR ZUHAUSE UND ALS GESCHENK FÜR HOCHZEITEN",
+    pais: "DE",
+    sku: "1",
+    bullets: [],
+    highlightActual: null,
+  });
+  assert.ok(caps);
+  assert.ok(!caps.tituloNuevo.includes("FÜR IHR ZUHAUSE UND ALS"), caps.tituloNuevo);
+  const banned = proposeTitle({
+    titulo: "Statuette décorative aux propriétés curatives pour votre maison et votre jardin intérieur",
+    pais: "FR",
+    sku: "1",
+    bullets: [],
+    highlightActual: null,
+  });
+  assert.equal(banned, null);
+});
+
+test("evaluateListing: TITLE_TOO_LONG trae propuesta y el highlight en español se detecta", () => {
+  const findings = evaluateListing(
+    baseInput({
+      titulo: "Dekorative Figur aus Kunstharz handgefertigt ideal für Ihr Zuhause und als Geschenk für Hochzeiten",
+      highlight: "Figura decorativa de resina ideal para decorar tu hogar",
+      highlightEs: "Figura decorativa de resina ideal para decorar tu hogar",
+    }),
+  );
+  const largo = findings.find((f) => f.codigo === "TITLE_TOO_LONG");
+  assert.ok(largo?.propuesta?.tituloNuevo, JSON.stringify(findings));
+  assert.ok(largo.propuesta.tituloNuevo.length <= 75);
+  assert.ok(findings.some((f) => f.codigo === "LANG_IDENTICAL_ES" && f.campo === "highlight"));
+  assert.equal(isAutoFixable("TITLE_TOO_LONG"), true);
 });
 
 test("patchedEntries: conserva otros marketplaces y sustituye solo el del país", () => {
