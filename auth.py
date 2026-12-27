@@ -37,7 +37,7 @@ def get_access_token():
     }
     headers = {"Content-Type": "application/x-www-form-urlencoded"}
 
-    response = requests.post(url, data=payload, headers=headers)
+    response = requests.post(url, data=payload, headers=headers, timeout=30)
     if response.status_code != 200:
         raise RuntimeError(f"Error al autenticar con LWA ({response.status_code}): {response.text}")
 

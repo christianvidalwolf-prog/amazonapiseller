@@ -71,6 +71,9 @@ FIXED_PRICE_OVERRIDES = {
 
 SELLER_ID = os.getenv("SP_API_SELLER_ID", "A3RY0L9OY3TPHI").strip()
 DEFAULT_MARKETPLACE_ID = os.getenv("SP_API_MARKETPLACE_IDS", "A1RKKUPIHCS9HS").split(",")[0].strip()
+MAX_ATTEMPTS = 5
+RETRY_BASE_SECONDS = 3
+REQUEST_TIMEOUT_SECONDS = 30
 PRICE_CAMPAIGN_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "price_campaign_protection.json")
 
 
@@ -231,37 +234,42 @@ def update_listing_item(
     base_url = get_base_url()
     url = f"{base_url}/listings/2021-08-01/items/{SELLER_ID}/{sku}?marketplaceIds={marketplace_id}"
 
-    # Reintentos automáticos en caso de rate limiting (429) o micro-cortes
-    for attempt in range(5):
-        token = get_access_token()
-        headers = {
-            "x-amz-access-token": token,
-            "Content-Type": "application/json",
-        }
-
-        res = requests.patch(url, headers=headers, json=payload)
-        
-        if res.status_code == 200:
-            data = res.json()
-            return {
-                "success": True,
-                "sku": sku,
-                "status": data.get("status"),
-                "submissionId": data.get("submissionId"),
-                "issues": data.get("issues", []),
+    # Reintentos ante rate limiting (429), errores 5xx y cortes de red. El PATCH es un "replace"
+    # con valores absolutos, así que repetirlo es seguro aunque Amazon ya lo hubiera aplicado.
+    last_error = ""
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            headers = {
+                "x-amz-access-token": get_access_token(),
+                "Content-Type": "application/json",
             }
-        elif res.status_code == 429:
-            log(f"   ⚠️ Rate limit en SKU {sku}. Reintentando en 3s (intento {attempt + 1}/5)...")
-            time.sleep(3)
-        else:
-            return {
-                "success": False,
-                "sku": sku,
-                "status_code": res.status_code,
-                "error": res.text,
-            }
+            res = requests.patch(url, headers=headers, json=payload, timeout=REQUEST_TIMEOUT_SECONDS)
+            if res.status_code == 200:
+                data = res.json()
+                return {
+                    "success": True,
+                    "sku": sku,
+                    "status": data.get("status"),
+                    "submissionId": data.get("submissionId"),
+                    "issues": data.get("issues", []),
+                }
+            if res.status_code != 429 and res.status_code < 500:
+                return {
+                    "success": False,
+                    "sku": sku,
+                    "status_code": res.status_code,
+                    "error": res.text,
+                }
+            last_error = f"HTTP {res.status_code}"
+        except requests.RequestException as exc:
+            last_error = f"{type(exc).__name__}: {exc}"
 
-    return {"success": False, "sku": sku, "error": "Excedido número de reintentos por rate-limit"}
+        if attempt < MAX_ATTEMPTS:
+            wait = RETRY_BASE_SECONDS * attempt
+            log(f"   ⚠️ SKU {sku}: {last_error}. Reintentando en {wait}s (intento {attempt}/{MAX_ATTEMPTS})...")
+            time.sleep(wait)
+
+    return {"success": False, "sku": sku, "error": f"Sin éxito tras {MAX_ATTEMPTS} intentos ({last_error})"}
 
 
 def process_csv(csv_path: str, country: Optional[str] = None, dry_run: bool = False, delay_seconds: float = 0.5, skip_manual: bool = False):
