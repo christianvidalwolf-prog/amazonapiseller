@@ -13,6 +13,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión
 |---|---|---|---|---|
+| Codex | wt/inteligencia27 | Panel catálogo | frontend y exportación local | 27/12 |
 
 
 
