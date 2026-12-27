@@ -33,6 +33,13 @@ MARKETPLACES = {
     "DE": {"id": "A1PA6795UKMFR9", "name": "Alemania", "currency": "EUR"},
 }
 
+# Países admitidos solo en las filas de un CSV o con --pais. Van aparte de MARKETPLACES porque otros
+# scripts (ofertas, DCasa) lo importan y no deben actuar en ellos.
+EXTRA_MARKETPLACES = {
+    "NL": {"id": "A1805IZSGTT6HS", "name": "Países Bajos", "currency": "EUR"},
+    "BE": {"id": "AMEN7PMS3EDWL", "name": "Bélgica", "currency": "EUR"},
+}
+
 # Excepción de precio que prevalece sobre las reglas generales. España no está
 # incluida y conserva su precio normal.
 FIXED_PRICE_OVERRIDES = {
@@ -92,12 +99,13 @@ def resolve_marketplace(country_code_or_id: Optional[str]) -> tuple:
         return DEFAULT_MARKETPLACE_ID, "EUR", "España (por defecto)"
     
     code = country_code_or_id.strip().upper()
-    if code in MARKETPLACES:
-        m = MARKETPLACES[code]
+    supported = {**MARKETPLACES, **EXTRA_MARKETPLACES}
+    if code in supported:
+        m = supported[code]
         return m["id"], m["currency"], m["name"]
     
     # Comprobar si han pasado el ID directamente (ej: A1RKKUPIHCS9HS)
-    for k, v in MARKETPLACES.items():
+    for v in supported.values():
         if v["id"] == code:
             return v["id"], v["currency"], v["name"]
             
@@ -389,7 +397,7 @@ def process_csv(csv_path: str, country: Optional[str] = None, dry_run: bool = Fa
 def main():
     parser = argparse.ArgumentParser(description="Sincronizador de Precios y Stock con Amazon SP-API")
     parser.add_argument("--csv", help="Ruta al archivo CSV con las actualizaciones")
-    parser.add_argument("--pais", choices=["ES", "FR", "IT", "DE"], help="País destino (ES=España, FR=Francia, IT=Italia, DE=Alemania)")
+    parser.add_argument("--pais", choices=[*MARKETPLACES, *EXTRA_MARKETPLACES], help="País destino (ES=España, FR=Francia, IT=Italia, DE=Alemania, NL=Países Bajos, BE=Bélgica)")
     parser.add_argument("--sku", help="SKU individual a actualizar")
     parser.add_argument("--precio", type=float, help="Nuevo precio para el SKU individual")
     parser.add_argument("--stock", type=int, help="Nuevo stock FBM para el SKU individual")

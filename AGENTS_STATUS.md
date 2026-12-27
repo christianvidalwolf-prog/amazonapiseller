@@ -36,6 +36,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama | Tarea | Fecha |
 |---|---|---|---|
+| Claude (nl-be-precios) | wt/nl-be-precios | `sync_prices_stock.py` admite NL y BE; filas NL/BE de 308974DCI quitadas de `fixed_prices.csv` (sin ficha en esos países); B2B de 308974DCI en ES a 65 € | 2026-12-27 |
 | Claude (atencion-cliente) | wt/atencion-cliente | Atención al cliente, fase 1: usuarios personales, bandeja de mensajes de Amazon leída de Gmail y respuesta por Gmail (envío desactivado hasta la prueba). Tablas `cs_*` en `supabase/customer-service.sql` | 2026-12-26 |
 | Claude (ventas-mtd) | wt/ventas-mtd | Facturación MTD junto a la YTD en Ventas | 2026-12-26 |
 | Claude (ventas-2027) | wt/ventas-2027 | Ventas sin años fijos: ficheros por año en los scripts de sincronización, caché del workflow con comodines, `sales:year-<año>`, selector de año; previsión en una línea (espec sales §2.4–2.5) | 2026-12-26 |
