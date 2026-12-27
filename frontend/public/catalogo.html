@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Inteligencia de producto</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      padding: 3vw;
+      background: #f3f6f7;
+      color: #142d40;
+      font: 14px system-ui;
+      max-width: 1640px;
+    }
+    header,
+    nav,
+    section,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 15px 0;
+    }
+    h1 {
+      font-size: clamp(24px, 3vw, 34px);
+      letter-spacing: -1px;
+      margin: 0 auto 0 0;
+    }
+    button,
+    select,
+    input,
+    .file {
+      font: inherit;
+      background: white;
+      border: 1px solid #c9d6dd;
+      border-radius: 8px;
+      padding: 9px;
+      color: inherit;
+      max-width: 100%;
+    }
+    button,
+    .file {
+      cursor: pointer;
+    }
+    button:hover,
+    .file:hover {
+      border-color: #008478;
+    }
+    button.active,
+    .primary {
+      background: #125951;
+      color: white;
+    }
+    small,
+    label,
+    p {
+      color: #486276;
+    }
+    label > * {
+      display: block;
+      margin-top: 5px;
+    }
+    article {
+      background: white;
+      border-radius: 13px;
+      border: 1px solid #dfe7ea;
+      flex: 1;
+      padding: 18px;
+      min-width: 170px;
+    }
+    strong {
+      font-size: 25px;
+      display: block;
+      margin-top: 6px;
+      letter-spacing: -0.7px;
+    }
+    .wrap {
+      overflow: auto;
+      background: white;
+      border-radius: 12px;
+      max-height: 62vh;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    th,
+    td {
+      text-align: right;
+      white-space: nowrap;
+      padding: 12px;
+      border-bottom: 1px solid #e6edef;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: #18384b;
+      color: white;
+      z-index: 1;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    td:first-child {
+      white-space: normal;
+      min-width: 245px;
+      max-width: 450px;
+    }
+    td button {
+      border: 0;
+      background: none;
+      color: #00695f;
+      text-align: left;
+      padding: 0;
+      font-weight: 600;
+    }
+    tr:hover {
+      background: #f1faf8;
+    }
+    i {
+      display: block;
+      height: 4px;
+      background: #31af9d;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+    dialog {
+      border: none;
+      border-radius: 14px;
+      padding: 25px;
+    }
+    dialog input {
+      width: 340px;
+      margin-bottom: 12px;
+    }
+  </style>
+  <header>
+    <h1>Inteligencia de producto</h1>
+    <label class="file"
+      >Abrir datos<input
+        hidden
+        style="display: none"
+        type="file"
+        id="file"
+        accept=".json" /></label
+    ><button id="backup">Guardar copia</button>
+  </header>
+  <p id="info">
+    Abre Inteligencia-producto.json desde Descargas. Los datos se procesan solo
+    en este navegador.
+  </p>
+  <main hidden>
+    <section id="filters"></section>
+    <section id="cards"></section>
+    <nav id="tabs"></nav>
+    <section>
+      <input
+        id="query"
+        placeholder="Buscar SKU, ASIN o título"
+        aria-label="Buscar producto"
+        type="search"
+      />
+      <select id="order" aria-label="Orden">
+        <option>Más unidades</option>
+        <option>Menos unidades</option>
+        <option>Más facturación</option>
+        <option>Menos facturación</option>
+      </select>
+      <button id="reset">Limpiar filtros</button
+      ><button id="csv">Exportar CSV</button>
+    </section>
+    <p id="note"></p>
+    <div class="wrap">
+      <table>
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <footer>
+      <button id="prev">Anterior</button><span id="count"></span
+      ><button id="next">Siguiente</button>
+    </footer>
+    <p>
+      Las familias y los proveedores son propuestas. «Código + sufijo» indica
+      coincidencia de referencia, sin acreditar compras. Cada SKU cuenta por
+      separado, incluidos padres y variantes. El estado corresponde al catálogo
+      ES. Un cero puede deberse a falta de cobertura o de stock.
+    </p>
+    <p>
+      Los cambios se guardan en este navegador. Usa «Guardar copia» para
+      conservar el conjunto corregido en otro dispositivo. Ninguna edición
+      cambia Amazon.
+    </p>
+  </main>
+  <dialog>
+    <form>
+      <h2></h2>
+      <p></p>
+      <div></div>
+      <button class="primary">Guardar cambios</button>
+      <button type="button" id="cancel">Cancelar</button>
+    </form>
+  </dialog>
+  <script>
+    const $ = (s) => document.querySelector(s),
+      el = (tag, text) => {
+        let n = document.createElement(tag);
+        n.textContent = text;
+        return n;
+      };
+    let data = "__LOCAL_DATA__",
+      view = 0,
+      page = 0,
+      rows = [],
+      headers = [],
+      filters = [],
+      changes = {};
+    const hist = "Histórico de beneficio",
+      names = [
+        "Familias",
+        "Subfamilias",
+        "Proveedores",
+        "Catálogo",
+        "Oportunidades",
+      ];
+    const unique = (a) => [...new Set(a)].sort(),
+      money = (v) =>
+        (v / 100).toLocaleString("es-ES", {
+          style: "currency",
+          currency: "EUR",
+        }),
+      pct = (n) => (100 * n).toFixed(1) + " %";
+    const key = "clasificacionES.v1";
+    function select(label, values, value) {
+      const l = el("label", label),
+        s = el("select", "");
+      for (const v of values) s.add(new Option(v, v));
+      s.value = value;
+      l.append(s);
+      $("#filters").append(l);
+      s.onchange = refresh;
+      return s;
+    }
+    function init() {
+      const list = Object.values(data.items);
+      $("#filters").replaceChildren();
+      const vals = (i) => unique(list.map((r) => r[i]));
+      filters = [
+        select("Canal", unique(data.events.map((r) => r[2])), "Amazon.es"),
+        select("Desde", months(), "2026-01"),
+        select("Hasta", months(), "2026-09"),
+        ...[
+          "Familia",
+          "Subfamilia",
+          "Proveedor",
+          "Estado",
+          "Evidencia proveedor",
+          "Método familia",
+        ].map((l, i) => select(l, ["Todos", ...vals(i)], "Todos")),
+      ];
+      filters[0].onchange = () => {
+        const h = filters[0].value === hist;
+        filters[1].value = h ? "2025-05" : "2026-01";
+        filters[2].value = h ? "2026-04" : "2026-09";
+        refresh();
+      };
+      $("main").hidden = false;
+      refresh();
+    }
+    function months() {
+      return unique(data.events.map((r) => r[1].slice(0, 7)));
+    }
+    function refresh() {
+      page = 0;
+      render();
+    }
+    function render() {
+      let [channel, start, end, ...criteria] = filters.map((s) => s.value),
+        profit = channel === hist;
+      const stats = new Map(),
+        dates = [],
+        q = $("#query").value.toLowerCase().trim();
+      for (const [sku, date, ch, u, c, p] of data.events) {
+        if (ch !== channel) continue;
+        dates.push(date);
+        let m = date.slice(0, 7),
+          prior = Number(m.slice(0, 4)) + 1 + m.slice(4);
+        let v = stats.get(sku) || [0, 0, 0, 0, false];
+        if (m >= start && m <= end) {
+          v[0] += u;
+          v[1] += c;
+          v[2] += p || 0;
+          if (p === null) v[4] = true;
+        }
+        if (prior >= start && prior <= end) v[3] += c;
+        stats.set(sku, v);
+      }
+      dates.sort();
+      let last = dates.at(-1),
+        first = dates[0],
+        compare =
+          !profit &&
+          start >= "2026-01" &&
+          end <= last.slice(0, 7) &&
+          first.slice(0, 7) <= start.replace("2026", "2025");
+      $("#info").textContent =
+        "Cobertura del archivo · " +
+        first +
+        " a " +
+        last +
+        "  /  " +
+        (profit
+          ? "Ventas 365.xlsx · resultado neto del informe independiente, sin desglose por país."
+          : "Pedidos enviados en EUR · importe bruto con envío, antes de devoluciones.") +
+        (start > end
+          ? " ⚠ Intervalo invertido"
+          : end >= last.slice(0, 7) || start < first.slice(0, 7)
+            ? " ⚠ Puede haber meses incompletos."
+            : "");
+      const map = new Map(),
+        tot = [0, 0, 0, 0, 0, 0],
+        detail = view >= 3;
+      function add(a, v) {
+        a[0]++;
+        for (let j = 0; j < 4; j++) a[j + 1] += v[j];
+        if (v[4]) a[5]++;
+      }
+      for (const [sku, r] of Object.entries(data.items)) {
+        if (
+          criteria.some((v, i) => v !== "Todos" && v !== r[i]) ||
+          (q && !(sku + " " + r[6] + " " + r[7]).toLowerCase().includes(q))
+        )
+          continue;
+        const v = stats.get(sku) || [0, 0, 0, 0, false];
+        if (
+          view === 4 &&
+          !(profit ? v[2] < 0 && !v[4] : r[3] === "Active" && !v[0])
+        )
+          continue;
+        const k = detail ? sku : view === 1 ? r[0] + " › " + r[1] : r[view];
+        if (!map.has(k)) map.set(k, [0, 0, 0, 0, 0, 0]);
+        add(map.get(k), v);
+        add(tot, v);
+      }
+      $("#cards").replaceChildren();
+      function card(l, v) {
+        let a = el("article", l);
+        a.append(el("strong", v));
+        $("#cards").append(a);
+      }
+      card("SKU", tot[0]);
+      card("Unidades", tot[1]);
+      card("Ventas", money(tot[2]));
+      if (profit) {
+        card("Beneficio neto", tot[5] ? "Incompleto" : money(tot[3]));
+        card("Margen", tot[2] && !tot[5] ? pct(tot[3] / tot[2]) : "—");
+      } else
+        card(
+          "Variación interanual",
+          compare && tot[4] ? pct(tot[2] / tot[4] - 1) : "—",
+        );
+      $("#tabs").replaceChildren();
+      names.forEach((n, i) => {
+        let b = el("button", n);
+        if (i === view) b.className = "active";
+        b.onclick = () => {
+          view = i;
+          refresh();
+        };
+        $("#tabs").append(b);
+      });
+      $("#note").textContent =
+        view === 4
+          ? profit
+            ? "SKU con pérdidas en el histórico."
+            : "SKU activos ES sin unidades en el canal y periodo elegidos. Comprueba disponibilidad y fecha de alta."
+          : detail
+            ? "Pulsa en el SKU para corregir su clasificación."
+            : "Pulsa en una fila para ver sus productos. El gráfico muestra unidades relativas al máximo.";
+      let sort = $("#order").selectedIndex,
+        j = sort < 2 ? 1 : 2;
+      rows = [...map].sort(
+        (a, b) =>
+          (sort % 2 ? 1 : -1) * (a[1][j] - b[1][j]) || a[0].localeCompare(b[0]),
+      );
+      headers = [
+        detail ? "SKU" : names[view],
+        ...(detail ? ["Familia", "Subfamilia", "Proveedor"] : ["SKU"]),
+        "Unidades",
+        "Ventas",
+        ...(profit ? ["Beneficio", "Margen"] : ["Año anterior", "Variación"]),
+        ...(detail ? ["Estado", "Evidencia", "Método", "ASIN", "Título"] : []),
+      ];
+      let tr = el("tr", "");
+      headers.forEach((h) => tr.append(el("th", h)));
+      $("thead").replaceChildren(tr);
+      let max = rows.reduce((n, x) => Math.max(n, x[1][1]), 1);
+      rows = rows.map(([k, [n, u, c, p, old, missing]]) => {
+        let r = data.items[k];
+        return [
+          k,
+          ...(detail ? r.slice(0, 3) : [n]),
+          u,
+          money(c),
+          ...(profit
+            ? [missing ? "—" : money(p), c && !missing ? pct(p / c) : "—"]
+            : [
+                compare ? money(old) : "—",
+                compare && old ? pct(c / old - 1) : "—",
+              ]),
+          ...(detail ? [...r.slice(3, 6), r[7], r[6]] : []),
+        ];
+      });
+      $("tbody").replaceChildren();
+      for (const row of rows.slice(page * 50, page * 50 + 50)) {
+        let t = el("tr", ""),
+          a = el("td", ""),
+          b = el("button", row[0]);
+        a.append(b);
+        t.append(a);
+        if (detail) {
+          a.append(el("br", ""), el("small", row.at(-1).slice(0, 95)));
+        } else {
+          let bar = el("i", "");
+          bar.style.width = (100 * row[2]) / max + "%";
+          a.append(bar);
+        }
+        b.onclick = () => {
+          if (detail) return edit(row[0]);
+          if (view === 1) {
+            let [f, s] = row[0].split(" › ");
+            filters[3].value = f;
+            filters[4].value = s;
+          } else filters[3 + view].value = row[0];
+          view = 3;
+          refresh();
+        };
+        row.slice(1).forEach((v) => t.append(el("td", v)));
+        $("tbody").append(t);
+      }
+      $("#count").textContent =
+        rows.length +
+        " filas · Página " +
+        (page + 1) +
+        " de " +
+        Math.max(1, Math.ceil(rows.length / 50));
+      $("#prev").disabled = !page;
+      $("#next").disabled = (page + 1) * 50 >= rows.length;
+    }
+    function edit(s) {
+      let r = data.items[s],
+        d = $("dialog");
+      $("dialog h2").textContent = s;
+      $("dialog p").textContent = r[6];
+      $("dialog div").replaceChildren();
+      let fields = ["Familia", "Subfamilia", "Proveedor"].map((name, i) => {
+        let l = el("label", name),
+          input = el("input", "");
+        input.value = r[i];
+        input.required = true;
+        input.pattern = ".*\\S.*";
+        l.append(input);
+        $("dialog div").append(l);
+        return input;
+      });
+      $("form").onsubmit = (e) => {
+        e.preventDefault();
+        let vals = fields.map((f) => f.value.trim());
+        if (vals[2] !== r[2]) r[4] = "Manual";
+        if (vals[0] !== r[0] || vals[1] !== r[1]) r[5] = "Manual";
+        r.splice(0, 3, ...vals);
+        changes[s] = [...vals, r[4], r[5]];
+        try {
+          localStorage.setItem(key, JSON.stringify(changes));
+        } catch {
+          alert("Usa Guardar copia para conservar los cambios.");
+        }
+        let old = filters.map((f) => f.value);
+        d.close();
+        init();
+        old.slice(0, 3).forEach((v, i) => (filters[i].value = v));
+        refresh();
+      };
+      d.showModal();
+    }
+    function save(name, text) {
+      let a = el("a", "");
+      a.href = URL.createObjectURL(new Blob([text]));
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    }
+    $("#csv").onclick = () =>
+      save(
+        "Analisis.csv",
+        "\ufeff" +
+          [headers, ...rows]
+            .map((row) =>
+              row
+                .map(
+                  (v) =>
+                    '"' +
+                    String(v)
+                      .replace(/^[=+@-]/, "'$&")
+                      .replaceAll('"', '""') +
+                    '"',
+                )
+                .join(";"),
+            )
+            .join("\r\n"),
+      );
+    $("#backup").onclick = () => {
+      if (data) save("Catalogo-corregido.json", JSON.stringify(data));
+    };
+    $("#file").onchange = async (e) => {
+      try {
+        let x = JSON.parse(await e.target.files[0].text());
+        if (!x.items || !x.events?.length) throw Error();
+        load(x);
+      } catch {
+        alert("No se pudo leer el catálogo JSON.");
+      }
+    };
+    $("#query").oninput = refresh;
+    $("#order").onchange = refresh;
+    $("#reset").onclick = () => {
+      $("#query").value = "";
+      init();
+    };
+    $("#prev").onclick = () => {
+      page--;
+      render();
+      $(".wrap").scrollTop = 0;
+    };
+    $("#next").onclick = () => {
+      page++;
+      render();
+      $(".wrap").scrollTop = 0;
+    };
+    $("#cancel").onclick = () => $("dialog").close();
+    function load(x) {
+      data = x;
+      try {
+        changes = JSON.parse(localStorage.getItem(key) || "{}");
+      } catch {}
+      for (let [s, v] of Object.entries(changes)) {
+        let r = data.items[s];
+        if (!r) continue;
+        if (v[4] === "Manual" && r[5] !== "Manual") {
+          r[0] = v[0];
+          r[1] = v[1];
+          r[5] = "Manual";
+        }
+        if (v[3] === "Manual" && r[4] !== "Manual") {
+          r[2] = v[2];
+          r[4] = "Manual";
+        }
+      }
+      init();
+    }
+    if (typeof data === "object") load(data);
+    else data = null;
+  </script>
+</html>

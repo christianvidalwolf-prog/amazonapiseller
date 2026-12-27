@@ -71,3 +71,6 @@ mensual de informes SP-API. Sin PII al cliente. Si faltan meses, están
 desactualizados o no hay coincidencias, indicar respaldo FbaStock.
 365 días permanece en FbaStock. Excluir devoluciones del cálculo de demanda
 bruta y excluir pedidos pendientes para no duplicar reservas.
+
+## Inteligencia de producto (local)
+Generar un corte privado a partir del Excel de clasificación, catálogo ES y ventas normalizadas. No publicar datos en public ni incluir identificadores de pedido. Grano SKU exacto, conservando ventas sin ficha. Proponer equivalencias FBA solo para clasificación, nunca duplicar ventas. Separar asignaciones por título, referencia, sufijo y corrección manual. Persistir cambios locales y exportarlos con el corte. Ranking por familia, subfamilia, proveedor y SKU. Comparar con el mismo intervalo de meses del año anterior según disponibilidad. Ventas en EUR Shipped según regla 4. Beneficio y margen ponderado solo en la vista independiente del histórico Ventas 365, sin acumular con pedidos. Señalar SKU activos sin ventas y pérdidas históricas, sin acciones automáticas.
