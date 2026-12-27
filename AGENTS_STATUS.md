@@ -13,7 +13,6 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión
 |---|---|---|---|---|
-| Codex | wt/inteligencia27 | Publicación del panel | Vercel | 27/12 |
 
 
 
@@ -37,7 +36,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama | Tarea | Fecha |
 |---|---|---|---|
-| Codex | wt/inteligencia27 | Panel privado de catálogo y clasificación local, pendiente de merge | 2026-12-27 |
+| Codex | wt/inteligencia27 | Panel privado de catálogo y clasificación local, integrado en main · publicación Vercel | 2026-12-27 |
 | Claude (reintentos-precios) | wt/reintentos-precios | `sync_prices_stock.py`: reintentos ante cortes de red y 5xx; un SKU fallido ya no tumba el workflow de snapshots | 2026-12-27 |
 | Claude (nl-be-precios) | wt/nl-be-precios | `sync_prices_stock.py` admite NL y BE; filas NL/BE de 308974DCI quitadas de `fixed_prices.csv` (sin ficha en esos países); B2B de 308974DCI en ES a 65 € | 2026-12-27 |
 | Claude (atencion-cliente) | wt/atencion-cliente | Atención al cliente, fase 1: usuarios personales, bandeja de mensajes de Amazon leída de Gmail y respuesta por Gmail (envío desactivado hasta la prueba). Tablas `cs_*` en `supabase/customer-service.sql` | 2026-12-26 |
