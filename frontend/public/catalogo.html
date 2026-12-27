@@ -144,19 +144,8 @@
   </style>
   <header>
     <h1>Inteligencia de producto</h1>
-    <label class="file"
-      >Abrir datos<input
-        hidden
-        style="display: none"
-        type="file"
-        id="file"
-        accept=".json" /></label
-    ><button id="backup">Guardar copia</button>
   </header>
-  <p id="info">
-    Abre Inteligencia-producto.json desde Descargas. Los datos se procesan solo
-    en este navegador.
-  </p>
+  <p id="info">Cargando catálogo y ventas de Supabase…</p>
   <main hidden>
     <section id="filters"></section>
     <section id="cards"></section>
@@ -195,8 +184,7 @@
       ES. Un cero puede deberse a falta de cobertura o de stock.
     </p>
     <p>
-      Los cambios se guardan en este navegador. Usa «Guardar copia» para
-      conservar el conjunto corregido en otro dispositivo. Ninguna edición
+      Las correcciones del panel web se comparten en Supabase. Ninguna edición
       cambia Amazon.
     </p>
   </main>
@@ -238,7 +226,20 @@
           currency: "EUR",
         }),
       pct = (n) => (100 * n).toFixed(1) + " %";
-    const key = "clasificacionES.v1";
+    const offline = typeof data === "object";
+    function period() {
+      const dates = data.events
+        .filter((e) => e[2] === filters[0].value)
+        .map((e) => e[1].slice(0, 7))
+        .sort();
+      const last = dates.at(-1);
+      const start =
+        filters[0].value === hist
+          ? dates[0]
+          : dates.find((m) => m.startsWith(last.slice(0, 4)));
+      filters[1].value = start;
+      filters[2].value = last;
+    }
     function select(label, values, value) {
       const l = el("label", label),
         s = el("select", "");
@@ -255,8 +256,8 @@
       const vals = (i) => unique(list.map((r) => r[i]));
       filters = [
         select("Canal", unique(data.events.map((r) => r[2])), "Amazon.es"),
-        select("Desde", months(), "2026-01"),
-        select("Hasta", months(), "2026-09"),
+        select("Desde", months(), months()[0]),
+        select("Hasta", months(), months().at(-1)),
         ...[
           "Familia",
           "Subfamilia",
@@ -267,11 +268,10 @@
         ].map((l, i) => select(l, ["Todos", ...vals(i)], "Todos")),
       ];
       filters[0].onchange = () => {
-        const h = filters[0].value === hist;
-        filters[1].value = h ? "2025-05" : "2026-01";
-        filters[2].value = h ? "2026-04" : "2026-09";
+        period();
         refresh();
       };
+      period();
       $("main").hidden = false;
       refresh();
     }
@@ -308,11 +308,12 @@
         first = dates[0],
         compare =
           !profit &&
-          start >= "2026-01" &&
-          end <= last.slice(0, 7) &&
-          first.slice(0, 7) <= start.replace("2026", "2025");
+          Number(start.slice(0, 4)) > Number(first.slice(0, 4)) &&
+          end < last.slice(0, 7) &&
+          first.slice(0, 7) <=
+            String(Number(start.slice(0, 4)) - 1) + start.slice(4);
       $("#info").textContent =
-        "Cobertura del archivo · " +
+        (offline ? "Copia local · " : "Supabase · ") +
         first +
         " a " +
         last +
@@ -471,17 +472,39 @@
         $("dialog div").append(l);
         return input;
       });
-      $("form").onsubmit = (e) => {
+      $("form").onsubmit = async (e) => {
         e.preventDefault();
         let vals = fields.map((f) => f.value.trim());
+        if (!offline) {
+          const btn = $("form button");
+          btn.disabled = true;
+          try {
+            const response = await fetch("/api/catalogo", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                sku: s,
+                familia: vals[0],
+                subfamilia: vals[1],
+                proveedor: vals[2],
+              }),
+            });
+            if (response.status !== 204) throw Error();
+          } catch {
+            alert(
+              "No se pudo guardar en Supabase. Revisa la sesión y vuelve a intentarlo.",
+            );
+            return;
+          } finally {
+            btn.disabled = false;
+          }
+        }
         if (vals[2] !== r[2]) r[4] = "Manual";
         if (vals[0] !== r[0] || vals[1] !== r[1]) r[5] = "Manual";
         r.splice(0, 3, ...vals);
-        changes[s] = [...vals, r[4], r[5]];
-        try {
-          localStorage.setItem(key, JSON.stringify(changes));
-        } catch {
-          alert("Usa Guardar copia para conservar los cambios.");
+        if (offline) {
+          changes[s] = [...vals, r[4], r[5]];
+          localStorage.setItem("clasificacionES.v1", JSON.stringify(changes));
         }
         let old = filters.map((f) => f.value);
         d.close();
@@ -517,18 +540,6 @@
             )
             .join("\r\n"),
       );
-    $("#backup").onclick = () => {
-      if (data) save("Catalogo-corregido.json", JSON.stringify(data));
-    };
-    $("#file").onchange = async (e) => {
-      try {
-        let x = JSON.parse(await e.target.files[0].text());
-        if (!x.items || !x.events?.length) throw Error();
-        load(x);
-      } catch {
-        alert("No se pudo leer el catálogo JSON.");
-      }
-    };
     $("#query").oninput = refresh;
     $("#order").onchange = refresh;
     $("#reset").onclick = () => {
@@ -549,7 +560,10 @@
     function load(x) {
       data = x;
       try {
-        changes = JSON.parse(localStorage.getItem(key) || "{}");
+        if (offline)
+          changes = JSON.parse(
+            localStorage.getItem("clasificacionES.v1") || "{}",
+          );
       } catch {}
       for (let [s, v] of Object.entries(changes)) {
         let r = data.items[s];
@@ -566,7 +580,24 @@
       }
       init();
     }
-    if (typeof data === "object") load(data);
-    else data = null;
+    async function openCatalog() {
+      try {
+        const res = await fetch("/api/catalogo", { cache: "no-store" });
+        if (res.status === 401) {
+          $("#info").textContent = "Sesión caducada. Vuelve a iniciar sesión.";
+          return;
+        }
+        if (!res.ok || !res.body) throw Error();
+        const stream = res.body.pipeThrough(new DecompressionStream("gzip"));
+        load(await new Response(stream).json());
+      } catch {
+        $("#info").textContent = "No se pudo cargar el catálogo de Supabase. ";
+        const retry = el("button", "Reintentar");
+        retry.onclick = openCatalog;
+        $("#info").append(retry);
+      }
+    }
+    if (offline) load(data);
+    else openCatalog();
   </script>
 </html>
