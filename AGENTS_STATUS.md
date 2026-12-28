@@ -36,6 +36,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama | Tarea | Fecha |
 |---|---|---|---|
+| Claude (amazonapiseller) | main (uno-off) | Los 10 sobrantes FBA (44406SOBFBA … 291499CLMFBA) dados de alta en DE/FR/IT con contenido traducido, 9 infografías traducidas y precio DE = ES, FR/IT = ES + 2 €. 291499CLMFBA ya existía en FR: contenido nuevo y precio 32 → 23,95 € (B2C y B2B). Medidas de paquete estimadas (producto + 1 cm). Sin familias de variantes en esos países | 2026-12-28 |
 | Claude (amazonapiseller) | main (uno-off) | Alta ES de `Amazon_Import_sobrantes.xlsm`: creados 44406SOBFBA, 254656CLMFBA, 254620CLMFBA y 27144SGFBA sin EAN (SCULPTURE); 291499CLMFBA actualizado (contenido y 21,95 €). Creados con EAN 2776485CLMFBA, 29547SGIFBA (en revisión de Amazon, hasta 48 h), 268467CLMFBA, 2758291CLMFBA y ParchisSOBFBA; sin exención EAN en esas categorías (error 8560) | 2026-12-28 |
 | Codex | wt/stockcentral28 | Stock y precios, panel y comparación diaria | 2026-12-28 |
 | Codex | wt/inteligencia27 | Panel privado de catálogo y clasificación local, integrado en main · publicación Vercel | 2026-12-27 |
