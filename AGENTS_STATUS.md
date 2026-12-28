@@ -13,6 +13,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión
 |---|---|---|---|---|
+| Codex | wt/stockcentral28 | Integrar Stock y comparar sin enviar | inventario y panel | 28/12 |
 
 
 
