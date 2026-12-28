@@ -36,6 +36,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama | Tarea | Fecha |
 |---|---|---|---|
+| Claude (amazonapiseller) | main (uno-off) | Alta ES de `Amazon_Import_sobrantes.xlsm`: creados 44406SOBFBA, 254656CLMFBA, 254620CLMFBA y 27144SGFBA sin EAN (SCULPTURE); 291499CLMFBA actualizado (contenido y 21,95 €). Pendiente exención EAN en Seller Central para 2776485CLMFBA, 29547SGIFBA, 268467CLMFBA, 2758291CLMFBA y ParchisSOBFBA (error 8560) | 2026-12-28 |
 | Codex | wt/stockcentral28 | Stock y precios, panel y comparación diaria | 2026-12-28 |
 | Codex | wt/inteligencia27 | Panel privado de catálogo y clasificación local, integrado en main · publicación Vercel | 2026-12-27 |
 | Codex | wt/familiasdb | Carga automática desde Supabase y correcciones por SKU verificadas | 2026-12-27 |
