@@ -6,3 +6,5 @@
 245906DCSOB
 245910DCSOB
 21821148CLMSOB
+# 2026-12-28 pasado a logística de Amazon (FBA): el feed FBM no debe devolverlo a DEFAULT
+291499CLM
