@@ -32,6 +32,7 @@ export const NAV_GROUPS: NavGroup[] = [
     id: "catalog",
     label: "Catálogo",
     items: [
+      { href: "/dashboard/stock-central", label: "Stock y precios", icon: "box" },
       { href: "/dashboard/pricing", label: "Precios", icon: "tag" },
       { href: "/dashboard/bsr", label: "BSR", icon: "trending" },
       { href: "/dashboard/listing-quality", label: "Calidad listings", icon: "badge" },

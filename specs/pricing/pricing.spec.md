@@ -60,3 +60,6 @@ Consultar por lotes de 20 SKU en ES/DE/FR/IT. Identificar por audiencia
 la coincidencia exacta del 1 al 2 de enero de 2026 con el precio habitual.
 Separar descuentos diferentes y fallos de lectura. No hacer borrados de
 purchasable_offer. La aceptación de una solicitud no confirma su aplicación.
+
+## Stock central
+La simulación comparte build_feed_payload con la publicación. Distinguir precios base, precio propuesto por país, ofertas activas y precios gestionados fuera del feed. No confundirlos con el precio observado en Amazon. No publicar cuando fallen las validaciones de comparación. Conservar las reglas de precios manuales, campañas, precios fijos, márgenes FBM y exclusiones.

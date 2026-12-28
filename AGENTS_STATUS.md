@@ -13,7 +13,6 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión
 |---|---|---|---|---|
-| Codex | wt/stockcentral28 | Integrar Stock y comparar sin enviar | inventario y panel | 28/12 |
 
 
 
@@ -37,6 +36,7 @@ Zonas sensibles (escriben en Amazon o en producción): precios (`priceBounds`, `
 
 | Agente / sesión | Rama | Tarea | Fecha |
 |---|---|---|---|
+| Codex | wt/stockcentral28 | Stock y precios, panel y comparación diaria | 2026-12-28 |
 | Codex | wt/inteligencia27 | Panel privado de catálogo y clasificación local, integrado en main · publicación Vercel | 2026-12-27 |
 | Codex | wt/familiasdb | Carga automática desde Supabase y correcciones por SKU verificadas | 2026-12-27 |
 | Claude (reintentos-precios) | wt/reintentos-precios | `sync_prices_stock.py`: reintentos ante cortes de red y 5xx; un SKU fallido ya no tumba el workflow de snapshots | 2026-12-27 |

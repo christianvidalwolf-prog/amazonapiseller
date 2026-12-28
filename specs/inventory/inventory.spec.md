@@ -71,3 +71,8 @@ por proveedor. Cobertura en días completos con el mismo stock proyectado.
 Conservar ventas y proveedores del informe hasta validar ventas por SKU.
 La demanda para los tres periodos procede del agregado descrito en
 specs/sales/sales.spec.md. FbaStock queda como respaldo de ventas.
+
+## Stock central (28-12-2026)
+El cálculo de Amazon FBM, PrestaShop y Cdiscount reside en stock_central. El Mac conserva los datos, las plantillas aprobadas y las credenciales de proveedores. Durante la comparación, la ejecución productiva es única y se replica solo el cálculo en un directorio temporal con los mismos feeds, sin enviar a tiendas. Comparar por SKU y canal, con mínimos, máximos y precio base, incluyendo ausencias y duplicados. Presentar los cambios efectivos del feed Amazon ES/DE/FR/IT tras las reglas vigentes. Las salidas de prueba nunca son candidatas para la subida de las 09:00.
+
+GET /api/stock-central entrega un informe privado comprimido, sin credenciales ni datos de compradores. Almacenar estados por día, fuentes y diferencias en un bucket privado de Supabase. Si falla el cálculo mostrar el error o la fecha del último informe válido. Un día cuenta una sola vez. No retirar la ejecución antigua hasta siete días consecutivos coincidentes, sin anomalías críticas ni cambios en las reglas comparadas. Mantener copias XLSM con macros, CSV y XLSX y posibilidad de reversión. No activar envíos adicionales ni modificar las existencias FBA.
