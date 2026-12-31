@@ -107,9 +107,9 @@ describe("classifyCase", () => {
     expect(c).toMatchObject({ action: "auto-retype", auto: true, confidence: "CONFIRMADO", targetProductType: "TRAY" });
   });
 
-  it("léxico funcional claro sin nodo -> propose CONFIRMADO (falta el nodo)", () => {
-    const c = classifyCase(make({ title: "Dispensador de jabón Bath Essentials con flores" }));
-    expect(c).toMatchObject({ action: "propose", auto: false, confidence: "CONFIRMADO", targetProductType: "SOAP_DISPENSER" });
+  it("dispensador de jabón: SOAP_DISPENSER no es auto (4000003 verificado en ES)", () => {
+    const c = classifyCase(make({ title: "Dispensador de jabón Bath Essentials con flores", hasBrowseNode: true }));
+    expect(c).toMatchObject({ action: "propose", auto: false, confidence: "PROBABLE", targetProductType: "SOAP_DISPENSER" });
   });
 
   it("léxico funcional claro con nodo aprendido -> auto CONFIRMADO", () => {

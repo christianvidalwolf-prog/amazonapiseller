@@ -399,7 +399,6 @@ async function attemptRetype(item: SculptureCase, target: string, node: string):
     requirements = "LISTING_OFFER_ONLY";
     payloadAttrs = offerAttrs;
   }
-  if (!APPLY) return { outcome: "preview-valid", method, detail };
   if (APPLY) {
     const sent = await putListingsItem(client, params, { productType: target, requirements, attributes: payloadAttrs });
     detail += ` · envío PUT ${sent.status}`;

@@ -196,12 +196,12 @@ function siblingTarget(c: SculptureCase): { target: string | null; inconsistent:
  * y SCULPTURE es legítimo para estatuas; FIGURINE solo se auto-corrige con señal de Amazon.
  */
 export const AUTO_LEXICAL_PRODUCT_TYPES: ReadonlySet<string> = new Set([
-  "TEAPOT", "PAPER_BAG", "GIFT_WRAP", "SOAP_DISPENSER", "LAMP", "CUTTING_BOARD", "TRAY",
-  "DOORSTOP", "COSMETIC_CASE", "GLOBE", "BLANKET", "CLOCK", "VASE", "MIRROR",
+  "TEAPOT", "PAPER_BAG", "GIFT_WRAP", "LAMP", "CUTTING_BOARD", "TRAY",
+  "DOORSTOP", "COSMETIC_CASE", "GLOBE", "BLANKET", "CLOCK", "VASE",
   "STORAGE_HOOK", "TRIVET",
 ]);
-// COASTER queda fuera de auto a propósito: verificado en vivo (ES) que no es un tipo
-// aceptado (preview 4000003 en 22212449DCI); como mucho se propone para revisión manual.
+// COASTER, MIRROR y SOAP_DISPENSER quedan fuera de auto a propósito: verificados en vivo
+// (ES) como tipos no aceptados (preview 4000003); como mucho se proponen para revisión manual.
 
 export function classifyCase(c: SculptureCase): SculptureClassification {
   const signals: string[] = [];

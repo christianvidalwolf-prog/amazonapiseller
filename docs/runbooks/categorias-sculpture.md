@@ -49,7 +49,7 @@ por catálogo (101067/8541) pendientes de Seller Central.
 
 | Código | Qué pasa | Qué hacer |
 |---|---|---|
-| 4000003 | El tipo destino no existe en ese marketplace | Excluir el país para ese tipo: el destino se valida por país |
+| 4000003 | El tipo destino no existe en ese marketplace (verificado ES: `COASTER` 22212449DCI, `MIRROR` y `SOAP_DISPENSER` en la corrida ES 2026-12-31) | Esos tres no se auto-corrigen nunca; el resto se valida por país con preview |
 | 90220 | Falta un obligatorio del tipo destino (p. ej. `power_plug_type` en SCULPTURE/HOME, `is_electric`… en LAMP) | Completar el set del destino con preview iterando; no enviar a ciegas |
 | 8541 / 101067 | Conflicto con el catálogo del ASIN | PUT completo traducido (8541) o caso a Soporte (101067); no insistir por PATCH |
 | 100521 | Amazon revisa el anuncio (≤48 h) | Esperar: el verificador cuenta el intento y no reenvía |
