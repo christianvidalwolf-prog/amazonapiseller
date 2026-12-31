@@ -66,7 +66,7 @@ CLOCK, VASE, MIRROR, STORAGE_HOOK, TRIVET, COASTER, FIGURINE), con límites de p
 
 | Nivel | Condición | Acción |
 |---|---|---|
-| CONFIRMADO | S2 (catálogo) dice otro tipo y el título no lo contradice; o S1 + léxico coincidente; o léxico funcional inequívoco (ver `AUTO_LEXICAL_PRODUCT_TYPES`) | `auto-retype` si además no es familia y hay nodo (del catálogo o aprendido de listings propios del tipo, §5.0); si es familia o falta nodo → `propose` |
+| CONFIRMADO | S2 (catálogo) dice otro tipo y el título no lo contradice; o S1 + léxico coincidente; o léxico funcional inequívoco (ver `AUTO_LEXICAL_PRODUCT_TYPES`) | `auto-retype` si no es familia y hay nodo (del catálogo o aprendido, §5.0). En familia → lote automático (§5.6) si el lote entero es elegible; si no, `propose` |
 | PROBABLE | S1 sin léxico que lo confirme; S2 contra el título o contra S1; léxico FIGURINE | `propose`: queda en el informe (`findings`), no se escribe solo |
 | — | título de escultura/estatua/faro/termómetro de pared/campana de pared/sujetalibros, o sin señal | `legit`: no es incidencia |
 | — | `productType` ≠ SCULPTURE | `ignore` (fuera de alcance) |
@@ -104,6 +104,21 @@ como hasta hoy.
 5. Invarianza: jamás se reenvían precio, stock ni contenido; tras aplicar se relee y se
    exige tipo destino **y** mismo `our_price` (audiencia ALL) que antes de tocar.
 
+### 5.6 Lotes familiares automáticos (padre + hijos)
+
+Sin revisión manual: el agente decide y aplica el lote completo por país cuando
+`evaluateFamilyLot` (lib pura) lo declara elegible. Miembros = padre + hijos enumerados por
+las relaciones de catálogo del ASIN del padre (resueltos a SKU propios; cualquier ASIN hijo sin
+SKU aborta). Elegible solo si: un único objetivo CONFIRMADO en todo el lote y en todos los
+países de la familia, ningún miembro con tipo ajeno al destino, una sola marca, tema de
+variación permitido por el schema destino (enum de `variation_theme`), nodo destino conocido
+y padre presente. Se previsualiza **todo** el lote (PUT conservando variación) y no se escribe
+nada si alguna preview falla; el envío va padre primero. Topes: `SCULPTURE_AGENTS_MAX_FAMILY_LOTS`
+(defecto 3) y `SCULPTURE_AGENTS_MAX_FAMILY_MEMBERS` (defecto 60) por ejecución, intentos por lote
+en el estado (`FAMILY:<padre>|<país>|SCULPTURE>DESTINO`, máx. 4 —la propagación en hijos tarda—
+y se escala al informe).
+Los lotes no elegibles quedan en `familyAborted` del informe con su motivo (propuesta de facto).
+
 Errores conocidos al re-tipar (runbook `listings-inactivos.md`): 4000003 (tipo no válido en
 ese marketplace), 90220 (obligatorio del tipo destino ausente), 8541 (conflicto con el catálogo),
 100720 (idioma del atributo), 100898 (marca distinta en la familia), 100521 (revisión de Amazon
@@ -115,7 +130,8 @@ por construcción, porque el destino sale del propio catálogo). `ACCEPTED` ≠ 
 - Por caso: relectura inmediata (tipo + precio). Si Amazon acepta pero no aplica, cuenta como
   intento fallido (`no-aplicado`) y se reintenta al día siguiente hasta agotar intentos.
 - Diferido: en una corrida con barrido completo, todo intento cuyo SKU×país ya no aparece como
-  SCULPTURE se marca resuelto y sale del estado. El estado se guarda tras **cada** intento
+  SCULPTURE se marca resuelto y sale del estado (los de lote familiar: cuando ningún caso del
+  scan pertenece a ese padre en ese país). El estado se guarda tras **cada** intento
   (un corte de la corrida no pierde el contador ni reescribe lo ya intentado).
 
 ## 7. Operación

@@ -37,6 +37,14 @@ export interface CatalogItemResponse {
     productType?: string;
     marketplaceId?: string;
   }>;
+  /** Solo si se pide `includedData=relationships`: relaciones de variación (padre e hijos por ASIN). */
+  relationships?: Array<{
+    relationships?: Array<{
+      variationTheme?: { attributes?: string[] };
+      parentAsins?: string[];
+      childAsins?: string[];
+    }>;
+  }>;
   /** Solo si se pide `includedData=classifications`: ruta de nodos; la hoja es `classifications[0]`. */
   classifications?: Array<{
     classifications?: Array<{ classificationId?: string; displayName?: string }>;

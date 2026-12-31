@@ -10,9 +10,10 @@
  *   2. Evidencia   → por cada SCULPTURE: S1 (mismo ASIN en otro país), S2 (Catalog Items API:
  *                     productTypes + nodo) y léxico del título. La lógica vive en
  *                     `src/lib/sculpture-case.ts` (pura y testeada); aquí solo se recoge.
- *   3. Corrector   → solo lo CONFIRMADO sin familia y con nodo (`auto-retype`): PUT con el
- *                     tipo destino y el nodo, siempre con preview (si el listing es fino,
- *                     PUT LISTING_OFFER_ONLY). Sin preview válido no se escribe nada.
+ *   3. Corrector   → lo CONFIRMADO con nodo: sueltos por PUT (o LISTING_OFFER_ONLY si es fino)
+ *                     y familias por lote automático (padre+hijos, preview de todo el lote
+ *                     antes de escribir ninguno; topes de lotes/miembros). Sin preview válido
+ *                     de todo el lote no se escribe nada de ese lote.
  *   4. Verificador → relee el listing: el tipo tiene que ser el destino y el precio intacto;
  *                     cada intento (también los fallos) cuenta en el estado hasta escalar.
  *
@@ -34,9 +35,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { env } from "../../src/config/env";
 import { EU_MARKETPLACES } from "../../src/modules/account-health/account-health.service";
-import { caseKey, classifyCase, lexicalCandidate, planFixes, summarizePlan, type SculptureCase } from "../../src/lib/sculpture-case";
+import { caseKey, classifyCase, evaluateFamilyLot, lexicalCandidate, planFixes, summarizePlan, type SculptureCase } from "../../src/lib/sculpture-case";
 import { SpApiClient } from "../../src/spapi/client";
 import { getCatalogItem } from "../../src/spapi/endpoints/catalogItems";
+import { fetchProductTypeSchema, getProductTypeDefinition } from "../../src/spapi/endpoints/productTypeDefinitions";
 import { createReport, downloadReportDocument, getReport, getReportDocument } from "../../src/spapi/endpoints/reports";
 import { sleep } from "../../src/spapi/rateLimiter";
 import { getListingsItem, previewListingsItem, putListingsItem, searchListingsItems, type ListingsItemSubmissionResponse } from "../../src/spapi/endpoints/listingsItems";
@@ -45,6 +47,10 @@ import { isGradeAndResell, isIgnored, parseIgnoreRules } from "../lib/fba-watch"
 const APPLY = process.env.SCULPTURE_AGENTS_APPLY === "1";
 const MAX_FIXES = Math.max(0, Number(process.env.SCULPTURE_AGENTS_MAX_FIXES ?? 25) || 25);
 const MAX_ATTEMPTS = Math.max(1, Number(process.env.SCULPTURE_AGENTS_MAX_ATTEMPTS ?? 2) || 2);
+const MAX_FAMILY_LOTS = Math.max(0, Number(process.env.SCULPTURE_AGENTS_MAX_FAMILY_LOTS ?? 3) || 3);
+const MAX_FAMILY_MEMBERS = Math.max(0, Number(process.env.SCULPTURE_AGENTS_MAX_FAMILY_MEMBERS ?? 60) || 60);
+/** Intentos por lote familiar: la propagación a summaries en hijos tarda (precedente: revisiones de 48 h). */
+const MAX_FAMILY_ATTEMPTS = Math.max(1, Number(process.env.SCULPTURE_AGENTS_MAX_FAMILY_ATTEMPTS ?? 4) || 4);
 const SCAN_LIMIT = Math.max(0, Number(process.env.SCULPTURE_AGENTS_SCAN_LIMIT ?? 0) || 0);
 const ONLY_SKUS = new Set(
   (process.env.SCULPTURE_AGENTS_SKUS ?? "").split(",").map((s) => s.trim().toUpperCase()).filter(Boolean),
@@ -251,7 +257,7 @@ async function catalogEvidence(asin: string, cc: string): Promise<{ pt: string |
 }
 
 /** Lee atributos para saber si es familia de variantes (y de qué padre) y el precio de partida. */
-async function listingAttrs(sku: string, cc: string): Promise<{ isVariation: boolean; parentSku: string | null; attrs: Record<string, any> }> {
+async function listingAttrs(sku: string, cc: string): Promise<{ isVariation: boolean; parentSku: string | null; parentage: string | null; attrs: Record<string, any> }> {
   const listing: any = await getListingsItem(client, {
     sellerId: env.sellerId,
     sku,
@@ -265,6 +271,7 @@ async function listingAttrs(sku: string, cc: string): Promise<{ isVariation: boo
   return {
     isVariation: Boolean(attrs.parentage_level?.length || attrs.variation_theme?.length),
     parentSku: parentSku ? String(parentSku) : null,
+    parentage: attrs.parentage_level?.[0]?.value ? String(attrs.parentage_level[0].value) : null,
     attrs,
   };
 }
@@ -478,9 +485,10 @@ async function main() {
     if (sibling || lexical || (catalogPt && catalogPt !== "SCULPTURE")) {
       // Solo merece la lectura de atributos si preliminary parece incidencia (familia/nodo).
       try {
-        const { isVariation, parentSku } = await listingAttrs(e.sku, e.country);
+        const { isVariation, parentSku, parentage } = await listingAttrs(e.sku, e.country);
         item.isVariation = isVariation;
         item.parentSku = parentSku;
+        item.parentageLevel = parentage;
       } catch {
         item.isVariation = false;
       }
@@ -576,11 +584,244 @@ async function main() {
     }
   }
 
+  // 4b) Lotes familiares automáticos: padre + todos sus hijos de un país se migran juntos al
+  // mismo tipo destino. Se enumeran los hijos por las relaciones de catálogo del ASIN del
+  // padre; se previsualiza el lote ENTERO (sin preview válido de todos, no se escribe ninguno)
+  // y solo entonces se envía (padre primero). Topes: lotes y miembros por ejecución, e intentos
+  // por lote en el estado (`FAMILY:<padre>|<país>|SCULPTURE>DESTINO`).
+  const familyResults: Array<{ parentSku: string; country: string; target: string | null; members: string[]; outcome: string; detail: string; attempts: number }> = [];
+  const familyAborted: Array<{ parentSku: string; country: string; reason: string }> = [];
+  {
+    interface MemberInfo { sku: string; pt: string | null; asin: string | null; title: string; brand: string | null; theme: string | null; attrs: Record<string, any> }
+    const caseBySkuCc = new Map(kept.map((c) => [`${c.sku}|${c.country}`, c] as const));
+    const fetchMember = async (sku: string, cc: string): Promise<MemberInfo | null> => {
+      try {
+        const listing: any = await getListingsItem(client, { sellerId: env.sellerId, sku, marketplaceIds: [EU_MARKETPLACES[cc].id], includedData: ["summaries", "attributes"] });
+        const attrs = (listing.attributes ?? {}) as Record<string, any>;
+        const s = listing.summaries?.[0] ?? {};
+        return {
+          sku,
+          pt: s.productType ? String(s.productType).toUpperCase() : null,
+          asin: s.asin ?? null,
+          title: s.itemName ?? "",
+          brand: attrs.brand?.[0]?.value ? String(attrs.brand[0].value) : null,
+          theme: attrs.variation_theme?.[0]?.name ? String(attrs.variation_theme[0].name) : null,
+          attrs,
+        };
+      } catch {
+        return null;
+      }
+    };
+    const asinToSkuIn = (cc: string) => {
+      const m = new Map<string, string>();
+      for (const e of allEntries) if (e.country === cc && e.asin) m.set(e.asin, e.sku);
+      return m;
+    };
+    const resolveAsins = async (cc: string, asins: string[]): Promise<Map<string, string>> => {
+      const out = new Map<string, string>();
+      for (let i = 0; i < asins.length; i += 20) {
+        try {
+          const page = await searchListingsItems(client, { sellerId: env.sellerId, marketplaceId: EU_MARKETPLACES[cc].id, includedData: ["summaries"], identifiers: asins.slice(i, i + 20), identifiersType: "ASIN" });
+          for (const item of page.items ?? []) {
+            const asin = item.summaries?.[0]?.asin;
+            if (asin) out.set(asin, item.sku);
+          }
+        } catch {
+          // sin resolver: el lote abortará por hijo sin SKU
+        }
+      }
+      return out;
+    };
+    const themeEnumCache = new Map<string, string[] | null>();
+    const findThemeEnum = (node: any, depth = 0): any => {
+      if (depth > 8 || !node || typeof node !== "object") return null;
+      if (node.properties?.variation_theme) return node.properties.variation_theme;
+      for (const k of Object.keys(node)) {
+        const r = findThemeEnum(node[k], depth + 1);
+        if (r) return r;
+      }
+      return null;
+    };
+    const themeEnumFor = async (cc: string, target: string): Promise<string[] | null> => {
+      const key = `${cc}|${target}`;
+      if (themeEnumCache.has(key)) return themeEnumCache.get(key) ?? null;
+      let vals: string[] | null = null;
+      try {
+        const def = await getProductTypeDefinition(client, { productType: target, marketplaceId: EU_MARKETPLACES[cc].id, sellerId: env.sellerId });
+        const schema: any = await fetchProductTypeSchema(def);
+        const vt = findThemeEnum(schema);
+        const found = vt?.items?.properties?.name?.enum ?? vt?.items?.properties?.name?.items?.enum ?? vt?.items?.enum ?? null;
+        vals = Array.isArray(found) ? found.map(String) : null;
+      } catch {
+        vals = null;
+      }
+      themeEnumCache.set(key, vals);
+      return vals;
+    };
+
+    // Padres candidatos: hijos CONFIRMADO de familia (clasificación con veto) y padres a sí mismos.
+    const parentGroups = new Map<string, { parentSku: string; country: string; sculptureMembers: Set<string> }>();
+    for (const item of kept) {
+      if (!item.isVariation || classifyCase(item).confidence !== "CONFIRMADO") continue;
+      const parentSku = item.parentageLevel === "parent" ? item.sku : item.parentSku;
+      if (!parentSku) continue;
+      const key = `${parentSku}|${item.country}`;
+      if (!parentGroups.has(key)) parentGroups.set(key, { parentSku, country: item.country, sculptureMembers: new Set() });
+      parentGroups.get(key)!.sculptureMembers.add(item.sku);
+    }
+
+    interface LotCandidate { parentSku: string; country: string; members: MemberInfo[]; confirmedTargets: string[] }
+    const candidates: LotCandidate[] = [];
+    const globalTargets = new Map<string, Set<string>>();
+    const sortedGroups = [...parentGroups.values()].sort((a, b) => a.sculptureMembers.size - b.sculptureMembers.size || a.parentSku.localeCompare(b.parentSku));
+    for (const g of sortedGroups) {
+      const cc = g.country;
+      const mpId = EU_MARKETPLACES[cc].id;
+      const abort = (reason: string) => familyAborted.push({ parentSku: g.parentSku, country: cc, reason });
+      const parent = await fetchMember(g.parentSku, cc);
+      if (!parent?.asin) { abort("sin padre legible en este país"); continue; }
+      let childAsins: string[] = [];
+      try {
+        const resp: any = await getCatalogItem(client, { asin: parent.asin, marketplaceIds: [mpId], includedData: ["summaries", "relationships"] });
+        for (const r of resp.relationships ?? []) for (const v of r.relationships ?? []) childAsins.push(...(v.childAsins ?? []));
+      } catch {
+        abort("sin relaciones de catálogo del padre");
+        continue;
+      }
+      childAsins = [...new Set(childAsins)].filter((a) => a !== parent.asin);
+      if (!childAsins.length) { abort("el catálogo no lista hijos del padre"); continue; }
+      const amap = asinToSkuIn(cc);
+      const unmapped = childAsins.filter((a) => !amap.has(a));
+      if (unmapped.length) for (const [asin, sku] of await resolveAsins(cc, unmapped)) amap.set(asin, sku);
+      if (unmapped.some((a) => !amap.has(a))) { abort(`hijo ASIN sin SKU propio: ${unmapped.filter((a) => !amap.has(a)).join(",")}`); continue; }
+      const members: MemberInfo[] = [parent];
+      let illegible = false;
+      for (const asin of childAsins) {
+        const m = await fetchMember(amap.get(asin)!, cc);
+        if (!m) { abort(`miembro ilegible: ${amap.get(asin)}`); illegible = true; break; }
+        members.push(m);
+      }
+      if (illegible) continue;
+      if (members.some((m) => BLOCKED.has(m.sku.toUpperCase()))) { abort("un miembro está en blocked_skus"); continue; }
+      const confirmedTargets: string[] = [];
+      for (const m of members) {
+        if (m.pt !== "SCULPTURE") continue;
+        const item = caseBySkuCc.get(`${m.sku}|${cc}`);
+        if (!item) continue;
+        const c = classifyCase({ ...item, isVariation: false, hasBrowseNode: true });
+        if (c.confidence === "CONFIRMADO" && c.targetProductType) confirmedTargets.push(c.targetProductType);
+      }
+      candidates.push({ parentSku: g.parentSku, country: cc, members, confirmedTargets });
+      if (!globalTargets.has(g.parentSku)) globalTargets.set(g.parentSku, new Set());
+      for (const t of confirmedTargets) globalTargets.get(g.parentSku)!.add(t);
+    }
+
+    let lotsDone = 0;
+    let membersSent = 0;
+    for (const cand of candidates) {
+      const { parentSku, country: cc, members, confirmedTargets } = cand;
+      const abort = (reason: string) => familyAborted.push({ parentSku, country: cc, reason });
+      if ((globalTargets.get(parentSku)?.size ?? 0) > 1) { abort(`objetivo distinto por país: ${[...globalTargets.get(parentSku)!].join(", ")}`); continue; }
+      const distinct = [...new Set(confirmedTargets)];
+      const target = distinct.length === 1 ? distinct[0] : null;
+      if (!target) { abort("ningún miembro alcanza CONFIRMADO en este país"); continue; }
+      const node =
+        members.map((m) => caseBySkuCc.get(`${m.sku}|${cc}`)?.browseNodeId).find(Boolean) ?? (await learnNode(cc, target));
+      const theme = members[0]?.theme ?? members.find((m) => m.theme)?.theme ?? null;
+      const enumVals = theme ? await themeEnumFor(cc, target) : null;
+      const themeAllowed = !theme || (Array.isArray(enumVals) && enumVals.includes(theme));
+      const ev = evaluateFamilyLot({
+        members: members.map((m) => ({ sku: m.sku, productType: m.pt, brand: m.brand })),
+        confirmedTargets,
+        hasNode: Boolean(node),
+        themeAllowed,
+        hasParent: true,
+      });
+      if (!ev.eligible) { abort(ev.abortReason ?? "no elegible"); continue; }
+      const lotKey = `FAMILY:${parentSku}|${cc}|SCULPTURE>${target}`;
+      const attempts = state.attempts[lotKey]?.count ?? 0;
+      if (attempts >= MAX_FAMILY_ATTEMPTS) { abort(`escalado tras ${attempts} intentos`); continue; }
+      if (lotsDone >= MAX_FAMILY_LOTS || membersSent + members.length > MAX_FAMILY_MEMBERS) { abort("tope de lotes/miembros de esta ejecución"); continue; }
+
+      // Preview de TODO el lote antes de escribir ninguno. Los miembros ya en el tipo destino
+      // no necesitan preview ni envío (solo cuentan para la elegibilidad del lote).
+      const toMigrate = members.filter((m) => m.pt !== target);
+      const mpId = EU_MARKETPLACES[cc].id;
+      const paramsFor = (sku: string) => ({ sellerId: env.sellerId, sku, marketplaceIds: [mpId] });
+      const payloads = new Map<string, Record<string, any>>();
+      let previewDetail = "";
+      let allValid = true;
+      for (const m of toMigrate) {
+        const putAttrs = { ...m.attrs, recommended_browse_nodes: [{ value: node, marketplace_id: mpId }] };
+        let preview = await previewListingsItem(client, paramsFor(m.sku), { productType: target, requirements: "LISTING" as const, attributes: putAttrs });
+        let rounds = 0;
+        while (!previewValid(preview) && rounds < 3 && applySchemaFills(putAttrs, mpId, preview.issues)) {
+          rounds += 1;
+          preview = await previewListingsItem(client, paramsFor(m.sku), { productType: target, requirements: "LISTING" as const, attributes: putAttrs });
+        }
+        if (!previewValid(preview)) {
+          abort(`preview inválido ${m.sku}: ${issueSummary(preview)}`);
+          allValid = false;
+          break;
+        }
+        payloads.set(m.sku, putAttrs);
+        previewDetail += `${m.sku} OK; `;
+      }
+      if (!allValid) continue;
+      lotsDone += 1;
+      membersSent += toMigrate.length;
+      if (!APPLY) {
+        familyResults.push({ parentSku, country: cc, target, members: members.map((m) => m.sku), outcome: "preview-valid", detail: `${members.length} previews OK`, attempts });
+        console.log(`[familia] ${parentSku}|${cc} SCULPTURE>${target} lote=${members.length} preview-valid`);
+        continue;
+      }
+      let sentDetail = "";
+      let sendFailed = false;
+      for (const m of toMigrate) {
+        try {
+          const sent = await putListingsItem(client, paramsFor(m.sku), { productType: target, requirements: "LISTING" as const, attributes: payloads.get(m.sku)! });
+          sentDetail += `${m.sku}:${sent.status} `;
+          if (sent.status === "INVALID") { sendFailed = true; break; }
+        } catch (e) {
+          sentDetail += `${m.sku}:ERROR ${String(e).slice(0, 80)} `;
+          sendFailed = true;
+          break;
+        }
+      }
+      const afterPts: string[] = [];
+      if (!sendFailed) {
+        for (const m of toMigrate) {
+          const after: any = await getListingsItem(client, { ...paramsFor(m.sku), includedData: ["summaries"] }).catch(() => null);
+          afterPts.push(`${m.sku}:${String(after?.summaries?.[0]?.productType ?? "?").toUpperCase()}`);
+        }
+      }
+      const allTarget = !sendFailed && afterPts.every((s) => s.endsWith(`:${target}`));
+      const outcome = sendFailed ? "fallo-envio" : allTarget ? "aplicado" : "enviado-propaga";
+      const detail = `${previewDetail}· envío ${sentDetail.trim()}${afterPts.length ? ` · al releer ${afterPts.join(", ")}` : ""}`;
+      familyResults.push({ parentSku, country: cc, target, members: members.map((m) => m.sku), outcome, detail, attempts: attempts + 1 });
+      console.log(`[familia] ${parentSku}|${cc} SCULPTURE>${target} lote=${members.length} ${outcome} — ${detail}`);
+      state.attempts[lotKey] = { count: attempts + 1, target, lastAt: new Date().toISOString(), lastResult: outcome };
+      state.updatedAt = new Date().toISOString();
+      await writeJson(STATE_KEY, state).catch(() => undefined);
+    }
+  }
+
   // 5) Cierre diferido: intento de un país escaneado bien cuyo SKU ya no es SCULPTURE = resuelto.
   let resolved = 0;
   if (APPLY && !SCAN_LIMIT && !ONLY_SKUS.size) {
     const currentKeys = new Set(cases.map((c) => `${c.sku}|${c.country}`));
+    const parentsStillSculpture = new Set(
+      cases.filter((c) => c.isVariation).map((c) => `${c.parentageLevel === "parent" ? c.sku : c.parentSku}|${c.country}`),
+    );
     for (const key of Object.keys(state.attempts)) {
+      if (key.startsWith("FAMILY:")) {
+        const [parentSku, cc] = key.slice("FAMILY:".length).split("|");
+        if (scans[cc]?.ok && !parentsStillSculpture.has(`${parentSku}|${cc}`)) {
+          delete state.attempts[key];
+          resolved += 1;
+        }
+        continue;
+      }
       const [sku, cc] = key.split("|");
       if (scans[cc]?.ok && !currentKeys.has(`${sku}|${cc}`)) {
         delete state.attempts[key];
@@ -604,6 +845,8 @@ async function main() {
     ignoredByFile,
     resolvedAttempts: resolved,
     counts: summarizePlan(plan),
+    familyResults,
+    familyAborted,
     results,
     findings: [...plan.work, ...plan.manual].map((p) => ({
       sku: p.item.sku,

@@ -4,7 +4,8 @@ name: Agentes saneamiento SCULPTURE (categoría errónea)
 #   1. escanea el catálogo (summaries) y localiza los listings con productType SCULPTURE,
 #   2. recoge evidencia (mismo ASIN en otro país + Catalog Items API + título),
 #   3. en modo aprobado (variable de repo SCULPTURE_AGENTS_APPLY=1) corrige por API, con
-#      tope diario y preview, solo los CONFIRMADO sin familia y con nodo; si no, solo informa,
+#      tope diario y preview: los CONFIRMADO sueltos y los lotes familiares elegibles
+#      (padre+hijos, hasta 3 lotes/60 miembros por día); si no, solo informa,
 #   4. deja de reintentar lo que falla 2 veces.
 # Informe en Supabase: rules:sculpture-categories:last-run (+ :simulation si no aplica).
 # Contrato: specs/listings/sculpture-categories.spec.md · Runbook: docs/runbooks/categorias-sculpture.md
@@ -53,6 +54,8 @@ jobs:
       SCULPTURE_COUNTRIES: ${{ vars.SCULPTURE_COUNTRIES || 'ES,DE,FR,IT,BE,NL,PL' }}
       SCULPTURE_AGENTS_MAX_FIXES: ${{ vars.SCULPTURE_AGENTS_MAX_FIXES || '25' }}
       SCULPTURE_AGENTS_MAX_ATTEMPTS: ${{ vars.SCULPTURE_AGENTS_MAX_ATTEMPTS || '2' }}
+      SCULPTURE_AGENTS_MAX_FAMILY_LOTS: ${{ vars.SCULPTURE_AGENTS_MAX_FAMILY_LOTS || '3' }}
+      SCULPTURE_AGENTS_MAX_FAMILY_MEMBERS: ${{ vars.SCULPTURE_AGENTS_MAX_FAMILY_MEMBERS || '60' }}
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       DATABASE_URL: postgresql://unused:unused@localhost:5432/unused

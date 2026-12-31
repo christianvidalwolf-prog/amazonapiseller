@@ -48,6 +48,8 @@ export interface SculptureCase {
   nodeSource?: "catalog" | "exemplar" | null;
   /** SKU del padre si es hijo de una familia (solo para el informe). */
   parentSku?: string | null;
+  /** `parentage_level` leído en vivo (`parent`/`child`): distingue padre de hijo en los lotes. */
+  parentageLevel?: string | null;
   /** Tiene `parentage_level` o `variation_theme`: tocar solo el hijo expulsaría la familia. */
   isVariation?: boolean;
   /** Estado del listing (BUYABLE primero al ordenar el trabajo). */
@@ -331,6 +333,51 @@ export function planFixes(cases: SculptureCase[], options: SculpturePlanOptions)
     });
 
   return { work: fixable.slice(0, Math.max(0, options.maxFixes)), manual, ignored };
+}
+
+export interface FamilyLotMember {
+  sku: string;
+  productType: string | null;
+  brand?: string | null;
+}
+
+export interface FamilyLotEvaluation {
+  eligible: boolean;
+  targetProductType: string | null;
+  abortReason: string | null;
+}
+
+/**
+ * Decisión de un lote familiar (padre + todos sus hijos en un país) para migrarlo entero a un
+ * `productType`: pura y testeable. El agente recoge la evidencia (miembros reales vía relaciones
+ * de catálogo, objetivos CONFIRMADO por miembro, tema permitido por el schema destino y nodo);
+ * aquí solo se decide. Un lote solo se escribe si TODOS sus miembros pueden pasar al mismo tipo
+ * destino sin romper la familia: cualquier mezcla de tipos ajenos, marcas distintas, tema no
+ * permitido o falta de nodo lo aborta (queda en el informe como propuesta manual).
+ */
+export function evaluateFamilyLot(input: {
+  members: FamilyLotMember[];
+  /** Objetivos CONFIRMADO de los miembros SCULPTURE (clasificados sin el veto de familia). */
+  confirmedTargets: string[];
+  hasNode: boolean;
+  themeAllowed: boolean;
+  hasParent: boolean;
+}): FamilyLotEvaluation {
+  const abort = (abortReason: string): FamilyLotEvaluation => ({ eligible: false, targetProductType: null, abortReason });
+  if (!input.hasParent) return abort("sin padre en este país");
+  const targets = [...new Set(input.confirmedTargets.map((t) => t.toUpperCase()).filter(Boolean))];
+  if (targets.length === 0) return abort("ningún miembro alcanza CONFIRMADO");
+  if (targets.length > 1) return abort(`objetivos en conflicto: ${targets.join(", ")}`);
+  const target = targets[0];
+  for (const m of input.members) {
+    const pt = (m.productType ?? "").toUpperCase();
+    if (pt !== "SCULPTURE" && pt !== target) return abort(`tipo ajeno en el lote: ${m.sku} es ${pt || "(sin tipo)"}, destino ${target}`);
+  }
+  const brands = new Set(input.members.map((m) => (m.brand ?? "").trim()).filter(Boolean));
+  if (brands.size > 1) return abort(`marcas distintas en la familia: ${[...brands].join(", ")}`);
+  if (!input.themeAllowed) return abort(`tema de variación no permitido en ${target}`);
+  if (!input.hasNode) return abort(`sin nodo destino en este país para ${target}`);
+  return { eligible: true, targetProductType: target, abortReason: null };
 }
 
 /** Resumen por acción y confianza, para el informe. */

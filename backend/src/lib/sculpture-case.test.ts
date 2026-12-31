@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { caseKey, classifyCase, lexicalCandidate, planFixes, summarizePlan, type SculptureCase } from "./sculpture-case";
+import { caseKey, classifyCase, evaluateFamilyLot, lexicalCandidate, planFixes, summarizePlan, type SculptureCase } from "./sculpture-case";
 
 const base: SculptureCase = {
   sku: "12345DCI",
@@ -176,6 +176,42 @@ describe("classifyCase", () => {
   it("sin señal alguna -> legit (no es una incidencia)", () => {
     const c = classifyCase(make({ title: "Bola decorativa contemporánea de diseño" }));
     expect(c.action).toBe("legit");
+  });
+});
+
+describe("evaluateFamilyLot (lotes familiares automáticos)", () => {
+  const members = [
+    { sku: "PARENT-BANDEJAS", productType: "SCULPTURE", brand: "ROCKING GIFTS" },
+    { sku: "11111SGI", productType: "SCULPTURE", brand: "ROCKING GIFTS" },
+    { sku: "22222SGI", productType: "TRAY", brand: "ROCKING GIFTS" },
+  ];
+  const ok = { members, confirmedTargets: ["TRAY"], hasNode: true, themeAllowed: true, hasParent: true };
+
+  it("lote limpio (todo SCULPTURE o ya en destino, una marca) -> eligible", () => {
+    expect(evaluateFamilyLot(ok)).toMatchObject({ eligible: true, targetProductType: "TRAY" });
+  });
+
+  it("un miembro con tipo ajeno aborta el lote entero", () => {
+    const c = evaluateFamilyLot({ ...ok, members: [...members, { sku: "33333SGI", productType: "FIGURINE", brand: "ROCKING GIFTS" }] });
+    expect(c.eligible).toBe(false);
+    expect(c.abortReason).toContain("33333SGI");
+  });
+
+  it("marcas distintas abortan (riesgo 100898)", () => {
+    const c = evaluateFamilyLot({ ...ok, members: [{ sku: "11111SGI", productType: "SCULPTURE", brand: "Dcasa" }, ...members.slice(1)] });
+    expect(c.eligible).toBe(false);
+    expect(c.abortReason).toContain("marcas distintas");
+  });
+
+  it("objetivos en conflicto o sin CONFIRMADO abortan", () => {
+    expect(evaluateFamilyLot({ ...ok, confirmedTargets: ["TRAY", "FIGURINE"] }).abortReason).toContain("conflicto");
+    expect(evaluateFamilyLot({ ...ok, confirmedTargets: [] }).abortReason).toContain("CONFIRMADO");
+  });
+
+  it("sin nodo, tema no permitido o sin padre abortan", () => {
+    expect(evaluateFamilyLot({ ...ok, hasNode: false }).abortReason).toContain("nodo");
+    expect(evaluateFamilyLot({ ...ok, themeAllowed: false }).abortReason).toContain("tema");
+    expect(evaluateFamilyLot({ ...ok, hasParent: false }).abortReason).toContain("sin padre");
   });
 });
 

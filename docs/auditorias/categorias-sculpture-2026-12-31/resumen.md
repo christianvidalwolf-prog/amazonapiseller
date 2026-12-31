@@ -48,6 +48,16 @@ precio intacto. Qué se aprendió por el camino (todo aplicado ya al agente):
 - `20223SGI` («tortugas con bandeja»): el nodo de catálogo es «Figuritas»; título y nodo se
   contradicen → propuesta, no automático (la comprobación de coherencia del nodo quedó en el clasificador).
 
+## Piloto familiar (2026-12-31, automatización de lotes)
+
+`PARENT-C222-TABLADECORTA` en ES (padre ya en `CUTTING_BOARD`, hija `32898SGI` en SCULPTURE):
+el agente enumeró el lote por relaciones de catálogo (2 miembros), previsualizó todo el lote
+y envió la hija (PUT ACCEPTED, con el relleno 90220 ya persistido en sus atributos). El
+`productType` en summaries aún no había cambiado al cierre de esta sesión: en hijos de familia
+la propagación tarda (precedentes de revisión de hasta 48 h), así que el lote queda con
+intento contado y el cierre diferido de las siguientes corridas lo resolverá o reintentará
+(hasta 4 intentos por lote). `pilot-familia-c222-aplicado.json` tiene el detalle.
+
 ## Qué queda (≈ todo el resto)
 
 - Familias enteras como SCULPTURE (el grueso CONFIRMADO): se migran por lote con los scripts de

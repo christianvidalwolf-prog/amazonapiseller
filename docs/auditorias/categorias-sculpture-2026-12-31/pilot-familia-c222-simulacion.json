@@ -1,0 +1,62 @@
+{
+  "updatedAt": "2026-12-31T19:27:59.763Z",
+  "apply": false,
+  "startedAt": "2026-12-31T19:27:49.390Z",
+  "countries": [
+    "ES"
+  ],
+  "scanLimit": null,
+  "onlySkus": 2,
+  "scanned": {
+    "ES": {
+      "total": 2,
+      "sculpture": 1,
+      "ok": true
+    }
+  },
+  "catalogErrors": 0,
+  "nodesLearned": {},
+  "ignoredByFile": 0,
+  "resolvedAttempts": 0,
+  "counts": {
+    "propose:CONFIRMADO": 1
+  },
+  "familyResults": [
+    {
+      "parentSku": "PARENT-C222-TABLADECORTA",
+      "country": "ES",
+      "target": "CUTTING_BOARD",
+      "members": [
+        "PARENT-C222-TABLADECORTA",
+        "32898SGI"
+      ],
+      "outcome": "preview-valid",
+      "detail": "2 previews OK",
+      "attempts": 0
+    }
+  ],
+  "familyAborted": [],
+  "results": [],
+  "findings": [
+    {
+      "sku": "32898SGI",
+      "country": "ES",
+      "asin": "B0HKG9R4L4",
+      "title": "ROCKING GIFTS Tabla de Cortar Peces Madera de Mango 33 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "CUTTING_BOARD",
+      "lexical": "CUTTING_BOARD",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un CUTTING_BOARD (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→CUTTING_BOARD",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-C222-TABLADECORTA",
+      "nodeSource": "catalog",
+      "browseNodeId": "3215195031",
+      "attempts": 0,
+      "escalated": false
+    }
+  ]
+}
