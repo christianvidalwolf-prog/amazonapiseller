@@ -32,6 +32,18 @@ export interface CatalogItemResponse {
       classificationId: string;
     };
   }>;
+  /** Solo si se pide `includedData=productTypes`: tipo de producto con el que Amazon catalogó el ASIN. */
+  productTypes?: Array<{
+    productType?: string;
+    marketplaceId?: string;
+  }>;
+  /** Solo si se pide `includedData=classifications`: ruta de nodos; la hoja es `classifications[0]`. */
+  classifications?: Array<{
+    classifications?: Array<{ classificationId?: string; displayName?: string }>;
+    browseNodeId?: string;
+    classificationId?: string;
+    displayName?: string;
+  }>;
 }
 
 export async function getCatalogItem(

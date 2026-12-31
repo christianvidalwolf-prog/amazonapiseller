@@ -1,0 +1,113 @@
+name: Agentes saneamiento SCULPTURE (categoría errónea)
+
+# Cada día a las 11:00 hora de Madrid, en ES/DE/FR/IT/BE/NL/PL:
+#   1. escanea el catálogo (summaries) y localiza los listings con productType SCULPTURE,
+#   2. recoge evidencia (mismo ASIN en otro país + Catalog Items API + título),
+#   3. en modo aprobado (variable de repo SCULPTURE_AGENTS_APPLY=1) corrige por API, con
+#      tope diario y preview, solo los CONFIRMADO sin familia y con nodo; si no, solo informa,
+#   4. deja de reintentar lo que falla 2 veces.
+# Informe en Supabase: rules:sculpture-categories:last-run (+ :simulation si no aplica).
+# Contrato: specs/listings/sculpture-categories.spec.md · Runbook: docs/runbooks/categorias-sculpture.md
+on:
+  schedule:
+    # GitHub usa UTC y no ajusta el cambio de hora: 9:00 UTC = 11:00 en verano, 10:00 UTC = 11:00 en invierno.
+    - cron: "0 9 * * *"
+    - cron: "0 10 * * *"
+  workflow_dispatch: # botón "Run workflow" manual (a cualquier hora; por defecto simula)
+    inputs:
+      apply:
+        description: "¿Escribir en Amazon? (no = solo detección + previews)"
+        type: choice
+        options:
+          - "no"
+          - "si"
+        default: "no"
+      countries:
+        description: "Países (vacío = variable ES,DE,FR,IT,BE,NL,PL)"
+        type: string
+        default: ""
+      max_fixes:
+        description: "Tope de correcciones en esta corrida"
+        type: string
+        default: "25"
+      skus:
+        description: "Bloque piloto: SKU separados por comas (vacío = catálogo entero)"
+        type: string
+        default: ""
+
+concurrency:
+  group: agents-sculpture-categories
+  cancel-in-progress: false
+
+jobs:
+  agents:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      LWA_CLIENT_ID: ${{ secrets.LWA_CLIENT_ID }}
+      LWA_CLIENT_SECRET: ${{ secrets.LWA_CLIENT_SECRET }}
+      SP_API_REFRESH_TOKEN: ${{ secrets.SP_API_REFRESH_TOKEN }}
+      SP_API_REGION: EU
+      SP_API_SELLER_ID: ${{ secrets.SP_API_SELLER_ID }}
+      SP_API_MARKETPLACE_IDS: A1RKKUPIHCS9HS
+      SCULPTURE_COUNTRIES: ${{ vars.SCULPTURE_COUNTRIES || 'ES,DE,FR,IT,BE,NL,PL' }}
+      SCULPTURE_AGENTS_MAX_FIXES: ${{ vars.SCULPTURE_AGENTS_MAX_FIXES || '25' }}
+      SCULPTURE_AGENTS_MAX_ATTEMPTS: ${{ vars.SCULPTURE_AGENTS_MAX_ATTEMPTS || '2' }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      DATABASE_URL: postgresql://unused:unused@localhost:5432/unused
+
+    steps:
+      - name: Hora local
+        id: hour
+        env:
+          CRON: ${{ github.event.schedule }}
+        run: |
+          offset=$(TZ=Europe/Madrid date +%z)   # +0200 verano, +0100 invierno
+          echo "Cron: ${CRON:-manual} · Madrid UTC$offset"
+          if [ -z "$CRON" ] || { [ "$offset" = "+0200" ] && [ "$CRON" = "0 9 * * *" ]; } || { [ "$offset" = "+0100" ] && [ "$CRON" = "0 10 * * *" ]; }; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Modo de ejecución
+        id: mode
+        run: |
+          # Cron: solo aplica si la variable de repo SCULPTURE_AGENTS_APPLY=1 (modo aprobado);
+          # sin esa variable el cron solo detecta e informa, nunca escribe en Amazon.
+          # Manual: manda la elección del formulario; por defecto simula (previews sin escribir).
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            apply="${{ inputs.apply }}"
+          elif [ "${{ vars.SCULPTURE_AGENTS_APPLY }}" = "1" ]; then
+            apply="si"
+          else
+            apply="no"
+          fi
+          echo "aplicar=$apply" >> "$GITHUB_OUTPUT"
+          echo "Modo: ${apply}"
+
+      - uses: actions/checkout@v4
+        if: steps.hour.outputs.run == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.hour.outputs.run == 'true'
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Instalar dependencias
+        if: steps.hour.outputs.run == 'true'
+        working-directory: backend
+        run: npm ci
+
+      - name: Escanear, corregir (si aprobado) y verificar categorías SCULPTURE
+        if: steps.hour.outputs.run == 'true'
+        working-directory: backend
+        env:
+          SCULPTURE_AGENTS_APPLY: ${{ steps.mode.outputs.aplicar == 'si' && '1' || '0' }}
+          SCULPTURE_COUNTRIES: ${{ inputs.countries != '' && inputs.countries || vars.SCULPTURE_COUNTRIES || 'ES,DE,FR,IT,BE,NL,PL' }}
+          SCULPTURE_AGENTS_MAX_FIXES: ${{ inputs.max_fixes || vars.SCULPTURE_AGENTS_MAX_FIXES || '25' }}
+          SCULPTURE_AGENTS_SKUS: ${{ inputs.skus || '' }}
+        run: npm run agents:sculpture

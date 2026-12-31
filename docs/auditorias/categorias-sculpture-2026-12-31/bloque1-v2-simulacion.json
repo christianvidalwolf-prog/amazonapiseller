@@ -1,0 +1,2707 @@
+{
+  "updatedAt": "2026-12-31T18:16:14.417Z",
+  "apply": false,
+  "startedAt": "2026-12-31T18:14:17.424Z",
+  "countries": [
+    "ES",
+    "DE",
+    "FR",
+    "IT"
+  ],
+  "scanLimit": 600,
+  "onlySkus": null,
+  "scanned": {
+    "ES": {
+      "total": 600,
+      "sculpture": 212,
+      "ok": true
+    },
+    "DE": {
+      "total": 600,
+      "sculpture": 157,
+      "ok": true
+    },
+    "FR": {
+      "total": 600,
+      "sculpture": 192,
+      "ok": true
+    },
+    "IT": {
+      "total": 600,
+      "sculpture": 201,
+      "ok": true
+    }
+  },
+  "catalogErrors": 0,
+  "nodesLearned": {},
+  "ignoredByFile": 0,
+  "resolvedAttempts": 0,
+  "counts": {
+    "propose:CONFIRMADO": 88,
+    "propose:PROBABLE": 45,
+    "legit:DETECTADO": 629
+  },
+  "results": [],
+  "findings": [
+    {
+      "sku": "34448SGI",
+      "country": "ES",
+      "asin": "B0HJM3Y1LJ",
+      "title": "ROCKING GIFTS Bandeja Decorativa Madera de Mango Mariposas 30 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3225612031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "34455SGI",
+      "country": "ES",
+      "asin": "B0HJM4PW3B",
+      "title": "ROCKING GIFTS Bandeja Decorativa Madera de Mango Mariposas 22 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "5521554031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "34254SGI",
+      "country": "ES",
+      "asin": "B0HJM5K4X4",
+      "title": "ROCKING GIFTS Bandeja Madera de Mango Mariposas 18 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3225612031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "37234SGI",
+      "country": "ES",
+      "asin": "B0HKF2LR99",
+      "title": "ROCKING GIFTS Posavasos Búho x4 Modelos Cerámica 11 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "COASTER",
+      "lexical": "COASTER",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un COASTER (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→COASTER",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2165579031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "36170SGI",
+      "country": "ES",
+      "asin": "B0HKF4G7NX",
+      "title": "ROCKING GIFTS Posavasos Búho x4 Modelos Cerámica 11 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "COASTER",
+      "lexical": "COASTER",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un COASTER (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→COASTER",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2165579031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "36423SGI",
+      "country": "ES",
+      "asin": "B0HKF3LGF2",
+      "title": "ROCKING GIFTS Reloj de Pared 65 cm Industrial MDF y Metal con Engranajes",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "CLOCK",
+      "lexical": "CLOCK",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un CLOCK (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→CLOCK",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2844205031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "33385SGI",
+      "country": "ES",
+      "asin": "B0HKF5NSB2",
+      "title": "ROCKING GIFTS Reloj de Pared Engranajes 50 cm MDF y Metal Estilo Industrial",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "CLOCK",
+      "lexical": "CLOCK",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un CLOCK (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→CLOCK",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2844205031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "37894SGI",
+      "country": "ES",
+      "asin": "B0HJM1947Z",
+      "title": "ROCKING GIFTS Bandeja Tortuga Porcelana 13,5x10,5 cm Decorativa",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2165525031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "37895SGI",
+      "country": "ES",
+      "asin": "B0HJM1VDB9",
+      "title": "ROCKING GIFTS Bandeja Tortuga Porcelana 18 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2165525031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "3098452DCI",
+      "country": "ES",
+      "asin": "B0HKNDF31M",
+      "title": "ROCKING GIFTS Neceser x3 Modelos Azul 27x17 cm Estampados Cremallera",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "COSMETIC_CASE",
+      "lexical": "COSMETIC_CASE",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un COSMETIC_CASE (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→COSMETIC_CASE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2008002031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "3098363DCI",
+      "country": "ES",
+      "asin": "B0HKNL5GFH",
+      "title": "ROCKING GIFTS Neceser x3 Modelos Cuadros Vichy 24x12x16 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "COSMETIC_CASE",
+      "lexical": "COSMETIC_CASE",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un COSMETIC_CASE (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→COSMETIC_CASE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "1641924031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "PARENT-OTROS-OTROS_NECESER_X3_MODELOS",
+      "country": "ES",
+      "asin": "B0HLFSJM1K",
+      "title": "ROCKING GIFTS Neceser x3 Modelos Cuadros Vichy",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "COSMETIC_CASE",
+      "lexical": "COSMETIC_CASE",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un COSMETIC_CASE (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→COSMETIC_CASE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "1641924031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "313005DCI",
+      "country": "ES",
+      "asin": "B0HKNTKF85",
+      "title": "ROCKING GIFTS Lámpara Resina Coche Clásico Rojo 22,5x13,5x12 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "LAMP",
+      "lexical": "LAMP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un LAMP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→LAMP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "4204447031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "36147SGI",
+      "country": "ES",
+      "asin": "B0HKGDTD4V",
+      "title": "ROCKING GIFTS Tabla de Cortar Limones x4 Modelos Cerámica 29x12 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "CUTTING_BOARD",
+      "lexical": "CUTTING_BOARD",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un CUTTING_BOARD (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→CUTTING_BOARD",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3215195031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "37198SGI",
+      "country": "ES",
+      "asin": "B0HKGCGC8S",
+      "title": "ROCKING GIFTS Tabla de Cortar Cerámica x4 Modelos 24x17 cm Limones",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "CUTTING_BOARD",
+      "lexical": "CUTTING_BOARD",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un CUTTING_BOARD (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→CUTTING_BOARD",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3215195031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "36905SGI",
+      "country": "ES",
+      "asin": "B0HJM72SBB",
+      "title": "ROCKING GIFTS Bandeja Decorativa Pez Gres 28,5 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2165525031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "36908SGI",
+      "country": "ES",
+      "asin": "B0HJM1FF37",
+      "title": "ROCKING GIFTS Bandeja Decorativa de Gres con Forma de Pez 20,5 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2165525031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "36907SGI",
+      "country": "ES",
+      "asin": "B0HJM9C133",
+      "title": "ROCKING GIFTS Bandeja Decorativa Gres Forma de Pez 18 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2165525031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "PARENT-B348-BANDEJADECOR",
+      "country": "ES",
+      "asin": "B0HKZKD8RQ",
+      "title": "ROCKING GIFTS Bandeja Decorativa Pez Madera y Resina - Varios Tamaños y Colores",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3225612031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "32853SGI",
+      "country": "ES",
+      "asin": "B0HRW4LRVR",
+      "title": "ROCKING GIFTS Bandeja Pez Madera de Mango 30x8x2,5 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "5521554031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "38995SGI",
+      "country": "ES",
+      "asin": "B0HJM82RJ6",
+      "title": "ROCKING GIFTS Bandeja Decorativa Pez Madera y Resina 32,5 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3225612031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "39008SGI",
+      "country": "ES",
+      "asin": "B0HRWY9V5X",
+      "title": "ROCKING GIFTS Bandeja Pez Madera de Mango x2 Modelos 31 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "5521554031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "39009SGI",
+      "country": "ES",
+      "asin": "B0HRWLW58C",
+      "title": "ROCKING GIFTS Bandeja Pez Madera de Mango x2 Modelos 31 cm Decorativa",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "5521554031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "38982SGI",
+      "country": "ES",
+      "asin": "B0HJLZBF71",
+      "title": "ROCKING GIFTS Bandeja Decorativa Forma de Pez Madera y Resina 54 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "5521554031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "PARENT-DECORACIÓN-DECORACIÓN_BANDEJA",
+      "country": "ES",
+      "asin": "B0HLDRM8VB",
+      "title": "ROCKING GIFTS Bandeja Aperitivo Melamina Diseño Floral",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "5521554031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "40483SGI",
+      "country": "ES",
+      "asin": "B0HJM7476Z",
+      "title": "ROCKING GIFTS Bandeja Decorativa Pez x3 Modelos Dolomita 10 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "56171539031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "40486SGI",
+      "country": "ES",
+      "asin": "B0HJM5K4XF",
+      "title": "ROCKING GIFTS Bandeja Pez Decorativa x3 Modelos Dolomita 13x13x3 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2165525031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "PARENT-C404-BANDEJADECOR",
+      "country": "ES",
+      "asin": "B0HL3CJTV1",
+      "title": "ROCKING GIFTS Bandeja Decorativa Pez Dolomita - Varios Tamaños",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "56171539031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "34435SGI",
+      "country": "DE",
+      "asin": "B0HJM7DZPX",
+      "title": "ROCKING GIFTS Dekofigur Hexe aus Kunstharz, 14,5 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2970782031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "34430SGI",
+      "country": "DE",
+      "asin": "B0HJMCHFMQ",
+      "title": "ROCKING GIFTS Dekofigur Hexe aus Kunstharz 15 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "309983031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "34432SGI",
+      "country": "DE",
+      "asin": "B0HJM45VM5",
+      "title": "ROCKING GIFTS Dekofigur Hexe aus Kunstharz 16 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "309983031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "PARENT-V035-FIGURADECORA",
+      "country": "DE",
+      "asin": "B0HP1P9M1V",
+      "title": "ROCKING GIFTS Dekofigur Hexe aus Kunstharz 15 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "309983031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "34455SGI",
+      "country": "DE",
+      "asin": "B0HJM4PW3B",
+      "title": "ROCKING GIFTS Dekoratives Mangoholz-Tablett Schmetterlinge 22 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "5521559031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "34254SGI",
+      "country": "DE",
+      "asin": "B0HJM5K4X4",
+      "title": "ROCKING GIFTS Tablett aus Mangoholz mit Schmetterlingen, 18 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "5521559031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "34448SGI",
+      "country": "DE",
+      "asin": "B0HJM3Y1LJ",
+      "title": "ROCKING GIFTS Dekoratives Mangoholz-Tablett Schmetterlinge 30 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "30029845031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "37198SGI",
+      "country": "DE",
+      "asin": "B0HKGCGC8S",
+      "title": "ROCKING GIFTS Keramik-Schneidebrett, 4 Modelle, 24 x 17 cm, Zitronen",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "CUTTING_BOARD",
+      "lexical": "CUTTING_BOARD",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un CUTTING_BOARD (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→CUTTING_BOARD",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "30425941031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "36147SGI",
+      "country": "DE",
+      "asin": "B0HKGDTD4V",
+      "title": "ROCKING GIFTS Schneidebrett mit 4 Keramikmodellen, 29 x 12 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "CUTTING_BOARD",
+      "lexical": "CUTTING_BOARD",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un CUTTING_BOARD (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→CUTTING_BOARD",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3177921031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "34602SGI",
+      "country": "DE",
+      "asin": "B0HKGCDRD7",
+      "title": "ROCKING GIFTS Schneidebrett mit 4 Keramikmodellen, 24 x 18 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "CUTTING_BOARD",
+      "lexical": "CUTTING_BOARD",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un CUTTING_BOARD (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→CUTTING_BOARD",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "30425941031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "36908SGI",
+      "country": "DE",
+      "asin": "B0HJM1FF37",
+      "title": "Dekoratives Tablett aus Steinzeug in Form eines Fisches 20,5 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "30029845031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "36907SGI",
+      "country": "DE",
+      "asin": "B0HJM9C133",
+      "title": "ROCKING GIFTS Dekoratives Steinzeug-Tablett in Fischform, 18 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "30029845031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "38982SGI",
+      "country": "DE",
+      "asin": "B0HJLZBF71",
+      "title": "Dekoratives Tablett in Fischform aus Holz und Kunstharz, 54 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "5521559031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "PARENT-B348-BANDEJADECOR",
+      "country": "DE",
+      "asin": "B0HP1YFM18",
+      "title": "Dekoratives Tablett in Fischform aus Holz und Kunstharz, 54 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "5521559031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "37312SGI",
+      "country": "DE",
+      "asin": "B0HJM22GKG",
+      "title": "ROCKING GIFTS Dekofigur Schnecke aus Porzellan 8x7x13 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2970782031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "41870SGI",
+      "country": "FR",
+      "asin": "B0HRVVY3CR",
+      "title": "Figurine de chat décorative en métal, 37 cm, ornement de style moderne",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896490031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "41872SGI",
+      "country": "FR",
+      "asin": "B0HRW6SRR2",
+      "title": "ROCKING GIFTS Figurine Chat décorative en métal 31,5 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896490031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "41868SGI",
+      "country": "FR",
+      "asin": "B0HRVVJ84H",
+      "title": "ROCKING GIFTS Figurine décorative Chat Bleu Vert métallisé 41 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896490031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "33952SGI",
+      "country": "FR",
+      "asin": "B0HJP23Y6Y",
+      "title": "ROCKING GIFTS Figurine décorative de chat métallique 31 x 1 x 17 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896485031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "33950SGI",
+      "country": "FR",
+      "asin": "B0HJP89KG1",
+      "title": "ROCKING GIFTS Figurine décorative chat métallique 31 x 1 x 17 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896490031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "PARENT-B237-FIGURADECORA",
+      "country": "FR",
+      "asin": "B0HL3XSFRX",
+      "title": "ROCKING GIFTS Figurine de Chat métallique décorative – Différents modèles",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896490031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "34455SGI",
+      "country": "FR",
+      "asin": "B0HJM4PW3B",
+      "title": "ROCKING GIFTS Plateau décoratif en bois de manguier papillons 22 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "5521556031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "34254SGI",
+      "country": "FR",
+      "asin": "B0HJM5K4X4",
+      "title": "ROCKING GIFTS Plateau en bois de manguier papillons 18 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3883141031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "34448SGI",
+      "country": "FR",
+      "asin": "B0HJM3Y1LJ",
+      "title": "ROCKING GIFTS Plateau décoratif en bois de manguier papillons 30 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3883141031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "36539SGI",
+      "country": "FR",
+      "asin": "B0HKDVJ1TP",
+      "title": "ROCKING GIFTS Figurine décorative de chien en résine blanche 12 x 8 x 11,5",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896475031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "33187SGI",
+      "country": "FR",
+      "asin": "B0HKF5FQVP",
+      "title": "ROCKING GIFTS Figurine décorative chien en résine 13 x 6,5 x 15 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896490031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "34085SGI",
+      "country": "FR",
+      "asin": "B0HKF25G7L",
+      "title": "ROCKING GIFTS Figurine décorative chien en résine 11 x 8 x 11 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896490031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "33181SGI",
+      "country": "FR",
+      "asin": "B0HKDVJ1TN",
+      "title": "ROCKING GIFTS Figurine décorative chien en résine 18 x 11 x 15 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896475031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2676425DCI",
+      "country": "FR",
+      "asin": "B0HKJRC4PC",
+      "title": "Distributeur de savon avec éponge et brosse blanche 13,3 x 9,7 x 15,7 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "SOAP_DISPENSER",
+      "lexical": "SOAP_DISPENSER",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un SOAP_DISPENSER (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→SOAP_DISPENSER",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3196924031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2676427DCI",
+      "country": "FR",
+      "asin": "B0HKJRDSJN",
+      "title": "ROCKING GIFTS Distributeur de savon avec éponge et brosse sable 11,2 x 16,6",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "SOAP_DISPENSER",
+      "lexical": "SOAP_DISPENSER",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un SOAP_DISPENSER (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→SOAP_DISPENSER",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3196924031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "33385SGI",
+      "country": "FR",
+      "asin": "B0HKF5NSB2",
+      "title": "ROCKING GIFTS Horloge murale engrenages 50 cm MDF et métal style industriel",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "CLOCK",
+      "lexical": "CLOCK",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un CLOCK (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→CLOCK",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896426031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "36423SGI",
+      "country": "FR",
+      "asin": "B0HKF3LGF2",
+      "title": "ROCKING GIFTS Horloge murale 65 cm industrielle MDF et métal avec",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "CLOCK",
+      "lexical": "CLOCK",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un CLOCK (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→CLOCK",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896426031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "PARENT-B331-FIGURADECORA",
+      "country": "FR",
+      "asin": "B0HL6JF5FQ",
+      "title": "ROCKING GIFTS Figurine de Poisson décorative en Porcelaine – Différentes Tailles et Couleurs",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896485031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "37895SGI",
+      "country": "FR",
+      "asin": "B0HJM1VDB9",
+      "title": "Plateau Tortue Porcelaine 18 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3883141031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "37894SGI",
+      "country": "FR",
+      "asin": "B0HJM1947Z",
+      "title": "ROCKING GIFTS Plateau Tortue porcelaine 13,5 x 10,5 cm décoratif",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "10153505031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "PARENT-B319-FIGURAGATOBU",
+      "country": "FR",
+      "asin": "B0HL6N82H8",
+      "title": "ROCKING GIFTS Figurine de Bouddha en résine - Différentes Tailles",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896490031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "37198SGI",
+      "country": "FR",
+      "asin": "B0HKGCGC8S",
+      "title": "ROCKING GIFTS Planche à découper en céramique x4 modèles 24 x 17 cm citrons",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "CUTTING_BOARD",
+      "lexical": "CUTTING_BOARD",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un CUTTING_BOARD (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→CUTTING_BOARD",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "9474482031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "36147SGI",
+      "country": "FR",
+      "asin": "B0HKGDTD4V",
+      "title": "ROCKING GIFTS Planche à découper citrons x4 modèles céramique 29 x 12 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "CUTTING_BOARD",
+      "lexical": "CUTTING_BOARD",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un CUTTING_BOARD (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→CUTTING_BOARD",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "9474482031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "36905SGI",
+      "country": "FR",
+      "asin": "B0HJM72SBB",
+      "title": "Plateau décoratif Poisson grès 28,5 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896467031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "36907SGI",
+      "country": "FR",
+      "asin": "B0HJM9C133",
+      "title": "Plateau décoratif en grès forme de poisson 18 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896467031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "36908SGI",
+      "country": "FR",
+      "asin": "B0HJM1FF37",
+      "title": "Plateau décoratif en grès en forme de poisson 20,5 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3883141031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "32853SGI",
+      "country": "FR",
+      "asin": "B0HRW4LRVR",
+      "title": "ROCKING GIFTS Plateau à Poisson en Bois de manguier 30x8x2,5 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3147144031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "39009SGI",
+      "country": "FR",
+      "asin": "B0HRWLW58C",
+      "title": "ROCKING GIFTS Plateau à Poisson en Manguier x2 Modèles 31 cm Décoratif",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3138245031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "39008SGI",
+      "country": "FR",
+      "asin": "B0HRWY9V5X",
+      "title": "Plateau poisson en bois de manguier x2 modèles 31 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "5521556031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "38995SGI",
+      "country": "FR",
+      "asin": "B0HJM82RJ6",
+      "title": "ROCKING GIFTS Plateau décoratif poisson bois et résine 32,5 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3883141031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "38982SGI",
+      "country": "FR",
+      "asin": "B0HJLZBF71",
+      "title": "ROCKING GIFTS Plateau décoratif en forme de poisson bois et résine 54 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "5521556031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "PARENT-B348-BANDEJADECOR",
+      "country": "FR",
+      "asin": "B0HL6KKJTP",
+      "title": "ROCKING GIFTS Plateau à Poisson Décoratif Bois et Résine - Différentes Tailles et Couleurs",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3883141031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2468VCI",
+      "country": "FR",
+      "asin": "B0HSPF5W3S",
+      "title": "Figurine décorative sculptée en forme de crâne de quartz blanc 5x6 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896489031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "31180SGI",
+      "country": "FR",
+      "asin": "B0HJM8GYFN",
+      "title": "ROCKING GIFTS Cactus décoratif métal 120 cm Figurine rouille",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896490031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "31178SGI",
+      "country": "FR",
+      "asin": "B0HJMHN6GM",
+      "title": "ROCKING GIFTS Figurine décorative cactus métal rouille 60 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896475031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "35168SGI",
+      "country": "FR",
+      "asin": "B0HJMTDY94",
+      "title": "ROCKING GIFTS Figurine décorative en corail turquoise bois 23 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896475031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "32726SGI",
+      "country": "FR",
+      "asin": "B0HJMTC8DD",
+      "title": "ROCKING GIFTS Figurine décorative de corail en bois blanc 40 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896475031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "PARENT-B217-FIGURADECORA",
+      "country": "FR",
+      "asin": "B0HL6RBCKJ",
+      "title": "ROCKING GIFTS Figurine décorative en Bois – Différentes Tailles et Couleurs",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896485031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "40483SGI",
+      "country": "FR",
+      "asin": "B0HJM7476Z",
+      "title": "ROCKING GIFTS Plateau décoratif Poisson x3 Modèles Dolomite 10 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896499031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "40486SGI",
+      "country": "FR",
+      "asin": "B0HJM5K4XF",
+      "title": "ROCKING GIFTS Plateau poisson décoratif x3 modèles Dolomite 13 x 13 x 3 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896467031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "PARENT-C404-BANDEJADECOR",
+      "country": "FR",
+      "asin": "B0HL6KC27R",
+      "title": "ROCKING GIFTS Bandeja Decorativa Pez Dolomita - Varios Tamaños",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "57686031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "39684SGI",
+      "country": "FR",
+      "asin": "B0HJMR8BRJ",
+      "title": "ROCKING GIFTS Figurine décorative de cerises en résine 24,5 cm Rouge",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896475031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "37350SGI",
+      "country": "FR",
+      "asin": "B0HJMPGL5Z",
+      "title": "ROCKING GIFTS Figurine décorative de cerises en résine 24,5 x 10 x 17 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896490031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "37311SGI",
+      "country": "FR",
+      "asin": "B0HJMG83HT",
+      "title": "ROCKING GIFTS Figurine escargot décoratif porcelaine bleue 15 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896475031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "37312SGI",
+      "country": "FR",
+      "asin": "B0HJM22GKG",
+      "title": "ROCKING GIFTS Figurine décorative escargot en porcelaine 8 x 7 x 13 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896475031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "PARENT-B310-FIGURACARACO",
+      "country": "FR",
+      "asin": "B0HL6RCHDG",
+      "title": "ROCKING GIFTS Figurine d'escargot décorative en Porcelaine – Différentes Tailles et Couleurs",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896490031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "39683SGI",
+      "country": "FR",
+      "asin": "B0HJMYTKGX",
+      "title": "ROCKING GIFTS Figurine décorative cerise en résine 33 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896490031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "PARENT-B314-FIGURADECORA",
+      "country": "FR",
+      "asin": "B0HL6M6R3S",
+      "title": "ROCKING GIFTS Figurine décorative en résine Cerise – Différentes Tailles et Couleurs",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896490031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "39708SGI",
+      "country": "FR",
+      "asin": "B0HRWNWPDY",
+      "title": "ROCKING GIFTS Figurine Déesse de la Justice Résine Bronze 34x16,5x17 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896490031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "39705SGI",
+      "country": "FR",
+      "asin": "B0HRVNLND7",
+      "title": "Figurine en résine Déesse de la Justice 49 cm Décoration de bureau",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896490031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "41520SGI",
+      "country": "FR",
+      "asin": "B0HRWLS3YG",
+      "title": "ROCKING GIFTS Figurine Chouette décorative en résine 10,5 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2896475031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "33950SGI",
+      "country": "IT",
+      "asin": "B0HJP89KG1",
+      "title": "ROCKING GIFTS Statuetta decorativa a forma di gatto in metallo, 31 x 1 x 17",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2911135031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "33952SGI",
+      "country": "IT",
+      "asin": "B0HJP23Y6Y",
+      "title": "ROCKING GIFTS Statuetta decorativa di gatto in metallo, 31 x 1 x 17 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "731697031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "34455SGI",
+      "country": "IT",
+      "asin": "B0HJM4PW3B",
+      "title": "ROCKING GIFTS Vassoio decorativo in legno di mango con farfalle, 22 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "5605313031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "34448SGI",
+      "country": "IT",
+      "asin": "B0HJM3Y1LJ",
+      "title": "ROCKING GIFTS Vassoio decorativo in legno di mango con farfalle, 30 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3061216031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "34254SGI",
+      "country": "IT",
+      "asin": "B0HJM5K4X4",
+      "title": "ROCKING GIFTS Vassoio in legno di mango con farfalle, 18 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3061216031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "33187SGI",
+      "country": "IT",
+      "asin": "B0HKF5FQVP",
+      "title": "ROCKING GIFTS Statuetta decorativa a forma di cane in resina, 13 x 6,5 x 15",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2911135031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "34085SGI",
+      "country": "IT",
+      "asin": "B0HKF25G7L",
+      "title": "ROCKING GIFTS Statuetta decorativa a forma di cane in resina, 11 x 8 x 11",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2911135031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "36539SGI",
+      "country": "IT",
+      "asin": "B0HKDVJ1TP",
+      "title": "ROCKING GIFTS Statuetta decorativa di cane in resina bianca, 12 x 8 x 11,5",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "731697031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "33181SGI",
+      "country": "IT",
+      "asin": "B0HKDVJ1TN",
+      "title": "ROCKING GIFTS Statuetta decorativa a forma di cane in resina, 18 x 11 x 15",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "731697031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "36423SGI",
+      "country": "IT",
+      "asin": "B0HKF3LGF2",
+      "title": "ROCKING GIFTS Orologio da parete, 65 cm, industriale, MDF e metallo, con",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "CLOCK",
+      "lexical": "CLOCK",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un CLOCK (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→CLOCK",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "731717031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "33385SGI",
+      "country": "IT",
+      "asin": "B0HKF5NSB2",
+      "title": "ROCKING GIFTS Orologio da parete, ingranaggi, 50 cm, MDF e metallo, stile",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "CLOCK",
+      "lexical": "CLOCK",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un CLOCK (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→CLOCK",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "731717031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "37234SGI",
+      "country": "IT",
+      "asin": "B0HKF2LR99",
+      "title": "ROCKING GIFTS Sottobicchieri a forma di gufo, 4 modelli, in ceramica, 11 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "COASTER",
+      "lexical": "COASTER",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un COASTER (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→COASTER",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3214261031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "36170SGI",
+      "country": "IT",
+      "asin": "B0HKF4G7NX",
+      "title": "Sottobicchieri a forma di gufo, 4 modelli, in ceramica, 11 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "COASTER",
+      "lexical": "COASTER",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un COASTER (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→COASTER",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "652613031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "37894SGI",
+      "country": "IT",
+      "asin": "B0HJM1947Z",
+      "title": "ROCKING GIFTS Vassoio tartaruga in porcellana, 13,5 x 10,5 cm, decorativo",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "52173056031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "37895SGI",
+      "country": "IT",
+      "asin": "B0HJM1VDB9",
+      "title": "Vassoio tartaruga in porcellana, 18 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "52173056031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "3098452DCI",
+      "country": "IT",
+      "asin": "B0HKNDF31M",
+      "title": "Beauty case x3 modelli blu 27 x 17 cm stampato cerniera",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "COSMETIC_CASE",
+      "lexical": "COSMETIC_CASE",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un COSMETIC_CASE (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→COSMETIC_CASE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "700558031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "3098363DCI",
+      "country": "IT",
+      "asin": "B0HKNL5GFH",
+      "title": "Beauty case x 3 modelli quadri Vichy 24 x 12 x 16 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "COSMETIC_CASE",
+      "lexical": "COSMETIC_CASE",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un COSMETIC_CASE (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→COSMETIC_CASE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "632648031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "313005DCI",
+      "country": "IT",
+      "asin": "B0HKNTKF85",
+      "title": "ROCKING GIFTS Lampada in resina per auto classica, rossa, 22,5 x 13,5 x 12",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "LAMP",
+      "lexical": "LAMP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un LAMP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→LAMP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "1904579031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "39008SGI",
+      "country": "IT",
+      "asin": "B0HRWY9V5X",
+      "title": "Vassoio a forma di pesce, in legno di mango, 2 modelli, 31 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "5605313031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "32853SGI",
+      "country": "IT",
+      "asin": "B0HRW4LRVR",
+      "title": "ROCKING GIFTS Vassoio per pesce in legno di mango 30x8x2,5 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "10418625031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "39009SGI",
+      "country": "IT",
+      "asin": "B0HRWLW58C",
+      "title": "Vassoio per pesce in legno di mango x2 modelli 31 cm Decorativo",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "425920031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "38982SGI",
+      "country": "IT",
+      "asin": "B0HJLZBF71",
+      "title": "ROCKING GIFTS Vassoio decorativo a forma di pesce, in legno e resina, 54 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "5605313031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "37198SGI",
+      "country": "IT",
+      "asin": "B0HKGCGC8S",
+      "title": "ROCKING GIFTS Tagliere in ceramica, 4 modelli, 24 x 17 cm, limoni",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "CUTTING_BOARD",
+      "lexical": "CUTTING_BOARD",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un CUTTING_BOARD (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→CUTTING_BOARD",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3214283031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "36147SGI",
+      "country": "IT",
+      "asin": "B0HKGDTD4V",
+      "title": "ROCKING GIFTS Tagliere limoni x 4 modelli in ceramica, 29 x 12 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "CUTTING_BOARD",
+      "lexical": "CUTTING_BOARD",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un CUTTING_BOARD (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→CUTTING_BOARD",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3214290031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "36905SGI",
+      "country": "IT",
+      "asin": "B0HJM72SBB",
+      "title": "Vassoio decorativo a forma di pesce, in gres, 28,5 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "52173056031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "36908SGI",
+      "country": "IT",
+      "asin": "B0HJM1FF37",
+      "title": "Vassoio decorativo in gres a forma di pesce, 20,5 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "52173056031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "36907SGI",
+      "country": "IT",
+      "asin": "B0HJM9C133",
+      "title": "Vassoio decorativo in gres a forma di pesce, 18 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "52173056031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "PARENT-B348-BANDEJADECOR",
+      "country": "IT",
+      "asin": "B0HL6WZMBC",
+      "title": "ROCKING GIFTS REGALI A DONDOLO Vassoio decorativo per pesci in legno e resina - Varie dimensioni e colori",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "52173056031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "38995SGI",
+      "country": "IT",
+      "asin": "B0HJM82RJ6",
+      "title": "ROCKING GIFTS Vassoio decorativo a forma di pesce, in legno e resina, 32,5",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3061216031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "PARENT-DECORACIÓN-DECORACIÓN_BANDEJA",
+      "country": "IT",
+      "asin": "B0HPB6YQJN",
+      "title": "REGALI A DONDOLO Vassoio per antipasti in melamina con motivo floreale",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "52173056031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "31180SGI",
+      "country": "IT",
+      "asin": "B0HJM8GYFN",
+      "title": "ROCKING GIFTS Cactus decorativo in metallo, 120 cm, statuetta ossidata",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2911126031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "31178SGI",
+      "country": "IT",
+      "asin": "B0HJMHN6GM",
+      "title": "ROCKING GIFTS Statuetta decorativa a forma di cactus in metallo ossidato",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2911126031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "37311SGI",
+      "country": "IT",
+      "asin": "B0HJMG83HT",
+      "title": "ROCKING GIFTS Statuetta lumaca decorativa in porcellana blu, 15 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2911126031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "37312SGI",
+      "country": "IT",
+      "asin": "B0HJM22GKG",
+      "title": "ROCKING GIFTS Statuetta decorativa lumaca in porcellana, 8 x 7 x 13 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2911126031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "40483SGI",
+      "country": "IT",
+      "asin": "B0HJM7476Z",
+      "title": "ROCKING GIFTS Vassoio decorativo a forma di pesce, 3 modelli, dolomite, 10",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "52173056031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "40486SGI",
+      "country": "IT",
+      "asin": "B0HJM5K4XF",
+      "title": "ROCKING GIFTS Vassoio decorativo a forma di pesce, 3 modelli Dolomite, 13 x",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "52173056031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "PARENT-C404-BANDEJADECOR",
+      "country": "IT",
+      "asin": "B0HL6SZ969",
+      "title": "ROCKING GIFTS Bandeja Decorativa Pez Dolomita - Varios Tamaños",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "731688031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "37350SGI",
+      "country": "IT",
+      "asin": "B0HJMPGL5Z",
+      "title": "ROCKING GIFTS Statuetta decorativa a forma di ciliegie, in resina, 24,5 x",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2911135031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "39683SGI",
+      "country": "IT",
+      "asin": "B0HJMYTKGX",
+      "title": "ROCKING GIFTS Statuetta decorativa a forma di ciliegia in resina, 33 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "FIGURINE",
+      "lexical": "FIGURINE",
+      "reason": "El título sugiere FIGURINE pero la frontera con SCULPTURE es difusa: sin señal de Amazon no se corrige solo",
+      "signals": [
+        "léxico→FIGURINE",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2911126031",
+      "attempts": 0,
+      "escalated": false
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "updatedAt": "2026-12-31T18:10:47.017Z",
+  "apply": false,
+  "startedAt": "2026-12-31T18:10:43.086Z",
+  "countries": [
+    "ES",
+    "DE"
+  ],
+  "scanLimit": null,
+  "onlySkus": 8,
+  "scanned": {
+    "ES": {
+      "total": 8,
+      "sculpture": 7,
+      "ok": true
+    },
+    "DE": {
+      "total": 8,
+      "sculpture": 7,
+      "ok": true
+    }
+  },
+  "catalogErrors": 0,
+  "ignoredByFile": 0,
+  "resolvedAttempts": 0,
+  "counts": {
+    "propose:PROBABLE": 5,
+    "legit:DETECTADO": 9
+  },
+  "results": [],
+  "findings": [
+    {
+      "sku": "314805DCI",
+      "country": "ES",
+      "asin": "B0HKPZDL49",
+      "title": "Espejo de Maquillaje con Luz LED 30x41 cm 12 Bombillas 3 Intensidades",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "MIRROR",
+      "lexical": "MIRROR",
+      "reason": "El título nombra un MIRROR pero ni el ASIN en otros países ni el catálogo lo confirman todavía",
+      "signals": [
+        "léxico→MIRROR",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "33402SGI",
+      "country": "ES",
+      "asin": "B0HKDX637X",
+      "title": "Bandejas Ovaladas Fibra Natural Tejidas 45x26 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "El título nombra un TRAY pero ni el ASIN en otros países ni el catálogo lo confirman todavía",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "35138SGI",
+      "country": "ES",
+      "asin": "B0HJM88L2R",
+      "title": "Bandeja Tortuga Hierro Colado 15x17,5 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "El título nombra un TRAY pero ni el ASIN en otros países ni el catálogo lo confirman todavía",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2293906DCI",
+      "country": "DE",
+      "asin": "B0HKGTX584",
+      "title": "Seifenspender mit Blumenmuster in Burgunderrot, 8 x 8 x 17,5 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "SOAP_DISPENSER",
+      "lexical": "SOAP_DISPENSER",
+      "reason": "El título nombra un SOAP_DISPENSER pero ni el ASIN en otros países ni el catálogo lo confirman todavía",
+      "signals": [
+        "léxico→SOAP_DISPENSER",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "33402SGI",
+      "country": "DE",
+      "asin": "B0HKDX637X",
+      "title": "Ovale Tabletts aus gewebter Naturfaser, 45 x 26 cm",
+      "action": "propose",
+      "confidence": "PROBABLE",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "El título nombra un TRAY pero ni el ASIN en otros países ni el catálogo lo confirman todavía",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "attempts": 0,
+      "escalated": false
+    }
+  ]
+}

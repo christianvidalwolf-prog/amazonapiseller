@@ -1,0 +1,7 @@
+# Casos ignorados por el agente de saneamiento SCULPTURE (agents:sculpture).
+# Formato: SKU;PAIS|*;MOTIVO   (PAIS = ES,DE,FR,IT,BE,NL,PL… o * para todos;
+# MOTIVO = subcadena del motivo de la clasificación; vacío = ignorar siempre el SKU/país).
+# El caso sale del informe de propuestas pero queda contado como ignoredByFile.
+#
+# Ejemplo (descomentar y ajustar):
+# 12345DCI;ES;familia de variantes

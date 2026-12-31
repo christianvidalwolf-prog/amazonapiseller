@@ -71,7 +71,9 @@
     "listing:audit-content": "tsx scripts/audit-listing-content.ts",
     "listing:audit-report": "tsx scripts/report-listing-content.ts",
     "listing:fix-content": "tsx scripts/fix-listing-content.ts",
-    "listing:draft-content": "tsx scripts/draft-listing-content.ts"
+    "listing:draft-content": "tsx scripts/draft-listing-content.ts",
+    "agents:sculpture": "tsx scripts/agents/sculpture-categories.ts",
+    "agents:sculpture:apply": "SCULPTURE_AGENTS_APPLY=1 tsx scripts/agents/sculpture-categories.ts"
   },
   "dependencies": {
     "@prisma/client": "^5.19.1",

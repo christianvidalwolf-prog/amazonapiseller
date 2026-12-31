@@ -1,0 +1,2321 @@
+{
+  "updatedAt": "2026-12-31T18:20:54.406Z",
+  "apply": false,
+  "startedAt": "2026-12-31T18:17:40.442Z",
+  "countries": [
+    "ES"
+  ],
+  "scanLimit": 2500,
+  "onlySkus": null,
+  "scanned": {
+    "ES": {
+      "total": 2500,
+      "sculpture": 601,
+      "ok": true
+    }
+  },
+  "catalogErrors": 0,
+  "nodesLearned": {},
+  "ignoredByFile": 0,
+  "resolvedAttempts": 0,
+  "counts": {
+    "auto-retype:CONFIRMADO": 4,
+    "propose:CONFIRMADO": 109,
+    "legit:DETECTADO": 488
+  },
+  "results": [
+    {
+      "sku": "12792SGI",
+      "country": "ES",
+      "target": "CLOCK",
+      "outcome": "preview-valid",
+      "method": "patch",
+      "detail": "PATCH preview VALID (sin errores)"
+    },
+    {
+      "sku": "16864SGI",
+      "country": "ES",
+      "target": "CUTTING_BOARD",
+      "outcome": "preview-valid",
+      "method": "patch",
+      "detail": "PATCH preview VALID (sin errores)"
+    },
+    {
+      "sku": "20223SGI",
+      "country": "ES",
+      "target": "TRAY",
+      "outcome": "preview-valid",
+      "method": "patch",
+      "detail": "PATCH preview VALID (sin errores)"
+    },
+    {
+      "sku": "22212449DCI",
+      "country": "ES",
+      "target": "COASTER",
+      "outcome": "preview-invalid",
+      "detail": "PATCH no válido; PUT preview INVALID (4000003)"
+    }
+  ],
+  "findings": [
+    {
+      "sku": "12792SGI",
+      "country": "ES",
+      "asin": "B0HKDVTF9X",
+      "title": "ROCKING GIFTS Reloj de Arena Decorativo Dorado Vidrio 33 cm",
+      "action": "auto-retype",
+      "confidence": "CONFIRMADO",
+      "target": "CLOCK",
+      "lexical": "CLOCK",
+      "reason": "SCULPTURE erróneo: el título nombra inequívocamente un CLOCK (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)",
+      "signals": [
+        "léxico→CLOCK",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2844196031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "16864SGI",
+      "country": "ES",
+      "asin": "B0HKGCDRDC",
+      "title": "Tabla de Cortar de Madera de Mango con Diseño de Limones 35 cm",
+      "action": "auto-retype",
+      "confidence": "CONFIRMADO",
+      "target": "CUTTING_BOARD",
+      "lexical": "CUTTING_BOARD",
+      "reason": "SCULPTURE erróneo: el título nombra inequívocamente un CUTTING_BOARD (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)",
+      "signals": [
+        "léxico→CUTTING_BOARD",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "3215195031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "20223SGI",
+      "country": "ES",
+      "asin": "B0HKDVDLSQ",
+      "title": "ROCKING GIFTS Tortugas Decorativas con Bandeja x12 Resina 27 cm",
+      "action": "auto-retype",
+      "confidence": "CONFIRMADO",
+      "target": "TRAY",
+      "lexical": "TRAY",
+      "reason": "SCULPTURE erróneo: el título nombra inequívocamente un TRAY (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)",
+      "signals": [
+        "léxico→TRAY",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2844253031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "22212449DCI",
+      "country": "ES",
+      "asin": "B0HKGKSGZ1",
+      "title": "Posavasos de Madera x4 Modelos Calados 10x10x5 cm",
+      "action": "auto-retype",
+      "confidence": "CONFIRMADO",
+      "target": "COASTER",
+      "lexical": "COASTER",
+      "reason": "SCULPTURE erróneo: el título nombra inequívocamente un COASTER (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)",
+      "signals": [
+        "léxico→COASTER",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": null,
+      "nodeSource": "catalog",
+      "browseNodeId": "2165579031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "16726VCI",
+      "country": "ES",
+      "asin": "B0HSSD1N2W",
+      "title": "Lámpara de Sal Flor de Loto 20x22 cm Madera de Paulownia",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "LAMP",
+      "lexical": "LAMP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un LAMP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→LAMP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-MIN-LAMPARA-MINERAL",
+      "nodeSource": "catalog",
+      "browseNodeId": "4204447031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "18408VCI",
+      "country": "ES",
+      "asin": "B0HSS3HXYG",
+      "title": "Lámpara de Sal Flor de la Vida con Enchufe 8x12 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "LAMP",
+      "lexical": "LAMP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un LAMP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→LAMP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-MIN-LAMPARA-MINERAL",
+      "nodeSource": "catalog",
+      "browseNodeId": "4204447031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "18413VCI",
+      "country": "ES",
+      "asin": "B0HSRV91J5",
+      "title": "Lámpara de Sal Cilíndrica 5x12 cm con Enchufe Europeo Blanco",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "LAMP",
+      "lexical": "LAMP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un LAMP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→LAMP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-MIN-LAMPARA-MINERAL",
+      "nodeSource": "catalog",
+      "browseNodeId": "4204447031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851001DCI",
+      "country": "ES",
+      "asin": "B0HKGTWWB5",
+      "title": "Bolsa Papel Regalo Navidad x2 Asas Cinta 35x15x28 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851037DCI",
+      "country": "ES",
+      "asin": "B0HKGQBLTD",
+      "title": "ROCKING GIFTS Bolsa Regalo Papel Unicornio x2 33x10x45 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851034DCI",
+      "country": "ES",
+      "asin": "B0HKGMKW1J",
+      "title": "ROCKING GIFTS Bolsa de Papel para Regalo x2 Unicornio 11,50x6,70x14 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851039DCI",
+      "country": "ES",
+      "asin": "B0HKGPKYQ5",
+      "title": "ROCKING GIFTS Bolsa de Papel Regalo Safari x2 Modelos 23x10x18 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851014DCI",
+      "country": "ES",
+      "asin": "B0HKGX2YWV",
+      "title": "ROCKING GIFTS Bolsa de Papel Regalo x2 Flores 11,5x6,7x14 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851010DCI",
+      "country": "ES",
+      "asin": "B0HKGNDGX1",
+      "title": "ROCKING GIFTS Bolsa de Papel con Asas x2 Mariposas 11,5x6,7x14 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851036DCI",
+      "country": "ES",
+      "asin": "B0HKGSN5PF",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo Unicornio x2 Asas Cuerda 32x10x26 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851022DCI",
+      "country": "ES",
+      "asin": "B0HKGGPTWC",
+      "title": "ROCKING GIFTS Bolsa de Papel Regalo x3 Estampadas 11,5x6,7x14 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851021DCI",
+      "country": "ES",
+      "asin": "B0HKGJL37R",
+      "title": "ROCKING GIFTS Bolsa de Papel x2 Asas Cuerda 33x10x45 cm Rayas Perro",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851018DCI",
+      "country": "ES",
+      "asin": "B0HKGKF22X",
+      "title": "ROCKING GIFTS Bolsa de Papel x2 con Asas de Cuerda 11,5x6,7x14 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851017DCI",
+      "country": "ES",
+      "asin": "B0HKGVZJS4",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo x2 Flores Asas 33x10x45 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851005DCI",
+      "country": "ES",
+      "asin": "B0HKGKW2SY",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo Flores x2 Modelos Asas 33x10x45 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851056DCI",
+      "country": "ES",
+      "asin": "B0HRSHVCW4",
+      "title": "Bolsa de Papel con Asas x2 Estampado Perro Salchicha 50,5x31x35 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851065DCI",
+      "country": "ES",
+      "asin": "B0HRQ6TKG6",
+      "title": "ROCKING GIFTS Bolsa de Papel Regalo x2 Modelos Asas 50,50x31x35 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851068DCI",
+      "country": "ES",
+      "asin": "B0HRQBHX1W",
+      "title": "ROCKING GIFTS Bolsa Regalo Papel Flores x2 Asas Cordón 31x28,5x38,5 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851062DCI",
+      "country": "ES",
+      "asin": "B0HRQBK4S7",
+      "title": "ROCKING GIFTS Bolsa de Papel con Asas x2 Modelos Granate 26,5 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851053DCI",
+      "country": "ES",
+      "asin": "B0HRQ7QXPR",
+      "title": "ROCKING GIFTS Bolsa de Papel Perro Salchicha x2 Asas Cordón 26,5 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851057DCI",
+      "country": "ES",
+      "asin": "B0HRQH93LY",
+      "title": "ROCKING GIFTS Bolsa de Papel Regalo Ositos x2 Asas Cuerda 55x20,5x26,5 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851070DCI",
+      "country": "ES",
+      "asin": "B0HRQJDQM7",
+      "title": "ROCKING GIFTS Bolsa de Papel con Asas Flores x2 33x10x45 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851071DCI",
+      "country": "ES",
+      "asin": "B0HRQQN22X",
+      "title": "ROCKING GIFTS Bolsa de Papel Flores con Asas 33x31x37 cm Verde",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851067DCI",
+      "country": "ES",
+      "asin": "B0HRQCNDFF",
+      "title": "Bolsa de Papel Estampada Flores x2 Asas Cuerda 55x20,5x26,5 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851066DCI",
+      "country": "ES",
+      "asin": "B0HRQ6P8RJ",
+      "title": "Bolsa de Papel Horizontal Corinto Estampado Floral 33x31x37 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851047DCI",
+      "country": "ES",
+      "asin": "B0HKGTNTW4",
+      "title": "Bolsa Regalo Papel Navidad x2 Asas Rojas 35x15x28 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851080DCI",
+      "country": "ES",
+      "asin": "B0HRQFYDBJ",
+      "title": "ROCKING GIFTS Bolsa de Papel Coches Clásicos x2 Asas Cordón 31x28,5x38,5 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851088DCI",
+      "country": "ES",
+      "asin": "B0HRQKM6H9",
+      "title": "ROCKING GIFTS Bolsa de Papel Love x2 Asas Cordón 55x20,5x26,5 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851072DCI",
+      "country": "ES",
+      "asin": "B0HRQH6ZLG",
+      "title": "ROCKING GIFTS Bolsa de Papel con Asas x2 Estampadas 26,5 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851075DCI",
+      "country": "ES",
+      "asin": "B0HRQMLKPM",
+      "title": "ROCKING GIFTS Bolsa de Papel con Asas x2 Gris y Blanca 33x10x45 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851076DCI",
+      "country": "ES",
+      "asin": "B0HRQD88T9",
+      "title": "ROCKING GIFTS Bolsa de Papel Horizontal Estampada 33x31x37 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851081DCI",
+      "country": "ES",
+      "asin": "B0HRQNCN8C",
+      "title": "ROCKING GIFTS Bolsa de Papel Coches Clásicos x2 Modelos 37,5x31x28 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851082DCI",
+      "country": "ES",
+      "asin": "B0HRQHLXXS",
+      "title": "ROCKING GIFTS Bolsa de Papel Coches Clásicos x2 Asas Cuerda 50,5x31x35 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851077DCI",
+      "country": "ES",
+      "asin": "B0HRQFRPXP",
+      "title": "ROCKING GIFTS Bolsa de Papel Regalo x2 Motivos London 31x28,5x38,5 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851091DCI",
+      "country": "ES",
+      "asin": "B0HRSGJ2JV",
+      "title": "ROCKING GIFTS Bolsa de Papel Regalo San Valentín x2 Modelos 33x10x45 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "21851078DCI",
+      "country": "ES",
+      "asin": "B0HRQD3V3D",
+      "title": "ROCKING GIFTS Bolsa de Papel Regalo Londres x2 Asas Cordón 26x10x32 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185380DCI",
+      "country": "ES",
+      "asin": "B0HKGRLX88",
+      "title": "ROCKING GIFTS Bolsa de Papel con Asas x2 Estampado Lunares 33x10x45 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185378DCI",
+      "country": "ES",
+      "asin": "B0HKGMRSPM",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo x3 Lunares Asas 18x10x23 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185612DCI",
+      "country": "ES",
+      "asin": "B0HKGL2B4Q",
+      "title": "ROCKING GIFTS Bolsa Regalo Botella Vino x2 Modelos Papel 12x10x33 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "3360062031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185818DCI",
+      "country": "ES",
+      "asin": "B0HKGVXJLH",
+      "title": "ROCKING GIFTS Bolsa de Papel Regalo Dinosaurios x2 Modelos 32x10x26 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185913DCI",
+      "country": "ES",
+      "asin": "B0HKGM38PS",
+      "title": "ROCKING GIFTS Bolsas de Papel con Asas x3 Flores 33x10x45 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185907DCI",
+      "country": "ES",
+      "asin": "B0HKGSSQCT",
+      "title": "ROCKING GIFTS Bolsas de Papel con Asas x3 Flores x3 Modelos 11,5x6,7x14 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185906DCI",
+      "country": "ES",
+      "asin": "B0HKGX82CK",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo x3 Modelos Blanco y Negro 33x10x45 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185902DCI",
+      "country": "ES",
+      "asin": "B0HKGSMCGH",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo Perros x2 33x10x45 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185899DCI",
+      "country": "ES",
+      "asin": "B0HKGPT7F1",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo Gatos x2 Asas Cuerda 33x10x45 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185896DCI",
+      "country": "ES",
+      "asin": "B0HKGVD7RM",
+      "title": "ROCKING GIFTS Bolsas de Papel Regalo x3 Modelos Estampadas 33x10x45 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185893DCI",
+      "country": "ES",
+      "asin": "B0HKGRDBWB",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo x3 Modelos Asas Cordón 11,5x6,7x14 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185938DCI",
+      "country": "ES",
+      "asin": "B0HKGKPFLR",
+      "title": "Bolsa Papel Regalo Reyes Magos 45x13x60 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185931DCI",
+      "country": "ES",
+      "asin": "B0HKGG8HNX",
+      "title": "Bolsa Papel Regalo Navidad x2 Duende 26x10x32 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185937DCI",
+      "country": "ES",
+      "asin": "B0HKGLTZVW",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo Reyes Magos 33x10x45 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185934DCI",
+      "country": "ES",
+      "asin": "B0HKGW5FVC",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo Reyes Magos 11,5x6,7x14 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185926DCI",
+      "country": "ES",
+      "asin": "B0HKGG818M",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo Mamá x2 Flores 33x10x45 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185924DCI",
+      "country": "ES",
+      "asin": "B0HKGR14M7",
+      "title": "ROCKING GIFTS Bolsa Regalo Papel Mamá x2 Flores 23x10x18 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185936DCI",
+      "country": "ES",
+      "asin": "B0HKGTDCYD",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo Reyes Magos 26x10x32 cm Asas Cuerda",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185920DCI",
+      "country": "ES",
+      "asin": "B0HKGPV4M7",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo XL Amor x2 Osos 33x10x45 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-PELUCHE-PELUCHE_OSO",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185930DCI",
+      "country": "ES",
+      "asin": "B0HKGRGQDF",
+      "title": "ROCKING GIFTS Bolsa Regalo Papel Navideña x2 Ayudante Oficial 18x10x23 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185929DCI",
+      "country": "ES",
+      "asin": "B0HKGWK567",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo Navideña x2 Duende 14 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185928DCI",
+      "country": "ES",
+      "asin": "B0HKGMJP4H",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo Profe x2 Verde Menta 32x10x26 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185927DCI",
+      "country": "ES",
+      "asin": "B0HKGMVPH1",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo Profe x2 Asas Cuerda 23x10x18 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185923DCI",
+      "country": "ES",
+      "asin": "B0HKGW7DRL",
+      "title": "ROCKING GIFTS Bolsa Regalo Mamá x2 Flores Asas 11,5x6,7x14 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185922DCI",
+      "country": "ES",
+      "asin": "B0HKGKWKY9",
+      "title": "ROCKING GIFTS Bolsa de Papel para Regalo Papá x2 Grandes 32x10x26 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185921DCI",
+      "country": "ES",
+      "asin": "B0HKGPG6SC",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo Papá x2 Asas 23x10x18 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185914DCI",
+      "country": "ES",
+      "asin": "B0HKGMQSR6",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo Craft Festivo x3 18x10x23 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_BOLSA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185939DCI",
+      "country": "ES",
+      "asin": "B0HKGRGFQR",
+      "title": "ROCKING GIFTS Bolsa Regalo Botella Reyes Magos 12x10x33 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185959DCI",
+      "country": "ES",
+      "asin": "B0HKGQ8LQS",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo Navidad x2 Caga Tió 26x10x32 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185943DCI",
+      "country": "ES",
+      "asin": "B0HKGKBGQP",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo Reyes Magos x3 Surtidas 33x10x45 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185962DCI",
+      "country": "ES",
+      "asin": "B0HKGQBDRZ",
+      "title": "Bolsa Papel Regalo Navidad x2 Modelos 11,5x6,7x14 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185961DCI",
+      "country": "ES",
+      "asin": "B0HKGP762H",
+      "title": "Bolsa Papel Regalo Navidad Caga Tió x2 Modelos 45x13x60 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185960DCI",
+      "country": "ES",
+      "asin": "B0HKGK6VR5",
+      "title": "Bolsa Papel Regalo Navidad Caga Tió x2 33x10x45 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185956DCI",
+      "country": "ES",
+      "asin": "B0HKGQ5SL1",
+      "title": "Bolsa Regalo Navidad Papel x2 Papá Noel 12x10x33 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185955DCI",
+      "country": "ES",
+      "asin": "B0HKGQPTVC",
+      "title": "Bolsa Papel Regalo Navidad Papá Noel 45x13x60 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185953DCI",
+      "country": "ES",
+      "asin": "B0HKGLSDK2",
+      "title": "Bolsa Papel Regalo Navidad x3 Papá Noel 26x10x32 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185951DCI",
+      "country": "ES",
+      "asin": "B0HKGPDWYQ",
+      "title": "Bolsa Papel Regalo Navidad x3 Papá Noel 11,5x6,7x14 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185948DCI",
+      "country": "ES",
+      "asin": "B0HKGVTR7L",
+      "title": "Bolsa Papel Regalo Navidad x3 Papá Noel 33x10x45 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185946DCI",
+      "country": "ES",
+      "asin": "B0HKGGCSH2",
+      "title": "Bolsa Papel Regalo Navidad x3 Santa 18x10x23 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185942DCI",
+      "country": "ES",
+      "asin": "B0HKGVJHZC",
+      "title": "Bolsa Papel Regalo Reyes Magos x3 Navidad 26x10x32 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185949DCI",
+      "country": "ES",
+      "asin": "B0HKGTDCYJ",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo Navidad Papá Noel 45x13x60 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185944DCI",
+      "country": "ES",
+      "asin": "B0HKGVVC82",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo Reyes Magos x3 Asas Cuerda 45x13x60 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185940DCI",
+      "country": "ES",
+      "asin": "B0HKGY5Q42",
+      "title": "ROCKING GIFTS Bolsa Regalo Papel Navidad Reyes Magos x3 11,5x14 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185982DCI",
+      "country": "ES",
+      "asin": "B0HKGLQBB5",
+      "title": "Bolsa Papel Regalo Navidad x2 Asas 11,5x6,7x14 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185981DCI",
+      "country": "ES",
+      "asin": "B0HKGWW42D",
+      "title": "Bolsa Regalo Navidad x2 Papel 12x10x33 cm Asas Cuerda",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185979DCI",
+      "country": "ES",
+      "asin": "B0HKGQBPNL",
+      "title": "Bolsa de Papel Navidad x2 Modelos 26x10x32 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185973DCI",
+      "country": "ES",
+      "asin": "B0HKGZ9SMK",
+      "title": "Bolsa Papel Regalo Navidad x2 Verde 18x10x23 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185970DCI",
+      "country": "ES",
+      "asin": "B0HKGLKZP1",
+      "title": "Bolsa Papel Regalo Navidad x3 Estampada 33x10x45 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185969DCI",
+      "country": "ES",
+      "asin": "B0HKGPDSX1",
+      "title": "Bolsa Papel Regalo Navidad x3 Modelos Asas Cuerda 26x10x32 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185968DCI",
+      "country": "ES",
+      "asin": "B0HKGPTFBV",
+      "title": "Bolsa Papel Regalo Navidad x3 Modelos 18x10x23 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185967DCI",
+      "country": "ES",
+      "asin": "B0HKGMBX8D",
+      "title": "Bolsa Papel Regalo Navidad x2 Modelos 11,5x6,7x14 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185965DCI",
+      "country": "ES",
+      "asin": "B0HKGXCY12",
+      "title": "Bolsa Regalo Navidad Papel x2 Rojas y Verdes 33x10x45 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185964DCI",
+      "country": "ES",
+      "asin": "B0HKGVZBTC",
+      "title": "Bolsa Papel Regalo Navidad x2 Rojo y Verde 26x10x32 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185963DCI",
+      "country": "ES",
+      "asin": "B0HKGXFXWM",
+      "title": "Bolsa Papel Regalo Navidad x2 Rojo y Verde 18x10x23 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185972DCI",
+      "country": "ES",
+      "asin": "B0HKGQZ4M2",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo Navidad x2 Modelos Verde 11,5x6,7x14 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185983DCI",
+      "country": "ES",
+      "asin": "B0HKGPFSKL",
+      "title": "ROCKING GIFTS Bolsa Papel Regalo Navidad x2 Craft 18x10x23 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185966DCI",
+      "country": "ES",
+      "asin": "B0HKGPWX5L",
+      "title": "ROCKING GIFTS Bolsa Regalo Vino Navidad 12x10x33 cm Granate",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "3360062031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185999DCI",
+      "country": "ES",
+      "asin": "B0HKGTWWBQ",
+      "title": "Bolsa Papel Regalo Navidad x2 Modelos 35x15x28 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185998DCI",
+      "country": "ES",
+      "asin": "B0HKGZ8M5B",
+      "title": "Bolsa de Papel Navidad x2 Modelos 35x15x28 cm Regalo",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185996DCI",
+      "country": "ES",
+      "asin": "B0HKGM79TC",
+      "title": "Bolsa Papel Regalo Navidad Papá Noel 35x15x28 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185995DCI",
+      "country": "ES",
+      "asin": "B0HKGVXTT9",
+      "title": "Bolsa Papel Regalo Navidad x3 Papá Noel 35x15x28 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185993DCI",
+      "country": "ES",
+      "asin": "B0HKGVKJ48",
+      "title": "Bolsa Papel Regalo Reyes Magos 35x15x28 cm Asas Doradas",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185990DCI",
+      "country": "ES",
+      "asin": "B0HKGR4Q7Q",
+      "title": "Bolsa Papel Regalo Navidad x2 Modelos 33x10x45 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185989DCI",
+      "country": "ES",
+      "asin": "B0HKGNJZP4",
+      "title": "Bolsa Papel Regalo Navidad x2 Asas Cuerda 26x10x32 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185988DCI",
+      "country": "ES",
+      "asin": "B0HKGMWL8C",
+      "title": "Bolsa Regalo Papel Navidad x2 Asas Cuerda 18x10x23 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185987DCI",
+      "country": "ES",
+      "asin": "B0HKGQD3J5",
+      "title": "Bolsa Regalo Papel Navidad x2 Asas Cuerda 11,5x6,7x14 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185986DCI",
+      "country": "ES",
+      "asin": "B0HKGPRTHH",
+      "title": "Bolsa Regalo Navidad Papel x2 Botellas 12x10x33 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185985DCI",
+      "country": "ES",
+      "asin": "B0HKGRZFS5",
+      "title": "Bolsa Papel Regalo Navidad x2 Craft 33x10x45 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "GIFT_WRAP",
+      "lexical": "GIFT_WRAP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un GIFT_WRAP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→GIFT_WRAP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "2185991DCI",
+      "country": "ES",
+      "asin": "B0HKGN2W3C",
+      "title": "ROCKING GIFTS Bolsa Regalo Navidad Alargada para Botella 12x10x33 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "PAPER_BAG",
+      "lexical": "PAPER_BAG",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un PAPER_BAG (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→PAPER_BAG",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "PARENT-DECORACIÓN-DECORACIÓN_NAVIDEÑA",
+      "nodeSource": "catalog",
+      "browseNodeId": "9442399031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "22212300DCI",
+      "country": "ES",
+      "asin": "B0HRSRLLP5",
+      "title": "ROCKING GIFTS Sujetapuertas Perro Bulldog de Peluche 45x25x40 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "DOORSTOP",
+      "lexical": "DOORSTOP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un DOORSTOP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→DOORSTOP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "topesdepuertadecorativos",
+      "nodeSource": "catalog",
+      "browseNodeId": "3049544031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "22212893DCI",
+      "country": "ES",
+      "asin": "B0HRSN1JHC",
+      "title": "ROCKING GIFTS Sujetapuertas Teckel Gris 30 x 12 x 19 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "DOORSTOP",
+      "lexical": "DOORSTOP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un DOORSTOP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→DOORSTOP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "topesdepuertadecorativos",
+      "nodeSource": "catalog",
+      "browseNodeId": "3049543031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "22212892DCI",
+      "country": "ES",
+      "asin": "B0HKGJMYVZ",
+      "title": "ROCKING GIFTS Sujetapuertas Perro Bulldog Gris 24x16x21 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "DOORSTOP",
+      "lexical": "DOORSTOP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un DOORSTOP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→DOORSTOP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "topesdepuertadecorativos",
+      "nodeSource": "catalog",
+      "browseNodeId": "3049544031",
+      "attempts": 0,
+      "escalated": false
+    },
+    {
+      "sku": "22212890DCI",
+      "country": "ES",
+      "asin": "B0HKGSMCGW",
+      "title": "ROCKING GIFTS Sujetapuertas Perro de Tela Marrón 25 cm",
+      "action": "propose",
+      "confidence": "CONFIRMADO",
+      "target": "DOORSTOP",
+      "lexical": "DOORSTOP",
+      "reason": "SCULPTURE erróneo (el título nombra inequívocamente un DOORSTOP (objeto funcional; el catálogo repite nuestro SCULPTURE de origen)), pero es de una familia de variantes: hay que migrar padre e hijos juntos",
+      "signals": [
+        "léxico→DOORSTOP",
+        "S2(catálogo del ASIN)→SCULPTURE"
+      ],
+      "parentSku": "topesdepuertadecorativos",
+      "nodeSource": "catalog",
+      "browseNodeId": "3049543031",
+      "attempts": 0,
+      "escalated": false
+    }
+  ]
+}
